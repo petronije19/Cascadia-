@@ -1,0 +1,11 @@
+# Cascadia++
+
+Cascadia je strateška društvena igra koja istražuje bogate pejzaže Severne Amerike kroz kreiranje harmoničnih ekosistema. Igrači kombinuju pločice sa staništima i životinjama, stvarajući što skladnije ekosisteme prema specifičnim pravilima za svaki tip životinje.
+
+Članovi:
+ - <a href="https://gitlab.com/jelena-mi">Jelena Milošević 69/2020</a>
+ - <a href="https://gitlab.com/marijavu">Marija Vučetić 161/2020</a>
+ - <a href="https://gitlab.com/lemajicm">Milica Lemajić 110/2020</a>
+ - <a href="https://gitlab.com/Kizman">Luka Kizić 173/2020</a>
+ - <a href="https://gitlab.com/petar2002popovic">Petar Popović 75/2021</a>
+ - <a href="https://gitlab.com/choda01">David Toholj 49/2020</a>
