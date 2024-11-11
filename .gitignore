@@ -1,0 +1,61 @@
+# Build directories
+cascadia/build/
+cascadia/client/build/
+cascadia/common/build/
+cascadia/server/build/
+/bin/
+/out/
+/dist/
+
+# Compiled object files
+*.o
+*.obj
+
+# Executable files
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+
+# Precompiled header files
+*.gch
+*.pch
+
+# CMake generated files and directories
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+CMakeLists.txt.user
+
+# Qt Creator specific files
+*.pro.user
+*.pro.user.*
+*.qmake.stash
+
+# Visual Studio Code settings
+.vscode/
+
+# CLion and JetBrains IDEs
+.idea/
+*.iml
+
+# OS-specific files
+.DS_Store          # macOS
+Thumbs.db          # Windows
+
+# Log files
+*.log
+
+# Temporary or backup files
+*.tmp
+*.bak
+*~
+
+# Swap files (e.g., created by some editors)
+*.swp
+
+# Ignore all except code and essential resources
+/client/assets/*.tmp
