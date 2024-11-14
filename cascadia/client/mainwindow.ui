@@ -1,26 +1,168 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>MainWindow</class>
- <widget class="QMainWindow" name="MainWindow">
+ <class>CascadiaGame</class>
+ <widget class="QMainWindow" name="CascadiaGame">
   <property name="geometry">
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>800</width>
-    <height>600</height>
+    <width>837</width>
+    <height>712</height>
    </rect>
   </property>
-  <property name="windowTitle">
-   <string>MainWindow</string>
+  <property name="minimumSize">
+   <size>
+    <width>5</width>
+    <height>5</height>
+   </size>
   </property>
-  <widget class="QWidget" name="centralwidget"/>
+  <property name="windowTitle">
+   <string>Cascadia game</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"/>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>-40</y>
+      <width>841</width>
+      <height>731</height>
+     </rect>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>16777213</width>
+      <height>16777215</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color: rgb(153, 193, 241);
+border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.5, fy:0.5, stop:0 rgba(0, 169, 255, 147), stop:0.497326 rgba(0, 0, 0, 147), stop:1 rgba(0, 169, 255, 147));
+border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.5, fy:0.5, stop:0 rgba(0, 169, 255, 147), stop:0.497326 rgba(0, 0, 0, 147), stop:1 rgba(0, 169, 255, 147));</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::NoFrame</enum>
+    </property>
+    <property name="currentIndex">
+     <number>0</number>
+    </property>
+    <widget class="QWidget" name="mainPage">
+     <property name="styleSheet">
+      <string notr="true"/>
+     </property>
+     <widget class="QPushButton" name="btSinglePlayer">
+      <property name="geometry">
+       <rect>
+        <x>300</x>
+        <y>49</y>
+        <width>181</width>
+        <height>81</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Jedan igrac</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btMultiPlayer">
+      <property name="geometry">
+       <rect>
+        <x>300</x>
+        <y>149</y>
+        <width>181</width>
+        <height>71</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Vise igraca</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btRules">
+      <property name="geometry">
+       <rect>
+        <x>300</x>
+        <y>240</y>
+        <width>181</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Prikaz pravila</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btExit">
+      <property name="geometry">
+       <rect>
+        <x>300</x>
+        <y>330</y>
+        <width>181</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true"/>
+      </property>
+      <property name="text">
+       <string>Izlaz</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="rules">
+     <widget class="QPushButton" name="pbBackRules">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>350</y>
+        <width>105</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Nazad</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="multiPlayer">
+     <widget class="QPushButton" name="pbBackMultiPlayer">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>300</y>
+        <width>105</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Nazad</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="singlePLayer">
+     <widget class="QPushButton" name="pbBackSinglePlayer">
+      <property name="geometry">
+       <rect>
+        <x>160</x>
+        <y>320</y>
+        <width>105</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Nazad</string>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+  </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>800</width>
-     <height>21</height>
+     <width>837</width>
+     <height>26</height>
     </rect>
    </property>
   </widget>
