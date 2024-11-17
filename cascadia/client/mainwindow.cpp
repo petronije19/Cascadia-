@@ -27,6 +27,10 @@ void MainWindow::on_btMultiPlayer_clicked() {
 void MainWindow::on_btRules_clicked(){
     ui->stackedWidget->setCurrentIndex(3);}
 
+void MainWindow::on_btSettings_clicked(){
+    ui->stackedWidget->setCurrentIndex(4);
+}
+
 void MainWindow::on_btExit_clicked(){
     close();}
 
@@ -38,3 +42,7 @@ void MainWindow::on_pbBackMultiPlayer_clicked(){
 
 void MainWindow::on_pbBackRules_clicked(){
     ui->stackedWidget->setCurrentIndex(0);}
+
+void MainWindow::on_pbBackSettings_clicked(){
+    ui->stackedWidget->setCurrentIndex(0);
+}

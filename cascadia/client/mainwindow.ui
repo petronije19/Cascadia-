@@ -27,7 +27,7 @@
     <property name="geometry">
      <rect>
       <x>0</x>
-      <y>-40</y>
+      <y>-30</y>
       <width>841</width>
       <height>731</height>
      </rect>
@@ -47,7 +47,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
      <enum>QFrame::Shape::NoFrame</enum>
     </property>
     <property name="currentIndex">
-     <number>0</number>
+     <number>4</number>
     </property>
     <widget class="QWidget" name="mainPage">
      <property name="styleSheet">
@@ -57,9 +57,9 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
       <property name="geometry">
        <rect>
         <x>300</x>
-        <y>49</y>
-        <width>181</width>
-        <height>81</height>
+        <y>80</y>
+        <width>191</width>
+        <height>61</height>
        </rect>
       </property>
       <property name="text">
@@ -70,9 +70,9 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
       <property name="geometry">
        <rect>
         <x>300</x>
-        <y>149</y>
-        <width>181</width>
-        <height>71</height>
+        <y>159</y>
+        <width>191</width>
+        <height>61</height>
        </rect>
       </property>
       <property name="text">
@@ -84,7 +84,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <rect>
         <x>300</x>
         <y>240</y>
-        <width>181</width>
+        <width>191</width>
         <height>61</height>
        </rect>
       </property>
@@ -96,9 +96,9 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
       <property name="geometry">
        <rect>
         <x>300</x>
-        <y>330</y>
-        <width>181</width>
-        <height>61</height>
+        <y>410</y>
+        <width>191</width>
+        <height>51</height>
        </rect>
       </property>
       <property name="styleSheet">
@@ -106,6 +106,19 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
       </property>
       <property name="text">
        <string>Izlaz</string>
+      </property>
+     </widget>
+     <widget class="QPushButton" name="btSettings">
+      <property name="geometry">
+       <rect>
+        <x>300</x>
+        <y>320</y>
+        <width>191</width>
+        <height>61</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Podesavanje okruzenja</string>
       </property>
      </widget>
     </widget>
@@ -145,6 +158,21 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <rect>
         <x>160</x>
         <y>320</y>
+        <width>105</width>
+        <height>30</height>
+       </rect>
+      </property>
+      <property name="text">
+       <string>Nazad</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QWidget" name="settings">
+     <widget class="QPushButton" name="pbBackSettings">
+      <property name="geometry">
+       <rect>
+        <x>130</x>
+        <y>490</y>
         <width>105</width>
         <height>30</height>
        </rect>
