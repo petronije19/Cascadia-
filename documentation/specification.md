@@ -2,17 +2,7 @@
 
 <br>
 
-### **Svi dijagrami se kače u ovaj folder na MAIN grani**
-
-### **Opis slučajeva upotrebe (paste u sekciju gde je vaše ime)**
-
----
-
-Marija
-
----
-
-### **Opis slučaja upotrebe: Podešavanje okruženja**
+## **Opis slučaja upotrebe: Podešavanje okruženja**
 
 - **Kratak opis**: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo je na dugme podešavanja gde može da isključi, uključi ili promeni jačinu zvuka.
 
@@ -46,17 +36,13 @@ Marija
 
 - **Dodatne informacije**: /
 
----
+- **Dijagram sekvenci**:
 
-Jelena
+![Sequence Diagram - Settings](sequenceSettings.png)
 
----
+<br>
 
-Petar
-
----
-
-### **Opis slučaja upotrebe: Igranje partije**
+## **Opis slučaja upotrebe: Igranje partije**
 
 - **Kratak opis**: Ovaj slučaj upotrebe opisuje glavni tok same igre Cascadia nakon inicijalizacije igre.
 
@@ -156,5 +142,24 @@ Petar
 - **Dodatne informacije**:
     - Igrači se smenjuju pravilno nakon što aplikacija izabere prvog igrača u koraku 1.
     - "Igrač koji nije stvaran igrač" je naziv za igrača koji je bio u igri, ali je ugasio aplikaciju u multiplayer igri ili naziv za "protivnika" u singleplayer igri.
+
+- **Dijagram sekvenci**:
+
+![Sequence Diagram - Play Game](sequencePlayGame.png)
+
+<br>
+
+---
+
+Marija
+
+
+---
+
+Jelena
+
+---
+
+Petar
 
 ---
