@@ -2,6 +2,18 @@
 
 <br>
 
+## **Dijagram klasa**
+
+![Class Diagram](ClassDiagram.png)
+
+<br>
+
+## **Dijagram slučajeva upotrebe**
+
+![Use Case Diagram](UseCaseDiagram.png)
+
+<br>
+
 ## **Opis slučaja upotrebe: Podešavanje okruženja**
 
 - **Kratak opis**: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo je na dugme podešavanja gde može da isključi, uključi ili promeni jačinu zvuka.
@@ -38,7 +50,7 @@
 
 - **Dijagram sekvenci**:
 
-![Sequence Diagram - Settings](sequenceSettings.png)
+![Sequence Diagram - Settings](SequenceSettings.png)
 
 <br>
 
@@ -145,7 +157,7 @@
 
 - **Dijagram sekvenci**:
 
-![Sequence Diagram - Play Game](sequencePlayGame.png)
+![Sequence Diagram - Play Game](SequencePlayGame.png)
 
 <br>
 
