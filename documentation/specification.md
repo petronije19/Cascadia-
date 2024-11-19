@@ -12,40 +12,41 @@ Marija
 
 ---
 
-Milica
+### **Opis slučaja upotrebe: Podešavanje okruženja**
 
----Naziv: "Podešavanje okruženja"
+- **Kratak opis**: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo je na dugme podešavanja gde može da isključi, uključi ili promeni jačinu zvuka.
 
-Kratak opis: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo je na dugme podešavanja gde može da isključi, uključi ili promeni jačinu zvuka.
-
-Akteri: Igrač
+- **Akteri**: Igrač
 	
-Preduslovi: Aplikacija je pokrenuta i otvoren je glavni meni.
+- **Preduslovi**: Aplikacija je pokrenuta i otvoren je glavni meni.
 
-Postuslovi: Igrač je podesio okruženje.
+- **Postuslovi**: Igrač je podesio okruženje.
 
-Osnovni tok:
-	1. Igrač je kliknuo na dugme "Podešavanja okruženja":
-	2. Aplikacija prikazuje prozor "Podešavanje okruženja":
+- **Osnovni tok**:
+	1. Igrač je kliknuo na dugme "Podešavanja okruženja"
+	2. Aplikacija prikazuje prozor "Podešavanje okruženja"
+
 		2.1. Ako Igrač klikne dugme "Muzika ON":
-			2.1.1. Aplikacija pušta muziku.
+			2.1.1. Aplikacija pušta muziku
+
 		2.2. Ako Igrač klikne dugme "Muzika OFF":
-			2.2.1. Aplikacija gasi muziku.
+			2.2.1. Aplikacija gasi muziku
+
 		2.3. Ako Igrač upotrebom dugmića (+ za pojačavanje i - za smanjenje) menja jačinu zvuka:
-			2.3.1. Aplikacija registruje promene jačine zvuka.
-	3. Igrač je kliknuo na dugme "Nazad".
-	4. Aplikacija prikazuje "Glavni meni".
+			2.3.1. Aplikacija registruje promene jačine zvuka
+	3. Igrač je kliknuo na dugme "Nazad"
+	4. Aplikacija prikazuje "Glavni meni"
 			
 
-Alternativni tokovi: Neočekivani izlaz iz aplikacije -> Aplikacija se gasi. Ukoliko u nekom trenutku korisnik isključi aplikaciju, sve prethodne izmene se vraćaju na podrazumevane. Slučaj upotrebe se završava. 
+- **Alternativni tokovi**: Neočekivani izlaz iz aplikacije -> Aplikacija se gasi. Ukoliko u nekom trenutku korisnik isključi aplikaciju, sve prethodne izmene se vraćaju na podrazumevane. Slučaj upotrebe se završava.
 
-Podtokovi: /
+- **Podtokovi**: /
 
-Specijalni zahtevi: /
-Dodatne informacije: /
+- **Specijalni zahtevi**: /
 
+- **Dodatne informacije**: /
 
-
+---
 
 Jelena
 
@@ -55,6 +56,105 @@ Petar
 
 ---
 
-David
+### **Opis slučaja upotrebe: Igranje partije**
+
+- **Kratak opis**: Ovaj slučaj upotrebe opisuje glavni tok same igre Cascadia nakon inicijalizacije igre.
+
+- **Akteri**: Igrači (1-4)
+
+- **Preduslovi**: Partija je uspešno inicijalizovana.
+
+- **Postuslovi**: Partija je završena i očekuje se prikaz rezultata.
+
+- **Osnovni tok**:
+    1. Aplikacija bira igrača koji će prvi započeti igru.
+    2. Sve dok imamo slobodne pločice i tokene:
+
+        2.1. Ako su sva četiri tokena ista:
+		
+            2.1.1. Aplikacija sklanja trenutne tokene sa table
+            2.1.2. Aplikacija izvlači četiri nova tokena iz vrećice i stavlja ih na tablu
+            2.1.3. Aplikacija vraća četiri stara tokena u vrećicu
+            2.1.4. Prelazi se na korak 2.1.
+
+        2.2. Ako je na trenutnom potezu "igrač koji nije stvaran igrač":
+
+            2.2.1. Aplikacija bira nasumičnu kombinaciju pločice i tokena
+            2.2.2. Aplikacija sklanja izabranu pločicu sa table
+            2.2.3. Aplikacija sklanja izabrani token sa table
+            2.2.4. Aplikacija bira nasumičnu pločicu i postavlja je na tablu
+            2.2.5. Aplikacija bira nasumičan token i postavlja ga na tablu
+            2.2.6. Prelazi se na korak 2.
+
+        2.3. Ako su tri tokena ista:
+
+            2.3.1. Aplikacija nudi trenutnom igraču da skloni tri ista tokena
+
+            2.3.1. Ako igrač prihvati:
+
+                2.3.1.1. Aplikacija sklanja tri ista tokena sa table
+                2.3.1.2. Aplikacija izvlači tri nova tokena iz vrećice i stavlja ih na tablu
+                2.3.1.3. Aplikacija vraća tri stara tokena u vrećicu
+                2.3.1.4. Prelazi se na korak 2.4.
+
+        2.4. Ako trenutni igrač odabere da iskoristi token prirode:
+
+            2.4.1. Ako trenutni igrač izabere biranje bilo koje kombinacije pločica-token:
+
+                2.4.1.1. Trenutni igrač bira bilo koju pločicu
+                2.4.1.2. Trenutni igrač bira bilo koji token
+                2.4.1.3. Prelazi se na korak 2.6.
+
+            2.4.2. Ako trenutni igrač izabere promenu tokena:
+
+                2.4.2.1. Trenutni igrač bira tokene koje želi da promeni
+                2.4.2.2. Aplikacija sklanja izabrane tokene sa table
+                2.4.2.3. Aplikacija bira nasumično isti broj tokena koji je sklonjen i postavlja ih na tablu
+                2.4.2.4. Aplikacija vraća stare tokene u vrećicu
+                2.4.2.5. Prelazi se na korak 2.5.
+
+        2.5. Trenutni igrač bira kombinaciju pločica-token
+
+        2.6. Trenutni igrač bira poziciju na svom staništu gde će postaviti pločicu
+
+        2.7. Sve dok je pozicija nevalidna:
+
+            2.7.1. Trenutni igrač bira poziciju na svom staništu gde će postaviti pločicu
+
+        2.8. Aplikacija postavlja pločicu na izabranu poziciju
+
+        2.9. Trenutni igrač bira pločicu na koju će postaviti token
+
+        2.10. Sve dok je pozicija za token nevalidna:
+
+            2.10.1. Trenutni igrač bira pločicu na koju će postaviti token
+
+        2.11. Aplikacija postavlja token na izabranu pločicu
+
+        2.12. Ako je token postavljen na pločicu sa tokenom prirode:
+
+            2.12.1. Aplikacija dodeljuje igraču jedan token prirode
+            2.12.2. Prelazi se na korak 2.13.
+
+        2.13. Aplikacija izvlači pločicu i postavlja na mesto pločice koja je iskorišćena
+
+        2.14. Aplikacija izvlači token iz vrećice i postavlja na mesto tokena koji je iskorišćen
+
+        2.15. Aplikacija bira sledećeg igrača
+
+        2.16. Prelazi se na korak 2.
+
+    3. Prelazi se na slučaj upotrebe "Računanje i prikaz rezultata"
+
+- **Alternativni tokovi**:
+    - A1: Neočekivani izlaz iz aplikacije. Ako se radi o "singleplayer" igri ili "multiplayer" igri gde je iz aplikacije izašao korisnik koji hostuje igru, onda se sve eventualno zapamćene informacije o trenutnoj partiji igre poništavaju i aplikacija završava rad. Slučaj upotrebe se završava. Ako se radi o "multiplayer" igri gde je iz aplikacije izašao neki od igrača koji ne hostuje igru, njegova tabla se uklanja i igra se nastavlja tako što se ovaj igrač označava kao "igrač koji nije stvaran igrač".
+
+- **Podtokovi**: /
+
+- **Specijalni zahtevi**: Ako se radi o "multiplayer" igri potrebno je da svi korisnici imaju pristup internetu kako bi se igra odvijala neometano.
+
+- **Dodatne informacije**:
+    - Igrači se smenjuju pravilno nakon što aplikacija izabere prvog igrača u koraku 1.
+    - "Igrač koji nije stvaran igrač" je naziv za igrača koji je bio u igri, ali je ugasio aplikaciju u multiplayer igri ili naziv za "protivnika" u singleplayer igri.
 
 ---
