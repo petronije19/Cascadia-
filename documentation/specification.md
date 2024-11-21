@@ -177,23 +177,36 @@
     - Igra je inicijalizovana, a svi potrebni resursi (pločice, životinje, ciljevi) su dodeljeni igračima i spremni su da započnu partiju.
           
 - **Osnovni tok**:
+
     1. Aplikacija prihvata informacije o broju igrača iz slucaja upotrebe „Kreiraj lobi”.
+    
     2. Aplikacija proverava da li je tu i dalje broj igrača koji je dobijen kao informacija:
+    
         2.1. Ukoliko nije tu broj igrača koji je dostavljen prelazi se na korak 8.
+        
         2.2. Aplikacija svakom igraču dodeljuje po jedno od pet početnih staništa (tri spojena  šestougla)
+        
         2.3. Aplikacija deli od ukupnog broja, 85 šestougaonih pločica svakom igraču po dvadeset:
+        
             2.3.1. Ukoliko je dva igraca u igri bice 40 šestougaonih pločica
             2.3.2. Ukoliko je tri igraca u igri bice 60 šestougaonih pločica
             2.3.3. Ukoliko je cetiri igraca u igri bice 80 šestougaonih pločica
+            
     3. Aplikacija dodeljuje jos 3 dodatne šestougaone pločice
-    4. Nakon pripremljenih sredstava za igrače, aplikacija od ukupnog broja šestougaonih
-	     pločica bira 4, kreira „Game Window” i postavlja ih na „Game Window”.
+    
+    4. Nakon pripremljenih sredstava za igrače, aplikacija od ukupnog broja šestougaonih pločica bira 4, kreira „Game Window” i postavlja ih na „Game Window”.
+	     
     5. Aplikacija od 100 tokena sa zivotinajma bira 4 koja postavlja na „Game Window”:
+    
         5.1. Ukoliko je izvučeno 4 iste životinje, aplikacija vraća tokene i ponavlja korak 5.
         5.2. Ukoliko je sve proslo kako treba aplikacija prelazi na korak 6.
+        
     6. Aplikacija sa leve strane ekrana postavlja kartice na kojima se nalaze slike zivotinja I raspodela poena u zavisnosti od postignutih povezanih pravila susedstva.(A)    
+    
     7. Aplikacija priprema tokene prirode (šišarke) i prelazi se na korak 9.
+    
     8. Inicijalizacija igre se prekida i vraća se na slucaj upotrebe „Kreiraj lobi”
+    
     9. Po zavrsetku ispravne inicijalizacije prelazi se na slucaj upotrbe „Igraj partiju” i prikazuje se  „Game Window”.
 
 		
