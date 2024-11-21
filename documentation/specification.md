@@ -167,47 +167,47 @@
 - **Kratak opis**: Ovaj slučaj upotrebe opisuje sve potrebne korake za pripremu igre Cascadia, uključujući raspodelu pločica, dodelu životinja, određivanje ciljeva za bodovanje i sve aktivnosti koje                   omogućavaju igračima da započnu partiju.Ovo je faza koja se dešava nakon što je lobi uspešno kreiran ili je pokrenuta igra za jednog igrača.
 
 - **Akteri**:
-          - Igrači (1-4 igrača)
+    - Igrači (1-4 igrača)
           
 - **Preduslovi**: 
-          - Lobi je uspešno kreiran (ako je online igra).
-          - Svi igrači su potvrdili da su spremni da započnu igru.
+    - Lobi je uspešno kreiran (ako je online igra).
+    - Svi igrači su potvrdili da su spremni da započnu igru.
           
 - **Postuslovi**:
-          - Igra je inicijalizovana, a svi potrebni resursi (pločice, životinje, ciljevi) su dodeljeni igračima i spremni su da započnu partiju.
+    - Igra je inicijalizovana, a svi potrebni resursi (pločice, životinje, ciljevi) su dodeljeni igračima i spremni su da započnu partiju.
           
 - **Osnovni tok**:
-          1. Aplikacija prihvata informacije o broju igrača iz slucaja upotrebe „Kreiraj lobi”.
-          2. Aplikacija proverava da li je tu i dalje broj igrača koji je dobijen kao informacija:
-              2.1. Ukoliko nije tu broj igrača koji je dostavljen prelazi se na korak 8.
-              2.2. Aplikacija svakom igraču dodeljuje po jedno od pet početnih staništa (tri spojena  šestougla)
-              2.3. Aplikacija deli od ukupnog broja, 85 šestougaonih pločica svakom igraču po dvadeset:
-                  2.3.1. Ukoliko je dva igraca u igri bice 40 šestougaonih pločica
-                  2.3.2. Ukoliko je tri igraca u igri bice 60 šestougaonih pločica
-                  2.3.3. Ukoliko je cetiri igraca u igri bice 80 šestougaonih pločica
-	        3. Aplikacija dodeljuje jos 3 dodatne šestougaone pločice
-	        4. Nakon pripremljenih sredstava za igrače, aplikacija od ukupnog broja šestougaonih
-	        pločica bira 4, kreira „Game Window” i postavlja ih na „Game Window”.
-	        5. Aplikacija od 100 tokena sa zivotinajma bira 4 koja postavlja na „Game Window”:
-	            5.1. Ukoliko je izvučeno 4 iste životinje, aplikacija vraća tokene i ponavlja korak 5.
-	            5.2. Ukoliko je sve proslo kako treba aplikacija prelazi na korak 6.
-	        6. Aplikacija sa leve strane ekrana postavlja kartice na kojima se nalaze slike zivotinja I raspodela poena u zavisnosti od postignutih povezanih pravila susedstva.(A)    
-	        7. Aplikacija priprema tokene prirode (šišarke) i prelazi se na korak 9.
-	        8. Inicijalizacija igre se prekida i vraća se na slucaj upotrebe „Kreiraj lobi”
-	        9. Po zavrsetku ispravne inicijalizacije prelazi se na slucaj upotrbe „Igraj partiju” i prikazuje se  „Game Window”.
+    1. Aplikacija prihvata informacije o broju igrača iz slucaja upotrebe „Kreiraj lobi”.
+    2. Aplikacija proverava da li je tu i dalje broj igrača koji je dobijen kao informacija:
+        2.1. Ukoliko nije tu broj igrača koji je dostavljen prelazi se na korak 8.
+        2.2. Aplikacija svakom igraču dodeljuje po jedno od pet početnih staništa (tri spojena  šestougla)
+        2.3. Aplikacija deli od ukupnog broja, 85 šestougaonih pločica svakom igraču po dvadeset:
+            2.3.1. Ukoliko je dva igraca u igri bice 40 šestougaonih pločica
+            2.3.2. Ukoliko je tri igraca u igri bice 60 šestougaonih pločica
+            2.3.3. Ukoliko je cetiri igraca u igri bice 80 šestougaonih pločica
+    3. Aplikacija dodeljuje jos 3 dodatne šestougaone pločice
+    4. Nakon pripremljenih sredstava za igrače, aplikacija od ukupnog broja šestougaonih
+	     pločica bira 4, kreira „Game Window” i postavlja ih na „Game Window”.
+    5. Aplikacija od 100 tokena sa zivotinajma bira 4 koja postavlja na „Game Window”:
+        5.1. Ukoliko je izvučeno 4 iste životinje, aplikacija vraća tokene i ponavlja korak 5.
+        5.2. Ukoliko je sve proslo kako treba aplikacija prelazi na korak 6.
+    6. Aplikacija sa leve strane ekrana postavlja kartice na kojima se nalaze slike zivotinja I raspodela poena u zavisnosti od postignutih povezanih pravila susedstva.(A)    
+    7. Aplikacija priprema tokene prirode (šišarke) i prelazi se na korak 9.
+    8. Inicijalizacija igre se prekida i vraća se na slucaj upotrebe „Kreiraj lobi”
+    9. Po zavrsetku ispravne inicijalizacije prelazi se na slucaj upotrbe „Igraj partiju” i prikazuje se  „Game Window”.
 
 		
 - **Alternativni tokovi**:
-          - A1: Neočekivani izlaz iz aplikacije. Ukoliko u bilo kojem koraku korisnik isključi aplikaciju, sve eventualno zapamćene informacije o trenutnoj partiji igre se poništavaju i aplikacija završava        rad. Slučaj upotrebe se završava.
+    - A1: Neočekivani izlaz iz aplikacije. Ukoliko u bilo kojem koraku korisnik isključi aplikaciju, sve eventualno zapamćene informacije o trenutnoj partiji igre se poništavaju i aplikacija završava            rad. Slučaj upotrebe se završava.
           
 - **Podtokovi**: /
 
 - **Specijalni zahtevi**: 
-          - Pločice moraju biti pravilno pomešane i raspoređene pre nego što igra počne.
-          - Životinje i ciljevi moraju biti dodeljeni svakom igraču, a svaki igrač treba da bude obavešten o svojim ciljevima pre nego što igra počne da bi znao kako postavlja pločice tako da zadovolji            pravila o susedstvu.
+    - Pločice moraju biti pravilno pomešane i raspoređene pre nego što igra počne.
+    - Životinje i ciljevi moraju biti dodeljeni svakom igraču, a svaki igrač treba da bude obavešten o svojim ciljevima pre nego što igra počne da bi znao kako postavlja pločice tako da zadovolji            pravila o susedstvu.
           
 - **Dodatne informacije**:
-          - Tokom inicijalizacije igre, aplikacija će zapamtiti u pozadini kako je podela izvršena I sta je dodeljeno kom igraču pre započinjanja igre. 
+    - Tokom inicijalizacije igre, aplikacija će zapamtiti u pozadini kako je podela izvršena I sta je dodeljeno kom igraču pre započinjanja igre. 
 
 - **Dijagram sekvenci**:
 
