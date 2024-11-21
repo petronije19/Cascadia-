@@ -189,7 +189,9 @@
         2.3. Aplikacija deli od ukupnog broja, 85 šestougaonih pločica svakom igraču po dvadeset:
         
             2.3.1. Ukoliko je dva igraca u igri bice 40 šestougaonih pločica
+            
             2.3.2. Ukoliko je tri igraca u igri bice 60 šestougaonih pločica
+            
             2.3.3. Ukoliko je cetiri igraca u igri bice 80 šestougaonih pločica
             
     3. Aplikacija dodeljuje jos 3 dodatne šestougaone pločice
@@ -199,6 +201,7 @@
     5. Aplikacija od 100 tokena sa zivotinajma bira 4 koja postavlja na „Game Window”:
     
         5.1. Ukoliko je izvučeno 4 iste životinje, aplikacija vraća tokene i ponavlja korak 5
+        
         5.2. Ukoliko je sve proslo kako treba aplikacija prelazi na korak 6
         
     6. Aplikacija sa leve strane ekrana postavlja kartice na kojima se nalaze slike zivotinja I raspodela poena u zavisnosti od postignutih povezanih pravila susedstva(A)    
