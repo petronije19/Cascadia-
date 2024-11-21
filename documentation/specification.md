@@ -211,7 +211,7 @@
 
 - **Dijagram sekvenci**:
 
-![Sequence Diagram - GameInitialization](GameInitialization.png)
+![Sequence Diagram - GameInitialization](SequenceGameInitialization.png)
 
 <br>
 
