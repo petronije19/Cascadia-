@@ -241,33 +241,37 @@ Jelena
 
 ## **Opis slučaja upotrebe: Prikaži pravila igre**
 
-- **Kratak opis**: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo na dugme "Rules" koje otvara pdf pravila u pretrazivacu. Situacija je identicna kada korisnik u toku igranja igre klikne na dugme "Rules" u donjem levom uglu prozora igre.
+- **Kratak opis**: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo na dugme "Rules" koje otvara pdf pravila u pretraživaču. Situacija je identična kada korisnik u toku igranja igre klikne na dugme "Rules" u donjem levom uglu prozora igre.
 
 - **Akteri**: Igrač
 	
 - **Preduslovi**: Aplikacija je pokrenuta i otvoren je glavni meni.
-Partija je uspesno inicijalizovana i zapoceto je igranje partije
+Partija je uspesno inicijalizovana i započeto je igranje partije
 
 - **Postuslovi**: /
 
 - **Osnovni tok**:
 	
     1. Igrac je u glavnom meniju:
-        1.1 Igrac je kliknuo na dugme "Rules"
-        1.2 Aplikacija otvara rules.pdf u podrazumevanom pretrazivacu
+
+        1.1 Igrač je kliknuo na dugme "Rules"
+
+        1.2 Aplikacija otvara rules.pdf u podrazumevanom pretraživaču
 	
     2. Igrac igra partiju:
-        2.1 Igrac je kliknuo na dugme "Rules"
-        2.2 Aplikacija otvara rules.pdf u podrazumevanom pretrazivacu
+
+        2.1 Igrač je kliknuo na dugme "Rules"
+
+        2.2 Aplikacija otvara rules.pdf u podrazumevanom pretraživaču
 			
 
-- **Alternativni tokovi**: Neocekivan izlaz iz aplikacije -> Aplikacija se gasi. PDF ce ostati otvoren u pretrazivacu dok ga korisnik ne zatvori
+- **Alternativni tokovi**: Neočekivan izlaz iz aplikacije -> Aplikacija se gasi. PDF ce ostati otvoren u pretraživaču dok ga korisnik ne zatvori
 
 - **Podtokovi**: /
 
 - **Specijalni zahtevi**: /
 
-- **Dodatne informacije**: Korisnik moze da nastavi koriscenje aplikacije dok su pravila otvorena u pretrazivacu
+- **Dodatne informacije**: Korisnik moze da nastavi korišćenje aplikacije dok su pravila otvorena u pretraživaču
 
 - **Dijagram sekvenci**:
 
