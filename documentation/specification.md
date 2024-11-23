@@ -252,12 +252,11 @@ Partija je uspesno inicijalizovana i zapoceto je igranje partije
 
 - **Osnovni tok**:
 	
-    1. Igrac je u glavnom meniju
+    1. Igrac je u glavnom meniju:
         1.1 Igrac je kliknuo na dugme "Rules"
         1.2 Aplikacija otvara rules.pdf u podrazumevanom pretrazivacu
-
 	
-    2. Igrac igra partiju
+    2. Igrac igra partiju:
         2.1 Igrac je kliknuo na dugme "Rules"
         2.2 Aplikacija otvara rules.pdf u podrazumevanom pretrazivacu
 			
@@ -271,6 +270,10 @@ Partija je uspesno inicijalizovana i zapoceto je igranje partije
 - **Dodatne informacije**: Korisnik moze da nastavi koriscenje aplikacije dok su pravila otvorena u pretrazivacu
 
 - **Dijagram sekvenci**:
+
+![Sequence Diagram - Settings](SequenceDisplayRules.png)
+
+<br>
 
 Petar
 
