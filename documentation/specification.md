@@ -238,9 +238,36 @@ Jelena
 
 ---
 
-Kiza
 
----
+## **Opis slučaja upotrebe: Prikaži pravila igre**
+
+- **Kratak opis**: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo na dugme "Rules" koje otvara pdf pravila u pretrazivacu. Situacija je identicna kada korisnik u toku igranja igre klikne na dugme "Rules" u donjem levom uglu prozora igre.
+
+- **Akteri**: Igrač
+	
+- **Preduslovi**: Aplikacija je pokrenuta i otvoren je glavni meni.
+Partija je uspesno inicijalizovana i zapoceto je igranje partije
+
+- **Postuslovi**: /
+
+- **Osnovni tok**:
+	1. Igrac je u glavnom meniju
+		1.1 Igrac je kliknuo na dugme "Rules"
+		1.2 Aplikacija otvara rules.pdf u podrazumevanom pretrazivacu
+	2. Igrac igra partiju
+		2.1 Igrac je kliknuo na dugme "Rules"
+		2.2 Aplikacija otvara rules.pdf u podrazumevanom pretrazivacu
+			
+
+- **Alternativni tokovi**: Neocekivan izlaz iz aplikacije -> Aplikacija se gasi. PDF ce ostati otvoren u pretrazivacu dok ga korisnik ne zatvori
+
+- **Podtokovi**: /
+
+- **Specijalni zahtevi**: /
+
+- **Dodatne informacije**: Korisnik moze da nastavi koriscenje aplikacije dok su pravila otvorena u pretrazivacu
+
+- **Dijagram sekvenci**:
 
 Petar
 
