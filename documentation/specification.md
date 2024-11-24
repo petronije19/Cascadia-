@@ -293,7 +293,7 @@ Partija je uspesno inicijalizovana i započeto je igranje partije
 
     1. Aplikacija izračunava bodove za sve igrače na osnovu pravila bodovanja
 
-    2. Aplikacija otvara novi prozor u kome prikazuje tabelu sa rezultatima 
+    2. Aplikacija otvara prozor u kome prikazuje tabelu sa rezultatima 
 
         2.1. Ako igrač klikne dugme sa sličicom medveda:
 
@@ -330,3 +330,5 @@ Partija je uspesno inicijalizovana i započeto je igranje partije
 - **Specijalni zahtevi**: Ako se radi o “multiplazer” partiji, neophodno je da svi igrači imaju pristup internetu.
 
 - **Dodatne informacije**: /
+
+![Sequence Diagram - Settings](SequenceResultDisplay.png)
