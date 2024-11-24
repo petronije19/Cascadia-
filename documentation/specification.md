@@ -254,6 +254,7 @@
     3. Igrač šalje svoje korisničko ime.
 
         3.1. Server je prihvatio konekciju. Prelazi se na korak 4.
+        
         3.2. Server nije prihvatio konekciju. Igraču se prikazuje opcija za ponovno slanje zahteva. Prelazi se na korak 3.
     
     4. Igrač čeka da se igri pridruže drugi igrači.
@@ -305,6 +306,7 @@
     4. Proverava se da li je kod validan. Klijent pokušava da uspostavi vezu sa serverom.
 
         4.1. Kod nije ispravan, veza ne može da se uspostavi. Igrač se obaveštava i prelazi se na korak 3.
+        
         4.2. Kod je ispravan, veza se uspostavlja. Igrač se obaveštava da je povezan sa hostom. Prelazi se na korak 5.
 	     
     5. Igrač čeka da host pokrene igru.
