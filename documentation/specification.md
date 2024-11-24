@@ -282,27 +282,51 @@ Partija je uspesno inicijalizovana i započeto je igranje partije
 ## **Opis slučaja upotrebe: Prikaži rezultate**
 
 - **Kratak opis**: Aplikacija izračunava konačan rezultat igre na osnovu pravila bodovanja i prikazuje ga igračima kroz interaktivni interfejs
+
 - **Akteri**: Igrači (1-4)
+
 - **Preduslovi**: Partija je uspešno završena
+
 - **Postuslovi**: Rezultati su uspešno prikazani 
+
 - **Osnovni tok**:
+
     1. Aplikacija izračunava bodove za sve igrače na osnovu pravila bodovanja
+
     2. Aplikacija otvara novi prozor u kome prikazuje tabelu sa rezultatima 
+
         2.1. Ako igrač klikne dugme sa sličicom medveda:
+
             2.1.1 Aplikacija prikazuje pravila bodovanja sa tokenima medveda i broj osvojenih poena koristeći medveda
+
         2.2. Ako igrač klikne dugme sa sličicom orla:
+
             2.2.1. Aplikacija prikazuje pravila bodovanja sa tokenima orla i broj osvojenih poena koristeći orla
+
         2.3. Ako igrač klikne dugme sa sličicom ribe:
+
             2.3.1. Aplikacija prikazuje pravila bodovanja sa tokenima ribe i broj osvojenih poena koristeći ribu
+
         2.4. Ako igrač klikne dugme sa sličicom lisice:
+
             2.4.1. Aplikacija prikazuje pravila bodovanja sa tokenima lisice i broj odvojenih poena koristeći lisicu
+
         2.5. Ako igrač klikne dugme sa sličicom musa:
+
             2.5.1. Aplikacija prikazuje pravila za bodovanja sa tokenima musa i broj osvojenih poena koristeći musa
+
         2.6. Ako igrač klikne dugme sa sličicom tabele:
+
             2.6.1. Prelazi se na korak 2.1
+
         2.7. Ako igrač klikne dugme za vraćanje u glavni meni
+
             2.7.1. Aplikacija otvara prozor “Glavni meni”
+
 - **Alternativni tokovi**: /
+
 - **Podtokovi**: /
+
 - **Specijalni zahtevi**: Ako se radi o “multiplazer” partiji, neophodno je da svi igrači imaju pristup internetu.
+
 - **Dodatne informacije**: /
