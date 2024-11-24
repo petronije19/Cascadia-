@@ -273,6 +273,52 @@
 <br>
 
 
+## **Opis slučaja upotrebe: Pridruži se lobiju**
+
+- **Kratak opis**: Igrač unosi svoje korisničko ime i kod za ulazak u lobi i konektuje se na server.
+
+- **Akteri**:
+    - Igrač
+    - Host
+          
+- **Preduslovi**: 
+    - Host je kreirao lobi.
+          
+- **Postuslovi**:
+    - Igrač se pridružio lobiju.
+          
+- **Osnovni tok**:
+
+    1. Igrač je kliknuo dugme "Više igrača" iz glavnog menija.
+    
+    2. Iz otvorenog multiplejer menija igrač je kliknuo dugme "Pridruži se lobiju".
+            
+    3. Igrač je upisao svoje korisničko ime i kod za ulazak u lobi.
+    
+    4. Proverava se da li je kod validan.
+
+        4.1. Ako nije, igrač se obaveštava i vraća se na korak 3
+        4.2. Inače, nastavlja se na korak 6
+	     
+    5. Čeka se da host pokrene igru.
+        
+    6. Nastavlja se na slučaj upotrebe "Inicijalizacija igre".
+		
+- **Alternativni tokovi**:
+    - Igrač izlazi iz aplikacije pre nego što je host pokrenuo igru. Njegovo ime se briše iz liste igrača na serveru.
+    - Host izlazi iz aplikacije. Igrači se obaveštavaju i vraća se na glavni prozor.
+          
+- **Podtokovi**: /
+
+- **Specijalni zahtevi**: 
+    - Potrebno je da korisnici imaju pristup internetu.
+          
+- **Dodatne informacije**:
+    - Igrač mora da dobije od hosta kod za ulazak u lobi, kako bi mogao da se priključi njegovoj igri. 
+
+<br>
+
+
 ## **Opis slučaja upotrebe: Prikaži pravila igre**
 
 - **Kratak opis**: Aplikacija je pokrenuta, korisnik je u glavnom meniju kliknuo na dugme "Rules" koje otvara pdf pravila u pretraživaču. Situacija je identična kada korisnik u toku igranja igre klikne na dugme "Rules" u donjem levom uglu prozora igre.
