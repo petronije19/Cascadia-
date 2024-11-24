@@ -270,6 +270,10 @@
 - **Dodatne informacije**:
     - Igrač mora da obavesti druge igrače o kodu za ulazak u njegov lobi, kako bi oni mogli da se priključe istoj igri. 
 
+- **Dijagram sekvenci**:
+
+![Sequence Diagram - Create Lobby](SequenceCreateLobby.png)
+
 <br>
 
 
@@ -315,6 +319,10 @@
           
 - **Dodatne informacije**:
     - Igrač mora da dobije od hosta kod za ulazak u lobi, kako bi mogao da se priključi njegovoj igri. 
+
+- **Dijagram sekvenci**:
+
+![Sequence Diagram - Join Lobby](SequenceJoinLobby.png)
 
 <br>
 
