@@ -317,7 +317,7 @@ Partija je uspesno inicijalizovana i započeto je igranje partije
 
         2.6. Ako igrač klikne dugme sa sličicom tabele:
 
-            2.6.1. Prelazi se na korak 2.1
+            2.6.1. Prelazi se na korak 2
 
         2.7. Ako igrač klikne dugme za vraćanje u glavni meni
 
