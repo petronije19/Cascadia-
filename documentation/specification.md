@@ -327,7 +327,7 @@ Partija je uspesno inicijalizovana i započeto je igranje partije
 
 - **Podtokovi**: /
 
-- **Specijalni zahtevi**: Ako se radi o “multiplazer” partiji, neophodno je da svi igrači imaju pristup internetu.
+- **Specijalni zahtevi**: Ako se radi o “multiplayer” partiji, neophodno je da svi igrači imaju pristup internetu.
 
 - **Dodatne informacije**: /
 
