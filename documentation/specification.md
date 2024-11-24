@@ -251,13 +251,16 @@
     
     2. Iz otvorenog multiplejer menija igrač je kliknuo dugme "Kreiraj Lobi". 
             
-    3. Igrač je upisao svoje korisničko ime.
+    3. Igrač šalje svoje korisničko ime.
+
+        3.1. Server je prihvatio konekciju. Prelazi se na korak 4.
+        3.2. Server nije prihvatio konekciju. Igraču se prikazuje opcija za ponovno slanje zahteva. Prelazi se na korak 3.
     
-    4. Igrač je sačekao da se igri pridruže drugi igrači.
+    4. Igrač čeka da se igri pridruže drugi igrači.
 	     
     5. Igrač je kliknuo "Pokreni igru".
         
-    6. Nastavlja se na slučaj upotrebe "Inicijalizacija igre".
+    6. Prelazi se na slučaj upotrebe "Inicijalizacija igre".
 		
 - **Alternativni tokovi**:
     - Igrač izlazi iz aplikacije. Ukoliko je bilo povezanih korisnika, obaveštavaju se o tome.
@@ -297,16 +300,16 @@
     
     2. Iz otvorenog multiplejer menija igrač je kliknuo dugme "Pridruži se lobiju".
             
-    3. Igrač je upisao svoje korisničko ime i kod za ulazak u lobi.
+    3. Igrač šalje svoje korisničko ime i kod za ulazak u lobi.
     
-    4. Proverava se da li je kod validan.
+    4. Proverava se da li je kod validan. Klijent pokušava da uspostavi vezu sa serverom.
 
-        4.1. Ako nije, igrač se obaveštava i vraća se na korak 3
-        4.2. Inače, nastavlja se na korak 6
+        4.1. Kod nije ispravan, veza ne može da se uspostavi. Igrač se obaveštava i prelazi se na korak 3.
+        4.2. Kod je ispravan, veza se uspostavlja. Igrač se obaveštava da je povezan sa hostom. Prelazi se na korak 5.
 	     
-    5. Čeka se da host pokrene igru.
+    5. Igrač čeka da host pokrene igru.
         
-    6. Nastavlja se na slučaj upotrebe "Inicijalizacija igre".
+    6. Prelazi se na slučaj upotrebe "Inicijalizacija igre".
 		
 - **Alternativni tokovi**:
     - Igrač izlazi iz aplikacije pre nego što je host pokrenuo igru. Njegovo ime se briše iz liste igrača na serveru.
