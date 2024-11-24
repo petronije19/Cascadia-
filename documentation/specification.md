@@ -232,11 +232,45 @@
 <br>
 
 
----
+## **Opis slučaja upotrebe: Kreiraj lobi**
 
-Jelena
+- **Kratak opis**: Igrač kreira lobi za igru, unosi svoje korisničko ime i čeka da se povežu ostali igrači
 
----
+- **Akteri**:
+    - Igrač
+          
+- **Preduslovi**: 
+    - Aplikacija je pokrenuta i prikazuje glavni meni.
+          
+- **Postuslovi**:
+    - Napravljen je lobi.
+          
+- **Osnovni tok**:
+
+    1. Igrač je kliknuo dugme "Više igrača" iz glavnog menija.
+    
+    2. Iz otvorenog multiplejer menija igrač je kliknuo dugme "Kreiraj Lobi". 
+            
+    3. Igrač je upisao svoje korisničko ime.
+    
+    4. Igrač je sačekao da se igri pridruže drugi igrači.
+	     
+    5. Igrač je kliknuo "Pokreni igru".
+        
+    6. Nastavlja se na slučaj upotrebe "Inicijalizacija igre".
+		
+- **Alternativni tokovi**:
+    - Igrač izlazi iz aplikacije. Ukoliko je bilo povezanih korisnika, obaveštavaju se o tome.
+          
+- **Podtokovi**: /
+
+- **Specijalni zahtevi**: 
+    - Potrebno je da korisnik ima pristup internetu.
+          
+- **Dodatne informacije**:
+    - Igrač mora da obavesti druge igrače o kodu za ulazak u njegov lobi, kako bi oni mogli da se priključe istoj igri. 
+
+<br>
 
 
 ## **Opis slučaja upotrebe: Prikaži pravila igre**
