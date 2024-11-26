@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "HexagonGrid.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -30,5 +31,6 @@ private slots:
 
 private:
     Ui::CascadiaGame *ui;
+    HexagonGrid* hexagonGrid;
 };
 #endif // MAINWINDOW_H
