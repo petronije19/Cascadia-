@@ -21,10 +21,12 @@ private slots:
     void on_btSinglePlayer_clicked();
     void on_btMultiPlayer_clicked();
     void on_btRules_clicked();
+    void on_btSettings_clicked();
     void on_btExit_clicked();
     void on_pbBackSinglePlayer_clicked();
     void on_pbBackMultiPlayer_clicked();
     void on_pbBackRules_clicked();
+    void on_pbBackSettings_clicked();
 
 private:
     Ui::CascadiaGame *ui;
