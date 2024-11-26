@@ -82,7 +82,7 @@
 
 - **Osnovni tok**:
 	
-    1. Igrac je u glavnom meniju:
+    1. Igrač je u glavnom meniju:
 
         1.1 Igrač je kliknuo na dugme "Rules"
 
@@ -90,7 +90,7 @@
 
         1.3 Igraču su prikazana pravila
 	
-    2. Igrac igra partiju:
+    2. Igrač igra partiju:
 
         2.1 Igrač je kliknuo na dugme "Rules"
 
