@@ -2,7 +2,10 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
-#include "HexagonGrid.h"
+#include <QVBoxLayout>
+#include <QGraphicsScene>
+#include <QGraphicsView>
+#include "hexagongrid.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

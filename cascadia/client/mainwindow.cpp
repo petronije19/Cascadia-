@@ -1,7 +1,6 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
 #include "hexagongrid.h"
-#include <QVBoxLayout>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -9,15 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
-    setFixedSize(800, 600);
-
-    // Kreiranje HexagonGrid widget-a
-    int rows = 10;
-    int cols = 10;
-    float hexagonSize = 30.0f;
-
-    hexagonGrid = new HexagonGrid(rows, cols, hexagonSize, this);
-    ui->stackedWidget->addWidget(hexagonGrid);
+    setFixedSize(1600, 1200);
 }
 
 MainWindow::~MainWindow()
@@ -29,18 +20,28 @@ MainWindow::~MainWindow()
 void MainWindow::on_btSinglePlayer_clicked()
 {
     ui->stackedWidget->setCurrentIndex(1);
-    ui->stackedWidget->setCurrentWidget(hexagonGrid);
 
-    // error: not contained in stack
-    // QVBoxLayout *layout = qobject_cast<QVBoxLayout*>(ui->hexagonWidget->layout());
-    // if (layout) {
-    //     layout->addWidget(hexagonGrid);
-    // }
-    // ui->stackedWidget->setCurrentWidget(ui->hexagonWidget);
+    QGraphicsScene *scene = new QGraphicsScene();
+    scene->setSceneRect(0, 0, 800, 800);
 
-    // errror: 'vlGrid' undeclared identifier
-    // ui->vlGrid->addWidget(hexagonGrid);
+    QGraphicsView *view = new QGraphicsView(scene, this);
+    view->resize(800, 500);
+
+    int x = (this->width() - view->width()) / 2;
+    int y = (this->height() - view->height()) / 2;
+
+    view->move(x, y);
+
+    hexagonGrid = new HexagonGrid(30, 30, 60);
+    hexagonGrid->drawGrid(scene);
+
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setRenderHint(QPainter::Antialiasing);
+
+    view->show();
 }
+
 
 void MainWindow::on_btMultiPlayer_clicked() {
     ui->stackedWidget->setCurrentIndex(2);

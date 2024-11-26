@@ -27,7 +27,7 @@ QVector<QPointF> Hexagon::getVertices() const {
     QVector<QPointF> vertices;
     QPointF center = getCenter();
     for (int i = 0; i < 6; ++i) {
-        float angle = M_PI / 3.0 * i;
+        float angle = M_PI / 3.0 * i + M_PI / 6.0;
         float x = center.x() + size * cos(angle);
         float y = center.y() + size * sin(angle);
         vertices.append(QPointF(x, y));

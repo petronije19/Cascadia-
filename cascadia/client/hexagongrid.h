@@ -1,25 +1,27 @@
 #ifndef HEXAGONGRID_H
 #define HEXAGONGRID_H
 
-#include <QWidget>
-#include "Hexagon.h"
+#include <QGraphicsPolygonItem>
+#include <QPolygonF>
+#include <QGraphicsScene>
+#include <QVector>
+#include <QPointF>
 
-class HexagonGrid : public QWidget {
-    Q_OBJECT
+class HexagonGrid {
+public:
+    HexagonGrid(int rows, int cols, float hexagonSize);
+    void drawGrid(QGraphicsScene *scene);
+    void drawHexagon(int x, int y, QGraphicsScene *scene);
 
 private:
     int rows;
     int cols;
     float hexagonSize;
-    QVector<Hexagon> hexagons;
+    QVector<QPointF> hexagonVertices;
+    QVector<QVector<QGraphicsPolygonItem*>> hexagons;
 
-protected:
-    void paintEvent(QPaintEvent* event) override;
-
-public:
-    HexagonGrid(int rows, int cols, float hexagonSize, QWidget* parent = nullptr);
-    Hexagon* getHexagonAt(int q, int r);
-    QPointF hexToPixel(const Hexagon &hex) const;
+    void initializeHexagonVertices();
+    void initializeHexagons();
 };
 
 #endif // HEXAGONGRID_H

@@ -3,14 +3,13 @@
 
 #include <QPointF>
 #include <QColor>
+#include <QGraphicsPolygonItem>
+#include <QPolygonF>
 
-class Hexagon
+class Hexagon : public QPolygonF
 {
 private:
-    int q;
-    int r;
     float size;
-    QColor color;
 
 public:
     Hexagon(int q, int r, float size, QColor color = QColor(Qt::gray));
@@ -19,6 +18,7 @@ public:
     int getR() const;
     QPointF getCenter() const;
     QVector<QPointF> getVertices() const;
+    void drawHexagon() const;
 
     void setColor(const QColor& color);
     QColor getColor() const;

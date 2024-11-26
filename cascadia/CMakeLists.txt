@@ -14,9 +14,7 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 add_executable(cascadia
     client/mainwindow.ui
     client/main.cpp
-    client/mainwindow.h
-    client/mainwindow.cpp
-    client/hexagon.h client/hexagon.cpp
+    client/mainwindow.h client/mainwindow.cpp
     client/hexagongrid.h client/hexagongrid.cpp
 )
 
