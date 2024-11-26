@@ -87,12 +87,16 @@
         1.1 Igrač je kliknuo na dugme "Rules"
 
         1.2 Aplikacija otvara rules.pdf u podrazumevanom pretraživaču
+
+        1.3 Igraču su prikazana pravila
 	
     2. Igrac igra partiju:
 
         2.1 Igrač je kliknuo na dugme "Rules"
 
         2.2 Aplikacija otvara rules.pdf u podrazumevanom pretraživaču
+
+        2.3 Igraču su prikazana pravila
 			
 
 - **Alternativni tokovi**: Neočekivan izlaz iz aplikacije -> Aplikacija se gasi. PDF će ostati otvoren u pretraživaču dok ga korisnik ne zatvori.
