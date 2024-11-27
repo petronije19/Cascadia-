@@ -37,11 +37,11 @@ void Tile::setRotation(int rotation) {
 }
 
 void Tile::rotateClockwise() {
-    rotation = (rotation + 60) % 360;
+    m_rotation = (m_rotation + 60) % 360;
 }
 
 void Tile::rotateCounterClockwise() {
-    rotation = (rotation - 60 + 360) % 360;
+    m_rotation = (m_rotation - 60 + 360) % 360;
 }
 
 
