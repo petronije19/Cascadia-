@@ -16,6 +16,7 @@ add_executable(cascadia
     client/main.cpp
     client/mainwindow.h client/mainwindow.cpp
     client/hexagongrid.h client/hexagongrid.cpp
+    client/customgraphicsview.h client/customgraphicsview.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets)
