@@ -23,7 +23,7 @@ void MainWindow::on_btSinglePlayer_clicked()
     ui->stackedWidget->setCurrentIndex(1);
 
     QGraphicsScene *scene = new QGraphicsScene();
-    scene->setSceneRect(0, 0, 400, 400);
+    scene->setSceneRect(0, 0, 800, 800); //bila je (0,0,400,400)
 
     CustomGraphicsView *view = new CustomGraphicsView(this);
     view->setScene(scene);
@@ -33,7 +33,7 @@ void MainWindow::on_btSinglePlayer_clicked()
     int y = (this->height() - view->height()) / 2;
     view->move(x, y);
 
-    hexagonGrid = new HexagonGrid(50, 50, 30); // smanjila sam mrezu da vidi da li radi ispravno bilo je (100,100,60)
+    hexagonGrid = new HexagonGrid(50, 50, 30); // smanjila sam mrezu da vidim da li radi ispravno bilo je (100,100,60)
     hexagonGrid->drawGrid(scene);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

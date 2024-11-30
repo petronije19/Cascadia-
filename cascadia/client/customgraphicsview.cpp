@@ -1,4 +1,6 @@
 #include "customgraphicsview.h"
+#include "hexagongrid.h"
+
 
 CustomGraphicsView::CustomGraphicsView(QWidget *parent)
     : QGraphicsView(parent), zoomFactor(1.0) {
@@ -18,7 +20,6 @@ void CustomGraphicsView::wheelEvent(QWheelEvent *event) {
         zoomFactor /= zoomStep;
     }
 }
-
 void CustomGraphicsView::keyPressEvent(QKeyEvent *event) {
     const int moveStep = 20;
 
@@ -34,8 +35,40 @@ void CustomGraphicsView::keyPressEvent(QKeyEvent *event) {
         break;
     case Qt::Key_Right:
         horizontalScrollBar()->setValue(horizontalScrollBar()->value() + moveStep);
+
         break;
     default:
-        QGraphicsView::keyPressEvent(event);
+        QGraphicsView::keyPressEvent(event);  // Poziva osnovnu implementaciju
     }
+/* OVAJ TRANSLATE UOPSTE NE RADI, NE ZNAM ZASTO, ZA SAD JE OVO IZNAD RESENJE ZA STRELICE,
+ * mozda ne treba QGraphicsView:: ispred translate, msm da moze i ne mora ovde konkretno?
+
+void CustomGraphicsView::keyPressEvent(QKeyEvent *event) {
+    const int moveStep = 20;
+
+    switch (event->key()) {
+    case Qt::Key_Up:
+        // Pomeri scenu naviše
+        QGraphicsView::translate(0, -moveStep);
+        break;
+    case Qt::Key_Down:
+        // Pomeri scenu naniže
+        QGraphicsView::translate(0, moveStep);
+        break;
+    case Qt::Key_Left:
+        // Pomeri scenu ulevo
+        QGraphicsView::translate(-moveStep, 0);
+        break;
+    case Qt::Key_Right:
+        // Pomeri scenu udesno
+        QGraphicsView::translate(moveStep, 0);
+        break;
+    default:
+        QGraphicsView::keyPressEvent(event);  // Poziva osnovnu implementaciju za druge tastere
+    }
+*/
 }
+
+
+
+
