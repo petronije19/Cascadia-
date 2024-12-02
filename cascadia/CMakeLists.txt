@@ -16,6 +16,8 @@ add_executable(cascadia
     client/main.cpp
     client/mainwindow.h
     client/mainwindow.cpp
+    client/setupGame.cpp
+    client/setupGame.h
     client/tile.cpp
     client/tile.h
     client/tileStorage.cpp
