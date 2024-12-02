@@ -1,27 +1,22 @@
 #ifndef HEXAGON_H
 #define HEXAGON_H
 
-#include <QPointF>
-#include <QColor>
 #include <QGraphicsPolygonItem>
 #include <QPolygonF>
+#include <QGraphicsScene>
+#include <QVector>
+#include <QPointF>
 
-class Hexagon : public QPolygonF
-{
-private:
-    float size;
-
+class Hexagon {
 public:
-    Hexagon(int q, int r, float size, QColor color = QColor(Qt::gray));
-
-    int getQ() const;
-    int getR() const;
-    QPointF getCenter() const;
-    QVector<QPointF> getVertices() const;
-    void drawHexagon() const;
-
-    void setColor(const QColor& color);
-    QColor getColor() const;
+    Hexagon(bool rotation, float hexagonSize);
+    void drawHexagon(int x, int y, QGraphicsScene *scene);
+    void drawHexagonView(int x, int y, QGraphicsScene *scene);
+private:
+    QVector<QPointF> hexagonVertices;
+    bool rotation;
+    float hexagonSize;
+    QGraphicsPolygonItem* polygonItem;
 };
 
 #endif // HEXAGON_H

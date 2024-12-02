@@ -6,21 +6,19 @@
 #include <QGraphicsScene>
 #include <QVector>
 #include <QPointF>
+#include "hexagon.h"
 
 class HexagonGrid {
 public:
     HexagonGrid(int rows, int cols, float hexagonSize);
     void drawGrid(QGraphicsScene *scene);
-    void drawHexagon(int x, int y, QGraphicsScene *scene);
 
 private:
     int rows;
     int cols;
-    float hexagonSize;
-    QVector<QPointF> hexagonVertices;
-    QVector<QVector<QGraphicsPolygonItem*>> hexagons;
+    float hexSize;
+    QVector<QVector<Hexagon*>> hexagons;
 
-    void initializeHexagonVertices();
     void initializeHexagons();
 };
 

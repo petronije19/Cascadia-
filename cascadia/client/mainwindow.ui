@@ -186,7 +186,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
      <x>0</x>
      <y>0</y>
      <width>837</width>
-     <height>22</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>

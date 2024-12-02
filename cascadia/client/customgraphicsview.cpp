@@ -9,15 +9,21 @@ CustomGraphicsView::CustomGraphicsView(QWidget *parent)
 
 void CustomGraphicsView::wheelEvent(QWheelEvent *event) {
     const double zoomStep = 1.15;
-    const double minZoom = 0.1;
-    const double maxZoom = 2.0;
+    const double minZoom = 0.8;
+    const double maxZoom = 2.5;
 
     if (event->angleDelta().y() > 0 && zoomFactor < maxZoom) {
         scale(zoomStep, zoomStep);
         zoomFactor *= zoomStep;
+        if (zoomFactor > maxZoom) {
+            zoomFactor = maxZoom;
+        }
     } else if (event->angleDelta().y() < 0 && zoomFactor > minZoom) {
         scale(1.0 / zoomStep, 1.0 / zoomStep);
         zoomFactor /= zoomStep;
+        if (zoomFactor < minZoom) {
+            zoomFactor = minZoom;
+        }
     }
 }
 void CustomGraphicsView::keyPressEvent(QKeyEvent *event) {
