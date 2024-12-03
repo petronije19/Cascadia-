@@ -3,14 +3,13 @@
 #include "hexagongrid.h"
 #include "customgraphicsview.h"
 
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::CascadiaGame)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
-    setFixedSize(1500, 800);
+    setFixedSize(1600, 800);
 }
 
 MainWindow::~MainWindow()
@@ -23,124 +22,94 @@ void MainWindow::on_btSinglePlayer_clicked()
 {
     ui->stackedWidget->setCurrentIndex(1);
 
+    QWidget *gameScreen = ui->stackedWidget->widget(1);
+
+    QHBoxLayout *gameLayout = new QHBoxLayout(gameScreen);
+    gameLayout->setSpacing(10);
+    gameLayout->setContentsMargins(10, 10, 10, 10);
+
+    QGraphicsView *leftSideView = createLeftSideView();
+    QGraphicsView *centralView = createCentralView();
+    QGraphicsView *rightSideView = createRightSideView();
+
+    gameLayout->addWidget(leftSideView);
+    gameLayout->addWidget(centralView);
+    gameLayout->addWidget(rightSideView);
+}
+
+QGraphicsView* MainWindow::createCentralView()
+{
     QGraphicsScene *scene = new QGraphicsScene();
-    scene->setSceneRect(0, 0, 1000, 600);
+    scene->setSceneRect(0, 0, 2000, 2000);
 
     CustomGraphicsView *view = new CustomGraphicsView(this);
     view->setScene(scene);
-    view->resize(600, 400);
-
-    int x = (this->width() - view->width()) / 2;
-    int y = (this->height() - view->height()) / 2;
-    view->move(x, y);
+    view->setFixedSize(1000, 600);
 
     hexagonGrid = new HexagonGrid(100, 100, 60);
     hexagonGrid->drawGrid(scene);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view->setRenderHint(QPainter::Antialiasing);
 
-    view->show();
+    return view;
+}
 
-
+QGraphicsView* MainWindow::createRightSideView()
+{
     QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 250, 500);
+    rightSideScene->setSceneRect(0, 0, 250, 600);
 
-    CustomGraphicsView *rightSideView = new CustomGraphicsView(this);
+    QGraphicsView *rightSideView = new QGraphicsView(this);
     rightSideView->setScene(rightSideScene);
-    rightSideView->resize(250, 500);
+    rightSideView->setFixedSize(250, 600);
 
-    x = (this->width() + view->width()) / 2;
-    y = (this->height() - rightSideView->height()) / 2;
-    rightSideView->move(x, y);
-
-    Hexagon *hexagon = new Hexagon(false, 50);
     for (int i = 0; i < 4; ++i) {
-        hexagon->drawHexagonView(i+2, 2, rightSideScene);
-
+        Hexagon *hexagon = new Hexagon(false, 50);
+        hexagon->drawHexagonView(i, rightSideScene);
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    rightSideView->setRenderHint(QPainter::Antialiasing);
 
-    rightSideView->show();
+    return rightSideView;
+}
 
+QGraphicsView* MainWindow::createLeftSideView()
+{
+    const int viewWidth = 250;
+    const int viewHeight = 600;
 
     QGraphicsScene *leftSideScene = new QGraphicsScene();
-    leftSideScene->setSceneRect(0, 0, 120, 550);
+    leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
 
-    QGraphicsView *leftSideView = new QGraphicsView(this);//prebacila sam na qgraphicsview ne treba nama zoom in/out
+    const int buttonSize = 100;
+    const int numButtons = 5;
+    const int totalButtonHeight = numButtons * buttonSize + (numButtons - 1) * 20;
+    const int startY = (viewHeight - totalButtonHeight) / 2;
+
+    QStringList animalIcons = {":/images/bear-large.jpg", ":/images/elk-large.jpg",
+                               ":/images/fox-large.jpg", ":/images/hawk-large.jpg",
+                               ":/images/salmon-large.jpg"};
+
+    for (int i = 0; i < numButtons; ++i) {
+        QPushButton *button = new QPushButton();
+        button->setFixedSize(buttonSize, buttonSize);
+        button->setIcon(QIcon(animalIcons[i]));
+        button->setIconSize(QSize(buttonSize * 0.8, buttonSize * 0.8));
+
+        QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
+
+        proxy->setPos((viewWidth - buttonSize) / 2, startY + i * (buttonSize + 20));
+    }
+
+    QGraphicsView *leftSideView = new QGraphicsView(this);
     leftSideView->setScene(leftSideScene);
-    leftSideView->resize(150, 600);
-   // view->setGeometry(0,0, 100, 500);
-
-
-    x = (this->width() - view->width()) /5;//prekrila sam dugme koje se zove nazad ali stavite da se deli sa /2 i x i y i videcete ga
-    y = (this->height() - leftSideView->height()) / 5;
-    leftSideView->move(x, y);
-
-    QWidget *container = new QWidget();
-    QVBoxLayout *layout = new QVBoxLayout(container);
-
-    //PUTANJA SA QRC NE VALJA NE STO, PRAVI SAM FOLDER, MORA SE ISPRAVITI
-
-
-    QPushButton *button1 = new QPushButton("Button 1");
-    button1->setFixedSize(100, 100);
-    QPixmap pixmap(":/images/bear-large.jpg");
-    button1->setIcon(QIcon(pixmap));
-    button1->setIconSize(QSize(80, 80));
-    layout->addWidget(button1);
-
-
-
-
-    QPushButton *button2 = new QPushButton("Button 2");
-    button2->setFixedSize(100, 100);
-    QPixmap pixmap(":/images/elk-large.jpg");
-    button1->setIcon(QIcon(pixmap));
-    button1->setIconSize(QSize(80, 80));
-    layout->addWidget(button2);
-
-
-
-    QPushButton *button3 = new QPushButton("Button 3");
-    button3->setFixedSize(100, 100);
-    QPixmap pixmap(":/images/fox-large.jpg");
-    button1->setIcon(QIcon(pixmap));
-    button1->setIconSize(QSize(80, 80));
-    layout->addWidget(button3);
-
-
-
-
-    QPushButton *button4 = new QPushButton("Button 4");
-    button4->setFixedSize(100, 100);
-    QPixmap pixmap(":/images/hawk-large.jpg");
-    button1->setIcon(QIcon(pixmap));
-    button1->setIconSize(QSize(80, 80));
-    layout->addWidget(button4);
-
-
-
-    QPushButton *button5 = new QPushButton("Button 5");
-    QPixmap pixmap(":/images/salmon-large.jpg");
-    button1->setIcon(QIcon(pixmap));
-    button1->setIconSize(QSize(80, 80));
-    button5->setFixedSize(100, 100);
-    layout->addWidget(button5);
-
-
-
-    QGraphicsProxyWidget *proxy = leftSideScene->addWidget(container);
-
+    leftSideView->setFixedSize(viewWidth, viewHeight);
     leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    leftSideView->setRenderHint(QPainter::Antialiasing);
 
-    leftSideView->show();
+    return leftSideView;
 }
 
 

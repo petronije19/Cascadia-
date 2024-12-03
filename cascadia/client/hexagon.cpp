@@ -29,12 +29,12 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(255, 224, 189)));
 }
 
-void Hexagon::drawHexagonView(int row, int col, QGraphicsScene *scene) {
-    float yOffset = row * 1.5 * hexagonSize;
-    float xOffset = col * sqrt(3) * hexagonSize;
+void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
+    float xOffset = scene->width() / 2;
+    float yOffset = scene->height() / 6 * col;
 
     QPolygonF polygon(hexagonVertices);
-    polygon.translate(xOffset, yOffset);
+    polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
 
     polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(255, 224, 189)));
 }

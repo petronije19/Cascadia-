@@ -146,21 +146,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
         </property>
        </widget>
       </widget>
-      <widget class="QWidget" name="singlePlayer">
-       <widget class="QPushButton" name="pbBackSinglePlayer">
-        <property name="geometry">
-         <rect>
-          <x>30</x>
-          <y>520</y>
-          <width>105</width>
-          <height>30</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Nazad</string>
-        </property>
-       </widget>
-      </widget>
+      <widget class="QWidget" name="singlePlayer"/>
       <widget class="QWidget" name="settings">
        <widget class="QPushButton" name="pbBackSettings">
         <property name="geometry">
@@ -186,7 +172,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
      <x>0</x>
      <y>0</y>
      <width>837</width>
-     <height>25</height>
+     <height>22</height>
     </rect>
    </property>
   </widget>

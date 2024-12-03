@@ -12,7 +12,6 @@ class HexagonGrid {
 public:
     HexagonGrid(int rows, int cols, float hexagonSize);
     void drawGrid(QGraphicsScene *scene);
-
 private:
     int rows;
     int cols;

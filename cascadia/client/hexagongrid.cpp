@@ -27,7 +27,3 @@ void HexagonGrid::drawGrid(QGraphicsScene *scene) {
         }
     }
 }
-
-
-
-

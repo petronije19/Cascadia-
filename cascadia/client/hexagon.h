@@ -11,7 +11,7 @@ class Hexagon {
 public:
     Hexagon(bool rotation, float hexagonSize);
     void drawHexagon(int x, int y, QGraphicsScene *scene);
-    void drawHexagonView(int x, int y, QGraphicsScene *scene);
+    void drawHexagonView(int y, QGraphicsScene *scene);
 private:
     QVector<QPointF> hexagonVertices;
     bool rotation;

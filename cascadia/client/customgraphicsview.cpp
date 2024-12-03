@@ -1,16 +1,16 @@
 #include "customgraphicsview.h"
-#include "hexagongrid.h"
-
 
 CustomGraphicsView::CustomGraphicsView(QWidget *parent)
     : QGraphicsView(parent), zoomFactor(1.0) {
     setDragMode(QGraphicsView::ScrollHandDrag);
+    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 }
 
 void CustomGraphicsView::wheelEvent(QWheelEvent *event) {
-    const double zoomStep = 1.15;
+    const double zoomStep = 1.1;
     const double minZoom = 0.8;
-    const double maxZoom = 2.5;
+    const double maxZoom = 2;
 
     if (event->angleDelta().y() > 0 && zoomFactor < maxZoom) {
         scale(zoomStep, zoomStep);
@@ -26,55 +26,16 @@ void CustomGraphicsView::wheelEvent(QWheelEvent *event) {
         }
     }
 }
-void CustomGraphicsView::keyPressEvent(QKeyEvent *event) {
+
+void CustomGraphicsView::keyPressEvent(QKeyEvent *event)
+{
     const int moveStep = 20;
+    const int moveX = (event->key() == Qt::Key_Right) ? moveStep : (event->key() == Qt::Key_Left) ? -moveStep : 0;
+    const int moveY = (event->key() == Qt::Key_Up) ? -moveStep : (event->key() == Qt::Key_Down) ? moveStep : 0;
 
-    switch (event->key()) {
-    case Qt::Key_Up:
-        verticalScrollBar()->setValue(verticalScrollBar()->value() - moveStep);
-        break;
-    case Qt::Key_Down:
-        verticalScrollBar()->setValue(verticalScrollBar()->value() + moveStep);
-        break;
-    case Qt::Key_Left:
-        horizontalScrollBar()->setValue(horizontalScrollBar()->value() - moveStep);
-        break;
-    case Qt::Key_Right:
-        horizontalScrollBar()->setValue(horizontalScrollBar()->value() + moveStep);
-
-        break;
-    default:
-        QGraphicsView::keyPressEvent(event);  // Poziva osnovnu implementaciju
+    if (moveX != 0 || moveY != 0) {
+        centerOn(mapToScene(width() / 2, height() / 2) + QPointF(moveX, moveY));
+    } else {
+        QGraphicsView::keyPressEvent(event);
     }
-/* OVAJ TRANSLATE UOPSTE NE RADI, NE ZNAM ZASTO, ZA SAD JE OVO IZNAD RESENJE ZA STRELICE,
- * mozda ne treba QGraphicsView:: ispred translate, msm da moze i ne mora ovde konkretno?
-
-void CustomGraphicsView::keyPressEvent(QKeyEvent *event) {
-    const int moveStep = 20;
-
-    switch (event->key()) {
-    case Qt::Key_Up:
-        // Pomeri scenu naviše
-        QGraphicsView::translate(0, -moveStep);
-        break;
-    case Qt::Key_Down:
-        // Pomeri scenu naniže
-        QGraphicsView::translate(0, moveStep);
-        break;
-    case Qt::Key_Left:
-        // Pomeri scenu ulevo
-        QGraphicsView::translate(-moveStep, 0);
-        break;
-    case Qt::Key_Right:
-        // Pomeri scenu udesno
-        QGraphicsView::translate(moveStep, 0);
-        break;
-    default:
-        QGraphicsView::keyPressEvent(event);  // Poziva osnovnu implementaciju za druge tastere
-    }
-*/
 }
-
-
-
-
