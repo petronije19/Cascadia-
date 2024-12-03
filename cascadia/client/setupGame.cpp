@@ -138,7 +138,7 @@ void SetupGame::setupCurrentTokens(){
     m_currentTokens=tmpTokens;
 
     m_allTokens.erase(m_allTokens.begin(), m_allTokens.begin()+4);
-    
+
 }
 
 std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOfPlayers){}
@@ -148,7 +148,7 @@ std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOf
  * prosledis funkciji generateBoardData
 */
 
-bool SetupGame::checkDuplicateTokens(std::vector<std::string>){
+bool SetupGame::checkDuplicateTokens(std::vector<std::string> tokens){
 
 
     if(tokens.empty()){
