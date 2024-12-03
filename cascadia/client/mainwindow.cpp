@@ -105,23 +105,27 @@ QGraphicsView* MainWindow::createLeftSideView()
     const int totalButtonHeight = numButtons * buttonSize + (numButtons - 1) * 20;
     const int startY = (viewHeight - totalButtonHeight) / 2;
 
-    QStringList animalIcons = {":/resources/images/bear-large.jpg", ":/resources/images/elk-large.jpg",
+    QStringList animalIcons1 = {":/resources/images/bear-mobile-end-scoring.jpg", ":/resources/images/elk-mobile-end-scoring.jpg",
+                                ":/resources/images/fox-mobile-end-scoring.jpg", ":/resources/images/hawk-mobile-end-scoring.jpg",
+                                ":/resources/images/salmon-mobile-end-scoring.jpg"};
+
+    QStringList animalIcons2 = {":/resources/images/bear-large.jpg", ":/resources/images/elk-large.jpg",
                                ":/resources/images/fox-large.jpg", ":/resources/images/hawk-large.jpg",
                                ":/resources/images/salmon-large.jpg"};
 
     for (int i = 0; i < numButtons; ++i) {
         QPushButton *button = new QPushButton();
         button->setFixedSize(buttonSize, buttonSize);
-        button->setIcon(QIcon(animalIcons[i]));
-        button->setIconSize(QSize(buttonSize * 0.8, buttonSize * 0.8));
+        button->setIcon(QIcon(animalIcons1[i]));
+        button->setIconSize(QSize(buttonSize , buttonSize ));
 
         QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
 
         proxy->setPos((viewWidth - buttonSize) / 2, startY + i * (buttonSize + 20));
 
-        connect(button, &QPushButton::clicked, this, [this, i,animalIcons]() {
-            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons[i];
-            showEnlargedImage(animalIcons[i]);
+        connect(button, &QPushButton::clicked, this, [this, i,animalIcons2]() {
+            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
+            showEnlargedImage(animalIcons2[i]);
         });
     }
 
