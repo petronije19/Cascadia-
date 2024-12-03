@@ -108,19 +108,38 @@ std::vector<std::string> SetupGame::shuffleTokens(){}
     n=n-1
 */
 
-void SetupGame::setupCurrentTile(){}
+void SetupGame::setupCurrentTile(){
 /*
  * izvuces 4 plocice iz allTiles
  * postavis u currentTiles
 */
 
-void SetupGame::setupCurrentTokens(){}
-/*
+
+    m_currentTiles.assign(m_allTiles.begin(), m_allTiles.begin()+4);
+
+    m_allTiles.erase(m_allTiles.begin(), m_allTiles.begin()+4);
+
+}
+
+void SetupGame::setupCurrentTokens(){
+    /*
  * izvuces 4 tokena iz allTokens
  * sa checkDuplicateTokens proveris da li su sva 4 ista
  * ako jesu izvuces nove a stare vratis u allTokens
  * ako nisu postavis u currentTokens
 */
+
+    std::vector<std::string>tmpTokens(m_allTokens.begin(), m_allTokens.begin()+4);
+    while(checkDuplicateTokens(tmpTokens)){
+        shuffleTokens();
+        tmpTokens.assign(m_allTokens.begin(), m_allTokens.begin()+4);
+    }
+
+    m_currentTokens=tmpTokens;
+
+    m_allTokens.erase(m_allTokens.begin(), m_allTokens.begin()+4);
+    
+}
 
 std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOfPlayers){}
 /*
@@ -129,4 +148,22 @@ std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOf
  * prosledis funkciji generateBoardData
 */
 
-bool SetupGame::checkDuplicateTokens(std::vector<std::string>){}
+bool SetupGame::checkDuplicateTokens(std::vector<std::string>){
+
+
+    if(tokens.empty()){
+        return false;
+    }
+
+    const std::string& firstToken=tokens[0];
+
+    for(const auto& token : tokens){
+        if(token != firstToken){
+            return false;
+        }
+    }
+
+    return true;
+
+
+}
