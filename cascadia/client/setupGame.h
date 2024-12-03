@@ -26,7 +26,7 @@ public:
     void setupTiles(int numOfPlayers);
     void setupTokens();
 
-    std::vector<Tile> shuffleTiles();
+    std::vector<Tile> shuffleTiles(std::vector<Tile> data);
     std::vector<std::string> shuffleTokens();
 
     void setupCurrentTile();

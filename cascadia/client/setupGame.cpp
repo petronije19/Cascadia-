@@ -1,4 +1,5 @@
 #include "setupGame.h"
+#include <ctime>
 
 SetupGame::SetupGame(std::vector<Tile>& allTiles, std::vector<std::string>& allTokens, std::vector<Tile>& currentTiles, std::vector<std::string>& currentTokens)
     : m_allTiles(allTiles), m_allTokens(allTokens), m_currentTiles(currentTiles), m_currentTokens(currentTokens){}
@@ -38,7 +39,35 @@ std::vector<std::string> SetupGame::currentTokens(){
     return m_currentTokens;
 }
 
-void SetupGame::setupTiles(int numOfPlayers){}
+void SetupGame::setupTiles(int numOfPlayers){
+        TileStorage tileStorage("resources/storage.json");
+
+        std::vector<Tile> tiles = tileStorage.allTiles();
+
+        shuffleTiles(tiles);
+
+        int tilesToDraw = 0;
+        switch (numOfPlayers) {
+        case 1:
+        case 2:
+            tilesToDraw = 43;
+            break;
+        case 3:
+            tilesToDraw = 63;
+            break;
+        case 4:
+            tilesToDraw = 83;
+            break;
+        default:
+            throw std::invalid_argument("Invalid number of players!");
+        }
+
+        if (tilesToDraw > static_cast<int>(tiles.size())) {
+            throw std::runtime_error("Error: Not enough tiles available!");
+        }
+
+        std::vector<Tile> selectedTiles(tiles.begin(), tiles.begin() + tilesToDraw);
+}
 /*
  * uzmes info iz TileStorage::allTiles
  * pozoves shuffle
@@ -53,7 +82,17 @@ void SetupGame::setupTokens(){}
  * postavis u allTokens
 */
 
-std::vector<Tile> SetupGame::shuffleTiles(){}
+std::vector<Tile> SetupGame::shuffleTiles(std::vector<Tile> data) {
+    int n = data.size();
+    std::srand(std::time(0));
+    while (n > 1) {
+        int randomIndex = std::rand() % n;
+        --n;
+        std::swap(data[n], data[randomIndex]);
+    }
+
+    return data;
+}
 /*
     n = data.length
     n number of times generate random number between 0 and data.length-1
