@@ -3,6 +3,7 @@
 #include "hexagongrid.h"
 #include "customgraphicsview.h"
 
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::CascadiaGame)
@@ -57,6 +58,7 @@ void MainWindow::on_btSinglePlayer_clicked()
     Hexagon *hexagon = new Hexagon(false, 50);
     for (int i = 0; i < 4; ++i) {
         hexagon->drawHexagonView(i+2, 2, rightSideScene);
+
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -67,30 +69,70 @@ void MainWindow::on_btSinglePlayer_clicked()
 
 
     QGraphicsScene *leftSideScene = new QGraphicsScene();
-    leftSideScene->setSceneRect(0, 0, 100, 500);
+    leftSideScene->setSceneRect(0, 0, 120, 550);
 
-    CustomGraphicsView *leftSideView = new CustomGraphicsView(this);
+    QGraphicsView *leftSideView = new QGraphicsView(this);//prebacila sam na qgraphicsview ne treba nama zoom in/out
     leftSideView->setScene(leftSideScene);
-    leftSideView->resize(100, 500);
+    leftSideView->resize(150, 600);
+   // view->setGeometry(0,0, 100, 500);
 
-    x = (this->width() - view->width()) / 2;
-    y = (this->height() - leftSideView->height()) / 2;
+
+    x = (this->width() - view->width()) /5;//prekrila sam dugme koje se zove nazad ali stavite da se deli sa /2 i x i y i videcete ga
+    y = (this->height() - leftSideView->height()) / 5;
     leftSideView->move(x, y);
 
     QWidget *container = new QWidget();
     QVBoxLayout *layout = new QVBoxLayout(container);
 
-    QPushButton *button1 = new QPushButton("Button 1");
-    QPushButton *button2 = new QPushButton("Button 2");
-    QPushButton *button3 = new QPushButton("Button 3");
-    QPushButton *button4 = new QPushButton("Button 4");
-    QPushButton *button5 = new QPushButton("Button 5");
+    //PUTANJA SA QRC NE VALJA NE STO, PRAVI SAM FOLDER, MORA SE ISPRAVITI
 
+
+    QPushButton *button1 = new QPushButton("Button 1");
+    button1->setFixedSize(100, 100);
+    QPixmap pixmap(":/images/bear-large.jpg");
+    button1->setIcon(QIcon(pixmap));
+    button1->setIconSize(QSize(80, 80));
     layout->addWidget(button1);
+
+
+
+
+    QPushButton *button2 = new QPushButton("Button 2");
+    button2->setFixedSize(100, 100);
+    QPixmap pixmap(":/images/elk-large.jpg");
+    button1->setIcon(QIcon(pixmap));
+    button1->setIconSize(QSize(80, 80));
     layout->addWidget(button2);
+
+
+
+    QPushButton *button3 = new QPushButton("Button 3");
+    button3->setFixedSize(100, 100);
+    QPixmap pixmap(":/images/fox-large.jpg");
+    button1->setIcon(QIcon(pixmap));
+    button1->setIconSize(QSize(80, 80));
     layout->addWidget(button3);
+
+
+
+
+    QPushButton *button4 = new QPushButton("Button 4");
+    button4->setFixedSize(100, 100);
+    QPixmap pixmap(":/images/hawk-large.jpg");
+    button1->setIcon(QIcon(pixmap));
+    button1->setIconSize(QSize(80, 80));
     layout->addWidget(button4);
+
+
+
+    QPushButton *button5 = new QPushButton("Button 5");
+    QPixmap pixmap(":/images/salmon-large.jpg");
+    button1->setIcon(QIcon(pixmap));
+    button1->setIconSize(QSize(80, 80));
+    button5->setFixedSize(100, 100);
     layout->addWidget(button5);
+
+
 
     QGraphicsProxyWidget *proxy = leftSideScene->addWidget(container);
 
