@@ -1,5 +1,6 @@
 #include "setupGame.h"
 #include <ctime>
+#include <set>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
     : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames){
@@ -30,18 +31,18 @@ std::map<std::string, int> SetupGame::tokenNumbers(){
     return mapToken;
 }
 
-std::vector<Tile> SetupGame::allTiles(){
+std::vector<Tile> SetupGame::allTiles() const{
     return m_allTiles;
 }
 
-std::vector<std::string> SetupGame::allTokens(){
+std::vector<std::string> SetupGame::allTokens() const{
     return m_allTokens;
 }
 
-std::vector<Tile> SetupGame::currentTiles(){
+std::vector<Tile> SetupGame::currentTiles() const{
     return m_currentTiles;
 }
-std::vector<std::string> SetupGame::currentTokens(){
+std::vector<std::string> SetupGame::currentTokens() const{
     return m_currentTokens;
 }
 
@@ -173,9 +174,28 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string> 
     return tmpTokens;
 }
 
-std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOfPlayers){
+std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numOfPlayers, std::vector<std::string> &playerNames)
+{
+    TileStorage tileStorage("resources/storage.json");
+    std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
+    std::map<std::string, std::vector<Tile>> selectedStartingTiles;
 
-    //std::vector<Tile> startingTiles = tileStorage.startingTiles();
+    std::set<int> uniqueNumbers;
+    std::srand(std::time(0));
+
+    while(uniqueNumbers.size() < numOfPlayers){
+        int randomNumber = std::rand() % 5;
+        uniqueNumbers.insert(randomNumber);
+    }
+
+    std::vector<int> randomIndexes(uniqueNumbers.begin(), uniqueNumbers.end());
+
+    for (int i = 0; i < numOfPlayers; ++i) {
+        int index = randomIndexes[i];
+        selectedStartingTiles[playerNames[i]] = startingTiles[index];
+    }
+
+    return selectedStartingTiles;
 }
 /*
  * procitas info iz StorageTiles::startingTiles
