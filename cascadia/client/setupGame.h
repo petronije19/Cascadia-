@@ -19,10 +19,10 @@ public:
     std::vector<Tile> currentTiles();
     std::vector<std::string> currentTokens();
 
-    void setupTiles(int numOfPlayers);
+    std::vector<Tile> setupTiles(int numOfPlayers);
     std::vector<std::string> setupTokens();
 
-    std::vector<Tile> shuffleTiles(std::vector<Tile> data);
+    void shuffleTiles(std::vector<Tile> data);
     void shuffleTokens(std::vector<std::string>& allTokens);
 
     std::vector<Tile> setupCurrentTiles(std::vector<Tile>& allTiles);

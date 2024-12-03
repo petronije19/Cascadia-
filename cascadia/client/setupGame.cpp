@@ -45,11 +45,14 @@ std::vector<std::string> SetupGame::currentTokens(){
     return m_currentTokens;
 }
 
-void SetupGame::setupTiles(int numOfPlayers){
+std::vector<Tile> SetupGame::setupTiles(int numOfPlayers){
         TileStorage tileStorage("resources/storage.json");
 
         std::vector<Tile> tiles = tileStorage.allTiles();
 
+        if (tiles.empty()) {
+            throw std::runtime_error("Error: No tiles loaded from storage!");
+        }
         shuffleTiles(tiles);
 
         int tilesToDraw = 0;
@@ -73,6 +76,7 @@ void SetupGame::setupTiles(int numOfPlayers){
         }
 
         std::vector<Tile> selectedTiles(tiles.begin(), tiles.begin() + tilesToDraw);
+        return selectedTiles;
 }
 /*
  * uzmes info iz TileStorage::allTiles
@@ -103,7 +107,7 @@ std::vector<std::string> SetupGame::setupTokens(){
     return allTokens;
 }
 
-std::vector<Tile> SetupGame::shuffleTiles(std::vector<Tile> data) {
+void SetupGame::shuffleTiles(std::vector<Tile> data) {
     int n = data.size();
     std::srand(std::time(0));
     while (n > 1) {
@@ -111,8 +115,6 @@ std::vector<Tile> SetupGame::shuffleTiles(std::vector<Tile> data) {
         --n;
         std::swap(data[n], data[randomIndex]);
     }
-
-    return data;
 }
 /*
     n = data.length
