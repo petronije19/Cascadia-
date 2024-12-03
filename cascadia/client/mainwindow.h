@@ -7,7 +7,6 @@
 #include <QGraphicsView>
 #include <QGraphicsProxyWidget>
 #include "hexagongrid.h"
-#include "customgraphicsview.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -29,16 +28,16 @@ private slots:
     void on_btRules_clicked();
     void on_btSettings_clicked();
     void on_btExit_clicked();
-    void on_pbBackSinglePlayer_clicked();
+    //void on_pbBackSinglePlayer_clicked();
     void on_pbBackMultiPlayer_clicked();
     void on_pbBackRules_clicked();
     void on_pbBackSettings_clicked();
-
 private:
     Ui::CascadiaGame *ui;
     HexagonGrid* hexagonGrid;
     QGraphicsView *createCentralView();
     QGraphicsView *createRightSideView();
     QGraphicsView *createLeftSideView();
+    QString backgroundColor;
 };
 #endif // MAINWINDOW_H

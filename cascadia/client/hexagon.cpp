@@ -26,7 +26,7 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset, yOffset);
 
-    polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(255, 224, 189)));
+    polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(138, 222, 237)));
 }
 
 void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
@@ -36,5 +36,5 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
 
-    polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(255, 224, 189)));
+    polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(138, 222, 237)));
 }

@@ -10,6 +10,14 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(1600, 800);
+
+    setAttribute(Qt::WA_OpaquePaintEvent);
+
+    backgroundColor = "#b05e27";
+
+    ui->stackedWidget->setStyleSheet("QStackedWidget {"
+                                     "background-color: " + backgroundColor + ";"
+                                     "}");
 }
 
 MainWindow::~MainWindow()
@@ -55,26 +63,6 @@ QGraphicsView* MainWindow::createCentralView()
     return view;
 }
 
-QGraphicsView* MainWindow::createRightSideView()
-{
-    QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 250, 600);
-
-    QGraphicsView *rightSideView = new QGraphicsView(this);
-    rightSideView->setScene(rightSideScene);
-    rightSideView->setFixedSize(250, 600);
-
-    for (int i = 0; i < 4; ++i) {
-        Hexagon *hexagon = new Hexagon(false, 50);
-        hexagon->drawHexagonView(i, rightSideScene);
-    }
-
-    rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-
-    return rightSideView;
-}
-
 QGraphicsView* MainWindow::createLeftSideView()
 {
     const int viewWidth = 250;
@@ -88,9 +76,9 @@ QGraphicsView* MainWindow::createLeftSideView()
     const int totalButtonHeight = numButtons * buttonSize + (numButtons - 1) * 20;
     const int startY = (viewHeight - totalButtonHeight) / 2;
 
-    QStringList animalIcons = {":/images/bear-large.jpg", ":/images/elk-large.jpg",
-                               ":/images/fox-large.jpg", ":/images/hawk-large.jpg",
-                               ":/images/salmon-large.jpg"};
+    QStringList animalIcons = {":/resources/images/bear-large.jpg", ":/resources/images/elk-large.jpg",
+                               ":/resources/images/fox-large.jpg", ":/resources/images/hawk-large.jpg",
+                               ":/resources/images/salmon-large.jpg"};
 
     for (int i = 0; i < numButtons; ++i) {
         QPushButton *button = new QPushButton();
@@ -108,10 +96,37 @@ QGraphicsView* MainWindow::createLeftSideView()
     leftSideView->setFixedSize(viewWidth, viewHeight);
     leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    leftSideView->setObjectName("leftSideView");
+    leftSideView->setStyleSheet("QGraphicsView {"
+                                "background-color: " + backgroundColor + ";"
+                                "}");
 
     return leftSideView;
 }
 
+QGraphicsView* MainWindow::createRightSideView()
+{
+    QGraphicsScene *rightSideScene = new QGraphicsScene();
+    rightSideScene->setSceneRect(0, 0, 250, 600);
+
+    QGraphicsView *rightSideView = new QGraphicsView(this);
+    rightSideView->setScene(rightSideScene);
+    rightSideView->setFixedSize(250, 600);
+    rightSideView->setStyleSheet("QGraphicsView {"
+                                 "background-color: " + backgroundColor + ";"
+                                 "}");
+    rightSideView->setObjectName("rightSideView");
+
+    for (int i = 0; i < 4; ++i) {
+        Hexagon *hexagon = new Hexagon(false, 50);
+        hexagon->drawHexagonView(i, rightSideScene);
+    }
+
+    rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    return rightSideView;
+}
 
 void MainWindow::on_btMultiPlayer_clicked() {
     ui->stackedWidget->setCurrentIndex(2);
@@ -129,9 +144,9 @@ void MainWindow::on_btExit_clicked(){
     close();
 }
 
-void MainWindow::on_pbBackSinglePlayer_clicked(){
-    ui->stackedWidget->setCurrentIndex(0);
-}
+// void MainWindow::on_pbBackSinglePlayer_clicked(){
+//     ui->stackedWidget->setCurrentIndex(0);
+// }
 
 void MainWindow::on_pbBackMultiPlayer_clicked(){
     ui->stackedWidget->setCurrentIndex(0);

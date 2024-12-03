@@ -7,7 +7,8 @@ CustomGraphicsView::CustomGraphicsView(QWidget *parent)
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 }
 
-void CustomGraphicsView::wheelEvent(QWheelEvent *event) {
+void CustomGraphicsView::wheelEvent(QWheelEvent *event)
+{
     const double zoomStep = 1.1;
     const double minZoom = 0.8;
     const double maxZoom = 2;
