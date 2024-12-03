@@ -27,7 +27,7 @@ public:
     void setupTokens();
 
     std::vector<Tile> shuffleTiles(std::vector<Tile> data);
-    std::vector<std::string> shuffleTokens();
+    void shuffleTokens();
 
     void setupCurrentTile();
     void setupCurrentTokens();

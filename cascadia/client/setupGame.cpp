@@ -100,13 +100,22 @@ std::vector<Tile> SetupGame::shuffleTiles(std::vector<Tile> data) {
     n=n-1
 */
 
-std::vector<std::string> SetupGame::shuffleTokens(){}
+void SetupGame::shuffleTokens(){
 /*
     n = data.length
     n number of times generate random number between 0 and data.length-1
     replace in data(using temp)
     n=n-1
 */
+    int n=m_allTokens.size();
+    std::srand(std::time(0));
+
+    while(n > 1){
+        int randomIndex=std::rand() % n;
+        --n;
+        std::swap(m_allTokens[n], m_allTokens[randomIndex]);
+    }
+}
 
 void SetupGame::setupCurrentTile(){
 /*
