@@ -14,10 +14,10 @@ public:
     int numOfPlayers();
     std::vector<std::string> playerNames();
     std::map<std::string, int> tokenNumbers();
-    std::vector<Tile> allTiles();
-    std::vector<std::string> allTokens();
-    std::vector<Tile> currentTiles();
-    std::vector<std::string> currentTokens();
+    std::vector<Tile> allTiles() const;
+    std::vector<std::string> allTokens() const;
+    std::vector<Tile> currentTiles() const;
+    std::vector<std::string> currentTokens() const;
 
     std::vector<Tile> setupTiles(int numOfPlayers);
     std::vector<std::string> setupTokens();
@@ -27,7 +27,7 @@ public:
 
     std::vector<Tile> setupCurrentTiles(std::vector<Tile>& allTiles);
     std::vector<std::string> setupCurrentTokens(std::vector<std::string> allTokens);
-    std::map<std::string, std::vector<Tile>> setupStartingTiles(int numOfPlayers);
+    std::map<std::string, std::vector<Tile>> setupStartingTiles(int numOfPlayers, std::vector<std::string>& playerNames);
 
     bool checkDuplicateTokens(std::vector<std::string>);
     //map<string, BoardData> generateBoardData();
