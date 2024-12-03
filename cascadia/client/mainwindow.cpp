@@ -63,12 +63,11 @@ QGraphicsView* MainWindow::createCentralView()
     return view;
 }
 
-
 void MainWindow::showEnlargedImage(const QString &imagePath)
 {
 
     QPixmap pixmap(imagePath);
-    if (pixmap.isNull()) {//mozda ne
+    if (pixmap.isNull()) {
         qDebug() << "Greška pri učitavanju slike:" << imagePath;
         return;
     }
@@ -78,11 +77,16 @@ void MainWindow::showEnlargedImage(const QString &imagePath)
     imageLabel->setAlignment(Qt::AlignCenter);
 
     QDialog *imageDialog = new QDialog(this);
-    imageDialog->setModal(true);//mozda ne
+    imageDialog->setModal(true);
+
+    QFileInfo fileInfo(imagePath);
+    QString imageName = fileInfo.baseName(); //izvlacim ime fajla za ime kartice, gore da pise
+
+    imageDialog->setWindowTitle(imageName);
     QVBoxLayout *layout = new QVBoxLayout();
     layout->addWidget(imageLabel);
     imageDialog->setLayout(layout);
-    imageDialog->setWindowTitle("Uvećana Slika");
+
     imageDialog->exec();
 }
 
