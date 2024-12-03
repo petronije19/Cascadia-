@@ -2,6 +2,12 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QVBoxLayout>
+#include <QGraphicsScene>
+#include <QGraphicsView>
+#include <QGraphicsProxyWidget>
+#include "hexagongrid.h"
+#include "customgraphicsview.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -30,5 +36,9 @@ private slots:
 
 private:
     Ui::CascadiaGame *ui;
+    HexagonGrid* hexagonGrid;
+    QGraphicsView *createCentralView();
+    QGraphicsView *createRightSideView();
+    QGraphicsView *createLeftSideView();
 };
 #endif // MAINWINDOW_H

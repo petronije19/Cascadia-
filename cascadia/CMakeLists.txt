@@ -14,8 +14,11 @@ find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 add_executable(cascadia
     client/mainwindow.ui
     client/main.cpp
-    client/mainwindow.h
-    client/mainwindow.cpp
+    client/mainwindow.h client/mainwindow.cpp
+    client/hexagongrid.h client/hexagongrid.cpp
+    client/customgraphicsview.h client/customgraphicsview.cpp
+    client/hexagon.h client/hexagon.cpp
+    client/resource.qrc
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets)

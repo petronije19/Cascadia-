@@ -1,0 +1,24 @@
+#ifndef HEXAGONGRID_H
+#define HEXAGONGRID_H
+
+#include <QGraphicsPolygonItem>
+#include <QPolygonF>
+#include <QGraphicsScene>
+#include <QVector>
+#include <QPointF>
+#include "hexagon.h"
+
+class HexagonGrid {
+public:
+    HexagonGrid(int rows, int cols, float hexagonSize);
+    void drawGrid(QGraphicsScene *scene);
+private:
+    int rows;
+    int cols;
+    float hexSize;
+    QVector<QVector<Hexagon*>> hexagons;
+
+    void initializeHexagons();
+};
+
+#endif // HEXAGONGRID_H
