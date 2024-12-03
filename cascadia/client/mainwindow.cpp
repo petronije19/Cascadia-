@@ -63,6 +63,31 @@ QGraphicsView* MainWindow::createCentralView()
     return view;
 }
 
+
+void MainWindow::showEnlargedImage(const QString &imagePath)
+{
+
+    QPixmap pixmap(imagePath);
+    if (pixmap.isNull()) {//mozda ne
+        qDebug() << "Greška pri učitavanju slike:" << imagePath;
+        return;
+    }
+
+    QLabel *imageLabel = new QLabel(this);
+    imageLabel->setPixmap(pixmap.scaled(600, 600, Qt::KeepAspectRatio));
+    imageLabel->setAlignment(Qt::AlignCenter);
+
+    QDialog *imageDialog = new QDialog(this);
+    imageDialog->setModal(true);//mozda ne
+    QVBoxLayout *layout = new QVBoxLayout();
+    layout->addWidget(imageLabel);
+    imageDialog->setLayout(layout);
+    imageDialog->setWindowTitle("Uvećana Slika");
+    imageDialog->exec();
+}
+
+
+
 QGraphicsView* MainWindow::createLeftSideView()
 {
     const int viewWidth = 250;
@@ -89,6 +114,11 @@ QGraphicsView* MainWindow::createLeftSideView()
         QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
 
         proxy->setPos((viewWidth - buttonSize) / 2, startY + i * (buttonSize + 20));
+
+        connect(button, &QPushButton::clicked, this, [this, i,animalIcons]() {
+            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons[i];
+            showEnlargedImage(animalIcons[i]);
+        });
     }
 
     QGraphicsView *leftSideView = new QGraphicsView(this);

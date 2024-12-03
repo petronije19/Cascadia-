@@ -6,6 +6,13 @@
 #include <QGraphicsScene>
 #include <QGraphicsView>
 #include <QGraphicsProxyWidget>
+#include <QPushButton>
+#include <QLabel>
+#include <QDialog>
+#include <QVBoxLayout>
+#include <QObject>
+#include <QFileInfo>
+
 #include "hexagongrid.h"
 
 QT_BEGIN_NAMESPACE
@@ -32,6 +39,7 @@ private slots:
     void on_pbBackMultiPlayer_clicked();
     void on_pbBackRules_clicked();
     void on_pbBackSettings_clicked();
+    void showEnlargedImage(const QString &imagePath);
 private:
     Ui::CascadiaGame *ui;
     HexagonGrid* hexagonGrid;
