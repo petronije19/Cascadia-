@@ -168,7 +168,7 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string> 
         tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
     }
 
-    allTokens.erase(m_allTokens.begin(), m_allTokens.begin()+4);
+    allTokens.erase(allTokens.begin(), allTokens.begin()+4);
 
     return tmpTokens;
 }
