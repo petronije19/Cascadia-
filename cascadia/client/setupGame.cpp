@@ -1,8 +1,13 @@
 #include "setupGame.h"
 #include <ctime>
 
-SetupGame::SetupGame(std::vector<Tile>& allTiles, std::vector<std::string>& allTokens, std::vector<Tile>& currentTiles, std::vector<std::string>& currentTokens)
-    : m_allTiles(allTiles), m_allTokens(allTokens), m_currentTiles(currentTiles), m_currentTokens(currentTokens){}
+SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
+    : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames){
+    //m_allTiles = setupTiles(m_numOfPlayers);
+    m_allTokens = setupTokens();
+    //m_currentTiles = setupCurrentTiles(m_allTiles);
+    m_currentTokens = setupCurrentTokens(m_allTokens);
+}
 
 int SetupGame::numOfPlayers(){
     return m_numOfPlayers;
@@ -15,6 +20,7 @@ std::vector<std::string> SetupGame::playerNames(){
 std::map<std::string, int> SetupGame::tokenNumbers(){
     std::map<std::string, int> mapToken;
 
+    //change numbers to customize game
     mapToken["bear"] = 20;
     mapToken["fox"] = 20;
     mapToken["salmon"] = 20;
@@ -75,12 +81,27 @@ void SetupGame::setupTiles(int numOfPlayers){
  * za 1/2: 43, 3: 63, 4: 83
  * postavis u allTiles
 */
-void SetupGame::setupTokens(){}
+std::vector<std::string> SetupGame::setupTokens(){
 /*
  * uzmes info iz tokenNumbers
- * pozoves shuffle
- * postavis u allTokens
+ * popunis m_allTokens
+ * pozoves shuffleTokens
 */
+    std::vector<std::string> allTokens;
+    std::map<std::string, int> tokens = tokenNumbers();
+    std::map<std::string, int>::iterator it = tokens.begin();
+    while (it != tokens.end()){
+        while (it->second != 0){
+            allTokens.push_back(it->first);
+            it->second--;
+        }
+        it++;
+    }
+
+    shuffleTokens(allTokens);
+
+    return allTokens;
+}
 
 std::vector<Tile> SetupGame::shuffleTiles(std::vector<Tile> data) {
     int n = data.size();
@@ -100,37 +121,38 @@ std::vector<Tile> SetupGame::shuffleTiles(std::vector<Tile> data) {
     n=n-1
 */
 
-void SetupGame::shuffleTokens(){
+void SetupGame::shuffleTokens(std::vector<std::string>& allTokens){
 /*
     n = data.length
     n number of times generate random number between 0 and data.length-1
     replace in data(using temp)
     n=n-1
 */
-    int n=m_allTokens.size();
+    int n=allTokens.size();
     std::srand(std::time(0));
 
     while(n > 1){
         int randomIndex=std::rand() % n;
         --n;
-        std::swap(m_allTokens[n], m_allTokens[randomIndex]);
+        std::swap(allTokens[n], allTokens[randomIndex]);
     }
 }
 
-void SetupGame::setupCurrentTile(){
+std::vector<Tile> SetupGame::setupCurrentTiles(std::vector<Tile>& allTiles){
 /*
  * izvuces 4 plocice iz allTiles
  * postavis u currentTiles
 */
 
 
-    m_currentTiles.assign(m_allTiles.begin(), m_allTiles.begin()+4);
+    std::vector<Tile>tmpTiles(allTiles.begin(), allTiles.begin()+4);
 
-    m_allTiles.erase(m_allTiles.begin(), m_allTiles.begin()+4);
+    allTiles.erase(allTiles.begin(), allTiles.begin()+4);
 
+    return tmpTiles;
 }
 
-void SetupGame::setupCurrentTokens(){
+std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string> allTokens){
     /*
  * izvuces 4 tokena iz allTokens
  * sa checkDuplicateTokens proveris da li su sva 4 ista
@@ -138,19 +160,21 @@ void SetupGame::setupCurrentTokens(){
  * ako nisu postavis u currentTokens
 */
 
-    std::vector<std::string>tmpTokens(m_allTokens.begin(), m_allTokens.begin()+4);
+    std::vector<std::string>tmpTokens(allTokens.begin(), allTokens.begin()+4);
     while(checkDuplicateTokens(tmpTokens)){
-        shuffleTokens();
-        tmpTokens.assign(m_allTokens.begin(), m_allTokens.begin()+4);
+        shuffleTokens(allTokens);
+        tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
     }
 
-    m_currentTokens=tmpTokens;
+    allTokens.erase(m_allTokens.begin(), m_allTokens.begin()+4);
 
-    m_allTokens.erase(m_allTokens.begin(), m_allTokens.begin()+4);
-
+    return tmpTokens;
 }
 
-std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOfPlayers){}
+std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOfPlayers){
+
+    //std::vector<Tile> startingTiles = tileStorage.startingTiles();
+}
 /*
  * procitas info iz StorageTiles::startingTiles
  * u zavisnosti od broja igraca izvuces toliko setova
@@ -158,7 +182,6 @@ std::map<std::string, std::vector<Tile>> SetupGame::setupStartingTiles(int numOf
 */
 
 bool SetupGame::checkDuplicateTokens(std::vector<std::string> tokens){
-
 
     if(tokens.empty()){
         return false;
@@ -173,6 +196,5 @@ bool SetupGame::checkDuplicateTokens(std::vector<std::string> tokens){
     }
 
     return true;
-
 
 }
