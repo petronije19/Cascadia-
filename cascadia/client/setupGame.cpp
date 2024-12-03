@@ -4,9 +4,9 @@
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
     : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames){
-    //m_allTiles = setupTiles(m_numOfPlayers);
+    m_allTiles = setupTiles(m_numOfPlayers);
     m_allTokens = setupTokens();
-    //m_currentTiles = setupCurrentTiles(m_allTiles);
+    m_currentTiles = setupCurrentTiles(m_allTiles);
     m_currentTokens = setupCurrentTokens(m_allTokens);
 }
 
@@ -47,7 +47,7 @@ std::vector<std::string> SetupGame::currentTokens() const{
 }
 
 std::vector<Tile> SetupGame::setupTiles(int numOfPlayers){
-        TileStorage tileStorage("resources/storage.json");
+        TileStorage tileStorage("://resources/storage.json");
 
         std::vector<Tile> tiles = tileStorage.allTiles();
 

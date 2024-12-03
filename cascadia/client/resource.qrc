@@ -6,5 +6,6 @@
         <file>resources/images/fox-large.jpg</file>
         <file>resources/images/hawk-large.jpg</file>
         <file>resources/images/salmon-large.jpg</file>
+        <file>resources/storage.json</file>
     </qresource>
 </RCC>
