@@ -13,6 +13,7 @@ public:
     HexagonGrid(int rows, int cols, float hexagonSize);
     ~HexagonGrid();
     void drawGrid(QGraphicsScene *scene);
+    void setValidNeighbours(int row, int col);
 private:
     int rows;
     int cols;

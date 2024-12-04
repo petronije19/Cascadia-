@@ -3,7 +3,9 @@
 #include "token.h"
 
 Board::Board(QWidget *parent, const QString &col)
-    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {}
+    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {
+    centralPositions += {{11, 9}, {12, 9}, {12, 10}};
+}
 
 Board::~Board() {
     delete hexagonGrid;
@@ -57,14 +59,14 @@ void Board::createBoard()
 QGraphicsView* Board::createTopView()
 {
     const int viewWidth = 1000;
-    const int viewHeight = 100;
+    const int viewHeight = 60;
 
     QGraphicsScene *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
     QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
-    view->setFixedSize(1000, 100);
+    view->setFixedSize(viewWidth, viewHeight);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -83,10 +85,12 @@ QGraphicsView* Board::createCentralView()
 
     CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
     view->setScene(scene);
-    view->setFixedSize(1000, 500);
+    view->setFixedSize(1000, 600);
 
     hexagonGrid = new HexagonGrid(30, 30, 60);
     hexagonGrid->drawGrid(scene);
+    for(int i = 0; i < 3; i++)
+        hexagonGrid->setValidNeighbours(centralPositions[i].first, centralPositions[i].second);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -97,14 +101,14 @@ QGraphicsView* Board::createCentralView()
 QGraphicsView* Board::createBottomView()
 {
     const int viewWidth = 1000;
-    const int viewHeight = 100;
+    const int viewHeight = 60;
 
     QGraphicsScene *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
     QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
-    view->setFixedSize(1000, 100);
+    view->setFixedSize(viewWidth, viewHeight);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -121,7 +125,7 @@ QGraphicsView* Board::createBottomView()
 
     const int startX = 10;
     QGraphicsProxyWidget *proxy = scene->addWidget(button);
-    proxy->setPos(startX, buttonHeight + 20);
+    proxy->setPos(startX, viewHeight / 3);
 
     QObject::connect(button, &QPushButton::clicked, parentWidget, [this]() {
         QMessageBox msgBox(parentWidget);
