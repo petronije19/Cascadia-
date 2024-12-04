@@ -1,6 +1,8 @@
 #include "setupGame.h"
 #include <ctime>
 #include <set>
+#include <stdexcept>
+#include <iostream>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
     : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames){

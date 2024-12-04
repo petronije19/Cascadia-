@@ -55,8 +55,11 @@ void Board::createBoard()
 
 QGraphicsView* Board::createTopView()
 {
+    const int viewWidth = 1000;
+    const int viewHeight = 100;
+
     QGraphicsScene *scene = new QGraphicsScene();
-    scene->setSceneRect(0, 0, 1000, 100);
+    scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
     QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
@@ -70,7 +73,6 @@ QGraphicsView* Board::createTopView()
                                             "}");
 
     return view;
-
 }
 
 QGraphicsView* Board::createCentralView()
@@ -93,8 +95,11 @@ QGraphicsView* Board::createCentralView()
 
 QGraphicsView* Board::createBottomView()
 {
+    const int viewWidth = 1000;
+    const int viewHeight = 100;
+
     QGraphicsScene *scene = new QGraphicsScene();
-    scene->setSceneRect(0, 0, 1000, 100);
+    scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
     QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
@@ -107,8 +112,55 @@ QGraphicsView* Board::createBottomView()
                         "background-color: " + backgroundColor + ";"
                                             "}");
 
-    return view;
+    const int buttonWidth = 100;
+    const int buttonHeight = 30;
+    QPushButton *button = new QPushButton();
+    button->setFixedSize(buttonWidth, buttonHeight);
+    button->setText("Back");
 
+    const int startX = 10;
+    QGraphicsProxyWidget *proxy = scene->addWidget(button);
+    proxy->setPos(startX, buttonHeight + 20);
+
+    QObject::connect(button, &QPushButton::clicked, parentWidget, [this]() {
+        QMessageBox msgBox(parentWidget);
+        msgBox.setWindowTitle("Confirmation");
+        msgBox.setText("Are you sure you want to go back?");
+        msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+
+        msgBox.setStyleSheet(
+            "QMessageBox {"
+            "   background-color: #f6d57c;"
+            "}"
+            "QMessageBox QPushButton {"
+            "   background-color: #af6726;"
+            "   color: white;"
+            "   border-radius: 5px;"
+            "   padding: 10px 20px;"
+            "}"
+            "QMessageBox QPushButton:hover {"
+            "   background-color: #bf7c3f;"
+            "}"
+            "QMessageBox QLabel {"
+            "   font-size: 16px;"
+            "   color: #333333;"
+            "}"
+            );
+
+        msgBox.button(QMessageBox::Yes)->setText("Yes");
+        msgBox.button(QMessageBox::No)->setText("No");
+
+        if (msgBox.exec() == QMessageBox::Yes) {
+            QStackedWidget* stackedWidget = parentWidget->findChild<QStackedWidget*>();
+            if (stackedWidget) {
+                stackedWidget->setCurrentIndex(0);
+            } else {
+                qDebug() << "QStackedWidget not found!";
+            }
+        }
+    });
+
+    return view;
 }
 
 QGraphicsView* Board::createLeftSideView()

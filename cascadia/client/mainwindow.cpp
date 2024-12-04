@@ -47,10 +47,6 @@ void MainWindow::on_btExit_clicked(){
     close();
 }
 
-// void MainWindow::on_pbBackSinglePlayer_clicked(){
-//     ui->stackedWidget->setCurrentIndex(0);
-// }
-
 void MainWindow::on_pbBackMultiPlayer_clicked(){
     ui->stackedWidget->setCurrentIndex(0);
 }

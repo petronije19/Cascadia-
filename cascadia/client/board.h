@@ -13,6 +13,7 @@
 #include <QFileInfo>
 #include <QMainWindow>
 #include <QStackedWidget>
+#include <QMessageBox>
 #include "hexagongrid.h"
 
 class Board {
