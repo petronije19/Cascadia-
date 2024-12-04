@@ -60,7 +60,7 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
         auto tile = hex->getTileData();
         if (!tile->getPlacedTile()) {
             tile->setIsValid(true);
-            hex->setBrush(QBrush(QColor(200, 200, 0)));
+            hex->setBrush(QBrush(QColor(242, 138, 109)));
             hex->setFlag(QGraphicsItem::ItemIsSelectable);
         }
     }
