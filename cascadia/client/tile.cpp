@@ -1,6 +1,8 @@
 #include "tile.h"
 #include <numeric> 
 
+Tile::Tile() : m_tileNumber(0), m_rotation(0) {}
+
 Tile::Tile(int tileNumber, const std::vector<std::string>& habitats, const std::vector<std::string>& animals, int rotation)
     : m_tileNumber(tileNumber), m_habitats(habitats), m_animals(animals), m_rotation(rotation) {}
 
