@@ -1,5 +1,6 @@
 #include "board.h"
 #include "customgraphicsview.h"
+#include "token.h"
 
 Board::Board(QWidget *parent, const QString &col)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {}
@@ -229,8 +230,11 @@ QGraphicsView* Board::createRightSideView()
     rightSideView->setObjectName("rightSideView");
 
     for (int i = 0; i < 4; ++i) {
-        Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
+        Hexagon *hexagon = new Hexagon(false,50, 0, 0);
         hexagon->drawHexagonView(i, rightSideScene);
+
+        Token *token = new Token(25,i);
+        token->drawToken(i,rightSideScene);
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -239,6 +243,7 @@ QGraphicsView* Board::createRightSideView()
     return rightSideView;
 
 }
+
 
 void Board::showEnlargedImage(const QString &imagePath)
 {
