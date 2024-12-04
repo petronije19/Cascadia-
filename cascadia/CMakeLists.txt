@@ -22,6 +22,8 @@ add_executable(cascadia
     client/setupGame.cpp client/setupGame.h
     client/tile.cpp client/tile.h
     client/tileStorage.cpp client/tileStorage.h
+    client/board.h
+    client/board.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets)

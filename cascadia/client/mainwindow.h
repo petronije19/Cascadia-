@@ -13,7 +13,7 @@
 #include <QObject>
 #include <QFileInfo>
 
-#include "hexagongrid.h"
+#include "board.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -39,15 +39,9 @@ private slots:
     void on_pbBackMultiPlayer_clicked();
     void on_pbBackRules_clicked();
     void on_pbBackSettings_clicked();
-    void showEnlargedImage(const QString &imagePath);
 private:
     Ui::CascadiaGame *ui;
-    HexagonGrid* hexagonGrid;
+    Board *board;
     QString backgroundColor;
-    QGraphicsView *createTopView();
-    QGraphicsView *createCentralView();
-    QGraphicsView *createBottomView();
-    QGraphicsView *createRightSideView();
-    QGraphicsView *createLeftSideView();
 };
 #endif // MAINWINDOW_H
