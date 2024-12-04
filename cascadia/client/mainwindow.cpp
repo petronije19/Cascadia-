@@ -37,12 +37,42 @@ void MainWindow::on_btSinglePlayer_clicked()
     gameLayout->setContentsMargins(10, 10, 10, 10);
 
     QGraphicsView *leftSideView = createLeftSideView();
-    QGraphicsView *centralView = createCentralView();
     QGraphicsView *rightSideView = createRightSideView();
 
+    QGraphicsView *topView = createTopView();
+    QGraphicsView *centralView = createCentralView();
+    QGraphicsView *bottomView = createBottomView();
+
+    QVBoxLayout *verticalBoxLayout = new QVBoxLayout();
+    verticalBoxLayout->setSpacing(10);
+    verticalBoxLayout->setContentsMargins(0, 0, 0, 0);
+
+    verticalBoxLayout->addWidget(topView);
+    verticalBoxLayout->addWidget(centralView);
+    verticalBoxLayout->addWidget(bottomView);
+
     gameLayout->addWidget(leftSideView);
-    gameLayout->addWidget(centralView);
+    gameLayout->addLayout(verticalBoxLayout);
     gameLayout->addWidget(rightSideView);
+}
+
+QGraphicsView* MainWindow::createTopView()
+{
+    QGraphicsScene *scene = new QGraphicsScene();
+    scene->setSceneRect(0, 0, 1000, 100);
+
+    QGraphicsView *view = new QGraphicsView(this);
+    view->setScene(scene);
+    view->setFixedSize(1000, 100);
+
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    view->setStyleSheet("QGraphicsView {"
+                        "background-color: " + backgroundColor + ";"
+                        "}");
+
+    return view;
 }
 
 QGraphicsView* MainWindow::createCentralView()
@@ -52,13 +82,32 @@ QGraphicsView* MainWindow::createCentralView()
 
     CustomGraphicsView *view = new CustomGraphicsView(this);
     view->setScene(scene);
-    view->setFixedSize(1000, 600);
+    view->setFixedSize(1000, 500);
 
     hexagonGrid = new HexagonGrid(100, 100, 60);
     hexagonGrid->drawGrid(scene);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    return view;
+}
+
+QGraphicsView* MainWindow::createBottomView()
+{
+    QGraphicsScene *scene = new QGraphicsScene();
+    scene->setSceneRect(0, 0, 1000, 100);
+
+    QGraphicsView *view = new QGraphicsView(this);
+    view->setScene(scene);
+    view->setFixedSize(1000, 100);
+
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    view->setStyleSheet("QGraphicsView {"
+                        "background-color: " + backgroundColor + ";"
+                        "}");
 
     return view;
 }
@@ -76,19 +125,28 @@ QGraphicsView* MainWindow::createLeftSideView()
     const int totalButtonHeight = numButtons * buttonSize + (numButtons - 1) * 20;
     const int startY = (viewHeight - totalButtonHeight) / 2;
 
-    QStringList animalIcons = {":/resources/images/bear-large.jpg", ":/resources/images/elk-large.jpg",
-                               ":/resources/images/fox-large.jpg", ":/resources/images/hawk-large.jpg",
-                               ":/resources/images/salmon-large.jpg"};
+    QStringList animalIcons1 = {":/resources/images/bear-mobile-end-scoring.jpg", ":/resources/images/elk-mobile-end-scoring.jpg",
+                                ":/resources/images/fox-mobile-end-scoring.jpg", ":/resources/images/hawk-mobile-end-scoring.jpg",
+                                ":/resources/images/salmon-mobile-end-scoring.jpg"};
+
+    QStringList animalIcons2 = {":/resources/images/Bear.jpg", ":/resources/images/Elk.jpg",
+                                ":/resources/images/Fox.jpg", ":/resources/images/Hawk.jpg",
+                                ":/resources/images/Salmon.jpg"};
 
     for (int i = 0; i < numButtons; ++i) {
         QPushButton *button = new QPushButton();
         button->setFixedSize(buttonSize, buttonSize);
-        button->setIcon(QIcon(animalIcons[i]));
-        button->setIconSize(QSize(buttonSize * 0.8, buttonSize * 0.8));
+        button->setIcon(QIcon(animalIcons1[i]));
+        button->setIconSize(QSize(buttonSize , buttonSize ));
 
         QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
 
         proxy->setPos((viewWidth - buttonSize) / 2, startY + i * (buttonSize + 20));
+
+        connect(button, &QPushButton::clicked, this, [this, i,animalIcons2]() {
+            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
+            showEnlargedImage(animalIcons2[i]);
+        });
     }
 
     QGraphicsView *leftSideView = new QGraphicsView(this);
@@ -99,7 +157,7 @@ QGraphicsView* MainWindow::createLeftSideView()
     leftSideView->setObjectName("leftSideView");
     leftSideView->setStyleSheet("QGraphicsView {"
                                 "background-color: " + backgroundColor + ";"
-                                "}");
+                                                    "}");
 
     return leftSideView;
 }
@@ -114,7 +172,7 @@ QGraphicsView* MainWindow::createRightSideView()
     rightSideView->setFixedSize(250, 600);
     rightSideView->setStyleSheet("QGraphicsView {"
                                  "background-color: " + backgroundColor + ";"
-                                 "}");
+                                                     "}");
     rightSideView->setObjectName("rightSideView");
 
     for (int i = 0; i < 4; ++i) {
@@ -126,6 +184,33 @@ QGraphicsView* MainWindow::createRightSideView()
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     return rightSideView;
+}
+
+void MainWindow::showEnlargedImage(const QString &imagePath)
+{
+
+    QPixmap pixmap(imagePath);
+    if (pixmap.isNull()) {
+        qDebug() << "Greška pri učitavanju slike:" << imagePath;
+        return;
+    }
+
+    QLabel *imageLabel = new QLabel(this);
+    imageLabel->setPixmap(pixmap.scaled(600, 600, Qt::KeepAspectRatio));
+    imageLabel->setAlignment(Qt::AlignCenter);
+
+    QDialog *imageDialog = new QDialog(this);
+    imageDialog->setModal(true);
+
+    QFileInfo fileInfo(imagePath);
+    QString imageName = fileInfo.baseName(); //izvlacim ime fajla za ime kartice, gore da pise
+
+    imageDialog->setWindowTitle(imageName);
+    QVBoxLayout *layout = new QVBoxLayout();
+    layout->addWidget(imageLabel);
+    imageDialog->setLayout(layout);
+
+    imageDialog->exec();
 }
 
 void MainWindow::on_btMultiPlayer_clicked() {
