@@ -1,11 +1,11 @@
 <RCC>
     <qresource prefix="/">
         <file>resources/images/background.png</file>
-        <file>resources/images/bear-large.jpg</file>
-        <file>resources/images/elk-large.jpg</file>
-        <file>resources/images/fox-large.jpg</file>
-        <file>resources/images/hawk-large.jpg</file>
-        <file>resources/images/salmon-large.jpg</file>  
+        <file>resources/images/Bear.jpg</file>
+        <file>resources/images/Elk.jpg</file>
+        <file>resources/images/Fox.jpg</file>
+        <file>resources/images/Hawk.jpg</file>
+        <file>resources/images/Salmon.jpg</file>
         <file>resources/images/bear-mobile-end-scoring.jpg</file>
         <file>resources/images/elk-mobile-end-scoring.jpg</file>
         <file>resources/images/fox-mobile-end-scoring.jpg</file>

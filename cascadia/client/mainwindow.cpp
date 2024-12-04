@@ -109,9 +109,9 @@ QGraphicsView* MainWindow::createLeftSideView()
                                 ":/resources/images/fox-mobile-end-scoring.jpg", ":/resources/images/hawk-mobile-end-scoring.jpg",
                                 ":/resources/images/salmon-mobile-end-scoring.jpg"};
 
-    QStringList animalIcons2 = {":/resources/images/bear-large.jpg", ":/resources/images/elk-large.jpg",
-                               ":/resources/images/fox-large.jpg", ":/resources/images/hawk-large.jpg",
-                               ":/resources/images/salmon-large.jpg"};
+    QStringList animalIcons2 = {":/resources/images/Bear.jpg", ":/resources/images/Elk.jpg",
+                               ":/resources/images/Fox.jpg", ":/resources/images/Hawk.jpg",
+                               ":/resources/images/Salmon.jpg"};
 
     for (int i = 0; i < numButtons; ++i) {
         QPushButton *button = new QPushButton();
