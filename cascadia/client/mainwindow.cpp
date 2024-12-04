@@ -120,9 +120,10 @@ QGraphicsView* MainWindow::createLeftSideView()
     QGraphicsScene *leftSideScene = new QGraphicsScene();
     leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
 
-    const int buttonSize = 100;
+    const int buttonWidth = 101;
+    const int buttonHeight = 104;
     const int numButtons = 5;
-    const int totalButtonHeight = numButtons * buttonSize + (numButtons - 1) * 20;
+    const int totalButtonHeight = numButtons * buttonHeight + (numButtons - 1) * 20;
     const int startY = (viewHeight - totalButtonHeight) / 2;
 
     QStringList animalIcons1 = {":/resources/images/bear-mobile-end-scoring.jpg", ":/resources/images/elk-mobile-end-scoring.jpg",
@@ -135,13 +136,13 @@ QGraphicsView* MainWindow::createLeftSideView()
 
     for (int i = 0; i < numButtons; ++i) {
         QPushButton *button = new QPushButton();
-        button->setFixedSize(buttonSize, buttonSize);
+        button->setFixedSize(buttonWidth, buttonHeight);
         button->setIcon(QIcon(animalIcons1[i]));
-        button->setIconSize(QSize(buttonSize , buttonSize ));
+        button->setIconSize(QSize(buttonWidth, buttonHeight));
 
         QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
 
-        proxy->setPos((viewWidth - buttonSize) / 2, startY + i * (buttonSize + 20));
+        proxy->setPos((viewWidth - buttonWidth) / 2, startY + i * (buttonHeight + 20));
 
         connect(button, &QPushButton::clicked, this, [this, i,animalIcons2]() {
             qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
@@ -196,7 +197,7 @@ void MainWindow::showEnlargedImage(const QString &imagePath)
     }
 
     QLabel *imageLabel = new QLabel(this);
-    imageLabel->setPixmap(pixmap.scaled(600, 600, Qt::KeepAspectRatio));
+    imageLabel->setPixmap(pixmap.scaled(440, 436, Qt::KeepAspectRatio));
     imageLabel->setAlignment(Qt::AlignCenter);
 
     QDialog *imageDialog = new QDialog(this);
