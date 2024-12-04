@@ -2,7 +2,9 @@
 #include "customgraphicsview.h"
 
 Board::Board(QWidget *parent, const QString &col)
-    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {}
+    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {
+    centralPositions += {{11, 9}, {12, 9}, {12, 10}};
+}
 
 Board::~Board() {
     delete hexagonGrid;
@@ -86,6 +88,8 @@ QGraphicsView* Board::createCentralView()
 
     hexagonGrid = new HexagonGrid(30, 30, 60);
     hexagonGrid->drawGrid(scene);
+    for(int i = 0; i < 3; i++)
+        hexagonGrid->setValidNeighbours(centralPositions[i].first, centralPositions[i].second);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
