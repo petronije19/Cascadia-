@@ -164,7 +164,7 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>&
 */
 
     std::vector<std::string>tmpTokens(allTokens.begin(), allTokens.begin()+4);
-    while(checkDuplicateTokens(tmpTokens)){
+    while(checkIfAllTokensAreSame(tmpTokens)){
         shuffleTokens(allTokens);
         tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
     }
@@ -202,7 +202,7 @@ std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numO
  * prosledis funkciji generateBoardData
 */
 
-bool SetupGame::checkDuplicateTokens(std::vector<std::string> tokens) const{
+bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const{
 
     if(tokens.empty()){
         return false;

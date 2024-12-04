@@ -29,7 +29,7 @@ public:
     std::vector<std::string> setupCurrentTokens(std::vector<std::string>& allTokens);
     std::map<std::string, std::vector<Tile>> setupStartingTiles(int numOfPlayers, std::vector<std::string>& playerNames);
 
-    bool checkDuplicateTokens(std::vector<std::string>) const;
+    bool checkIfAllTokensAreSame(std::vector<std::string>& tokens) const;
     //map<string, BoardData> generateBoardData();
 
 private:
