@@ -18,12 +18,14 @@
 class Board {
 public:
     Board(QWidget *parent, const QString &backgroundColor);
+    ~Board();
     void createBoard();
 
 private:
     QWidget *parentWidget;
     QString backgroundColor;
     HexagonGrid *hexagonGrid;
+    QVector<QGraphicsView*> views;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();

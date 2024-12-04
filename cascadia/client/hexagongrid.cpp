@@ -7,6 +7,14 @@ HexagonGrid::HexagonGrid(int rows, int cols, float hexSize)
     initializeHexagons();
 }
 
+HexagonGrid::~HexagonGrid() {
+    for (int row = 0; row < rows; ++row) {
+        for (int col = 0; col < cols; ++col) {
+            delete boardTiles[row][col];
+        }
+    }
+}
+
 void HexagonGrid::initializeHexagons() {
     boardTiles.resize(rows);
     for (int row = 0; row < rows; ++row) {

@@ -4,6 +4,13 @@
 Board::Board(QWidget *parent, const QString &col)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {}
 
+Board::~Board() {
+    delete hexagonGrid;
+    for(auto v : views) {
+        delete v;
+    }
+}
+
 void Board::createBoard()
 {
     if (!parentWidget) return;
@@ -20,10 +27,15 @@ void Board::createBoard()
 
     QGraphicsView *leftSideView = createLeftSideView();
     QGraphicsView *rightSideView = createRightSideView();
-
     QGraphicsView *topView = createTopView();
     QGraphicsView *centralView = createCentralView();
     QGraphicsView *bottomView = createBottomView();
+
+    views.append(leftSideView);
+    views.append(rightSideView);
+    views.append(topView);
+    views.append(centralView);
+    views.append(bottomView);
 
     QVBoxLayout *verticalBoxLayout = new QVBoxLayout();
     verticalBoxLayout->setSpacing(10);
@@ -55,7 +67,7 @@ QGraphicsView* Board::createTopView()
 
     view->setStyleSheet("QGraphicsView {"
                         "background-color: " + backgroundColor + ";"
-                        "}");
+                                            "}");
 
     return view;
 
@@ -93,7 +105,7 @@ QGraphicsView* Board::createBottomView()
 
     view->setStyleSheet("QGraphicsView {"
                         "background-color: " + backgroundColor + ";"
-                        "}");
+                                            "}");
 
     return view;
 
@@ -145,7 +157,7 @@ QGraphicsView* Board::createLeftSideView()
     leftSideView->setObjectName("leftSideView");
     leftSideView->setStyleSheet("QGraphicsView {"
                                 "background-color: " + backgroundColor + ";"
-                                "}");
+                                                    "}");
 
     return leftSideView;
 }
@@ -161,7 +173,7 @@ QGraphicsView* Board::createRightSideView()
     rightSideView->setFixedSize(250, 600);
     rightSideView->setStyleSheet("QGraphicsView {"
                                  "background-color: " + backgroundColor + ";"
-                                 "}");
+                                                     "}");
     rightSideView->setObjectName("rightSideView");
 
     for (int i = 0; i < 4; ++i) {

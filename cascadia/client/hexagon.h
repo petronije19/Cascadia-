@@ -11,6 +11,7 @@
 class Hexagon {
 public:
     Hexagon(bool isOnLeft, float hexagonSize, int row, int col);
+    ~Hexagon();
     void drawHexagon(int x, int y, QGraphicsScene *scene);
     void drawHexagonView(int y, QGraphicsScene *scene);
 private:

@@ -18,6 +18,10 @@ Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     }
 }
 
+Hexagon::~Hexagon() {
+    delete tileData;
+}
+
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     float yOffset = row * 1.5 * hexagonSize;
     float xOffset = col * sqrt(3) * hexagonSize;
