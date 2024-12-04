@@ -30,7 +30,7 @@ void MainWindow::on_btSinglePlayer_clicked()
 {
     ui->stackedWidget->setCurrentIndex(1);
 
-
+    board->createBoard();
 }
 
 void MainWindow::on_btMultiPlayer_clicked() {
