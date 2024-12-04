@@ -1,15 +1,20 @@
 #include "board.h"
+#include "customgraphicsview.h"
 
-Board::Board(QObject *parent, QString col)
-    : parent(parent), backgroundCol(col) {
-
-}
+Board::Board(QWidget *parent, const QString &col)
+    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {}
 
 void Board::createBoard()
 {
-    QWidget *gameScreen = ui->stackedWidget->widget(1);
+    if (!parentWidget) return;
 
-    QHBoxLayout *gameLayout = new QHBoxLayout(gameScreen);
+    QWidget *currentWidget = dynamic_cast<QMainWindow *>(parentWidget)
+                                 ->findChild<QStackedWidget *>("stackedWidget")
+                                 ->widget(1);
+
+    if (!currentWidget) return;
+
+    QHBoxLayout *gameLayout = new QHBoxLayout(currentWidget);
     gameLayout->setSpacing(10);
     gameLayout->setContentsMargins(10, 10, 10, 10);
 
@@ -31,14 +36,17 @@ void Board::createBoard()
     gameLayout->addWidget(leftSideView);
     gameLayout->addLayout(verticalBoxLayout);
     gameLayout->addWidget(rightSideView);
+
+    currentWidget->setLayout(gameLayout);
 }
+
 
 QGraphicsView* Board::createTopView()
 {
     QGraphicsScene *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, 1000, 100);
 
-    QGraphicsView *view = new QGraphicsView(parent);
+    QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
     view->setFixedSize(1000, 100);
 
@@ -46,10 +54,11 @@ QGraphicsView* Board::createTopView()
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     view->setStyleSheet("QGraphicsView {"
-                        "background-color: " + backgroundCol + ";"
-                                            "}");
+                        "background-color: " + backgroundColor + ";"
+                        "}");
 
     return view;
+
 }
 
 QGraphicsView* Board::createCentralView()
@@ -57,11 +66,11 @@ QGraphicsView* Board::createCentralView()
     QGraphicsScene *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, 2000, 2000);
 
-    CustomGraphicsView *view = new CustomGraphicsView(this);
+    CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
     view->setScene(scene);
     view->setFixedSize(1000, 500);
 
-    hexagonGrid = new HexagonGrid(100, 100, 60);
+    hexagonGrid = new HexagonGrid(30, 30, 60);
     hexagonGrid->drawGrid(scene);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -75,7 +84,7 @@ QGraphicsView* Board::createBottomView()
     QGraphicsScene *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, 1000, 100);
 
-    QGraphicsView *view = new QGraphicsView(this);
+    QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
     view->setFixedSize(1000, 100);
 
@@ -84,9 +93,10 @@ QGraphicsView* Board::createBottomView()
 
     view->setStyleSheet("QGraphicsView {"
                         "background-color: " + backgroundColor + ";"
-                                            "}");
+                        "}");
 
     return view;
+
 }
 
 QGraphicsView* Board::createLeftSideView()
@@ -121,40 +131,41 @@ QGraphicsView* Board::createLeftSideView()
 
         proxy->setPos((viewWidth - buttonWidth) / 2, startY + i * (buttonHeight + 20));
 
-        connect(button, &QPushButton::clicked, this, [this, i,animalIcons2]() {
+        QObject::connect(button, &QPushButton::clicked, parentWidget, [this, i, animalIcons2]() {
             qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
             showEnlargedImage(animalIcons2[i]);
         });
     }
 
-    QGraphicsView *leftSideView = new QGraphicsView(this);
+    QGraphicsView *leftSideView = new QGraphicsView(parentWidget);
     leftSideView->setScene(leftSideScene);
     leftSideView->setFixedSize(viewWidth, viewHeight);
     leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setObjectName("leftSideView");
     leftSideView->setStyleSheet("QGraphicsView {"
-                                "background-color: " + backgroundCol + ";"
-                                                    "}");
+                                "background-color: " + backgroundColor + ";"
+                                "}");
 
     return leftSideView;
 }
+
 
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
     rightSideScene->setSceneRect(0, 0, 250, 600);
 
-    QGraphicsView *rightSideView = new QGraphicsView(this);
+    QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
     rightSideView->setScene(rightSideScene);
     rightSideView->setFixedSize(250, 600);
     rightSideView->setStyleSheet("QGraphicsView {"
-                                 "background-color: " + backgroundCol + ";"
-                                                     "}");
+                                 "background-color: " + backgroundColor + ";"
+                                 "}");
     rightSideView->setObjectName("rightSideView");
 
     for (int i = 0; i < 4; ++i) {
-        Hexagon *hexagon = new Hexagon(false, 50);
+        Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
         hexagon->drawHexagonView(i, rightSideScene);
     }
 
@@ -162,22 +173,22 @@ QGraphicsView* Board::createRightSideView()
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     return rightSideView;
+
 }
 
 void Board::showEnlargedImage(const QString &imagePath)
 {
-
     QPixmap pixmap(imagePath);
     if (pixmap.isNull()) {
         qDebug() << "Greška pri učitavanju slike:" << imagePath;
         return;
     }
 
-    QLabel *imageLabel = new QLabel(this);
+    QLabel *imageLabel = new QLabel(parentWidget);
     imageLabel->setPixmap(pixmap.scaled(440, 436, Qt::KeepAspectRatio));
     imageLabel->setAlignment(Qt::AlignCenter);
 
-    QDialog *imageDialog = new QDialog(this);
+    QDialog *imageDialog = new QDialog(parentWidget);
     imageDialog->setModal(true);
 
     QFileInfo fileInfo(imagePath);
@@ -189,4 +200,5 @@ void Board::showEnlargedImage(const QString &imagePath)
     imageDialog->setLayout(layout);
 
     imageDialog->exec();
+
 }

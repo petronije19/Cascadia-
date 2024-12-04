@@ -6,15 +6,16 @@
 #include <QGraphicsScene>
 #include <QVector>
 #include <QPointF>
+#include "placedtiledata.h"
 
 class Hexagon {
 public:
-    Hexagon(bool rotation, float hexagonSize);
+    Hexagon(bool isOnLeft, float hexagonSize, int row, int col);
     void drawHexagon(int x, int y, QGraphicsScene *scene);
     void drawHexagonView(int y, QGraphicsScene *scene);
 private:
+    PlacedTileData *tileData;
     QVector<QPointF> hexagonVertices;
-    bool rotation;
     float hexagonSize;
     QGraphicsPolygonItem* polygonItem;
 };

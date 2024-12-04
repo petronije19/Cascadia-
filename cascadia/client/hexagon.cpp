@@ -1,13 +1,15 @@
 #include "hexagon.h"
 #include <cmath>
 
-Hexagon::Hexagon(bool rotation, float hexagonSize)
-    : rotation(rotation), hexagonSize(hexagonSize) {
+Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
+    : hexagonSize(hexagonSize) {
+
+    tileData = new PlacedTileData(row, col);
 
     hexagonVertices.clear();
     for (int i = 0; i < 6; ++i) {
         float angle = M_PI / 3.0 * i;
-        if (rotation) {
+        if (isOnLeft) {
             angle +=  M_PI / 6.0;
         }
         float x = hexagonSize * cos(angle);
@@ -26,7 +28,10 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset, yOffset);
 
-    polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(138, 222, 237)));
+    if((row == 11 && col == 9) || (row == 12 && col == 9) || (row == 12 && col == 10))
+        polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(200, 0, 0)));
+    else
+        polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(138, 222, 237)));
 }
 
 void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {

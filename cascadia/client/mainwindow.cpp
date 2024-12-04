@@ -16,20 +16,18 @@ MainWindow::MainWindow(QWidget *parent)
     ui->stackedWidget->setStyleSheet("QStackedWidget {"
                                      "background-color: " + backgroundColor + ";"
                                      "}");
-
-    board = new Board(this, backgroundColor);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
-    //delete board;
+    delete board;
 }
 
 void MainWindow::on_btSinglePlayer_clicked()
 {
     ui->stackedWidget->setCurrentIndex(1);
-
+    board = new Board(this, backgroundColor);
     board->createBoard();
 }
 

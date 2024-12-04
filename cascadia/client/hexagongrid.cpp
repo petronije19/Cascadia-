@@ -8,14 +8,14 @@ HexagonGrid::HexagonGrid(int rows, int cols, float hexSize)
 }
 
 void HexagonGrid::initializeHexagons() {
-    hexagons.resize(rows);
+    boardTiles.resize(rows);
     for (int row = 0; row < rows; ++row) {
-        hexagons[row].resize(cols);
+        boardTiles[row].resize(cols);
     }
 
     for (int row = 0; row < rows; ++row) {
         for (int col = 0; col < cols; ++col) {
-            hexagons[row][col] = new Hexagon(true, hexSize);
+            boardTiles[row][col] = new Hexagon(true, hexSize, row, col);
         }
     }
 }
@@ -23,7 +23,7 @@ void HexagonGrid::initializeHexagons() {
 void HexagonGrid::drawGrid(QGraphicsScene *scene) {
     for (int row = 0; row < rows; ++row) {
         for (int col = 0; col < cols; ++col) {
-            hexagons[row][col]->drawHexagon(row, col, scene);
+            boardTiles[row][col]->drawHexagon(row, col, scene);
         }
     }
 }

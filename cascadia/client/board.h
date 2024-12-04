@@ -1,30 +1,36 @@
 #ifndef BOARD_H
 #define BOARD_H
 
+#include <QObject>
 #include <QGraphicsView>
 #include <QGraphicsScene>
 #include <QPushButton>
 #include <QLabel>
 #include <QDialog>
 #include <QVBoxLayout>
+#include <QHBoxLayout>
+#include <QGraphicsProxyWidget>
+#include <QFileInfo>
+#include <QMainWindow>
+#include <QStackedWidget>
 #include "hexagongrid.h"
 
 class Board {
 public:
-    Board(QObject *parent, QString col);
+    Board(QWidget *parent, const QString &backgroundColor);
     void createBoard();
+
+private:
+    QWidget *parentWidget;
+    QString backgroundColor;
+    HexagonGrid *hexagonGrid;
+
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();
     QGraphicsView *createBottomView();
     QGraphicsView *createRightSideView();
     QGraphicsView *createLeftSideView();
     void showEnlargedImage(const QString &imagePath);
-
-private:
-    QObject *parent;
-    QString backgroundCol;
-    HexagonGrid* hexagonGrid;
-
 };
 
 #endif // BOARD_H

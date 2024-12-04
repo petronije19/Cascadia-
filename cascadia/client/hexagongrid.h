@@ -16,7 +16,7 @@ private:
     int rows;
     int cols;
     float hexSize;
-    QVector<QVector<Hexagon*>> hexagons;
+    QVector<QVector<Hexagon*>> boardTiles;
 
     void initializeHexagons();
 };
