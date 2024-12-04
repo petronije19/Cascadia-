@@ -22,14 +22,14 @@ public:
     std::vector<Tile> setupTiles(int numOfPlayers);
     std::vector<std::string> setupTokens();
 
-    void shuffleTiles(std::vector<Tile> data);
+    void shuffleTiles(std::vector<Tile>& data);
     void shuffleTokens(std::vector<std::string>& allTokens);
 
     std::vector<Tile> setupCurrentTiles(std::vector<Tile>& allTiles);
-    std::vector<std::string> setupCurrentTokens(std::vector<std::string> allTokens);
+    std::vector<std::string> setupCurrentTokens(std::vector<std::string>& allTokens);
     std::map<std::string, std::vector<Tile>> setupStartingTiles(int numOfPlayers, std::vector<std::string>& playerNames);
 
-    bool checkDuplicateTokens(std::vector<std::string>);
+    bool checkDuplicateTokens(std::vector<std::string>) const;
     //map<string, BoardData> generateBoardData();
 
 private:
