@@ -43,9 +43,11 @@ private slots:
 private:
     Ui::CascadiaGame *ui;
     HexagonGrid* hexagonGrid;
+    QString backgroundColor;
+    QGraphicsView *createTopView();
     QGraphicsView *createCentralView();
+    QGraphicsView *createBottomView();
     QGraphicsView *createRightSideView();
     QGraphicsView *createLeftSideView();
-    QString backgroundColor;
 };
 #endif // MAINWINDOW_H

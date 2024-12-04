@@ -37,12 +37,42 @@ void MainWindow::on_btSinglePlayer_clicked()
     gameLayout->setContentsMargins(10, 10, 10, 10);
 
     QGraphicsView *leftSideView = createLeftSideView();
-    QGraphicsView *centralView = createCentralView();
     QGraphicsView *rightSideView = createRightSideView();
 
+    QGraphicsView *topView = createTopView();
+    QGraphicsView *centralView = createCentralView();
+    QGraphicsView *bottomView = createBottomView();
+
+    QVBoxLayout *verticalBoxLayout = new QVBoxLayout();
+    verticalBoxLayout->setSpacing(10);
+    verticalBoxLayout->setContentsMargins(0, 0, 0, 0);
+
+    verticalBoxLayout->addWidget(topView);
+    verticalBoxLayout->addWidget(centralView);
+    verticalBoxLayout->addWidget(bottomView);
+
     gameLayout->addWidget(leftSideView);
-    gameLayout->addWidget(centralView);
+    gameLayout->addLayout(verticalBoxLayout);
     gameLayout->addWidget(rightSideView);
+}
+
+QGraphicsView* MainWindow::createTopView()
+{
+    QGraphicsScene *scene = new QGraphicsScene();
+    scene->setSceneRect(0, 0, 1000, 100);
+
+    QGraphicsView *view = new QGraphicsView(this);
+    view->setScene(scene);
+    view->setFixedSize(1000, 100);
+
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    view->setStyleSheet("QGraphicsView {"
+                        "background-color: " + backgroundColor + ";"
+                        "}");
+
+    return view;
 }
 
 QGraphicsView* MainWindow::createCentralView()
@@ -52,7 +82,7 @@ QGraphicsView* MainWindow::createCentralView()
 
     CustomGraphicsView *view = new CustomGraphicsView(this);
     view->setScene(scene);
-    view->setFixedSize(1000, 600);
+    view->setFixedSize(1000, 500);
 
     hexagonGrid = new HexagonGrid(100, 100, 60);
     hexagonGrid->drawGrid(scene);
@@ -61,6 +91,99 @@ QGraphicsView* MainWindow::createCentralView()
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     return view;
+}
+
+QGraphicsView* MainWindow::createBottomView()
+{
+    QGraphicsScene *scene = new QGraphicsScene();
+    scene->setSceneRect(0, 0, 1000, 100);
+
+    QGraphicsView *view = new QGraphicsView(this);
+    view->setScene(scene);
+    view->setFixedSize(1000, 100);
+
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    view->setStyleSheet("QGraphicsView {"
+                        "background-color: " + backgroundColor + ";"
+                        "}");
+
+    return view;
+}
+
+QGraphicsView* MainWindow::createLeftSideView()
+{
+    const int viewWidth = 250;
+    const int viewHeight = 600;
+
+    QGraphicsScene *leftSideScene = new QGraphicsScene();
+    leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
+
+    const int buttonSize = 100;
+    const int numButtons = 5;
+    const int totalButtonHeight = numButtons * buttonSize + (numButtons - 1) * 20;
+    const int startY = (viewHeight - totalButtonHeight) / 2;
+
+    QStringList animalIcons1 = {":/resources/images/bear-mobile-end-scoring.jpg", ":/resources/images/elk-mobile-end-scoring.jpg",
+                                ":/resources/images/fox-mobile-end-scoring.jpg", ":/resources/images/hawk-mobile-end-scoring.jpg",
+                                ":/resources/images/salmon-mobile-end-scoring.jpg"};
+
+    QStringList animalIcons2 = {":/resources/images/Bear.jpg", ":/resources/images/Elk.jpg",
+                                ":/resources/images/Fox.jpg", ":/resources/images/Hawk.jpg",
+                                ":/resources/images/Salmon.jpg"};
+
+    for (int i = 0; i < numButtons; ++i) {
+        QPushButton *button = new QPushButton();
+        button->setFixedSize(buttonSize, buttonSize);
+        button->setIcon(QIcon(animalIcons1[i]));
+        button->setIconSize(QSize(buttonSize , buttonSize ));
+
+        QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
+
+        proxy->setPos((viewWidth - buttonSize) / 2, startY + i * (buttonSize + 20));
+
+        connect(button, &QPushButton::clicked, this, [this, i,animalIcons2]() {
+            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
+            showEnlargedImage(animalIcons2[i]);
+        });
+    }
+
+    QGraphicsView *leftSideView = new QGraphicsView(this);
+    leftSideView->setScene(leftSideScene);
+    leftSideView->setFixedSize(viewWidth, viewHeight);
+    leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    leftSideView->setObjectName("leftSideView");
+    leftSideView->setStyleSheet("QGraphicsView {"
+                                "background-color: " + backgroundColor + ";"
+                                                    "}");
+
+    return leftSideView;
+}
+
+QGraphicsView* MainWindow::createRightSideView()
+{
+    QGraphicsScene *rightSideScene = new QGraphicsScene();
+    rightSideScene->setSceneRect(0, 0, 250, 600);
+
+    QGraphicsView *rightSideView = new QGraphicsView(this);
+    rightSideView->setScene(rightSideScene);
+    rightSideView->setFixedSize(250, 600);
+    rightSideView->setStyleSheet("QGraphicsView {"
+                                 "background-color: " + backgroundColor + ";"
+                                                     "}");
+    rightSideView->setObjectName("rightSideView");
+
+    for (int i = 0; i < 4; ++i) {
+        Hexagon *hexagon = new Hexagon(false, 50);
+        hexagon->drawHexagonView(i, rightSideScene);
+    }
+
+    rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    return rightSideView;
 }
 
 void MainWindow::showEnlargedImage(const QString &imagePath)
@@ -88,82 +211,6 @@ void MainWindow::showEnlargedImage(const QString &imagePath)
     imageDialog->setLayout(layout);
 
     imageDialog->exec();
-}
-
-
-
-QGraphicsView* MainWindow::createLeftSideView()
-{
-    const int viewWidth = 250;
-    const int viewHeight = 600;
-
-    QGraphicsScene *leftSideScene = new QGraphicsScene();
-    leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
-
-    const int buttonSize = 100;
-    const int numButtons = 5;
-    const int totalButtonHeight = numButtons * buttonSize + (numButtons - 1) * 20;
-    const int startY = (viewHeight - totalButtonHeight) / 2;
-
-    QStringList animalIcons1 = {":/resources/images/bear-mobile-end-scoring.jpg", ":/resources/images/elk-mobile-end-scoring.jpg",
-                                ":/resources/images/fox-mobile-end-scoring.jpg", ":/resources/images/hawk-mobile-end-scoring.jpg",
-                                ":/resources/images/salmon-mobile-end-scoring.jpg"};
-
-    QStringList animalIcons2 = {":/resources/images/Bear.jpg", ":/resources/images/Elk.jpg",
-                               ":/resources/images/Fox.jpg", ":/resources/images/Hawk.jpg",
-                               ":/resources/images/Salmon.jpg"};
-
-    for (int i = 0; i < numButtons; ++i) {
-        QPushButton *button = new QPushButton();
-        button->setFixedSize(buttonSize, buttonSize);
-        button->setIcon(QIcon(animalIcons1[i]));
-        button->setIconSize(QSize(buttonSize , buttonSize ));
-
-        QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
-
-        proxy->setPos((viewWidth - buttonSize) / 2, startY + i * (buttonSize + 20));
-
-        connect(button, &QPushButton::clicked, this, [this, i,animalIcons2]() {
-            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
-            showEnlargedImage(animalIcons2[i]);
-        });
-    }
-
-    QGraphicsView *leftSideView = new QGraphicsView(this);
-    leftSideView->setScene(leftSideScene);
-    leftSideView->setFixedSize(viewWidth, viewHeight);
-    leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    leftSideView->setObjectName("leftSideView");
-    leftSideView->setStyleSheet("QGraphicsView {"
-                                "background-color: " + backgroundColor + ";"
-                                "}");
-
-    return leftSideView;
-}
-
-QGraphicsView* MainWindow::createRightSideView()
-{
-    QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 250, 600);
-
-    QGraphicsView *rightSideView = new QGraphicsView(this);
-    rightSideView->setScene(rightSideScene);
-    rightSideView->setFixedSize(250, 600);
-    rightSideView->setStyleSheet("QGraphicsView {"
-                                 "background-color: " + backgroundColor + ";"
-                                 "}");
-    rightSideView->setObjectName("rightSideView");
-
-    for (int i = 0; i < 4; ++i) {
-        Hexagon *hexagon = new Hexagon(false, 50);
-        hexagon->drawHexagonView(i, rightSideScene);
-    }
-
-    rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-
-    return rightSideView;
 }
 
 void MainWindow::on_btMultiPlayer_clicked() {
