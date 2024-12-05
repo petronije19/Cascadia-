@@ -12,5 +12,20 @@
         <file>resources/images/fox-mobile-end-scoring.jpg</file>
         <file>resources/images/hawk-mobile-end-scoring.jpg</file>
         <file>resources/images/salmon-mobile-end-scoring.jpg</file>
+        <file>resources/tiles/swamp+lake.png</file>
+        <file>resources/tiles/swamp.png</file>
+        <file>resources/tiles/mountain+swamp.png</file>
+        <file>resources/tiles/mountain+forest.png</file>
+        <file>resources/tiles/mountain+desert.png</file>
+        <file>resources/tiles/mountain.png</file>
+        <file>resources/tiles/lake+mountain.png</file>
+        <file>resources/tiles/lake.png</file>
+        <file>resources/tiles/forest+swamp.png</file>
+        <file>resources/tiles/forest+lake.png</file>
+        <file>resources/tiles/forest+desert.png</file>
+        <file>resources/tiles/forest.png</file>
+        <file>resources/tiles/desert+swamp.png</file>
+        <file>resources/tiles/desert+lake.png</file>
+        <file>resources/tiles/desert.png</file>
     </qresource>
 </RCC>
