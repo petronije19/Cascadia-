@@ -2,23 +2,24 @@
 #define HEXAGON_H
 
 #include <QGraphicsPolygonItem>
-#include <QPolygonF>
 #include <QGraphicsScene>
 #include <QVector>
 #include <QPointF>
-#include "placedtiledata.h"
+#include "tiledata.h"
 
-class Hexagon {
+class Hexagon : public QGraphicsPolygonItem {
 public:
     Hexagon(bool isOnLeft, float hexagonSize, int row, int col);
     ~Hexagon();
-    void drawHexagon(int x, int y, QGraphicsScene *scene);
-    void drawHexagonView(int y, QGraphicsScene *scene);
+
+    void drawHexagon(int row, int col, QGraphicsScene *scene);
+    void drawHexagonView(int col, QGraphicsScene *scene);
+    TileData *getTileData() const;
+
 private:
-    PlacedTileData *tileData;
-    QVector<QPointF> hexagonVertices;
     float hexagonSize;
-    QGraphicsPolygonItem* polygonItem;
+    QVector<QPointF> hexagonVertices;
+    TileData *tileData;
 };
 
 #endif // HEXAGON_H

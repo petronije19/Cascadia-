@@ -13,6 +13,7 @@
 #include <QFileInfo>
 #include <QMainWindow>
 #include <QStackedWidget>
+#include <QMessageBox>
 #include "hexagongrid.h"
 
 class Board {
@@ -26,6 +27,7 @@ private:
     QString backgroundColor;
     HexagonGrid *hexagonGrid;
     QVector<QGraphicsView*> views;
+    QVector<std::pair<int, int>> centralPositions;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();

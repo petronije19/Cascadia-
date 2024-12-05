@@ -1,21 +1,25 @@
 #include "hexagon.h"
 #include <cmath>
+#include <QPen>
+#include <QBrush>
+#include <QDebug>
 
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
-    : hexagonSize(hexagonSize) {
-
-    tileData = new PlacedTileData(row, col);
+    : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
+    tileData = new TileData(row, col);
 
     hexagonVertices.clear();
     for (int i = 0; i < 6; ++i) {
         float angle = M_PI / 3.0 * i;
         if (isOnLeft) {
-            angle +=  M_PI / 6.0;
+            angle += M_PI / 6.0;
         }
         float x = hexagonSize * cos(angle);
         float y = hexagonSize * sin(angle);
         hexagonVertices.append(QPointF(x, y));
     }
+
+    setPolygon(QPolygonF(hexagonVertices));
 }
 
 Hexagon::~Hexagon() {
@@ -31,11 +35,17 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
 
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset, yOffset);
+    setPolygon(polygon);
 
-    if((row == 11 && col == 9) || (row == 12 && col == 9) || (row == 12 && col == 10))
-        polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(200, 0, 0)));
-    else
-        polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(138, 222, 237)));
+    if ((row == 11 && col == 9) || (row == 12 && col == 9) || (row == 12 && col == 10)) {
+        setBrush(QBrush(QColor(200, 0, 0)));
+        tileData->setPlacedTile(true);
+    } else {
+        setBrush(QBrush(QColor(138, 222, 237)));
+    }
+
+    setPen(QPen(Qt::black));
+    scene->addItem(this);
 }
 
 void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
@@ -44,6 +54,13 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
 
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
+    setPolygon(polygon);
 
-    polygonItem = scene->addPolygon(polygon, QPen(Qt::black), QBrush(QColor(138, 222, 237)));
+    setBrush(QBrush(QColor(138, 222, 237)));
+    setPen(QPen(Qt::black));
+    scene->addItem(this);
+}
+
+TileData* Hexagon::getTileData() const {
+    return tileData;
 }

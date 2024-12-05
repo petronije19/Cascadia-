@@ -1,8 +1,11 @@
 #include "board.h"
 #include "customgraphicsview.h"
+#include "token.h"
 
 Board::Board(QWidget *parent, const QString &col)
-    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {}
+    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {
+    centralPositions += {{11, 9}, {12, 9}, {12, 10}};
+}
 
 Board::~Board() {
     delete hexagonGrid;
@@ -55,12 +58,15 @@ void Board::createBoard()
 
 QGraphicsView* Board::createTopView()
 {
+    const int viewWidth = 1000;
+    const int viewHeight = 60;
+
     QGraphicsScene *scene = new QGraphicsScene();
-    scene->setSceneRect(0, 0, 1000, 100);
+    scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
     QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
-    view->setFixedSize(1000, 100);
+    view->setFixedSize(viewWidth, viewHeight);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -70,7 +76,6 @@ QGraphicsView* Board::createTopView()
                                             "}");
 
     return view;
-
 }
 
 QGraphicsView* Board::createCentralView()
@@ -80,10 +85,12 @@ QGraphicsView* Board::createCentralView()
 
     CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
     view->setScene(scene);
-    view->setFixedSize(1000, 500);
+    view->setFixedSize(1000, 600);
 
     hexagonGrid = new HexagonGrid(30, 30, 60);
     hexagonGrid->drawGrid(scene);
+    for(int i = 0; i < 3; i++)
+        hexagonGrid->setValidNeighbours(centralPositions[i].first, centralPositions[i].second);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -93,12 +100,15 @@ QGraphicsView* Board::createCentralView()
 
 QGraphicsView* Board::createBottomView()
 {
+    const int viewWidth = 1000;
+    const int viewHeight = 60;
+
     QGraphicsScene *scene = new QGraphicsScene();
-    scene->setSceneRect(0, 0, 1000, 100);
+    scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
     QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
-    view->setFixedSize(1000, 100);
+    view->setFixedSize(viewWidth, viewHeight);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -107,8 +117,55 @@ QGraphicsView* Board::createBottomView()
                         "background-color: " + backgroundColor + ";"
                                             "}");
 
-    return view;
+    const int buttonWidth = 100;
+    const int buttonHeight = 30;
+    QPushButton *button = new QPushButton();
+    button->setFixedSize(buttonWidth, buttonHeight);
+    button->setText("Back");
 
+    const int startX = 10;
+    QGraphicsProxyWidget *proxy = scene->addWidget(button);
+    proxy->setPos(startX, viewHeight / 3);
+
+    QObject::connect(button, &QPushButton::clicked, parentWidget, [this]() {
+        QMessageBox msgBox(parentWidget);
+        msgBox.setWindowTitle("Confirmation");
+        msgBox.setText("Are you sure you want to go back?");
+        msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
+
+        msgBox.setStyleSheet(
+            "QMessageBox {"
+            "   background-color: #f6d57c;"
+            "}"
+            "QMessageBox QPushButton {"
+            "   background-color: #af6726;"
+            "   color: white;"
+            "   border-radius: 5px;"
+            "   padding: 10px 20px;"
+            "}"
+            "QMessageBox QPushButton:hover {"
+            "   background-color: #bf7c3f;"
+            "}"
+            "QMessageBox QLabel {"
+            "   font-size: 16px;"
+            "   color: #333333;"
+            "}"
+            );
+
+        msgBox.button(QMessageBox::Yes)->setText("Yes");
+        msgBox.button(QMessageBox::No)->setText("No");
+
+        if (msgBox.exec() == QMessageBox::Yes) {
+            QStackedWidget* stackedWidget = parentWidget->findChild<QStackedWidget*>();
+            if (stackedWidget) {
+                stackedWidget->setCurrentIndex(0);
+            } else {
+                qDebug() << "QStackedWidget not found!";
+            }
+        }
+    });
+
+    return view;
 }
 
 QGraphicsView* Board::createLeftSideView()
@@ -177,8 +234,11 @@ QGraphicsView* Board::createRightSideView()
     rightSideView->setObjectName("rightSideView");
 
     for (int i = 0; i < 4; ++i) {
-        Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
+        Hexagon *hexagon = new Hexagon(false,50, 0, 0);
         hexagon->drawHexagonView(i, rightSideScene);
+
+        Token *token = new Token(25,i);
+        token->drawToken(i,rightSideScene);
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -187,6 +247,7 @@ QGraphicsView* Board::createRightSideView()
     return rightSideView;
 
 }
+
 
 void Board::showEnlargedImage(const QString &imagePath)
 {

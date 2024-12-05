@@ -120,8 +120,8 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <widget class="QPushButton" name="pbBackRules">
         <property name="geometry">
          <rect>
-          <x>170</x>
-          <y>350</y>
+          <x>50</x>
+          <y>580</y>
           <width>105</width>
           <height>30</height>
          </rect>
@@ -135,8 +135,8 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <widget class="QPushButton" name="pbBackMultiPlayer">
         <property name="geometry">
          <rect>
-          <x>170</x>
-          <y>300</y>
+          <x>80</x>
+          <y>520</y>
           <width>105</width>
           <height>30</height>
          </rect>
@@ -172,7 +172,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
      <x>0</x>
      <y>0</y>
      <width>837</width>
-     <height>22</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
