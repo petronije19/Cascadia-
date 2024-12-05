@@ -72,8 +72,6 @@ void Game::clearAllTokens(){
  *       -> checkDuplicateTokens()
 */
 
-
-    bool m_threeTokensSameChanged = true;
     std::vector<std::string> newTokens;
 
     while (newTokens.size() < 4 && !m_allTokens.empty()) {
@@ -97,26 +95,14 @@ void Game::clearAllTokens(){
         }
     }
 
-    //  Ako nisu svi 4 tokena ista, proveri da li su 3 ista?
-    const std::string& firstToken=newTokens[0];
-    int num = 0;
-
-    for(const auto& token : newTokens){
-            if(token == firstToken){
-                num++;
-        }
-    }
-
-    if(num == 3){ //ako ima tri menjaj na false
-        m_threeTokensSameChanged = false;
-    }
-
     // postavi trenutne tokene
     m_currentTokens = newTokens;
     //vrati tokene u sve tokene za kasnije opet
     m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
     //shuffleTokens(m_allTokens);  // mesaj tokene iz setupgame??
 
+
+    //display change!!!!!!!
     if(m_threeTokensSameChanged == false) // ako ih je tri skoci gore
         checkDuplicateTokens();
 
@@ -129,17 +115,14 @@ void Game::removeSoloTilesAndTokens(){
  * processTurnEnd()
 */
 
-    // 1. Generate random number between 0 and 3
-    int randomIndex = rand() % 4;  // Generišemo slučajni broj između 0 i 3
+    int randomIndex = rand() % 4;
 
-    // 2. Remove one Tile and one Token
     if (!m_currentTiles.empty() && !m_currentTokens.empty()) {
-        m_currentTiles.erase(m_currentTiles.begin() + randomIndex);  // Uklanjamo jedan Tile
-        m_currentTokens.erase(m_currentTokens.begin() + randomIndex);  // Uklanjamo jedan Token
+        m_currentTiles.erase(m_currentTiles.begin() + randomIndex);
+        m_currentTokens.erase(m_currentTokens.begin() + randomIndex);
     }
 
-    // 3. Process turn end
-    processTurnEnd();  // Pozivamo funkciju koja završava potez
+    processTurnEnd();
 
 }
 
