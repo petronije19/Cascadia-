@@ -17,7 +17,7 @@ void Game::processTurnStart(){
 }
 
 void Game::checkDuplicateTokens(){
-/*
+/* 1
  * loop through currentTokens
  * use map to count each token appearances
  * find max and max key
@@ -30,7 +30,7 @@ void Game::checkDuplicateTokens(){
 }
 
 void Game::clearDuplicateTokens(){
-/*
+/* 2
  * draw 3 new tokens from allTokens
  * replace currentToken == threeTokensSame with new token
  * return 3 old tokens to allTokens
@@ -42,7 +42,7 @@ void Game::clearDuplicateTokens(){
 }
 
 void Game::clearAllTokens(){
-/*
+/* 3
  * draw 4 new tokens from allTokens
  * while new tokens are same return them and draw 4 new ones
  * replace currentTokens with new tokens
@@ -55,7 +55,7 @@ void Game::clearAllTokens(){
 }
 
 void Game::removeSoloTilesAndTokens(){
-/*
+/* 4
  * generate random number between 0 and 3
  * remove from currentTiles and currentTokens one Tile and one Token
  * processTurnEnd()
@@ -63,15 +63,17 @@ void Game::removeSoloTilesAndTokens(){
 }
 
 void Game::drawNewTile(){
+// 5
 // in currentTiles find the Tile that is missing and draw a new one
 }
 
 void Game::drawNewToken(){
+// 6
 // in currentToken find the Token that is missing and draw a new one
 }
 
 void Game::processTurnEnd(){
-/*
+/* 7
  * if playerOrder[3] == currentPlayer
  *      -> currentPlayer = playerOrder[0]
  *      -> turnsLeft--
@@ -87,5 +89,6 @@ void Game::processTurnEnd(){
  * drawNewTile()
  * drawNewToken()
  * display changes
+ * processTurnStart()
 */
 }
