@@ -10,14 +10,12 @@ Game::Game(std::vector<Tile> &currentTiles,
 }
 
 void Game::processTurnStart(){
-/*
- * threeTokensSameChanged = false
- * checkDuplicateTokens()
-*/
+        m_threeTokensSameChanged = false;
+        checkDuplicateTokens();
 }
 
 void Game::checkDuplicateTokens(){
-/* 1
+    /* 1
  * loop through currentTokens
  * use map to count each token appearances
  * find max and max key
@@ -27,6 +25,27 @@ void Game::checkDuplicateTokens(){
  *      -> threeTokensSame = max key
  *      -> enable Replace Duplicate
 */
+
+    std::unordered_map<std::string, int>tokenCount;
+    for(const auto& token : m_currentTokens){
+        tokenCount[token]++;
+    }
+
+    std::string maxKey;
+    int maxCount=0;
+    for(const auto& [key, count] : tokenCount){
+        if(count>maxCount){
+            maxCount=count;
+            maxKey=key;
+        }
+    }
+    if(maxCount==4){
+        clearAllTokens();
+    }else if(maxCount==3 && !m_threeTokensSameChanged){
+        m_threeTokensSame=maxKey;
+        enableReplaceDuplicate();
+    }
+
 }
 
 void Game::clearDuplicateTokens(){
@@ -92,3 +111,7 @@ void Game::processTurnEnd(){
  * processTurnStart()
 */
 }
+void Game::enableReplaceDuplicate() {
+}
+
+

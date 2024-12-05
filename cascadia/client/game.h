@@ -17,6 +17,7 @@ public:
     void checkDuplicateTokens();
     void clearDuplicateTokens();
     void clearAllTokens();
+    void enableReplaceDuplicate();
 
     void removeSoloTilesAndTokens();    //singleplayer
 
