@@ -71,6 +71,55 @@ void Game::clearAllTokens(){
  * if threeTokensSameChanged == false
  *       -> checkDuplicateTokens()
 */
+
+
+    bool m_threeTokensSameChanged = true;
+    std::vector<std::string> newTokens;
+
+    while (newTokens.size() < 4 && !m_allTokens.empty()) {
+        newTokens.push_back(m_allTokens.back());
+        m_allTokens.pop_back();
+    }
+
+
+    //mozda i ne treba u while newTokens.size() - proveriti ?
+    while (newTokens.size() == 4 && std::all_of(newTokens.begin(), newTokens.end(),
+                                                [&] (const std::string& token) { return token == newTokens[0]; })) {
+        // ako su svi isti vrati anzad
+        m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
+        //shuffleTokens(m_allTokens);  // mesaj tokene
+
+        // ponovo izvlaci
+        newTokens.clear();
+        for (int i = 0; i < 4 && !m_allTokens.empty(); ++i) {
+            newTokens.push_back(m_allTokens.back());
+            m_allTokens.pop_back();
+        }
+    }
+
+    //  Ako nisu svi 4 tokena ista, proveri da li su 3 ista?
+    const std::string& firstToken=newTokens[0];
+    int num = 0;
+
+    for(const auto& token : newTokens){
+            if(token == firstToken){
+                num++;
+        }
+    }
+
+    if(num == 3){ //ako ima tri menjaj na false
+        m_threeTokensSameChanged = false;
+    }
+
+    // postavi trenutne tokene
+    m_currentTokens = newTokens;
+    //vrati tokene u sve tokene za kasnije opet
+    m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
+    //shuffleTokens(m_allTokens);  // mesaj tokene
+
+    if(m_threeTokensSameChanged == false) // ako ih je tri skoci gore
+        checkDuplicateTokens();
+
 }
 
 void Game::removeSoloTilesAndTokens(){
