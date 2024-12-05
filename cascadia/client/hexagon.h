@@ -5,7 +5,7 @@
 #include <QGraphicsScene>
 #include <QVector>
 #include <QPointF>
-#include "placedtiledata.h"
+#include "tiledata.h"
 
 class Hexagon : public QGraphicsPolygonItem {
 public:
@@ -14,12 +14,12 @@ public:
 
     void drawHexagon(int row, int col, QGraphicsScene *scene);
     void drawHexagonView(int col, QGraphicsScene *scene);
-    PlacedTileData *getTileData() const;
+    TileData *getTileData() const;
 
 private:
     float hexagonSize;
     QVector<QPointF> hexagonVertices;
-    PlacedTileData *tileData;
+    TileData *tileData;
 };
 
 #endif // HEXAGON_H

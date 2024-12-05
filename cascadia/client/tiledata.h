@@ -1,12 +1,12 @@
-#ifndef PLACEDTILEDATA_H
-#define PLACEDTILEDATA_H
+#ifndef TILEDATA_H
+#define TILEDATA_H
 
 #include <QString>
 #include <QVector>
 
-class PlacedTileData {
+class TileData {
 public:
-    PlacedTileData(int row, int col);
+    TileData(int row, int col);
 
     int getRow() const;
 
@@ -29,4 +29,4 @@ private:
     int rotation;
 };
 
-#endif // PLACEDTILEDATA_H
+#endif // TILEDATA_H

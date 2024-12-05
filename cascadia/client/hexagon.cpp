@@ -6,7 +6,7 @@
 
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
-    tileData = new PlacedTileData(row, col);
+    tileData = new TileData(row, col);
 
     hexagonVertices.clear();
     for (int i = 0; i < 6; ++i) {
@@ -61,6 +61,6 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     scene->addItem(this);
 }
 
-PlacedTileData* Hexagon::getTileData() const {
+TileData* Hexagon::getTileData() const {
     return tileData;
 }
