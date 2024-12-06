@@ -147,9 +147,7 @@ void Game::clearAllTokens(){
 
 }
 
-void Game::enableReplaceDuplicate(){
 
-}
 
 void Game::removeSoloTilesAndTokens(){
 /* 4
@@ -229,6 +227,9 @@ void Game::processTurnEnd(){
  * display changes
  * processTurnStart()
 */
+}
+void Game::enableReplaceDuplicate(){
+    qDebug() << "Replace Duplicate enabled.";
 }
 
 void Game::onReplaceDuplicateButtonClicked()
