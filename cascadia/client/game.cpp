@@ -129,11 +129,42 @@ void Game::removeSoloTilesAndTokens(){
 void Game::drawNewTile(){
 // 5
 // in currentTiles find the Tile that is missing and draw a new one
+
+    int emptyIndex=-1;
+    for (int i=0; i<4; i++){
+        if(m_currentTiles[i].habitats().empty()){
+            emptyIndex=i;
+        }
+    }
+
+    if(!m_allTiles.empty()){
+
+        Tile newTile=m_allTiles.back();
+        m_allTiles.pop_back();
+
+        m_currentTiles[emptyIndex]=newTile;
+    }
+
 }
 
 void Game::drawNewToken(){
 // 6
 // in currentToken find the Token that is missing and draw a new one
+    int emptyIndex=-1;
+    for (int i=0; i<4; i++){
+        if(m_currentTokens[i].empty()){
+            emptyIndex=i;
+            break;
+        }
+    }
+
+    if(!m_allTokens.empty()){
+
+        std::string newToken=m_allTokens.back();
+        m_allTokens.pop_back();
+
+        m_currentTokens[emptyIndex]=newToken;
+    }
 }
 
 void Game::processTurnEnd(){
