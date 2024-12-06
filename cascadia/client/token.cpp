@@ -6,6 +6,7 @@
 Token::Token(float radius,int i)
     : radius(radius)
 {
+    //setFlag(QGraphicsItem::ItemIsSelectable);
 }
 
 Token::~Token()
