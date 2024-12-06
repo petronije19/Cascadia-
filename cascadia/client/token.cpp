@@ -35,7 +35,6 @@ Token::Token(float radius, int i)
 {
     // Postavljanje flag-a da objekat bude selektovan
     setFlag(QGraphicsItem::ItemIsSelectable);  // Omogućava selektovanje
-    setFlag(QGraphicsItem::ItemIsMovable);     // Omogućava pomeranje
 }
 
 Token::~Token()
