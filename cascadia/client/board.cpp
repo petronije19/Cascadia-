@@ -242,11 +242,12 @@ QGraphicsView* Board::createRightSideView()
 
     QObject::connect(replaceDuplicateButton, &QPushButton::clicked, this, &Board::replaceDuplicateButtonClicked);
 
-    int spacing = 10;
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
         
         hexagon->drawHexagonView(i, rightSideScene);
+        hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
+        hexagon->setRotation(30);
 
         Token *token = new Token(25,i);
         token->drawToken(i, rightSideScene);

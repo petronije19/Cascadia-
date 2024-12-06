@@ -26,6 +26,7 @@ add_executable(cascadia
     client/tiledata.h client/tiledata.cpp
     client/token.h client/token.cpp
     client/game.h client/game.cpp
+    client/player.h client/player.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets)
