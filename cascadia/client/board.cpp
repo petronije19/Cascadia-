@@ -170,7 +170,7 @@ QGraphicsView* Board::createBottomView()
 
 QGraphicsView* Board::createLeftSideView()
 {
-    const int viewWidth = 250;
+    const int viewWidth = 150;
     const int viewHeight = 600;
 
     QGraphicsScene *leftSideScene = new QGraphicsScene();
@@ -223,7 +223,7 @@ QGraphicsView* Board::createLeftSideView()
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 250, 600);
+    rightSideScene->setSceneRect(0, 0, 350, 600);
 
     QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
     rightSideView->setScene(rightSideScene);
