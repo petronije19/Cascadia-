@@ -235,12 +235,14 @@ QGraphicsView* Board::createRightSideView()
 
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
+
         hexagon->drawHexagonView(i, rightSideScene);
         hexagon->setFlag(QGraphicsItem::ItemIsSelectable);
 
+
         Token *token = new Token(25,i);
         token->drawToken(i,rightSideScene);
-        //token->setFlag(QGraphicsItem::ItemIsSelectable); ne radi, menjam klasu
+        //token->setFlag(QGraphicsItem::ItemIsSelectable); //ne radi, menjam klasu
 
     }
 
