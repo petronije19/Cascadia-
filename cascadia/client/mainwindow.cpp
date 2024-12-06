@@ -1,5 +1,7 @@
 #include "mainwindow.h"
 #include "./ui_mainwindow.h"
+#include "setupGame.h"
+#include "game.h"
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -29,6 +31,12 @@ void MainWindow::on_btSinglePlayer_clicked()
     ui->stackedWidget->setCurrentIndex(1);
     board = new Board(this, backgroundColor);
     board->createBoard();
+
+    int numOfPlayers = 1;
+    std::vector<std::string> playerNames = {"Petar"};
+    SetupGame sg(numOfPlayers, playerNames);
+    Game game(sg.allTiles(), sg.currentTiles(), sg.allTokens(), sg.currentTokens(), board);
+
 }
 
 void MainWindow::on_btMultiPlayer_clicked() {

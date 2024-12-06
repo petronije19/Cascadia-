@@ -1,6 +1,7 @@
 #include "board.h"
 #include "customgraphicsview.h"
 #include "token.h"
+#include "game.h"
 
 Board::Board(QWidget *parent, const QString &col)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {
@@ -233,6 +234,15 @@ QGraphicsView* Board::createRightSideView()
                                                      "}");
     rightSideView->setObjectName("rightSideView");
 
+    QPushButton* replaceDuplicateButton = new QPushButton();
+    replaceDuplicateButton->setFixedSize(150, 50);
+    rightSideScene->addWidget(replaceDuplicateButton);
+    replaceDuplicateButton->move(70,30);
+    replaceDuplicateButton->setText("Replace Duplicate");
+
+    QObject::connect(replaceDuplicateButton, &QPushButton::clicked, this, &Board::replaceDuplicateButtonClicked);
+
+    int spacing = 10;
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
 
@@ -241,8 +251,9 @@ QGraphicsView* Board::createRightSideView()
 
 
         Token *token = new Token(25,i);
+
         token->drawToken(i,rightSideScene);
-        //token->setFlag(QGraphicsItem::ItemIsSelectable); //ne radi, menjam klasu
+        token->setFlag(QGraphicsItem::ItemIsSelectable); //ne radi, menjam klasu
 
     }
 
@@ -252,7 +263,6 @@ QGraphicsView* Board::createRightSideView()
     return rightSideView;
 
 }
-
 
 void Board::showEnlargedImage(const QString &imagePath)
 {

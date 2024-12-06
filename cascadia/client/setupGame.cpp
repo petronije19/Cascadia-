@@ -110,7 +110,7 @@ std::vector<std::string> SetupGame::setupTokens(){
     return allTokens;
 }
 
-void SetupGame::shuffleTiles(std::vector<Tile> data) {
+void SetupGame::shuffleTiles(std::vector<Tile>& data) {
     int n = data.size();
     std::srand(std::time(0));
     while (n > 1) {
@@ -157,7 +157,7 @@ std::vector<Tile> SetupGame::setupCurrentTiles(std::vector<Tile>& allTiles){
     return tmpTiles;
 }
 
-std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string> allTokens){
+std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>& allTokens){
     /*
  * izvuces 4 tokena iz allTokens
  * sa checkDuplicateTokens proveris da li su sva 4 ista
@@ -166,7 +166,7 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string> 
 */
 
     std::vector<std::string>tmpTokens(allTokens.begin(), allTokens.begin()+4);
-    while(checkDuplicateTokens(tmpTokens)){
+    while(checkIfAllTokensAreSame(tmpTokens)){
         shuffleTokens(allTokens);
         tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
     }
@@ -176,8 +176,7 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string> 
     return tmpTokens;
 }
 
-std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numOfPlayers, std::vector<std::string> &playerNames)
-{
+std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numOfPlayers, std::vector<std::string> &playerNames){
     TileStorage tileStorage("resources/storage.json");
     std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
     std::map<std::string, std::vector<Tile>> selectedStartingTiles;
@@ -205,7 +204,7 @@ std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numO
  * prosledis funkciji generateBoardData
 */
 
-bool SetupGame::checkDuplicateTokens(std::vector<std::string> tokens){
+bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const{
 
     if(tokens.empty()){
         return false;

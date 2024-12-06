@@ -7,6 +7,7 @@
 
 class Tile {
 public:
+    Tile();
     Tile(int tileNumber, const std::vector<std::string>& habitats, const std::vector<std::string>& animals, int rotation);
 
     int tileNumber() const;
