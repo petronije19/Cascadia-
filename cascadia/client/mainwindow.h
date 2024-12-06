@@ -12,6 +12,7 @@
 #include <QVBoxLayout>
 #include <QObject>
 #include <QFileInfo>
+#include <QVector>
 
 #include "board.h"
 
@@ -30,16 +31,18 @@ public:
     ~MainWindow();
 
 private slots:
-    void on_btSinglePlayer_clicked();
-    void on_btMultiPlayer_clicked();
-    void on_btRules_clicked();
-    void on_btSettings_clicked();
-    void on_btExit_clicked();
-    void on_pbBack_clicked();
+    void singlePlayer();
+    void multiPlayer();
+    void displayRules();
+    void settings();
+    void exitGame();
+    void backToMainMenu();
+
 private:
     Ui::CascadiaGame *ui;
     Board *board;
     QString backgroundColor;
-    void setupMainWindow(QWidget *currentWidget);
+    void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
+    void connectButtons(QVector<QPushButton*> buttons);
 };
 #endif // MAINWINDOW_H

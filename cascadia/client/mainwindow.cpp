@@ -17,7 +17,9 @@ MainWindow::MainWindow(QWidget *parent)
                                      "background-color: " + backgroundColor + ";"
                                                          "}");
 
-    setupMainWindow(ui->stackedWidget->widget(0));
+    QVector<QPushButton*> buttons;
+    setupMainMenu(ui->stackedWidget->widget(0), buttons);
+    connectButtons(buttons);
 }
 
 MainWindow::~MainWindow()
@@ -26,22 +28,34 @@ MainWindow::~MainWindow()
     delete board;
 }
 
-void setupMainWindow(QWidget *currentWidget) {
+void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons) {
     if (currentWidget) {
         QVBoxLayout *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
         VBLayout->setContentsMargins(0, 0, 0, 0);
+
         QStringList buttonLabels = {"Start Game", "Multiplayer", "Rules", "Settings", "Exit"};
         for (const QString &label : buttonLabels) {
             QPushButton *button = new QPushButton(label);
             button->setFixedSize(200, 50);
             VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+            buttons.append(button);
         }
         currentWidget->setLayout(VBLayout);
+    } else {
+        qDebug() << "Main Menu Widget not initialized!";
     }
 }
 
-void MainWindow::on_btSinglePlayer_clicked()
+void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
+    connect(buttons[0], &QPushButton::clicked, this, &MainWindow::singlePlayer);
+    connect(buttons[1], &QPushButton::clicked, this, &MainWindow::multiPlayer);
+    connect(buttons[2], &QPushButton::clicked, this, &MainWindow::displayRules);
+    connect(buttons[3], &QPushButton::clicked, this, &MainWindow::settings);
+    connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
+}
+
+void MainWindow::singlePlayer()
 {
     ui->stackedWidget->setCurrentIndex(1);
     board = new Board(this, backgroundColor);
@@ -54,22 +68,22 @@ void MainWindow::on_btSinglePlayer_clicked()
 
 }
 
-void MainWindow::on_btMultiPlayer_clicked() {
+void MainWindow::multiPlayer() {
     ui->stackedWidget->setCurrentIndex(2);
 }
 
-void MainWindow::on_btRules_clicked(){
+void MainWindow::displayRules(){
     ui->stackedWidget->setCurrentIndex(3);
 }
 
-void MainWindow::on_btSettings_clicked(){
+void MainWindow::settings(){
     ui->stackedWidget->setCurrentIndex(4);
 }
 
-void MainWindow::on_btExit_clicked(){
+void MainWindow::exitGame(){
     close();
 }
 
-void MainWindow::on_pbBack_clicked(){
+void MainWindow::backToMainMenu(){
     ui->stackedWidget->setCurrentIndex(0);
 }

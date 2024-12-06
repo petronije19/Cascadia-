@@ -275,7 +275,7 @@ void Board::showEnlargedImage(const QString &imagePath)
     imageDialog->setModal(true);
 
     QFileInfo fileInfo(imagePath);
-    QString imageName = fileInfo.baseName(); //izvlacim ime fajla za ime kartice, gore da pise
+    QString imageName = fileInfo.baseName();
 
     imageDialog->setWindowTitle(imageName);
     QVBoxLayout *layout = new QVBoxLayout();
