@@ -9,15 +9,16 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
-    setFixedSize(1600, 800);
-
-    setAttribute(Qt::WA_OpaquePaintEvent);
+    resize(1600, 800);
+    setMinimumSize(800, 600);
 
     backgroundColor = "#b05e27";
 
     ui->stackedWidget->setStyleSheet("QStackedWidget {"
                                      "background-color: " + backgroundColor + ";"
                                      "}");
+
+    setCentralWidget(ui->stackedWidget);
 }
 
 MainWindow::~MainWindow()
