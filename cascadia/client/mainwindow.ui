@@ -41,80 +41,12 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <enum>QFrame::Shape::NoFrame</enum>
       </property>
       <property name="currentIndex">
-       <number>3</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="mainPage">
        <property name="styleSheet">
         <string notr="true"/>
        </property>
-       <widget class="QPushButton" name="btSinglePlayer">
-        <property name="geometry">
-         <rect>
-          <x>300</x>
-          <y>80</y>
-          <width>191</width>
-          <height>61</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Jedan igrac</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btMultiPlayer">
-        <property name="geometry">
-         <rect>
-          <x>300</x>
-          <y>159</y>
-          <width>191</width>
-          <height>61</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Vise igraca</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btRules">
-        <property name="geometry">
-         <rect>
-          <x>300</x>
-          <y>240</y>
-          <width>191</width>
-          <height>61</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Prikaz pravila</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btExit">
-        <property name="geometry">
-         <rect>
-          <x>300</x>
-          <y>410</y>
-          <width>191</width>
-          <height>51</height>
-         </rect>
-        </property>
-        <property name="styleSheet">
-         <string notr="true"/>
-        </property>
-        <property name="text">
-         <string>Izlaz</string>
-        </property>
-       </widget>
-       <widget class="QPushButton" name="btSettings">
-        <property name="geometry">
-         <rect>
-          <x>300</x>
-          <y>320</y>
-          <width>191</width>
-          <height>61</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Podesavanje okruzenja</string>
-        </property>
-       </widget>
       </widget>
       <widget class="QWidget" name="rules">
        <widget class="QPushButton" name="pbBackRules">
@@ -172,7 +104,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
      <x>0</x>
      <y>0</y>
      <width>837</width>
-     <height>25</height>
+     <height>22</height>
     </rect>
    </property>
   </widget>

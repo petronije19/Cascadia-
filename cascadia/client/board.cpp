@@ -1,7 +1,6 @@
 #include "board.h"
 #include "customgraphicsview.h"
 #include "token.h"
-#include "game.h"
 
 Board::Board(QWidget *parent, const QString &col)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {

@@ -9,22 +9,36 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
-    resize(1600, 800);
-    setMinimumSize(800, 600);
+    setFixedSize(1600, 800);
+    setCentralWidget(ui->stackedWidget);
 
     backgroundColor = "#b05e27";
-
     ui->stackedWidget->setStyleSheet("QStackedWidget {"
                                      "background-color: " + backgroundColor + ";"
-                                     "}");
+                                                         "}");
 
-    setCentralWidget(ui->stackedWidget);
+    setupMainWindow(ui->stackedWidget->widget(0));
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
     delete board;
+}
+
+void setupMainWindow(QWidget *currentWidget) {
+    if (currentWidget) {
+        QVBoxLayout *VBLayout = new QVBoxLayout();
+        VBLayout->setSpacing(7);
+        VBLayout->setContentsMargins(0, 0, 0, 0);
+        QStringList buttonLabels = {"Start Game", "Multiplayer", "Rules", "Settings", "Exit"};
+        for (const QString &label : buttonLabels) {
+            QPushButton *button = new QPushButton(label);
+            button->setFixedSize(200, 50);
+            VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+        }
+        currentWidget->setLayout(VBLayout);
+    }
 }
 
 void MainWindow::on_btSinglePlayer_clicked()
@@ -56,14 +70,6 @@ void MainWindow::on_btExit_clicked(){
     close();
 }
 
-void MainWindow::on_pbBackMultiPlayer_clicked(){
-    ui->stackedWidget->setCurrentIndex(0);
-}
-
-void MainWindow::on_pbBackRules_clicked(){
-    ui->stackedWidget->setCurrentIndex(0);
-}
-
-void MainWindow::on_pbBackSettings_clicked(){
+void MainWindow::on_pbBack_clicked(){
     ui->stackedWidget->setCurrentIndex(0);
 }
