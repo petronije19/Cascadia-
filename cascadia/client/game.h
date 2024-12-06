@@ -1,14 +1,18 @@
+#pragma once
 #ifndef GAME_H
 #define GAME_H
 
 #include "setupGame.h"
+#include "board.h"
 
-class Game {
+class Game : public QObject{
+    Q_OBJECT
 public:
-    Game(std::vector<Tile>& currentTiles,
-         std::vector<Tile>& allTiles,
-         std::vector<std::string>& currentTokens,
-         std::vector<std::string>& allTokens
+    Game(std::vector<Tile> currentTiles,
+         std::vector<Tile> allTiles,
+         std::vector<std::string> currentTokens,
+         std::vector<std::string> allTokens,
+         Board* board
          //std::vector<Player>& allPlayers
         );
 
@@ -105,8 +109,12 @@ public:
     //std::map<Player, int> calculateScore();
     //Player getWinner();
 
+private slots:
+    void onReplaceDuplicateButtonClicked();
+
 
 private:
+    Board* m_board;
     int m_turnsLeft;
     // std::vector<Player> m_playerOrder;
     // Player m_currentPlayer;

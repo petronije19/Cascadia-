@@ -12,7 +12,7 @@ Token::~Token()
 {
 }
 
-void Token::drawToken(int i,QGraphicsScene *scene)
+void Token::drawToken(int i, QGraphicsScene *scene)
 {
     float xOffset = scene->width() / 2 +scene->width() / 5 - 100;
     float yOffset = scene->height() / 6 * i + scene->height() / 4;

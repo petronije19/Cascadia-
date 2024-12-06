@@ -1,12 +1,17 @@
 #include "game.h"
 #include "setupGame.h"
-Game::Game(std::vector<Tile> &currentTiles,
-           std::vector<Tile> &allTiles,
-           std::vector<std::string> &currentTokens,
-           std::vector<std::string> &allTokens)
-    : m_currentTiles(currentTiles), m_allTiles(allTiles), m_currentTokens(currentTokens), m_allTokens(allTokens)
+#include <QDebug>
+
+Game::Game(std::vector<Tile> currentTiles,
+           std::vector<Tile> allTiles,
+           std::vector<std::string> currentTokens,
+           std::vector<std::string> allTokens,
+           Board* board)
+    : m_currentTiles(std::move(currentTiles)), m_allTiles(std::move(allTiles)), m_currentTokens(std::move(currentTokens)), m_allTokens(std::move(allTokens)), m_board(board)
 {
     int m_turnsLeft = 19;
+
+    QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
 }
 
 void Game::processTurnStart(){
@@ -108,6 +113,10 @@ void Game::clearAllTokens(){
 
 }
 
+void Game::enableReplaceDuplicate(){
+
+}
+
 void Game::removeSoloTilesAndTokens(){
 /* 4
  * generate random number between 0 and 3
@@ -156,7 +165,9 @@ void Game::processTurnEnd(){
  * processTurnStart()
 */
 }
-void Game::enableReplaceDuplicate() {
-}
 
+void Game::onReplaceDuplicateButtonClicked()
+{
+    qDebug() << "The Replace Duplicate button was clicked.";
+}
 

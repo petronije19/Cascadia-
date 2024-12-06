@@ -1,3 +1,4 @@
+#pragma once
 #ifndef BOARD_H
 #define BOARD_H
 
@@ -16,11 +17,15 @@
 #include <QMessageBox>
 #include "hexagongrid.h"
 
-class Board {
+class Board : public QObject {
+    Q_OBJECT
 public:
     Board(QWidget *parent, const QString &backgroundColor);
     ~Board();
     void createBoard();
+
+signals:
+    void replaceDuplicateButtonClicked();
 
 private:
     QWidget *parentWidget;
