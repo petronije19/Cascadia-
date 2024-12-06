@@ -1,6 +1,5 @@
 <RCC>
     <qresource prefix="/">
-        <file>resources/images/background.png</file>
         <file>resources/storage.json</file>
         <file>resources/images/Bear.jpg</file>
         <file>resources/images/Elk.jpg</file>

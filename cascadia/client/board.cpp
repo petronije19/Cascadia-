@@ -1,7 +1,6 @@
 #include "board.h"
 #include "customgraphicsview.h"
 #include "token.h"
-#include "game.h"
 
 Board::Board(QWidget *parent, const QString &col)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {
@@ -276,7 +275,7 @@ void Board::showEnlargedImage(const QString &imagePath)
     imageDialog->setModal(true);
 
     QFileInfo fileInfo(imagePath);
-    QString imageName = fileInfo.baseName(); //izvlacim ime fajla za ime kartice, gore da pise
+    QString imageName = fileInfo.baseName();
 
     imageDialog->setWindowTitle(imageName);
     QVBoxLayout *layout = new QVBoxLayout();
