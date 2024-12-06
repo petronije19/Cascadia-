@@ -63,6 +63,40 @@ void Game::clearDuplicateTokens(){
  * threeTokensSame = ""
  * if currentTokens are same -> clearAllTokens()
 */
+    if (m_threeTokensSame.empty()) {
+        return;
+    }
+
+    std::vector<std::string> newTokens;
+    for (int i = 0; i < 3 && !m_allTokens.empty(); ++i) {
+        newTokens.push_back(m_allTokens.back());
+        m_allTokens.pop_back();
+    }
+
+    std::vector<std::string> oldTokens;
+    for (auto &token : m_currentTokens) {
+        if (token == m_threeTokensSame && !newTokens.empty()) {
+            oldTokens.push_back(token);
+            token = newTokens.back();
+            newTokens.pop_back();
+        }
+    }
+
+    for (const auto &token : oldTokens) {
+        m_allTokens.push_back(token);
+    }
+
+    SetupGame::shuffleTokens(m_allTokens);
+
+
+
+    m_threeTokensSameChanged = true;
+    m_threeTokensSame.clear();
+
+    if (std::adjacent_find(m_currentTokens.begin(), m_currentTokens.end(), std::not_equal_to<>()) == m_currentTokens.end()) {
+        clearAllTokens();
+    }
+
 }
 
 void Game::clearAllTokens(){

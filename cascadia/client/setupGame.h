@@ -23,7 +23,7 @@ public:
     std::vector<std::string> setupTokens();
 
     void shuffleTiles(std::vector<Tile>& data);
-    void shuffleTokens(std::vector<std::string>& allTokens);
+    static void shuffleTokens(std::vector<std::string>& allTokens);
 
     std::vector<Tile> setupCurrentTiles(std::vector<Tile>& allTiles);
     std::vector<std::string> setupCurrentTokens(std::vector<std::string>& allTokens);
