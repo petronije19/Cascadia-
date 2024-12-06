@@ -27,5 +27,6 @@
         <file>resources/tiles/desert+swamp.png</file>
         <file>resources/tiles/desert+lake.png</file>
         <file>resources/tiles/desert.png</file>
+        <file>resources/images/background.jpeg</file>
     </qresource>
 </RCC>
