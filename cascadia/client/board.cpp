@@ -245,12 +245,8 @@ QGraphicsView* Board::createRightSideView()
     int spacing = 10;
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
+        
         hexagon->drawHexagonView(i, rightSideScene);
-        hexagon->setTransformOriginPoint(hexagon->sceneBoundingRect().center());
-        hexagon->setRotation(30);
-
-        QPointF newPos(0, i*spacing);
-        hexagon->setPos(newPos);
 
         Token *token = new Token(25,i);
         token->drawToken(i, rightSideScene);
