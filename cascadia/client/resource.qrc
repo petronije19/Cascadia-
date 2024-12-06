@@ -1,6 +1,5 @@
 <RCC>
     <qresource prefix="/">
-        <file>resources/images/background.png</file>
         <file>resources/storage.json</file>
         <file>resources/images/Bear.jpg</file>
         <file>resources/images/Elk.jpg</file>
@@ -27,6 +26,5 @@
         <file>resources/tiles/desert+swamp.png</file>
         <file>resources/tiles/desert+lake.png</file>
         <file>resources/tiles/desert.png</file>
-        <file>resources/images/background.jpeg</file>
     </qresource>
 </RCC>

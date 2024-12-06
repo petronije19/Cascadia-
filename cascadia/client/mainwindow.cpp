@@ -3,6 +3,8 @@
 #include "setupGame.h"
 #include "game.h"
 
+#include <QDesktopServices>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::CascadiaGame) {
@@ -84,7 +86,11 @@ void MainWindow::multiPlayer() {
 }
 
 void MainWindow::displayRules() {
-    ui->stackedWidget->setCurrentIndex(3);
+    QUrl url("https://drive.google.com/file/d/1fY8-__M2f0QSxvBi0P2oycG6F0l1yJiI/view");
+
+    if (!QDesktopServices::openUrl(url)) {
+        qDebug() << "Failed to open PDF.";
+    }
 }
 
 void MainWindow::settings() {
