@@ -6,8 +6,14 @@ Game::Game(std::vector<Tile> currentTiles,
            std::vector<Tile> allTiles,
            std::vector<std::string> currentTokens,
            std::vector<std::string> allTokens,
-           Board* board)
-    : m_currentTiles(std::move(currentTiles)), m_allTiles(std::move(allTiles)), m_currentTokens(std::move(currentTokens)), m_allTokens(std::move(allTokens)), m_board(board)
+           Board* board,
+           std::vector<Player> allPlayers)
+    : m_currentTiles(std::move(currentTiles)),
+    m_allTiles(std::move(allTiles)),
+    m_currentTokens(std::move(currentTokens)),
+    m_allTokens(std::move(allTokens)),
+    m_board(board),
+    m_playerOrder(std::move(allPlayers))
 {
     int m_turnsLeft = 19;
 

@@ -7,7 +7,7 @@ Scoring::Scoring(Player player)
 }
 
 int Scoring::calculatePlayerAnimalScore(Player player){
-    HexagonGrid grid = player.hexagonGrid();
+    HexagonGrid* grid = player.hexagonGrid();
     int sum = 0;
     sum += calculateElkScore(grid);
     sum += calculateBearScore(grid);
@@ -18,23 +18,23 @@ int Scoring::calculatePlayerAnimalScore(Player player){
     return sum;
 }
 
-int Scoring::calculateElkScore(HexagonGrid grid){
+int Scoring::calculateElkScore(HexagonGrid* grid){
     return 0;
 }
 
-int Scoring::calculateBearScore(HexagonGrid grid){
+int Scoring::calculateBearScore(HexagonGrid* grid){
     return 0;
 }
 
-int Scoring::calculateHawkScore(HexagonGrid grid){
+int Scoring::calculateHawkScore(HexagonGrid* grid){
     return 0;
 }
 
-int Scoring::calculateFoxScore(HexagonGrid grid){
+int Scoring::calculateFoxScore(HexagonGrid* grid){
     return 0;
 }
 
-int Scoring::calculateSalmonScore(HexagonGrid grid){
+int Scoring::calculateSalmonScore(HexagonGrid* grid){
     return 0;
 }
 
@@ -44,7 +44,7 @@ int Scoring::checkNumberOfNeighboursWithSameToken(int row, int col, QString toke
 
 
 int Scoring::calculatePlayerHabitatsScore(Player player){
-    HexagonGrid grid = player.hexagonGrid();
+    HexagonGrid* grid = player.hexagonGrid();
     // int sum = 0;
     // sum += calculateMountainScore(grid);
     // sum += calculateMarshScore(grid);

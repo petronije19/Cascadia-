@@ -10,11 +10,11 @@ public:
     int calculatePlayerAnimalScore(Player player);
     int calculatePlayerHabitatsScore(Player player);
 
-    int calculateElkScore(HexagonGrid grid);
-    int calculateBearScore(HexagonGrid grid);
-    int calculateHawkScore(HexagonGrid grid);
-    int calculateFoxScore(HexagonGrid grid);
-    int calculateSalmonScore(HexagonGrid grid);
+    int calculateElkScore(HexagonGrid* grid);
+    int calculateBearScore(HexagonGrid* grid);
+    int calculateHawkScore(HexagonGrid* grid);
+    int calculateFoxScore(HexagonGrid* grid);
+    int calculateSalmonScore(HexagonGrid* grid);
 
     int checkNumberOfNeighboursWithSameToken(int row, int col, QString token);
 

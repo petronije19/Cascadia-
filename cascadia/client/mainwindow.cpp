@@ -2,6 +2,8 @@
 #include "./ui_mainwindow.h"
 #include "setupGame.h"
 #include "game.h"
+#include "gameGui.h"
+#include "hexagongrid.h"
 
 #include <QDesktopServices>
 
@@ -23,8 +25,7 @@ MainWindow::MainWindow(QWidget *parent)
 }
 
 
-MainWindow::~MainWindow()
-{
+MainWindow::~MainWindow() {
     delete ui;
     delete board;
 }
@@ -68,8 +69,7 @@ void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
-void MainWindow::singlePlayer()
-{
+void MainWindow::singlePlayer() {
     ui->stackedWidget->setCurrentIndex(1);
     ui->stackedWidget->widget(1)->setStyleSheet("QWidget {background-color: " + backgroundColor + ";}");
     board = new Board(this, backgroundColor);
@@ -77,8 +77,13 @@ void MainWindow::singlePlayer()
 
     int numOfPlayers = 1;
     std::vector<std::string> playerNames = {"Petar"};
-    SetupGame sg(numOfPlayers, playerNames);
-    Game game(sg.allTiles(), sg.currentTiles(), sg.allTokens(), sg.currentTokens(), board);
+    SetupGame* sg = new SetupGame(numOfPlayers, playerNames);
+    Player player(0, "Peter");
+    Game* game = new Game(sg->allTiles(), sg->currentTiles(), sg->allTokens(), sg->currentTokens(), board, {player});
+
+    GameGui* gameGui = new GameGui(board);
+    gameGui->setGame(game);
+    gameGui->setupUi();
 }
 
 void MainWindow::multiPlayer() {
