@@ -41,7 +41,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <enum>QFrame::Shape::NoFrame</enum>
       </property>
       <property name="currentIndex">
-       <number>0</number>
+       <number>5</number>
       </property>
       <widget class="QWidget" name="mainPage">
        <property name="styleSheet">
@@ -51,37 +51,10 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
         &quot;background-size: cover;&quot;</string>
        </property>
       </widget>
-      <widget class="QWidget" name="rules">
-       <widget class="QPushButton" name="pbBackRules">
-        <property name="geometry">
-         <rect>
-          <x>50</x>
-          <y>580</y>
-          <width>105</width>
-          <height>30</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Nazad</string>
-        </property>
-       </widget>
-      </widget>
-      <widget class="QWidget" name="multiPlayer">
-       <widget class="QPushButton" name="pbBackMultiPlayer">
-        <property name="geometry">
-         <rect>
-          <x>80</x>
-          <y>520</y>
-          <width>105</width>
-          <height>30</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Nazad</string>
-        </property>
-       </widget>
-      </widget>
+      <widget class="QWidget" name="multiPlayer"/>
       <widget class="QWidget" name="singlePlayer"/>
+      <widget class="QWidget" name="createLobby"/>
+      <widget class="QWidget" name="joinLobby"/>
       <widget class="QWidget" name="settings">
        <widget class="QPushButton" name="pbBackSettings">
         <property name="geometry">

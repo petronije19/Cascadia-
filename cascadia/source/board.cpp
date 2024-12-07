@@ -159,6 +159,9 @@ QGraphicsView* Board::createBottomView()
             QStackedWidget* stackedWidget = parentWidget->findChild<QStackedWidget*>();
             if (stackedWidget) {
                 stackedWidget->setCurrentIndex(0);
+                QMainWindow *mainWindow = dynamic_cast<QMainWindow*>(parentWidget);
+                if (mainWindow)
+                    mainWindow->setFixedSize(800, 600);
             } else {
                 qDebug() << "QStackedWidget not found!";
             }

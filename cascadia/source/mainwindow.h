@@ -37,11 +37,14 @@ private slots:
     void settings();
     void exitGame();
     void backToMainMenu();
+    void createLobbyWindow();
+    void joinLobbyWindow();
 
 private:
     Ui::CascadiaGame *ui;
     Board *board;
     QString backgroundColor;
+    QString buttonStyle;
     void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
     void connectButtons(QVector<QPushButton*> buttons);
 };

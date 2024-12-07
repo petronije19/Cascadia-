@@ -9,13 +9,3 @@ Server::~Server()
 {
 
 }
-
-void Server::connected()
-{
-
-}
-
-void Server::disconnected()
-{
-
-}

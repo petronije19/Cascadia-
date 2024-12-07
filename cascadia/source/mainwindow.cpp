@@ -4,24 +4,34 @@
 #include "game.h"
 
 #include <QDesktopServices>
+#include <QPushButton>
+#include <QLineEdit>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::CascadiaGame) {
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
-    setFixedSize(1600, 800);
+    setFixedSize(800, 600);
     backgroundColor = "#b05e27";
 
-    ui->stackedWidget->widget(0)->setStyleSheet(
-        QString("QWidget { background-color: %1; }").arg(backgroundColor)
-        );
+    ui->stackedWidget->setStyleSheet(QString("QWidget { background-color: %1; }").arg(backgroundColor));
 
-    QVector<QPushButton*> buttons;
-    setupMainMenu(ui->stackedWidget->widget(0), buttons);
-    connectButtons(buttons);
+    QColor buttonColor(backgroundColor);
+    buttonColor = buttonColor.darker(120);
+    buttonStyle = QString("QPushButton {"
+                                  "   background-color: %1;"
+                                  "   border: 4px solid #333333;"
+                                  "   color: white;"
+                                  "   font-size: 16px;"
+                                  "   padding: 10px;"
+                                  "}"
+                                  ).arg(buttonColor.name());
+
+    QVector<QPushButton*> mainBtns;
+    setupMainMenu(ui->stackedWidget->widget(0), mainBtns);
+    connectButtons(mainBtns);
 }
-
 
 MainWindow::~MainWindow()
 {
@@ -34,17 +44,6 @@ void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &bu
         QVBoxLayout *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
         VBLayout->setContentsMargins(0, 0, 0, 0);
-
-        QColor buttonColor(backgroundColor);
-        buttonColor = buttonColor.darker(120);
-        QString buttonStyle = QString("QPushButton {"
-                                      "   background-color: %1;"
-                                      "   border: 4px solid #333333;"
-                                      "   color: white;"
-                                      "   font-size: 16px;"
-                                      "   padding: 10px;"
-                                      "}"
-                                      ).arg(buttonColor.name());
 
         QStringList buttonLabels = {"Start Game", "Multiplayer", "Rules", "Settings", "Exit"};
         for (const QString &label : buttonLabels) {
@@ -71,7 +70,10 @@ void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
 void MainWindow::singlePlayer()
 {
     ui->stackedWidget->setCurrentIndex(1);
-    ui->stackedWidget->widget(1)->setStyleSheet("QWidget {background-color: " + backgroundColor + ";}");
+    if (ui->stackedWidget->widget(1)->layout())
+        delete ui->stackedWidget->widget(1)->layout();
+
+    setFixedSize(1600, 800);
     board = new Board(this, backgroundColor);
     board->createBoard();
 
@@ -83,7 +85,27 @@ void MainWindow::singlePlayer()
 
 void MainWindow::multiPlayer() {
     ui->stackedWidget->setCurrentIndex(2);
-    // TODO: GUI za chat
+    if (ui->stackedWidget->widget(2)->layout())
+        delete ui->stackedWidget->widget(2)->layout();
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(7);
+    VBLayout->setContentsMargins(0, 0, 0, 0);
+
+    QVector<QPushButton*> btns;
+    QStringList buttonLabels = {"Create Lobby", "Join Lobby", "Back"};
+    for (const QString &label : buttonLabels) {
+        QPushButton *button = new QPushButton(label);
+        button->setFixedSize(200, 50);
+        button->setStyleSheet(buttonStyle);
+        btns.append(button);
+        VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+    }
+    ui->stackedWidget->widget(2)->setLayout(VBLayout);
+
+    QObject::connect(btns[0], &QPushButton::clicked, this, &MainWindow::createLobbyWindow);
+    QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::joinLobbyWindow);
+    QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
 }
 
 void MainWindow::displayRules() {
@@ -94,8 +116,68 @@ void MainWindow::displayRules() {
     }
 }
 
-void MainWindow::settings() {
+void MainWindow::createLobbyWindow() {
+    ui->stackedWidget->setCurrentIndex(3);
+    if (ui->stackedWidget->widget(3)->layout())
+        delete ui->stackedWidget->widget(3)->layout();
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(7);
+    VBLayout->setContentsMargins(0, 0, 0, 0);
+
+    QVector<QPushButton*> btns;
+    QStringList buttonLabels = {"Start Game", "Back"};
+    for (const QString &label : buttonLabels) {
+        QPushButton *button = new QPushButton(label);
+        button->setFixedSize(200, 50);
+        button->setStyleSheet(buttonStyle);
+        btns.append(button);
+        VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+    }
+    ui->stackedWidget->widget(3)->setLayout(VBLayout);
+
+    QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
+}
+
+void MainWindow::joinLobbyWindow() {
     ui->stackedWidget->setCurrentIndex(4);
+    if (ui->stackedWidget->widget(4)->layout())
+        delete ui->stackedWidget->widget(4)->layout();
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(7);
+    VBLayout->setContentsMargins(0, 0, 0, 0);
+    VBLayout->setAlignment(Qt::AlignCenter);
+
+    QLabel *ipLabel = new QLabel("Enter Server IP Address:");
+    ipLabel->setAlignment(Qt::AlignHCenter);
+    ipLabel->setStyleSheet("font-size: 16px; color: white;");
+    VBLayout->addWidget(ipLabel, 0, Qt::AlignHCenter);
+
+    QLineEdit *ipInput = new QLineEdit();
+    ipInput->setFixedSize(200, 30);
+    ipInput->setPlaceholderText("e.g. 192.168.1.1");
+    ipInput->setStyleSheet("font-size: 16px;");
+    VBLayout->addWidget(ipInput, 0, Qt::AlignHCenter);
+
+    QVector<QPushButton*> btns;
+    QStringList buttonLabels = {"Join Game", "Back"};
+    for (const QString &label : buttonLabels) {
+        QPushButton *button = new QPushButton(label);
+        button->setFixedSize(200, 50);
+        button->setStyleSheet(buttonStyle);
+        btns.append(button);
+        VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+    }
+    ui->stackedWidget->widget(4)->setLayout(VBLayout);
+
+    QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
+}
+
+void MainWindow::settings() {
+    ui->stackedWidget->setCurrentIndex(5);
+    if (ui->stackedWidget->widget(5)->layout())
+        delete ui->stackedWidget->widget(5)->layout();
 }
 
 void MainWindow::exitGame() {
@@ -104,4 +186,5 @@ void MainWindow::exitGame() {
 
 void MainWindow::backToMainMenu(){
     ui->stackedWidget->setCurrentIndex(0);
+    setFixedSize(800, 600);
 }
