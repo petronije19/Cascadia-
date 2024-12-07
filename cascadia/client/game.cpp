@@ -11,7 +11,7 @@ Game::Game(std::vector<Tile> currentTiles,
 {
     int m_turnsLeft = 19;
 
-    QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
+    //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
 }
 
 void Game::processTurnStart(){

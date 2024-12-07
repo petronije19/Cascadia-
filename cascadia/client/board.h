@@ -16,6 +16,7 @@
 #include <QStackedWidget>
 #include <QMessageBox>
 #include "hexagongrid.h"
+#include "gameGui.h"
 
 class Board : public QObject {
     Q_OBJECT
@@ -23,6 +24,7 @@ public:
     Board(QWidget *parent, const QString &backgroundColor);
     ~Board();
     void createBoard();
+    QPushButton* getReplaceDuplicateButton() const;
 
 signals:
     void replaceDuplicateButtonClicked();
@@ -30,6 +32,7 @@ signals:
 private:
     QWidget *parentWidget;
     QString backgroundColor;
+    QPushButton *replaceDuplicateButton;
     HexagonGrid *hexagonGrid;
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;

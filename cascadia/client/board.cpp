@@ -53,6 +53,13 @@ void Board::createBoard()
     gameLayout->addWidget(rightSideView);
 
     currentWidget->setLayout(gameLayout);
+
+    GameGui* gameGui = new GameGui(this);
+    gameGui->setupUi();
+}
+
+QPushButton *Board::getReplaceDuplicateButton() const{
+    return replaceDuplicateButton;
 }
 
 
@@ -220,6 +227,7 @@ QGraphicsView* Board::createLeftSideView()
 }
 
 
+
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
@@ -233,13 +241,15 @@ QGraphicsView* Board::createRightSideView()
                                                      "}");
     rightSideView->setObjectName("rightSideView");
 
-    QPushButton* replaceDuplicateButton = new QPushButton();
+    replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
     replaceDuplicateButton->setFixedSize(150, 50);
-    rightSideScene->addWidget(replaceDuplicateButton);
     replaceDuplicateButton->move(70,30);
-    replaceDuplicateButton->setText("Replace Duplicate");
 
-    QObject::connect(replaceDuplicateButton, &QPushButton::clicked, this, &Board::replaceDuplicateButtonClicked);
+    QGraphicsProxyWidget *proxyWidget = new QGraphicsProxyWidget();
+    proxyWidget->setWidget(replaceDuplicateButton);
+    rightSideScene->addItem(proxyWidget);
+
+    //QObject::connect(replaceDuplicateButton, &QPushButton::clicked, this, &Board::replaceDuplicateButtonClicked);
 
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
@@ -254,6 +264,9 @@ QGraphicsView* Board::createRightSideView()
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    rightSideView->setStyleSheet("QGraphicsView { background-color: " + backgroundColor + "; }");
+
 
     return rightSideView;
 

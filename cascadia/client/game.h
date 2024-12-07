@@ -109,7 +109,7 @@ public:
     //std::map<Player, int> calculateScore();
     //Player getWinner();
 
-private slots:
+public slots:
     void onReplaceDuplicateButtonClicked();
 
 
