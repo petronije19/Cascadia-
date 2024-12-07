@@ -124,8 +124,8 @@ void Game::clearAllTokens(){
                                                 [&] (const std::string& token) { return token == newTokens[0]; })) {
         // ako su svi isti vrati anzad
         m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
-        //shuffleTokens(m_allTokens);  // mesaj tokene iz setupgame???
-
+        // mesaj tokene iz setupgame???
+        SetupGame::shuffleTokens(m_allTokens);
         // ponovo izvlaci
         newTokens.clear();
         for (int i = 0; i < 4 && !m_allTokens.empty(); ++i) {
@@ -138,8 +138,8 @@ void Game::clearAllTokens(){
     m_currentTokens = newTokens;
     //vrati tokene u sve tokene za kasnije opet
     m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
-    //shuffleTokens(m_allTokens);  // mesaj tokene iz setupgame??
-
+    // mesaj tokene iz setupgame??
+    SetupGame::shuffleTokens(m_allTokens);
 
     //display change!!!!!!!
     if(m_threeTokensSameChanged == false) // ako ih je tri skoci gore
