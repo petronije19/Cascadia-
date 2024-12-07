@@ -4,6 +4,7 @@
 #include <QBrush>
 #include <cmath>
 
+
 Token::Token(float radius, int i)
     : radius(radius), i(i) {
     setFlag(QGraphicsItem::ItemIsSelectable);
@@ -19,5 +20,7 @@ void Token::drawToken(int i, QGraphicsScene *scene)
     setPen(QPen(Qt::black));
     setBrush(QBrush(Qt::blue));
 
+
     scene->addItem(this);
 }
+

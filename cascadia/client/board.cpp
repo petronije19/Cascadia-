@@ -250,6 +250,7 @@ QGraphicsView* Board::createRightSideView()
 
         Token *token = new Token(25,i);
         token->drawToken(i, rightSideScene);
+
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
