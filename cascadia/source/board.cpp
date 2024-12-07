@@ -26,7 +26,7 @@ void Board::createBoard()
 
     QHBoxLayout *gameLayout = new QHBoxLayout(currentWidget);
     gameLayout->setSpacing(10);
-    gameLayout->setContentsMargins(10, 10, 10, 10);
+    gameLayout->setContentsMargins(5, 5, 5, 5);
 
     QGraphicsView *leftSideView = createLeftSideView();
     QGraphicsView *rightSideView = createRightSideView();

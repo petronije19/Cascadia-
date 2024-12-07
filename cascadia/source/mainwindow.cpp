@@ -83,6 +83,7 @@ void MainWindow::singlePlayer()
 
 void MainWindow::multiPlayer() {
     ui->stackedWidget->setCurrentIndex(2);
+    // TODO: GUI za chat
 }
 
 void MainWindow::displayRules() {
