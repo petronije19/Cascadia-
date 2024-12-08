@@ -14,6 +14,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
     backgroundColor = "#b05e27";
+    board = nullptr;
 
     ui->stackedWidget->setStyleSheet(QString("QWidget { background-color: %1; }").arg(backgroundColor));
 
@@ -36,7 +37,8 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete board;
+    if(board)
+        delete board;
 }
 
 void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons) {
@@ -67,11 +69,24 @@ void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
-void MainWindow::singlePlayer()
-{
+void MainWindow::singlePlayer() {
     ui->stackedWidget->setCurrentIndex(1);
-    if (ui->stackedWidget->widget(1)->layout())
-        delete ui->stackedWidget->widget(1)->layout();
+
+    if (board) {
+        delete board;
+        board = nullptr;
+    }
+
+    QWidget *gameWidget = ui->stackedWidget->widget(1);
+    if (gameWidget->layout()) {
+        QLayout *layout = gameWidget->layout();
+        QLayoutItem *item;
+        while ((item = layout->takeAt(0)) != nullptr) {
+            delete item->widget();
+            delete item;
+        }
+        delete layout;
+    }
 
     setFixedSize(1600, 800);
     board = new Board(this, backgroundColor);
@@ -184,7 +199,7 @@ void MainWindow::exitGame() {
     close();
 }
 
-void MainWindow::backToMainMenu(){
+void MainWindow::backToMainMenu() {
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
 }
