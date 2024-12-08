@@ -67,8 +67,7 @@ void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
-void MainWindow::singlePlayer()
-{
+void MainWindow::singlePlayer() {
     ui->stackedWidget->setCurrentIndex(1);
     if (ui->stackedWidget->widget(1)->layout())
         delete ui->stackedWidget->widget(1)->layout();
@@ -184,7 +183,7 @@ void MainWindow::exitGame() {
     close();
 }
 
-void MainWindow::backToMainMenu(){
+void MainWindow::backToMainMenu() {
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
 }
