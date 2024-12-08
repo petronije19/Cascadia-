@@ -26,5 +26,8 @@
         <file>resources/tiles/desert+swamp.png</file>
         <file>resources/tiles/desert+lake.png</file>
         <file>resources/tiles/desert.png</file>
+        <file>resources/icons and sound/turn_on.png</file>
+        <file>resources/icons and sound/turn_off.png</file>
+        <file>resources/icons and sound/sound.mp3</file>
     </qresource>
 </RCC>

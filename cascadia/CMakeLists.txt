@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Multimedia)
 
 add_executable(cascadia
     source/mainwindow.ui
@@ -31,6 +31,7 @@ add_executable(cascadia
 
     network/server.h network/server.cpp
     network/client.h network/client.cpp
+    source/settings.cpp source/settings.h
 )
 
-target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network)
+target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia)
