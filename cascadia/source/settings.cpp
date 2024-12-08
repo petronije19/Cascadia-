@@ -2,16 +2,26 @@
 #include <QIcon>
 
 Settings::Settings(QWidget *parent)
-    : QDialog(parent), m_mediaPlayer(new QMediaPlayer(this)), m_audioOutput(new QAudioOutput(this)), isMusicPlaying(false)
+    : QDialog(parent), m_mediaPlayer(new QMediaPlayer(this)), m_audioOutput(new QAudioOutput(this)), isMusicPlaying(true)
 {
     m_mediaPlayer->setAudioOutput(m_audioOutput);
-    m_mediaPlayer->setSource(QUrl::fromUserInput("://resources/icons and sound/sound.mp3"));
+    m_audioOutput->setVolume(0.5);
+    m_mediaPlayer->setSource(QUrl("qrc:/resources/icons and sound/sound.mp3"));
+    m_mediaPlayer->play();
+
+    toggleButton = new QPushButton();
+    toggleButton->setFixedSize(50, 50);
+    toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
+
+    increaseButton = new QPushButton("+");
+    increaseButton->setFixedSize(50, 50);
+
+    decreaseButton = new QPushButton("-");
+    decreaseButton->setFixedSize(50, 50);
 
     connect(toggleButton, &QPushButton::clicked, this, &Settings::toggleMusic);
     connect(increaseButton, &QPushButton::clicked, this, &Settings::increaseVolume);
     connect(decreaseButton, &QPushButton::clicked, this, &Settings::decreaseVolume);
-
-    updateToggleIcon();
 }
 
 Settings::~Settings()
@@ -47,6 +57,21 @@ void Settings::decreaseVolume()
         currentVolume -= 10;
         m_audioOutput->setVolume(currentVolume / 100.0);
     }
+}
+
+QPushButton *Settings::getDecreaseButton() const
+{
+    return decreaseButton;
+}
+
+QPushButton *Settings::getIncreaseButton() const
+{
+    return increaseButton;
+}
+
+QPushButton *Settings::getToggleButton() const
+{
+    return toggleButton;
 }
 
 void Settings::updateToggleIcon()

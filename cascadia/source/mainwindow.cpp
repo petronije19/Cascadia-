@@ -15,6 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
     setFixedSize(800, 600);
     backgroundColor = "#b05e27";
     board = nullptr;
+    settings = new Settings();
 
     ui->stackedWidget->setStyleSheet(QString("QWidget { background-color: %1; }").arg(backgroundColor));
 
@@ -37,8 +38,8 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    if(board)
-        delete board;
+    delete board;
+    delete settings;
 }
 
 void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons) {
@@ -65,7 +66,7 @@ void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
     connect(buttons[0], &QPushButton::clicked, this, &MainWindow::singlePlayer);
     connect(buttons[1], &QPushButton::clicked, this, &MainWindow::multiPlayer);
     connect(buttons[2], &QPushButton::clicked, this, &MainWindow::displayRules);
-    connect(buttons[3], &QPushButton::clicked, this, &MainWindow::settings);
+    connect(buttons[3], &QPushButton::clicked, this, &MainWindow::settingsWindow);
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
@@ -189,10 +190,21 @@ void MainWindow::joinLobbyWindow() {
     QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
 }
 
-void MainWindow::settings() {
+void MainWindow::settingsWindow() {
     ui->stackedWidget->setCurrentIndex(5);
     if (ui->stackedWidget->widget(5)->layout())
         delete ui->stackedWidget->widget(5)->layout();
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(7);
+    VBLayout->setContentsMargins(0, 0, 0, 0);
+    VBLayout->setAlignment(Qt::AlignCenter);
+
+    VBLayout->addWidget(settings->getToggleButton(), 0, Qt::AlignHCenter);
+    VBLayout->addWidget(settings->getIncreaseButton(), 0, Qt::AlignHCenter);
+    VBLayout->addWidget(settings->getDecreaseButton(), 0, Qt::AlignHCenter);
+
+    ui->stackedWidget->widget(5)->setLayout(VBLayout);
 }
 
 void MainWindow::exitGame() {

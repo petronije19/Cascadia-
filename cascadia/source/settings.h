@@ -14,6 +14,9 @@ class Settings : public QDialog
 public:
     explicit Settings(QWidget *parent = nullptr);
     ~Settings();
+    QPushButton *getToggleButton() const;
+    QPushButton *getIncreaseButton() const;
+    QPushButton *getDecreaseButton() const;
 
 private slots:
     void toggleMusic();
@@ -23,10 +26,10 @@ private slots:
 private:
     QMediaPlayer *m_mediaPlayer;
     QAudioOutput *m_audioOutput;
+    bool isMusicPlaying;
     QPushButton *toggleButton;
     QPushButton *increaseButton;
     QPushButton *decreaseButton;
-    bool isMusicPlaying;
 
     void updateToggleIcon();
 };

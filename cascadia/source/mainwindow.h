@@ -15,6 +15,7 @@
 #include <QVector>
 
 #include "board.h"
+#include "settings.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -34,7 +35,7 @@ private slots:
     void singlePlayer();
     void multiPlayer();
     void displayRules();
-    void settings();
+    void settingsWindow();
     void exitGame();
     void backToMainMenu();
     void createLobbyWindow();
@@ -42,6 +43,7 @@ private slots:
 
 private:
     Ui::CascadiaGame *ui;
+    Settings *settings;
     Board *board;
     QString backgroundColor;
     QString buttonStyle;
