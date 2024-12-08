@@ -37,8 +37,8 @@ private slots:
     void settings();
     void exitGame();
     void backToMainMenu();
-    void createLobbyWindow();
-    void joinLobbyWindow();
+    // void createLobbyWindow();
+    // void joinLobbyWindow();
 
 private:
     Ui::CascadiaGame *ui;

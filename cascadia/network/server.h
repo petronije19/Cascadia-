@@ -1,3 +1,6 @@
+#ifndef SERVER_H
+#define SERVER_H
+
 #include <QObject>
 #include <QTcpServer>
 #include <QTcpSocket>
@@ -9,8 +12,17 @@ public:
     Server();
     ~Server();
 
+signals:
+    void newClientConnected();
+
+private slots:
+    void on_client_connecting();
+
 private:
     QTcpServer *server;
-    QVector<QTcpSocket*> clients;
+    QVector<QTcpSocket*> clients; //socketsList
+    bool isStarted;
 
 };
+
+#endif // SERVER_H

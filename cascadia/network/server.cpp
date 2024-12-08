@@ -9,3 +9,8 @@ Server::~Server()
 {
 
 }
+
+void Server::on_client_connecting()
+{
+
+}
