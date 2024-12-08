@@ -22,7 +22,6 @@ private:
     QTcpServer *server;
     QVector<QTcpSocket*> clients; //socketsList
     bool isStarted;
-
 };
 
 #endif // SERVER_H
