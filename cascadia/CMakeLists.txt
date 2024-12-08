@@ -29,6 +29,7 @@ add_executable(cascadia
     client/player.h client/player.cpp
     client/scoring.h client/scoring.cpp
     client/gameGui.h client/gameGui.cpp
+    client/generate.h client/generate.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets)
