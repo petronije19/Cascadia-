@@ -201,11 +201,26 @@ void MainWindow::settingsWindow() {
     VBLayout->setAlignment(Qt::AlignCenter);
 
     VBLayout->addWidget(settings->getToggleButton(), 0, Qt::AlignHCenter);
-    VBLayout->addWidget(settings->getIncreaseButton(), 0, Qt::AlignHCenter);
-    VBLayout->addWidget(settings->getDecreaseButton(), 0, Qt::AlignHCenter);
 
+    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    buttonLayout->setSpacing(10);
+    buttonLayout->addWidget(settings->getDecreaseButton(), 0, Qt::AlignHCenter);
+    buttonLayout->addWidget(settings->getVolumeLabel(), 0, Qt::AlignHCenter);
+    buttonLayout->addWidget(settings->getIncreaseButton(), 0, Qt::AlignHCenter);
+    buttonLayout->addWidget(settings->getBackButton(), 0, Qt::AlignHCenter);
+
+    VBLayout->addLayout(buttonLayout);
+
+    QHBoxLayout *bottomLayout = new QHBoxLayout();
+    bottomLayout->addWidget(settings->getBackButton(), 0, Qt::AlignHCenter);
+
+    VBLayout->addLayout(bottomLayout);
+
+    //settings->getBackButton()->setStyleSheet(buttonStyle);
     ui->stackedWidget->widget(5)->setLayout(VBLayout);
+    QObject::connect(settings->getBackButton(), &QPushButton::clicked, this, &MainWindow::backToMainMenu);
 }
+
 
 void MainWindow::exitGame() {
     close();

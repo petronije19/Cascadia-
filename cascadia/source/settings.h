@@ -2,10 +2,10 @@
 #define SETTINGS_H
 
 #include <QDialog>
+#include <QPushButton>
+#include <QLabel>
 #include <QMediaPlayer>
 #include <QAudioOutput>
-#include <QPushButton>
-#include <QIcon>
 
 class Settings : public QDialog
 {
@@ -14,24 +14,32 @@ class Settings : public QDialog
 public:
     explicit Settings(QWidget *parent = nullptr);
     ~Settings();
-    QPushButton *getToggleButton() const;
-    QPushButton *getIncreaseButton() const;
+
     QPushButton *getDecreaseButton() const;
+    QPushButton *getIncreaseButton() const;
+    QPushButton *getToggleButton() const;
+    QPushButton *getBackButton() const;
+
+    QLabel *getVolumeLabel() const;
 
 private slots:
     void toggleMusic();
     void increaseVolume();
     void decreaseVolume();
 
+
 private:
-    QMediaPlayer *m_mediaPlayer;
-    QAudioOutput *m_audioOutput;
-    bool isMusicPlaying;
+    void updateToggleIcon();
+
     QPushButton *toggleButton;
     QPushButton *increaseButton;
     QPushButton *decreaseButton;
+    QPushButton *backButton;
+    QLabel *volumeLabel;
 
-    void updateToggleIcon();
+    QMediaPlayer *m_mediaPlayer;
+    QAudioOutput *m_audioOutput;
+    bool isMusicPlaying;
 };
 
 #endif // SETTINGS_H

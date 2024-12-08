@@ -1,5 +1,8 @@
 #include "settings.h"
 #include <QIcon>
+#include <QUrl>
+#include <QVBoxLayout>
+#include <QHBoxLayout>
 
 Settings::Settings(QWidget *parent)
     : QDialog(parent), m_mediaPlayer(new QMediaPlayer(this)), m_audioOutput(new QAudioOutput(this)), isMusicPlaying(true)
@@ -19,9 +22,28 @@ Settings::Settings(QWidget *parent)
     decreaseButton = new QPushButton("-");
     decreaseButton->setFixedSize(50, 50);
 
+    volumeLabel = new QLabel("50%");
+    volumeLabel->setAlignment(Qt::AlignCenter);
+
+    backButton = new QPushButton("Back");
+    backButton->setFixedSize(100, 50);
+
+
     connect(toggleButton, &QPushButton::clicked, this, &Settings::toggleMusic);
     connect(increaseButton, &QPushButton::clicked, this, &Settings::increaseVolume);
     connect(decreaseButton, &QPushButton::clicked, this, &Settings::decreaseVolume);
+
+    QVBoxLayout *mainLayout = new QVBoxLayout(this);
+    QHBoxLayout *volumeLayout = new QHBoxLayout();
+    volumeLayout->addWidget(decreaseButton);
+    volumeLayout->addWidget(volumeLabel);
+    volumeLayout->addWidget(increaseButton);
+
+    mainLayout->addWidget(toggleButton, 0, Qt::AlignCenter);
+    mainLayout->addLayout(volumeLayout);
+    mainLayout->addWidget(backButton, 0, Qt::AlignCenter);
+
+    setLayout(mainLayout);
 }
 
 Settings::~Settings()
@@ -41,12 +63,18 @@ void Settings::toggleMusic()
     updateToggleIcon();
 }
 
+QLabel *Settings::getVolumeLabel() const
+{
+    return volumeLabel;
+}
+
 void Settings::increaseVolume()
 {
     int currentVolume = static_cast<int>(m_audioOutput->volume() * 100);
     if (currentVolume < 100) {
         currentVolume += 10;
         m_audioOutput->setVolume(currentVolume / 100.0);
+        volumeLabel->setText(QString::number(currentVolume) + "%");
     }
 }
 
@@ -56,8 +84,10 @@ void Settings::decreaseVolume()
     if (currentVolume > 0) {
         currentVolume -= 10;
         m_audioOutput->setVolume(currentVolume / 100.0);
+        volumeLabel->setText(QString::number(currentVolume) + "%");
     }
 }
+
 
 QPushButton *Settings::getDecreaseButton() const
 {
@@ -72,6 +102,11 @@ QPushButton *Settings::getIncreaseButton() const
 QPushButton *Settings::getToggleButton() const
 {
     return toggleButton;
+}
+
+QPushButton *Settings::getBackButton() const
+{
+    return backButton;
 }
 
 void Settings::updateToggleIcon()
