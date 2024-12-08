@@ -13,7 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
-    backgroundColor = "#b05e27";
+    backgroundColor = QString("#b05e27");
     board = nullptr;
 
     ui->stackedWidget->setStyleSheet(QString("QWidget { background-color: %1; }").arg(backgroundColor));

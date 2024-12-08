@@ -16,6 +16,10 @@ Client::~Client() {
     delete m_socket;
 }
 
+void Client::setUsername(const QString &username) {
+    m_username = username;
+}
+
 bool Client::connectClient(QString ipAddress, quint16 port) {
     m_socket->connectToHost(QHostAddress(ipAddress), port);
 
