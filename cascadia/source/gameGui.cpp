@@ -25,8 +25,7 @@ void GameGui::setTilePicture(int row, int col)
     Hexagon *tile = m_board->getHexagonGrid()->getBoardTiles()[row][col];
     qDebug() << row << col;
     // Na osnovu podataka iz tile (koji su prethodno azurirani) zakljuciti koja slika se koristi
-    //QPixmap background(":/putanja/do/slike.png");
-    QPixmap background(":/resources/tiles/desert.png");
+    QPixmap background(":/resources/tiles/desert.png"); // test - ne radi
     tile->setBackground(background);
 }
 
