@@ -2,6 +2,7 @@
 #include "./ui_mainwindow.h"
 #include "setupGame.h"
 #include "game.h"
+#include "lobby.h"
 
 #include <QDesktopServices>
 #include <QPushButton>
@@ -39,6 +40,16 @@ MainWindow::~MainWindow()
     delete ui;
     if(board)
         delete board;
+}
+
+QString MainWindow::getBackgroundColor() const
+{
+    return backgroundColor;
+}
+
+QString MainWindow::getbuttonStyle() const
+{
+    return buttonStyle;
 }
 
 void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons) {
@@ -118,9 +129,11 @@ void MainWindow::multiPlayer() {
     }
     ui->stackedWidget->widget(2)->setLayout(VBLayout);
 
-    // QObject::connect(btns[0], &QPushButton::clicked, this, &MainWindow::createLobbyWindow);
-    // QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::joinLobbyWindow);
-    // QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
+    Lobby* lobby = new Lobby(this);
+
+    QObject::connect(btns[0], &QPushButton::clicked, lobby, &Lobby::createLobby);
+    QObject::connect(btns[1], &QPushButton::clicked, lobby, &Lobby::joinLobby);
+    QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
 }
 
 void MainWindow::displayRules() {
@@ -130,64 +143,6 @@ void MainWindow::displayRules() {
         qDebug() << "Failed to open PDF.";
     }
 }
-
-// void MainWindow::createLobbyWindow() {
-//     ui->stackedWidget->setCurrentIndex(3);
-//     if (ui->stackedWidget->widget(3)->layout())
-//         delete ui->stackedWidget->widget(3)->layout();
-
-//     QVBoxLayout *VBLayout = new QVBoxLayout();
-//     VBLayout->setSpacing(7);
-//     VBLayout->setContentsMargins(0, 0, 0, 0);
-
-//     QVector<QPushButton*> btns;
-//     QStringList buttonLabels = {"Start Game", "Back"};
-//     for (const QString &label : buttonLabels) {
-//         QPushButton *button = new QPushButton(label);
-//         button->setFixedSize(200, 50);
-//         button->setStyleSheet(buttonStyle);
-//         btns.append(button);
-//         VBLayout->addWidget(button, 0, Qt::AlignHCenter);
-//     }
-//     ui->stackedWidget->widget(3)->setLayout(VBLayout);
-
-//     QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
-// }
-
-// void MainWindow::joinLobbyWindow() {
-//     ui->stackedWidget->setCurrentIndex(4);
-//     if (ui->stackedWidget->widget(4)->layout())
-//         delete ui->stackedWidget->widget(4)->layout();
-
-//     QVBoxLayout *VBLayout = new QVBoxLayout();
-//     VBLayout->setSpacing(7);
-//     VBLayout->setContentsMargins(0, 0, 0, 0);
-//     VBLayout->setAlignment(Qt::AlignCenter);
-
-//     QLabel *ipLabel = new QLabel("Enter Server IP Address:");
-//     ipLabel->setAlignment(Qt::AlignHCenter);
-//     ipLabel->setStyleSheet("font-size: 16px; color: white;");
-//     VBLayout->addWidget(ipLabel, 0, Qt::AlignHCenter);
-
-//     QLineEdit *ipInput = new QLineEdit();
-//     ipInput->setFixedSize(200, 30);
-//     ipInput->setPlaceholderText("e.g. 192.168.1.1");
-//     ipInput->setStyleSheet("font-size: 16px;");
-//     VBLayout->addWidget(ipInput, 0, Qt::AlignHCenter);
-
-//     QVector<QPushButton*> btns;
-//     QStringList buttonLabels = {"Join Game", "Back"};
-//     for (const QString &label : buttonLabels) {
-//         QPushButton *button = new QPushButton(label);
-//         button->setFixedSize(200, 50);
-//         button->setStyleSheet(buttonStyle);
-//         btns.append(button);
-//         VBLayout->addWidget(button, 0, Qt::AlignHCenter);
-//     }
-//     ui->stackedWidget->widget(4)->setLayout(VBLayout);
-
-//     QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
-// }
 
 void MainWindow::settings() {
     ui->stackedWidget->setCurrentIndex(5);
