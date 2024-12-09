@@ -18,7 +18,9 @@ private:
 };
 
 #endif // TOKEN_H
-*/
+
+
+//////DRUGI POKUSAJJJ
 #ifndef TOKEN_H
 #define TOKEN_H
 
@@ -28,6 +30,7 @@ private:
 #include <QObject>
 #include <QStringList>
 #include <QPixmap>
+#include <QGraphicsSceneMouseEvent>
 
 class Token : public QObject, public QGraphicsEllipseItem {
     Q_OBJECT
@@ -49,6 +52,33 @@ private:
     QStringList images;  // Lista slika koje će se koristiti za tokene
     int currentImageIndex;  // Indeks trenutne slike
     QGraphicsPixmapItem* pixmapItem;  // Korišćenje Pixmap za prikaz slika
+};
+
+#endif // TOKEN_H
+///DRUGI POKUSAJJJJ
+*/
+#ifndef TOKEN_H
+#define TOKEN_H
+
+#include <QGraphicsPixmapItem>
+#include <QPixmap>
+#include <QStringList>
+
+class Token : public QGraphicsPixmapItem {
+public:
+    Token(int i);
+    void drawToken(int i, QGraphicsScene *scene);
+    void changeImage(); // Funkcija za menjanje slike
+
+protected:
+    void mousePressEvent(QGraphicsSceneMouseEvent *event) override; // Obrada klika
+
+private:
+    int i;
+    QPixmap currentImage; // Držimo trenutno postavljenu sliku
+    const QStringList images = { ":/resources/tokens/bear.png", ":/resources/tokens/elk.png",
+                                  ":/resources/tokens/fox.png", ":/resources/tokens/hawk.png",
+                                    ":/resources/tokens/salmon.png" }; // Lista slika
 };
 
 #endif // TOKEN_H

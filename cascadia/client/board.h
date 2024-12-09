@@ -31,8 +31,8 @@ public:
     QPushButton* getReplaceDuplicateButton() const;
 
 //Dodato zbog slika na tokenima
-public slots:
-    void onTokenClicked(Token *token);  // Slot koji reaguje na klik na token
+//public slots:
+//    void onTokenClicked(Token *token);  // Slot koji reaguje na klik na token
 
 
 signals:

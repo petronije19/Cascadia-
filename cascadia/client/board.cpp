@@ -276,7 +276,7 @@ QGraphicsView* Board::createRightSideView()
 }
 */
 
-
+/* DRUGI POKUSAJJ
 void Board::onTokenClicked(Token *token) {
     // Ovaj slot se poziva kada korisnik klikne na token
     // Pozivamo metodu changeImage() na tokenu da promenimo sliku
@@ -313,7 +313,51 @@ QGraphicsView* Board::createRightSideView() {
 
     return rightSideView;
 }
+DRUGI POKUSAJ
+*/
 
+QGraphicsView* Board::createRightSideView()
+{
+    QGraphicsScene *rightSideScene = new QGraphicsScene();
+    rightSideScene->setSceneRect(0, 0, 350, 600);
+
+    QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
+    rightSideView->setScene(rightSideScene);
+    rightSideView->setFixedSize(250, 600);
+    rightSideView->setStyleSheet("QGraphicsView {"
+                                 "background-color: " + backgroundColor + ";"
+                                                     "}");
+    rightSideView->setObjectName("rightSideView");
+
+    replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
+    replaceDuplicateButton->setFixedSize(150, 50);
+    replaceDuplicateButton->move(70,30);
+
+    QGraphicsProxyWidget *proxyWidget = new QGraphicsProxyWidget();
+    proxyWidget->setWidget(replaceDuplicateButton);
+    rightSideScene->addItem(proxyWidget);
+
+    // Kreiranje hexagona i tokena sa slikama
+    for (int i = 0; i < 4; ++i) {
+        // Kreiranje hexagona
+        Hexagon *hexagon = new Hexagon(false,50, 0, 0);
+        hexagon->setFlag(QGraphicsItem::ItemIsSelectable);
+        hexagon->drawHexagonView(i, rightSideScene);
+        hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
+        hexagon->setRotation(30);
+
+        // Kreiranje tokena sa slikom
+        Token *token = new Token(i); // Kreiramo token sa početnim indeksom
+        token->drawToken(i, rightSideScene); // Crtamo token na sceni
+    }
+
+    rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    rightSideView->setStyleSheet("QGraphicsView { background-color: " + backgroundColor + "; }");
+
+    return rightSideView;
+}
 
 
 
