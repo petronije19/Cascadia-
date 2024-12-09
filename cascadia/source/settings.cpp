@@ -13,7 +13,7 @@ Settings::Settings(QWidget *parent)
     m_mediaPlayer->play();
 
     toggleButton = new QPushButton();
-    toggleButton->setFixedSize(100, 50);
+    toggleButton->setFixedSize(100, 40);
     toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
 
     increaseButton = new QPushButton("+");

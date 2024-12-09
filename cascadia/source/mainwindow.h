@@ -31,6 +31,12 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+    QString getButtonStyle() const;
+
+    Settings *getSettings() const;
+
+    QWidget *getSettingsWidget() const;
+
 private slots:
     void singlePlayer();
     void multiPlayer();
@@ -49,5 +55,6 @@ private:
     QString buttonStyle;
     void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
     void connectButtons(QVector<QPushButton*> buttons);
+    QWidget *settingsWidget;
 };
 #endif // MAINWINDOW_H

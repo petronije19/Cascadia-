@@ -40,6 +40,7 @@ private:
     QGraphicsView *createRightSideView();
     QGraphicsView *createLeftSideView();
     void showEnlargedImage(const QString &imagePath);
+    void showSettingsWindow();
 };
 
 #endif // BOARD_H

@@ -70,6 +70,11 @@ void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
+QWidget *MainWindow::getSettingsWidget() const
+{
+    return settingsWidget;
+}
+
 void MainWindow::singlePlayer() {
     ui->stackedWidget->setCurrentIndex(1);
 
@@ -190,6 +195,16 @@ void MainWindow::joinLobbyWindow() {
     QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
 }
 
+Settings *MainWindow::getSettings() const
+{
+    return settings;
+}
+
+QString MainWindow::getButtonStyle() const
+{
+    return buttonStyle;
+}
+
 void MainWindow::settingsWindow() {
     ui->stackedWidget->setCurrentIndex(5);
     if (ui->stackedWidget->widget(5)->layout())
@@ -222,6 +237,8 @@ void MainWindow::settingsWindow() {
     QObject::connect(settings->getToggleButton(), &QPushButton::clicked, settings, &Settings::toggleMusic);
     QObject::connect(settings->getIncreaseButton(), &QPushButton::clicked, settings, &Settings::increaseVolume);
     QObject::connect(settings->getDecreaseButton(), &QPushButton::clicked, settings, &Settings::decreaseVolume);
+
+    settingsWidget = ui->stackedWidget->currentWidget();
 }
 
 void MainWindow::exitGame() {
