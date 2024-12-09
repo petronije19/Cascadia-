@@ -19,6 +19,7 @@ add_executable(cascadia
     source/hexagongrid.h source/hexagongrid.cpp
     source/customgraphicsview.h source/customgraphicsview.cpp
     source/hexagon.h source/hexagon.cpp
+    source/setupPlayers.h source/setupPlayers.cpp
     source/setupGame.cpp source/setupGame.h
     source/tile.cpp source/tile.h
     source/tileStorage.cpp source/tileStorage.h

@@ -65,3 +65,8 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
         }
     }
 }
+
+QVector<QVector<Hexagon *>> HexagonGrid::getBoardTiles() const
+{
+    return boardTiles;
+}

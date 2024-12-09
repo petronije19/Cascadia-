@@ -18,6 +18,16 @@ public:
     bool getIsValid() const;
     void setIsValid(bool newIsValid);
 
+    QString getPlacedToken() const;
+    void setPlacedToken(const QString &newPlacedToken);
+
+    QVector<QString> getAnimals() const;
+    void setAnimals(const QVector<QString> &newAnimals);
+    QVector<QString> getHabitats() const;
+    void setHabitats(const QVector<QString> &newHabitats);
+    int getRotation() const;
+    void setRotation(int newRotation);
+
 private:
     int row;
     int col;

@@ -3,7 +3,7 @@
 
 Player::Player(){}
 
-Player::Player(int playerID, std::string playerName)
+Player::Player(int playerID, QString playerName)
     : m_playerId(playerID), m_playerName(playerName)
 {
     m_hexagonGrid = new HexagonGrid(30, 30, 60);
@@ -20,7 +20,7 @@ HexagonGrid* Player::hexagonGrid() const{
     return m_hexagonGrid;
 }
 
-std::string Player::playerName() const{
+QString Player::playerName() const{
     return m_playerName;
 }
 

@@ -63,6 +63,10 @@ QPushButton *Board::getReplaceDuplicateButton() const{
     return replaceDuplicateButton;
 }
 
+QVector<std::pair<int, int> > Board::getCentralPositions() const{
+    return centralPositions;
+}
+
 QGraphicsView* Board::createTopView()
 {
     const int viewWidth = 1150;

@@ -36,3 +36,43 @@ void TileData::setIsValid(bool newIsValid)
 {
     isValid = newIsValid;
 }
+
+QString TileData::getPlacedToken() const
+{
+    return placedToken;
+}
+
+void TileData::setPlacedToken(const QString &newPlacedToken)
+{
+    placedToken = newPlacedToken;
+}
+
+QVector<QString> TileData::getAnimals() const
+{
+    return animals;
+}
+
+void TileData::setAnimals(const QVector<QString> &newAnimals)
+{
+    animals = newAnimals;
+}
+
+QVector<QString> TileData::getHabitats() const
+{
+    return habitats;
+}
+
+void TileData::setHabitats(const QVector<QString> &newHabitats)
+{
+    habitats = newHabitats;
+}
+
+int TileData::getRotation() const
+{
+    return rotation;
+}
+
+void TileData::setRotation(int newRotation)
+{
+    rotation = newRotation;
+}

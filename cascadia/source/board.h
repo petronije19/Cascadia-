@@ -26,6 +26,8 @@ public:
     void createBoard();
     QPushButton* getReplaceDuplicateButton() const;
 
+    QVector<std::pair<int, int> > getCentralPositions() const;
+
 signals:
     void replaceDuplicateButtonClicked();
 

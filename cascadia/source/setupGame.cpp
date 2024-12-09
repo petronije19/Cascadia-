@@ -3,6 +3,7 @@
 #include <set>
 #include <stdexcept>
 #include <iostream>
+#include <QVector>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
     : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames) {
@@ -181,15 +182,16 @@ std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numO
     std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
     std::map<std::string, std::vector<Tile>> selectedStartingTiles;
 
-    std::set<int> uniqueNumbers;
-    std::srand(std::time(0));
-
-    while(uniqueNumbers.size() < numOfPlayers){
-        int randomNumber = std::rand() % 5;
-        uniqueNumbers.insert(randomNumber);
+    std::vector<int> numbers;
+    int numberOfStartingSets = 5;
+    for(int i = 0; i < numberOfStartingSets; i++){
+        numbers.push_back(i);
     }
 
-    std::vector<int> randomIndexes(uniqueNumbers.begin(), uniqueNumbers.end());
+    std::srand(std::time(0));
+    std::random_shuffle(numbers.begin(), numbers.end());
+
+    QVector<int> randomIndexes(numbers.begin(), numbers.end());
 
     for (int i = 0; i < numOfPlayers; ++i) {
         int index = randomIndexes[i];
