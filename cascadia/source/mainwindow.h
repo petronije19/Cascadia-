@@ -15,6 +15,8 @@
 #include <QVector>
 
 #include "board.h"
+#include "lobbyView.h"
+#include "serverservice.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -32,6 +34,11 @@ public:
     QString getBackgroundColor() const;
     QString getbuttonStyle() const;
     Ui::CascadiaGame* getUi() const;
+    void createLobby();
+    void joinLobby();
+
+public slots:
+    void backToMainMenu();
 
 private slots:
     void singlePlayer();
@@ -39,11 +46,12 @@ private slots:
     void displayRules();
     void settings();
     void exitGame();
-    void backToMainMenu();
+
 
 private:
     Ui::CascadiaGame *ui;
     Board *board;
+
     QString backgroundColor;
     QString buttonStyle;
     void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
@@ -51,5 +59,6 @@ private:
 
     // zameniti sa signalom i slotom
     friend class Lobby;
+    ServerService *serverService;
 };
 #endif // MAINWINDOW_H

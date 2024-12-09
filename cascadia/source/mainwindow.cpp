@@ -2,7 +2,7 @@
 #include "./ui_mainwindow.h"
 #include "setupGame.h"
 #include "game.h"
-#include "lobby.h"
+#include "lobbyView.h"
 
 #include <QDesktopServices>
 #include <QPushButton>
@@ -33,6 +33,8 @@ MainWindow::MainWindow(QWidget *parent)
     QVector<QPushButton*> mainBtns;
     setupMainMenu(ui->stackedWidget->widget(0), mainBtns);
     connectButtons(mainBtns);
+
+    serverService = new ServerService();
 }
 
 MainWindow::~MainWindow()
@@ -134,11 +136,20 @@ void MainWindow::multiPlayer() {
     }
     ui->stackedWidget->widget(2)->setLayout(VBLayout);
 
-    Lobby* lobby = new Lobby(this);
-
-    QObject::connect(btns[0], &QPushButton::clicked, lobby, &Lobby::createLobby);
-    QObject::connect(btns[1], &QPushButton::clicked, lobby, &Lobby::joinLobby);
+    QObject::connect(btns[0], &QPushButton::clicked, this, &MainWindow::createLobby);
+    QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::joinLobby);
     QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
+}
+
+void MainWindow::createLobby() {
+    LobbyView *lobbyView = new LobbyView(this);
+    lobbyView->renderHostView();
+    serverService->startServer();
+}
+
+void MainWindow::joinLobby() {
+    LobbyView *lobbyView = new LobbyView(this);
+    lobbyView->renderConnectToHostView();
 }
 
 void MainWindow::displayRules() {

@@ -1,17 +1,15 @@
-#include "lobby.h"
+#include "LobbyView.h"
 #include "mainwindow.h"
 
-Lobby::Lobby(QWidget *parent)
+LobbyView::LobbyView(QWidget *parent)
     : parentWidget(dynamic_cast<QWidget*>(parent)) {
-
-    server = nullptr;
 }
 
-Lobby::~Lobby() {
+LobbyView::~LobbyView() {
 
 }
 
-void Lobby::createLobby() {
+void LobbyView::renderHostView() {
 
     if (!parentWidget) return;
 
@@ -65,11 +63,17 @@ void Lobby::createLobby() {
     }
     page->setLayout(VBLayout);
 
-    QObject::connect(btns[0], &QPushButton::clicked, this, &Lobby::on_btnStartGame_clicked);
+    // QObject::connect(btns[0], &QPushButton::clicked, , );
     QObject::connect(btns[1], &QPushButton::clicked, dynamic_cast<MainWindow*>(parentWidget), &MainWindow::backToMainMenu);
+
+    // auto state = (server->isStarted()) ? "1" : "0";
+    // QLabel *lblConnectionStatus = new QLabel("Connection Status");
+    // lblConnectionStatus->setProperty("state", state);
+    // TODO: dodati style
+    // style()->polish(ui->lblConnectionStatus);
 }
 
-void Lobby::joinLobby() {
+void LobbyView::renderConnectToHostView() {
 
     if (!parentWidget) return;
 
@@ -117,31 +121,4 @@ void Lobby::joinLobby() {
     page->setLayout(VBLayout);
 
     QObject::connect(btns[1], &QPushButton::clicked, dynamic_cast<MainWindow*>(parentWidget), &MainWindow::backToMainMenu);
-}
-
-void Lobby::on_btnStartGame_clicked() {
-
-    if (server == nullptr) {
-        Ui::CascadiaGame* ui = dynamic_cast<MainWindow*>(parentWidget)->getUi();
-        auto port = std::atoi("12345");
-        server = new Server(port);
-
-        connect(server, &Server::newClientConnected, this, &Lobby::on_newClientConnected);
-        connect(server, &Server::clientDisconnect, this, &Lobby::on_clientDisconnected);
-    }
-
-    auto state = (server->isStarted()) ? "1" : "0";
-    QLabel *lblConnectionStatus = new QLabel("Connection Status");
-    lblConnectionStatus->setProperty("state", state);
-
-    // TODO: dodati style
-    // style()->polish(ui->lblConnectionStatus);
-}
-
-void Lobby::on_newClientConnected() {
-
-}
-
-void Lobby::on_clientDisconnected() {
-
 }
