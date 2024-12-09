@@ -11,6 +11,7 @@
 #include <QPushButton>
 #include <QLabel>
 #include <QLineEdit>
+#include "../network/server.h"
 
 class Lobby : public QWidget {
     Q_OBJECT
@@ -22,10 +23,14 @@ public:
     void createLobby();
     void joinLobby();
 
+private slots:
+    void on_btnStartGame_clicked();
+    void on_newClientConnected();
+    void on_clientDisconnected();
 
 private:
     QWidget *parentWidget;
-    QString buttonStyle;
+    Server *server;
 };
 
 #endif // LOBBY_H

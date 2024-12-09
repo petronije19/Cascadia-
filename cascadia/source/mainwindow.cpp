@@ -52,6 +52,11 @@ QString MainWindow::getbuttonStyle() const
     return buttonStyle;
 }
 
+Ui::CascadiaGame *MainWindow::getUi() const
+{
+    return ui;
+}
+
 void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons) {
     if (currentWidget) {
         QVBoxLayout *VBLayout = new QVBoxLayout();

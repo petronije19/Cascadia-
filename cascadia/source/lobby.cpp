@@ -3,6 +3,8 @@
 
 Lobby::Lobby(QWidget *parent)
     : parentWidget(dynamic_cast<QWidget*>(parent)) {
+
+    server = nullptr;
 }
 
 Lobby::~Lobby() {
@@ -107,11 +109,23 @@ void Lobby::joinLobby() {
     for (const QString &label : buttonLabels) {
         QPushButton *button = new QPushButton(label);
         button->setFixedSize(200, 50);
-        button->setStyleSheet(buttonStyle);
+        // button->setStyleSheet(buttonStyle);
         btns.append(button);
         VBLayout->addWidget(button, 0, Qt::AlignHCenter);
     }
     page->setLayout(VBLayout);
 
     QObject::connect(btns[1], &QPushButton::clicked, dynamic_cast<MainWindow*>(parentWidget), &MainWindow::backToMainMenu);
+}
+
+void Lobby::on_btnStartGame_clicked() {
+
+}
+
+void Lobby::on_newClientConnected() {
+
+}
+
+void Lobby::on_clientDisconnected() {
+
 }

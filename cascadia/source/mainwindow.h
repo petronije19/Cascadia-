@@ -31,6 +31,7 @@ public:
     ~MainWindow();
     QString getBackgroundColor() const;
     QString getbuttonStyle() const;
+    Ui::CascadiaGame* getUi() const;
 
 private slots:
     void singlePlayer();

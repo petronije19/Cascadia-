@@ -9,19 +9,22 @@ class Server : public QObject {
     Q_OBJECT
 
 public:
-    Server();
+    Server(int port, QObject *parent = nullptr);
     ~Server();
+    bool isStarted() const;
 
 signals:
     void newClientConnected();
+    void clientDisconnect();
 
 private slots:
-    void on_client_connecting();
+    void on_clientConnecting();
+    void on_clientDisconnected();
 
 private:
     QTcpServer *server;
-    QVector<QTcpSocket*> clients; //socketsList
-    bool isStarted;
+    QVector<QTcpSocket*> socketsList; //clients
+    bool _isStarted;
 };
 
 #endif // SERVER_H
