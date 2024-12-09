@@ -1,9 +1,8 @@
 #include "setupGame.h"
 #include <ctime>
-#include <set>
 #include <stdexcept>
-#include <iostream>
 #include <QVector>
+#include <random>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
     : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames) {
@@ -188,8 +187,9 @@ std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numO
         numbers.push_back(i);
     }
 
-    std::srand(std::time(0));
-    std::random_shuffle(numbers.begin(), numbers.end());
+    std::random_device rd;
+    std::mt19937 rng(rd());
+    std::shuffle(numbers.begin(), numbers.end(), rng);
 
     QVector<int> randomIndexes(numbers.begin(), numbers.end());
 

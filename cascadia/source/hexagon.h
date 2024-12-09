@@ -15,6 +15,7 @@ public:
     void drawHexagon(int row, int col, QGraphicsScene *scene);
     void drawHexagonView(int col, QGraphicsScene *scene);
     TileData *getTileData() const;
+    void setTileData(bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation);
 
 private:
     float hexagonSize;

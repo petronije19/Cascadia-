@@ -64,3 +64,13 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
 TileData* Hexagon::getTileData() const {
     return tileData;
 }
+
+void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation)
+{
+    tileData->setPlacedTile(placedTile);
+    tileData->setIsValid(isValid);
+    tileData->setPlacedToken(placedToken);
+    tileData->setAnimals(animals);
+    tileData->setHabitats(habitats);
+    tileData->setRotation(rotation);
+}

@@ -1,6 +1,7 @@
 #include "setupPlayers.h"
 #include "tiledata.h"
 #include <vector>
+#include <random>
 
 SetupPlayers::SetupPlayers(QVector<QString> &playerNames)
     : m_playerNames(playerNames){
@@ -15,8 +16,9 @@ void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
         numbers.push_back(i);
     }
 
-    std::srand(std::time(0));
-    std::random_shuffle(numbers.begin(), numbers.end());
+    std::random_device rd;
+    std::mt19937 rng(rd());
+    std::shuffle(numbers.begin(), numbers.end(), rng);
 
     QVector<int> indexOrder(numbers.begin(), numbers.end());
     std::map<int, std::vector<Tile>> allStartingTiles = setupStartingTiles();
@@ -25,8 +27,8 @@ void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
         int index = indexOrder[i];
         Player* player = new Player(i+1, playerNames[index]);
         //popravi kasnije kad se zamene svi std::vector sa QVector
-        std::vector tmp= allStartingTiles[i];
-        QVector startingTiles(tmp.begin(), tmp.end());
+        std::vector tmp = allStartingTiles[i];
+        QVector<Tile> startingTiles(tmp.begin(), tmp.end());
         generateTileData(player, startingTiles);
         m_playerOrder.push_back(player);
     }
@@ -43,8 +45,9 @@ std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles(){
         numbers.push_back(i);
     }
 
-    std::srand(std::time(0));
-    std::random_shuffle(numbers.begin(), numbers.end());
+    std::random_device rd;
+    std::mt19937 rng(rd());
+    std::shuffle(numbers.begin(), numbers.end(), rng);
 
     for (int i = 0; i < m_numOfPlayers; ++i) {
         int index = numbers[i];
@@ -63,31 +66,13 @@ void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles
     QVector<QVector<Hexagon *>> playerTiles = player->hexagonGrid()->getBoardTiles();
     QVector<std::pair<int, int>> centralPositions = {{11, 9}, {12, 9}, {12, 10}};
 
-    for(auto& vecHex : playerTiles){
-        for(auto* hex : vecHex){
-            TileData* tile = hex->getTileData();
-            if(tile->getRow() == centralPositions[0].first and tile->getCol() == centralPositions[0].second){
-                tile->setPlacedTile(true);
-                tile->setIsValid(false);
-                tile->setHabitats(startingTiles[0].habitats());
-                tile->setAnimals(startingTiles[0].animals());
-            }
-            else if(tile->getRow() == centralPositions[2].first and tile->getCol() == centralPositions[2].second){
-                tile->setPlacedTile(true);
-                tile->setIsValid(false);
-                tile->setHabitats(startingTiles[1].habitats());
-                tile->setAnimals(startingTiles[1].animals());
-                tile->setRotation(startingTiles[1].rotation());
-            }
-            else if(tile->getRow() == centralPositions[1].first and tile->getCol() == centralPositions[1].second){
-                tile->setPlacedTile(true);
-                tile->setIsValid(false);
-                tile->setHabitats(startingTiles[2].habitats());
-                tile->setAnimals(startingTiles[2].animals());
-                tile->setRotation(startingTiles[2].rotation());
-            }
-        }
-    }
+    playerTiles[centralPositions[0].first][centralPositions[0].second]->setTileData(
+        true, false, "", startingTiles[0].animals(), startingTiles[0].habitats(), 0);
+    playerTiles[centralPositions[1].first][centralPositions[1].second]->setTileData(
+        true, false, "", startingTiles[1].animals(), startingTiles[1].habitats(), startingTiles[1].rotation());
+    playerTiles[centralPositions[2].first][centralPositions[2].second]->setTileData(
+        true, false, "", startingTiles[2].animals(), startingTiles[2].habitats(), startingTiles[2].rotation());
+
 }
 
 QVector<Player*> SetupPlayers::playerOrder() const
