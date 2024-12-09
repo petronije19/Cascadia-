@@ -3,6 +3,7 @@
 #include <QPen>
 #include <QBrush>
 #include <QDebug>
+#include <QPainter>
 
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
@@ -37,12 +38,7 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     polygon.translate(xOffset, yOffset);
     setPolygon(polygon);
 
-    if ((row == 11 && col == 9) || (row == 12 && col == 9) || (row == 12 && col == 10)) {
-        setBrush(QBrush(QColor(200, 0, 0)));
-        tileData->setPlacedTile(true);
-    } else {
-        setBrush(QBrush(QColor(138, 222, 237)));
-    }
+    setBrush(QBrush(QColor(138, 222, 237)));
 
     setPen(QPen(Qt::black));
     scene->addItem(this);
@@ -73,4 +69,18 @@ void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QV
     tileData->setAnimals(animals);
     tileData->setHabitats(habitats);
     tileData->setRotation(rotation);
+
+    emit tileDataSet(tileData->getRow(), tileData->getCol());
+}
+
+void Hexagon::setBackground(const QPixmap &newBackground)
+{
+    background = newBackground;
+    update();
+}
+
+void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
+{
+    painter->drawPixmap(boundingRect().toRect(), background);
+    QGraphicsPolygonItem::paint(painter, option, widget);
 }

@@ -28,6 +28,8 @@ public:
 
     QVector<std::pair<int, int> > getCentralPositions() const;
 
+    HexagonGrid *getHexagonGrid() const;
+
 signals:
     void replaceDuplicateButtonClicked();
 

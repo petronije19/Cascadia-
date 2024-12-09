@@ -67,6 +67,11 @@ QVector<std::pair<int, int> > Board::getCentralPositions() const{
     return centralPositions;
 }
 
+HexagonGrid *Board::getHexagonGrid() const
+{
+    return hexagonGrid;
+}
+
 QGraphicsView* Board::createTopView()
 {
     const int viewWidth = 1150;
@@ -101,8 +106,8 @@ QGraphicsView* Board::createCentralView()
 
     hexagonGrid = new HexagonGrid(30, 30, 60);
     hexagonGrid->drawGrid(scene);
-    for(int i = 0; i < 3; i++)
-        hexagonGrid->setValidNeighbours(centralPositions[i].first, centralPositions[i].second);
+    //for(int i = 0; i < 3; i++)
+    //    hexagonGrid->setValidNeighbours(centralPositions[i].first, centralPositions[i].second);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

@@ -68,8 +68,10 @@ void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles
 
     playerTiles[centralPositions[0].first][centralPositions[0].second]->setTileData(
         true, false, "", startingTiles[0].animals(), startingTiles[0].habitats(), 0);
+
     playerTiles[centralPositions[1].first][centralPositions[1].second]->setTileData(
         true, false, "", startingTiles[1].animals(), startingTiles[1].habitats(), startingTiles[1].rotation());
+
     playerTiles[centralPositions[2].first][centralPositions[2].second]->setTileData(
         true, false, "", startingTiles[2].animals(), startingTiles[2].habitats(), startingTiles[2].rotation());
 
@@ -79,8 +81,3 @@ QVector<Player*> SetupPlayers::playerOrder() const
 {
     return m_playerOrder;
 }
-
-
-
-
-
