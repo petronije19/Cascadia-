@@ -96,6 +96,7 @@ QGraphicsView* Board::createCentralView()
 
     CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
     view->setScene(scene);
+    view->setStyleSheet(QString("CustomGraphicsView {border: 4px solid #333333;}"));
     view->setFixedSize(1150, 600);
 
     hexagonGrid = new HexagonGrid(30, 30, 60);
