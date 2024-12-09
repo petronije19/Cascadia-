@@ -117,11 +117,15 @@ void Token::drawToken(int i, QGraphicsScene *scene)
 void Token::changeImage()
 {
     int randomIndex = QRandomGenerator::global()->bounded(images.size()); // Biramo random indeks
+    qDebug() << "Changing image to index:" << randomIndex;
     currentImage = QPixmap(images[randomIndex]); // Postavljamo odgovarajuću sliku
+    setPixmap(currentImage); //dodata linija za azuriranje tokena, token se menja
 }
 
 void Token::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
+    qDebug() << "Token clicked!";
+
     // Kada se klikne na token, menja sliku
     changeImage();
     QGraphicsPixmapItem::mousePressEvent(event); // Poziva osnovnu funkciju za obradu klika
