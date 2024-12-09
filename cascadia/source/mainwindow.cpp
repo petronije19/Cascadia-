@@ -35,6 +35,7 @@ MainWindow::MainWindow(QWidget *parent)
     QVector<QPushButton*> mainBtns;
     setupMainMenu(ui->stackedWidget->widget(0), mainBtns);
     connectButtons(mainBtns);
+
 }
 
 MainWindow::~MainWindow()
@@ -44,7 +45,7 @@ MainWindow::~MainWindow()
     delete settings;
 }
 
-void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> buttons) {
+void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons) {
     if (currentWidget) {
         QVBoxLayout *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
@@ -64,7 +65,7 @@ void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> but
     }
 }
 
-void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
+void MainWindow::connectButtons(QVector<QPushButton*>& buttons) {
     connect(buttons[0], &QPushButton::clicked, this, &MainWindow::singlePlayer);
     connect(buttons[1], &QPushButton::clicked, this, &MainWindow::multiPlayer);
     connect(buttons[2], &QPushButton::clicked, this, &MainWindow::displayRules);

@@ -49,7 +49,7 @@ private:
     Board *board;
     QString backgroundColor;
     QString buttonStyle;
-    void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> buttons);
-    void connectButtons(QVector<QPushButton*> buttons);
+    void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons);
+    void connectButtons(QVector<QPushButton*>& buttons);
 };
 #endif // MAINWINDOW_H

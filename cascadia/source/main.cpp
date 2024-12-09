@@ -32,7 +32,6 @@ int main(int argc, char *argv[])
         qDebug() << "Exception occurred:" << e.what();
     }
 
-
     MainWindow w;
     w.show();
     return a.exec();
