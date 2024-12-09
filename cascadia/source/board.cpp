@@ -63,7 +63,6 @@ QPushButton *Board::getReplaceDuplicateButton() const{
     return replaceDuplicateButton;
 }
 
-
 QGraphicsView* Board::createTopView()
 {
     const int viewWidth = 1150;
@@ -152,14 +151,14 @@ QGraphicsView* Board::createLeftSideView()
     QStringList animalIcons2 = {":/resources/images/Bear.jpg", ":/resources/images/Elk.jpg",
                                 ":/resources/images/Fox.jpg", ":/resources/images/Hawk.jpg",
                                 ":/resources/images/Salmon.jpg"};
-    QGraphicsProxyWidget *proxy;
+
     for (int i = 0; i < numButtons; ++i) {
         QPushButton *button = new QPushButton();
         button->setFixedSize(buttonWidth, buttonHeight);
         button->setIcon(QIcon(animalIcons1[i]));
         button->setIconSize(QSize(buttonWidth, buttonHeight));
 
-        proxy = leftSideScene->addWidget(button);
+        QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
         proxy->setPos((viewWidth - buttonWidth) / 2, startY + (i + 1) * (buttonHeight / 2 + 70) - 50);
 
         QObject::connect(button, &QPushButton::clicked, parentWidget, [this, i, animalIcons2]() {
@@ -183,7 +182,7 @@ QGraphicsView* Board::createLeftSideView()
     backButton->setFixedSize(101, 40);
     backButton->setText("Back");
     backButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
-    proxy = leftSideScene->addWidget(backButton);
+    QGraphicsProxyWidget *proxy = leftSideScene->addWidget(backButton);
     proxy->setPos((viewWidth - buttonWidth) / 2, startY + 6 * (buttonHeight / 2 + 70) - 50);
 
     QObject::connect(backButton, &QPushButton::clicked, parentWidget, [this]() {
@@ -258,7 +257,6 @@ QGraphicsView* Board::createRightSideView()
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
         hexagon->setFlag(QGraphicsItem::ItemIsSelectable);
-
 
         hexagon->drawHexagonView(i, rightSideScene);
         hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
