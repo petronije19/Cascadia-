@@ -4,6 +4,7 @@
 
 #include "setupGame.h"
 #include "board.h"
+#include "player.h"
 
 class Game : public QObject{
     Q_OBJECT
@@ -12,8 +13,8 @@ public:
          std::vector<Tile> allTiles,
          std::vector<std::string> currentTokens,
          std::vector<std::string> allTokens,
-         Board* board
-         //std::vector<Player>& allPlayers
+         Board* board,
+         std::vector<Player> allPlayers
         );
 
     void processTurnStart();
@@ -109,15 +110,15 @@ public:
     //std::map<Player, int> calculateScore();
     //Player getWinner();
 
-private slots:
+public slots:
     void onReplaceDuplicateButtonClicked();
 
 
 private:
     Board* m_board;
     int m_turnsLeft;
-    // std::vector<Player> m_playerOrder;
-    // Player m_currentPlayer;
+    std::vector<Player> m_playerOrder;
+    Player m_currentPlayer;
     std::vector<Tile> m_currentTiles;
     std::vector<Tile> m_allTiles;
     std::vector<std::string> m_currentTokens;

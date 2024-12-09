@@ -6,12 +6,18 @@ Game::Game(std::vector<Tile> currentTiles,
            std::vector<Tile> allTiles,
            std::vector<std::string> currentTokens,
            std::vector<std::string> allTokens,
-           Board* board)
-    : m_currentTiles(std::move(currentTiles)), m_allTiles(std::move(allTiles)), m_currentTokens(std::move(currentTokens)), m_allTokens(std::move(allTokens)), m_board(board)
+           Board* board,
+           std::vector<Player> allPlayers)
+    : m_currentTiles(std::move(currentTiles)),
+    m_allTiles(std::move(allTiles)),
+    m_currentTokens(std::move(currentTokens)),
+    m_allTokens(std::move(allTokens)),
+    m_board(board),
+    m_playerOrder(std::move(allPlayers))
 {
     int m_turnsLeft = 19;
 
-    QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
+    //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
 }
 
 void Game::processTurnStart(){
@@ -124,8 +130,8 @@ void Game::clearAllTokens(){
                                                 [&] (const std::string& token) { return token == newTokens[0]; })) {
         // ako su svi isti vrati anzad
         m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
-        //shuffleTokens(m_allTokens);  // mesaj tokene iz setupgame???
-
+        // mesaj tokene iz setupgame???
+        SetupGame::shuffleTokens(m_allTokens);
         // ponovo izvlaci
         newTokens.clear();
         for (int i = 0; i < 4 && !m_allTokens.empty(); ++i) {
@@ -138,8 +144,8 @@ void Game::clearAllTokens(){
     m_currentTokens = newTokens;
     //vrati tokene u sve tokene za kasnije opet
     m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
-    //shuffleTokens(m_allTokens);  // mesaj tokene iz setupgame??
-
+    // mesaj tokene iz setupgame??
+    SetupGame::shuffleTokens(m_allTokens);
 
     //display change!!!!!!!
     if(m_threeTokensSameChanged == false) // ako ih je tri skoci gore

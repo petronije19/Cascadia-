@@ -5,7 +5,7 @@
 #include <iostream>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
-    : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames){
+    : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames) {
     m_allTiles = setupTiles(m_numOfPlayers);
     m_allTokens = setupTokens();
     m_currentTiles = setupCurrentTiles(m_allTiles);

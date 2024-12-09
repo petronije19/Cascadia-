@@ -5,10 +5,11 @@
 
 class Player {
 public:
-    Player(int playerID, HexagonGrid grid, std::string playerName);
+    Player();
+    Player(int playerID, std::string playerName);
 
     int playerId() const;
-    HexagonGrid hexagonGrid() const;
+    HexagonGrid* hexagonGrid() const;
     std::string playerName() const;
     int pineconeNumber() const;
     void setPineconeNumber(int newPineconeNumber);
@@ -23,7 +24,7 @@ public:
 
 private:
     int m_playerId;
-    HexagonGrid m_hexagonGrid;
+    HexagonGrid* m_hexagonGrid;
     std::string m_playerName;
     int m_pineconeNumber;
     bool m_pineconeButtonActivated;

@@ -2,10 +2,12 @@
 #include "./ui_mainwindow.h"
 #include "setupGame.h"
 #include "game.h"
+#include "gameGui.h"
 
 #include <QDesktopServices>
 #include <QPushButton>
 #include <QLineEdit>
+#include <QDesktopServices>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -42,7 +44,7 @@ MainWindow::~MainWindow()
     delete settings;
 }
 
-void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons) {
+void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> buttons) {
     if (currentWidget) {
         QVBoxLayout *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
@@ -70,11 +72,6 @@ void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
-QWidget *MainWindow::getSettingsWidget() const
-{
-    return settingsWidget;
-}
-
 void MainWindow::singlePlayer() {
     ui->stackedWidget->setCurrentIndex(1);
 
@@ -95,13 +92,20 @@ void MainWindow::singlePlayer() {
     }
 
     setFixedSize(1600, 800);
+
     board = new Board(this, backgroundColor);
     board->createBoard();
 
     int numOfPlayers = 1;
-    std::vector<std::string> playerNames = {"Petar"};
-    SetupGame sg(numOfPlayers, playerNames);
-    Game game(sg.allTiles(), sg.currentTiles(), sg.allTokens(), sg.currentTokens(), board);
+    std::vector<std::string> playerNames;
+    playerNames.push_back("Petar");
+    SetupGame *sg = new SetupGame(numOfPlayers, playerNames);
+    Player player(0, "Petar");
+    Game *game = new Game(sg->allTiles(), sg->currentTiles(), sg->allTokens(), sg->currentTokens(), board, {player});
+
+    GameGui* gameGui = new GameGui(board);
+    gameGui->setGame(game);
+    gameGui->setupUi();
 }
 
 void MainWindow::multiPlayer() {
@@ -237,8 +241,6 @@ void MainWindow::settingsWindow() {
     QObject::connect(settings->getToggleButton(), &QPushButton::clicked, settings, &Settings::toggleMusic);
     QObject::connect(settings->getIncreaseButton(), &QPushButton::clicked, settings, &Settings::increaseVolume);
     QObject::connect(settings->getDecreaseButton(), &QPushButton::clicked, settings, &Settings::decreaseVolume);
-
-    settingsWidget = ui->stackedWidget->currentWidget();
 }
 
 void MainWindow::exitGame() {

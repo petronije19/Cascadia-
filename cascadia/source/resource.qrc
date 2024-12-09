@@ -29,5 +29,10 @@
         <file>resources/icons and sound/turn_on.png</file>
         <file>resources/icons and sound/turn_off.png</file>
         <file>resources/icons and sound/sound.mp3</file>
+        <file>resources/tokens/bear.png</file>
+        <file>resources/tokens/elk.png</file>
+        <file>resources/tokens/fox.png</file>
+        <file>resources/tokens/hawk.png</file>
+        <file>resources/tokens/salmon.png</file>
     </qresource>
 </RCC>
