@@ -1,3 +1,4 @@
+/* //PRVOBITNI KOD NE DIRAJ
 #include "token.h"
 #include <QGraphicsScene>
 #include <QPen>
@@ -23,4 +24,60 @@ void Token::drawToken(int i, QGraphicsScene *scene)
 
     scene->addItem(this);
 }
+*/
+#include "token.h"
+#include <QGraphicsScene>
+#include <QGraphicsPixmapItem>
+#include <QPixmap>
+#include <QGraphicsSceneMouseEvent>
+#include <QDebug>
+
+// Konstruktor za Token
+Token::Token(float radius, int i, QGraphicsScene *scene)
+    : radius(radius), i(i), currentImageIndex(0) {
+    // Dodajemo zastavu za selektibilnost
+    setFlag(QGraphicsItem::ItemIsSelectable);
+    setFlag(QGraphicsItem::ItemIsFocusable);
+
+    // Postavljanje osnovne slike kada je token inicijalizovan
+    images << ":/resources/tokens/bear.png"
+           << ":/resources/tokens/elk.png"
+           << ":/resources/tokens/fox.png"
+           << ":/resources/tokens/hawk.png"
+           << ":/resources/tokens/salmon.png";  // Dodajete putanje do vaših slika
+
+    // Inicijalizacija pixmape sa prvom slikom
+    pixmapItem = new QGraphicsPixmapItem();
+    changeImage();  // Postavljamo prvu sliku odmah
+
+    scene->addItem(pixmapItem);
+}
+
+// Funkcija za crtanje tokena
+void Token::drawToken(QGraphicsScene *scene) {
+    float xOffset = scene->width() / 2 + scene->width() / 5 - 100;
+    float yOffset = scene->height() / 6 * i + scene->height() / 4;
+
+    setRect(xOffset - radius, yOffset - radius, 2 * radius, 2 * radius);
+    setPen(QPen(Qt::black));
+    setBrush(QBrush(Qt::blue));
+
+    scene->addItem(this);
+}
+
+// Funkcija za promenu slike tokena
+void Token::changeImage() {
+    currentImageIndex = (currentImageIndex + 1) % images.size();  // Menjamo na sledeću sliku u nizu
+    QPixmap pixmap(images[currentImageIndex]);
+    pixmapItem->setPixmap(pixmap.scaled(50, 50));  // Prilagođavanje veličine slike
+    pixmapItem->setPos(this->pos());  // Pozicioniramo sliku na isto mesto kao token
+}
+
+// Detekcija klika na token
+void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
+    QGraphicsEllipseItem::mousePressEvent(event);  // Poziva osnovnu implementaciju
+    emit tokenClicked(this);  // Emituje signal kada se klikne na token
+}
+
+
 

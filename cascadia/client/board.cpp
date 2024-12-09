@@ -227,7 +227,7 @@ QGraphicsView* Board::createLeftSideView()
 }
 
 
-
+/* //PRVOBITNI KOD NE DIRAJ
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
@@ -274,6 +274,50 @@ QGraphicsView* Board::createRightSideView()
     return rightSideView;
 
 }
+*/
+
+
+void Board::onTokenClicked(Token *token) {
+    // Ovaj slot se poziva kada korisnik klikne na token
+    // Pozivamo metodu changeImage() na tokenu da promenimo sliku
+    token->changeImage();
+}
+
+QGraphicsView* Board::createRightSideView() {
+    QGraphicsScene *rightSideScene = new QGraphicsScene();
+    rightSideScene->setSceneRect(0, 0, 350, 600);
+
+    QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
+    rightSideView->setScene(rightSideScene);
+    rightSideView->setFixedSize(250, 600);
+
+    replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
+    replaceDuplicateButton->setFixedSize(150, 50);
+    replaceDuplicateButton->move(70, 30);
+    QGraphicsProxyWidget *proxyWidget = new QGraphicsProxyWidget();
+    proxyWidget->setWidget(replaceDuplicateButton);
+    rightSideScene->addItem(proxyWidget);
+
+    for (int i = 0; i < 4; ++i) {
+        Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
+        hexagon->drawHexagonView(i, rightSideScene);
+        Token *token = new Token(25, i, rightSideScene);
+        token->drawToken(rightSideScene);
+
+        // Povezivanje signala iz Token-a sa slotom u Board-u
+        QObject::connect(token, &Token::tokenClicked, this, &Board::onTokenClicked);
+    }
+
+    rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+
+    return rightSideView;
+}
+
+
+
+
+
 
 void Board::showEnlargedImage(const QString &imagePath)
 {

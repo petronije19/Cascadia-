@@ -18,6 +18,10 @@
 #include "hexagongrid.h"
 #include "gameGui.h"
 
+//Dodato zbog slika na tokenima
+#include <QGraphicsPixmapItem>
+#include "token.h"
+
 class Board : public QObject {
     Q_OBJECT
 public:
@@ -26,8 +30,14 @@ public:
     void createBoard();
     QPushButton* getReplaceDuplicateButton() const;
 
+//Dodato zbog slika na tokenima
+public slots:
+    void onTokenClicked(Token *token);  // Slot koji reaguje na klik na token
+
+
 signals:
     void replaceDuplicateButtonClicked();
+
 
 private:
     QWidget *parentWidget;
