@@ -12,24 +12,24 @@ set(CMAKE_AUTORCC ON)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets)
 
 add_executable(cascadia
-    client/mainwindow.ui
-    client/resource.qrc
-    client/main.cpp
-    client/mainwindow.h client/mainwindow.cpp
-    client/hexagongrid.h client/hexagongrid.cpp
-    client/customgraphicsview.h client/customgraphicsview.cpp
-    client/hexagon.h client/hexagon.cpp
-    client/setupGame.cpp client/setupGame.h
-    client/tile.cpp client/tile.h
-    client/tileStorage.cpp client/tileStorage.h
-    client/board.h client/board.cpp
-    client/tiledata.h client/tiledata.cpp
-    client/token.h client/token.cpp
-    client/game.h client/game.cpp
-    client/player.h client/player.cpp
-    client/scoring.h client/scoring.cpp
-    client/gameGui.h client/gameGui.cpp
-    client/generate.h client/generate.cpp
+    source/mainwindow.ui
+    source/resource.qrc
+    source/main.cpp
+    source/mainwindow.h source/mainwindow.cpp
+    source/hexagongrid.h source/hexagongrid.cpp
+    source/customgraphicsview.h source/customgraphicsview.cpp
+    source/hexagon.h source/hexagon.cpp
+    source/setupGame.cpp source/setupGame.h
+    source/tile.cpp source/tile.h
+    source/tileStorage.cpp source/tileStorage.h
+    source/board.h source/board.cpp
+    source/tiledata.h source/tiledata.cpp
+    source/token.h source/token.cpp
+    source/game.h source/game.cpp
+    source/player.h source/player.cpp
+    source/scoring.h source/scoring.cpp
+    source/gameGui.h source/gameGui.cpp
+    source/generate.h source/generate.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets)
