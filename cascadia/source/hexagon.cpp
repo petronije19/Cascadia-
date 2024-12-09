@@ -76,7 +76,42 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     setPen(QPen(Qt::black));
     scene->addItem(this);
 }
+//prvi pokusaj
+/*void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
+    float xOffset = scene->width() / 2;
+    float yOffset = scene->height() / 6 * col;
 
+    // Postavljanje pozicije heksagona
+    QPolygonF polygon(hexagonVertices);
+    polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
+    setPolygon(polygon);
+
+    // Centriranje slike unutar heksagona
+    QRectF boundingBox = polygon.boundingRect();
+    QSizeF hexagonSize(boundingBox.width(), boundingBox.height());
+
+    QPixmap scaledPixmap = currentPixmap.scaled(
+        hexagonSize.toSize(),
+        Qt::KeepAspectRatio,
+        Qt::SmoothTransformation
+        );
+
+    if (pixmapItem == nullptr) {
+        pixmapItem = new QGraphicsPixmapItem(this);  // Povezivanje slike sa heksagonom
+    }
+    pixmapItem->setPixmap(scaledPixmap);
+
+    // Pozicioniranje slike unutar heksagona
+    pixmapItem->setPos(
+        boundingBox.center().x() - scaledPixmap.width() / 2,
+        boundingBox.center().y() - scaledPixmap.height() / 2
+        );
+
+    setPen(QPen(Qt::black));
+    scene->addItem(this);
+}
+*/
+//drugi pokusaj radi ali ne stavi u okvir kako treba nego nize i desno, treba da se pomeri
 void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     float xOffset = scene->width() / 2;
     float yOffset = scene->height() / 6 * col;
@@ -85,24 +120,32 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
     setPolygon(polygon);
 
-    //setBrush(QBrush(QColor(138, 222, 237)));
-    //setBrush(QBrush(currentPixmap));
+    QRectF boundingBox = polygon.boundingRect();
+    QSizeF hexagonSize(boundingBox.width(), boundingBox.height());
 
-    //setPixmap(currentPixmap);
+    QPixmap scaledPixmap = currentPixmap.scaled(
+        hexagonSize.toSize(),
+        Qt::KeepAspectRatio,
+        Qt::SmoothTransformation
+        );
 
-    pixmapItem->setPixmap(currentPixmap);  // Postavljanje slike na heksagon
+    if (!pixmapItem) {
+        pixmapItem = new QGraphicsPixmapItem(this);
+    }
+    pixmapItem->setPixmap(scaledPixmap);
+
+    QRectF pixmapRect = pixmapItem->boundingRect();
+    pixmapItem->setPos(boundingBox.center() - pixmapRect.center());  // Centriraj sliku
 
     setPen(QPen(Qt::black));
     scene->addItem(this);
 }
 
 
-// Implementacija detekcije klika na "dugme"
+
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    // Pozivamo osnovnu funkciju da obradimo klikanje
     QGraphicsPolygonItem::mousePressEvent(event);
 
-    // Nasumično biranje slike iz liste slika
     int randomIndex = QRandomGenerator::global()->bounded(imagePaths.size());
 
     // Postavljanje nasumične slike kao pozadine heksagona
@@ -111,7 +154,7 @@ void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     currentPixmap = QPixmap(imagePaths[randomIndex]);
     //setBrush(QBrush(pixmap));
     //setPixmap(currentPixmap);
-    pixmapItem->setPixmap(currentPixmap);  // Postavljanje nove slike na heksagon
+    pixmapItem->setPixmap(currentPixmap);
 
 
     // Osvežavanje prikaza
