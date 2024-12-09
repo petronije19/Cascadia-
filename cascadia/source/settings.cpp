@@ -13,37 +13,21 @@ Settings::Settings(QWidget *parent)
     m_mediaPlayer->play();
 
     toggleButton = new QPushButton();
-    toggleButton->setFixedSize(50, 50);
+    toggleButton->setFixedSize(100, 50);
     toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
 
     increaseButton = new QPushButton("+");
-    increaseButton->setFixedSize(50, 50);
+    increaseButton->setFixedSize(80, 50);
 
     decreaseButton = new QPushButton("-");
-    decreaseButton->setFixedSize(50, 50);
+    decreaseButton->setFixedSize(80, 50);
 
     volumeLabel = new QLabel("50%");
     volumeLabel->setAlignment(Qt::AlignCenter);
+    volumeLabel->setFixedSize(50, 50);
 
     backButton = new QPushButton("Back");
-    backButton->setFixedSize(100, 50);
-
-
-    connect(toggleButton, &QPushButton::clicked, this, &Settings::toggleMusic);
-    connect(increaseButton, &QPushButton::clicked, this, &Settings::increaseVolume);
-    connect(decreaseButton, &QPushButton::clicked, this, &Settings::decreaseVolume);
-
-    QVBoxLayout *mainLayout = new QVBoxLayout(this);
-    QHBoxLayout *volumeLayout = new QHBoxLayout();
-    volumeLayout->addWidget(decreaseButton);
-    volumeLayout->addWidget(volumeLabel);
-    volumeLayout->addWidget(increaseButton);
-
-    mainLayout->addWidget(toggleButton, 0, Qt::AlignCenter);
-    mainLayout->addLayout(volumeLayout);
-    mainLayout->addWidget(backButton, 0, Qt::AlignCenter);
-
-    setLayout(mainLayout);
+    backButton->setFixedSize(150, 50);
 }
 
 Settings::~Settings()

@@ -22,7 +22,7 @@ public:
 
     QLabel *getVolumeLabel() const;
 
-private slots:
+public slots:
     void toggleMusic();
     void increaseVolume();
     void decreaseVolume();

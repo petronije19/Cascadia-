@@ -196,31 +196,33 @@ void MainWindow::settingsWindow() {
         delete ui->stackedWidget->widget(5)->layout();
 
     QVBoxLayout *VBLayout = new QVBoxLayout();
-    VBLayout->setSpacing(7);
+    VBLayout->setSpacing(30);
     VBLayout->setContentsMargins(0, 0, 0, 0);
     VBLayout->setAlignment(Qt::AlignCenter);
-
+    settings->getToggleButton()->setStyleSheet(buttonStyle);
     VBLayout->addWidget(settings->getToggleButton(), 0, Qt::AlignHCenter);
 
     QHBoxLayout *buttonLayout = new QHBoxLayout();
-    buttonLayout->setSpacing(10);
+    buttonLayout->setSpacing(20);
+    settings->getDecreaseButton()->setStyleSheet(buttonStyle);
     buttonLayout->addWidget(settings->getDecreaseButton(), 0, Qt::AlignHCenter);
     buttonLayout->addWidget(settings->getVolumeLabel(), 0, Qt::AlignHCenter);
+    settings->getIncreaseButton()->setStyleSheet(buttonStyle);
     buttonLayout->addWidget(settings->getIncreaseButton(), 0, Qt::AlignHCenter);
-    buttonLayout->addWidget(settings->getBackButton(), 0, Qt::AlignHCenter);
-
     VBLayout->addLayout(buttonLayout);
 
     QHBoxLayout *bottomLayout = new QHBoxLayout();
-    bottomLayout->addWidget(settings->getBackButton(), 0, Qt::AlignHCenter);
-
+    bottomLayout->setContentsMargins(0, 70, 0, 0);
+    settings->getBackButton()->setStyleSheet(buttonStyle);
+    bottomLayout->addWidget(settings->getBackButton(), 0, Qt::AlignLeft);
     VBLayout->addLayout(bottomLayout);
 
-    //settings->getBackButton()->setStyleSheet(buttonStyle);
     ui->stackedWidget->widget(5)->setLayout(VBLayout);
     QObject::connect(settings->getBackButton(), &QPushButton::clicked, this, &MainWindow::backToMainMenu);
+    QObject::connect(settings->getToggleButton(), &QPushButton::clicked, settings, &Settings::toggleMusic);
+    QObject::connect(settings->getIncreaseButton(), &QPushButton::clicked, settings, &Settings::increaseVolume);
+    QObject::connect(settings->getDecreaseButton(), &QPushButton::clicked, settings, &Settings::decreaseVolume);
 }
-
 
 void MainWindow::exitGame() {
     close();
