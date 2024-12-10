@@ -66,6 +66,28 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
     }
 }
 
+QVector<std::pair<int, int> > HexagonGrid::getNeighbours(int row, int col){
+    QVector<std::pair<int, int>> neighbours;
+
+    int colOffsetEvenRow[] = {-1, -1, 0, 1, -1, 0};
+    int rowOffsetEvenRow[] = {0, -1, -1, 0, 1, 1};
+    int colOffsetOddRow[] = {-1, 0, 1, 1, 0, 1};
+    int rowOffsetOddRow[] = {0, -1, -1, 0, 1, 1};
+
+    const int* colOffset = (row % 2 == 0) ? colOffsetEvenRow : colOffsetOddRow;
+    const int* rowOffset = (row % 2 == 0) ? rowOffsetEvenRow : rowOffsetOddRow;
+
+    for (int i = 0; i < 6; ++i) {
+        int newRow = row + rowOffset[i];
+        int newCol = col + colOffset[i];
+        if (newRow >= 0 && newRow < boardTiles.size() &&
+            newCol >= 0 && newCol < boardTiles[newRow].size()) {
+            neighbours.append({newRow, newCol});
+        }
+    }
+    return neighbours;
+}
+
 QVector<QVector<Hexagon *>> HexagonGrid::getBoardTiles() const
 {
     return boardTiles;

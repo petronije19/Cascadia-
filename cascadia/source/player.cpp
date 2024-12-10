@@ -63,3 +63,8 @@ bool Player::myTurn() const{
 void Player::setMyTurn(bool newMyTurn){
     m_myTurn = newMyTurn;
 }
+
+void Player::setHexagonGrid(HexagonGrid *newHexagonGrid)
+{
+    m_hexagonGrid = newHexagonGrid;
+}

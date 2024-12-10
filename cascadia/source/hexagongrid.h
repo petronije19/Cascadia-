@@ -14,6 +14,7 @@ public:
     ~HexagonGrid();
     void drawGrid(QGraphicsScene *scene);
     void setValidNeighbours(int row, int col);
+    QVector<std::pair<int, int>> getNeighbours(int row, int col);
     QVector<QVector<Hexagon *> > getBoardTiles() const;
 
 private:

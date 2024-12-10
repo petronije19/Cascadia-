@@ -23,6 +23,8 @@ public:
     bool myTurn() const;
     void setMyTurn(bool newMyTurn);
 
+    void setHexagonGrid(HexagonGrid *newHexagonGrid);
+
 private:
     int m_playerId;
     HexagonGrid* m_hexagonGrid;
