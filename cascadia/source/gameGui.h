@@ -1,6 +1,7 @@
 #ifndef GAMEGUI_H
 #define GAMEGUI_H
 
+#include "tile.h"
 #include <QObject>
 #include <QPushButton>
 
@@ -11,18 +12,13 @@ class GameGui : public QObject {
     Q_OBJECT
 
 public:
-    explicit GameGui(Board* board, QObject* parent = nullptr);
+    explicit GameGui(Game* game, QObject* parent = nullptr);
     void setupUi();
-    void setGame(Game* game);
 
-public slots:
-    void setTilePicture(int row, int col);
+    void drawTiles();
 
 private:
-    Board* m_board;
     Game* m_game;
-
-    void connectTiles() const;
 };
 
 #endif // GAMEGUI_H

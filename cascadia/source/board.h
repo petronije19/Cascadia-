@@ -18,6 +18,10 @@
 #include "hexagongrid.h"
 #include "gameGui.h"
 
+//Dodato zbog slika na tokenima
+#include <QGraphicsPixmapItem>
+#include "token.h"
+
 class Board : public QObject {
     Q_OBJECT
 public:
@@ -30,6 +34,8 @@ public:
 
     HexagonGrid *getHexagonGrid() const;
 
+    QVector<Hexagon *> getCurrentHexagons() const;
+
 signals:
     void replaceDuplicateButtonClicked();
 
@@ -40,6 +46,7 @@ private:
     HexagonGrid *hexagonGrid;
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
+    QVector<Hexagon*> currentHexagons;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();

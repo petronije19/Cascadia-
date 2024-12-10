@@ -2,7 +2,6 @@
 #define SETUPGAME_H
 
 #include "tile.h"
-#include "tileStorage.h"
 #include <vector>
 #include <string>
 #include <map>
@@ -27,10 +26,8 @@ public:
 
     std::vector<Tile> setupCurrentTiles(std::vector<Tile>& allTiles);
     std::vector<std::string> setupCurrentTokens(std::vector<std::string>& allTokens);
-    std::map<std::string, std::vector<Tile>> setupStartingTiles(int numOfPlayers, std::vector<std::string>& playerNames);
 
     bool checkIfAllTokensAreSame(std::vector<std::string>& tokens) const;
-    //map<string, BoardData> generateBoardData();
 
 private:
     int m_numOfPlayers;
@@ -39,8 +36,6 @@ private:
     std::vector<std::string> m_allTokens;
     std::vector<Tile> m_currentTiles;
     std::vector<std::string> m_currentTokens;
-    //std::map<std::string, int> m_gridLimits;
-    //std::map<std::string, BoardData> m_generatedBoardData;
 };
 
 #endif // SETUPGAME_H

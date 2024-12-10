@@ -6,6 +6,8 @@
 #include <QVector>
 #include <QPointF>
 #include "tiledata.h"
+#include <QStringList>
+#include <QPixmap>
 
 class Hexagon : public QObject, public QGraphicsPolygonItem {
     Q_OBJECT
@@ -17,19 +19,22 @@ public:
     void drawHexagonView(int col, QGraphicsScene *scene);
     TileData *getTileData() const;
     void setTileData(bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation);
-    void setBackground(const QPixmap &newBackground);
+
+    void setCurrentPixmap(const QPixmap &newCurrentPixmap);
 
 signals:
     void tileDataSet(int row, int col);
 
 protected:
+    void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
 private:
     float hexagonSize;
     QVector<QPointF> hexagonVertices;
     TileData *tileData;
-    QPixmap background;
+    static const QStringList imagePaths;
+    QPixmap currentPixmap;
 };
 
 #endif // HEXAGON_H

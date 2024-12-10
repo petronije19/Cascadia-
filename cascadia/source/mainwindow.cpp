@@ -4,6 +4,7 @@
 #include "game.h"
 #include "gameGui.h"
 #include "scoring.h"
+#include "setupPlayers.h"
 
 #include <QDesktopServices>
 #include <QPushButton>
@@ -25,13 +26,13 @@ MainWindow::MainWindow(QWidget *parent)
     QColor buttonColor(backgroundColor);
     buttonColor = buttonColor.darker(120);
     buttonStyle = QString("QPushButton {"
-                                  "   background-color: %1;"
-                                  "   border: 4px solid #333333;"
-                                  "   color: white;"
-                                  "   font-size: 16px;"
-                                  "   padding: 10px;"
-                                  "}"
-                                  ).arg(buttonColor.name());
+                          "   background-color: %1;"
+                          "   border: 4px solid #333333;"
+                          "   color: white;"
+                          "   font-size: 16px;"
+                          "   padding: 10px;"
+                          "}"
+                          ).arg(buttonColor.name());
 
     QVector<QPushButton*> mainBtns;
     setupMainMenu(ui->stackedWidget->widget(0), mainBtns);
@@ -99,16 +100,18 @@ void MainWindow::singlePlayer() {
     board->createBoard();
 
     int numOfPlayers = 1;
-    std::vector<std::string> playerNames;
+    QVector<QString> playerNames;
+    std::vector<std::string> playerNames2;
     playerNames.push_back("Petar");
-    SetupGame *sg = new SetupGame(numOfPlayers, playerNames);
+    playerNames2.push_back("Petar");
+    SetupGame *sg = new SetupGame(numOfPlayers, playerNames2);
     Player player(0, "Petar");
-    Game *game = new Game(sg->allTiles(), sg->currentTiles(), sg->allTokens(), sg->currentTokens(), board, {player});
+    SetupPlayers *sp = new SetupPlayers(playerNames);
 
-    GameGui* gameGui = new GameGui(board);
-    gameGui->setGame(game);
+    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
+    GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
-/*
+    /*
     HexagonGrid* grid = board->getHexagonGrid();
     QVector<QVector<Hexagon *>> playerTiles =grid->getBoardTiles();
     playerTiles[9][5]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);

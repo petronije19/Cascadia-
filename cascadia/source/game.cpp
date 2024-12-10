@@ -7,14 +7,14 @@ Game::Game(std::vector<Tile> currentTiles,
            std::vector<std::string> currentTokens,
            std::vector<std::string> allTokens,
            Board* board,
-           std::vector<Player> allPlayers)
+           QVector<Player*> allPlayers)
     : m_currentTiles(std::move(currentTiles)),
     m_allTiles(std::move(allTiles)),
     m_currentTokens(std::move(currentTokens)),
     m_allTokens(std::move(allTokens)),
-    m_board(board),
-    m_playerOrder(std::move(allPlayers))
+    m_board(board)
 {
+    m_playerOrder = allPlayers;
     int m_turnsLeft = 19;
 
     //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
@@ -124,7 +124,6 @@ void Game::clearAllTokens(){
         m_allTokens.pop_back();
     }
 
-
     //mozda i ne treba u while newTokens.size() - proveriti ?
     while (newTokens.size() == 4 && std::all_of(newTokens.begin(), newTokens.end(),
                                                 [&] (const std::string& token) { return token == newTokens[0]; })) {
@@ -153,9 +152,7 @@ void Game::clearAllTokens(){
 
 }
 
-
-
-void Game::removeSoloTilesAndTokens(){
+void Game::removeSoloTilesAndTokens() {
 /* 4
  * generate random number between 0 and 3
  * remove from currentTiles and currentTokens one Tile and one Token
@@ -241,5 +238,15 @@ void Game::enableReplaceDuplicate(){
 void Game::onReplaceDuplicateButtonClicked()
 {
     qDebug() << "The Replace Duplicate button was clicked.";
+}
+
+Board *Game::board() const
+{
+    return m_board;
+}
+
+std::vector<Tile> Game::currentTiles() const
+{
+    return m_currentTiles;
 }
 

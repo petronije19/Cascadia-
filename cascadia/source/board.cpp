@@ -54,9 +54,6 @@ void Board::createBoard()
     gameLayout->addWidget(rightSideView);
 
     currentWidget->setLayout(gameLayout);
-
-    GameGui* gameGui = new GameGui(this);
-    gameGui->setupUi();
 }
 
 QPushButton *Board::getReplaceDuplicateButton() const{
@@ -70,6 +67,11 @@ QVector<std::pair<int, int> > Board::getCentralPositions() const{
 HexagonGrid *Board::getHexagonGrid() const
 {
     return hexagonGrid;
+}
+
+QVector<Hexagon *> Board::getCurrentHexagons() const
+{
+    return currentHexagons;
 }
 
 QGraphicsView* Board::createTopView()
@@ -242,11 +244,11 @@ QGraphicsView* Board::createLeftSideView()
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 249, 750);
+    rightSideScene->setSceneRect(0, 0, 350, 600);
 
     QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
     rightSideView->setScene(rightSideScene);
-    rightSideView->setFixedSize(249, 750);
+    rightSideView->setFixedSize(250, 600);
     rightSideView->setStyleSheet("QGraphicsView {"
                                  "background-color: " + backgroundColor + ";"
                                                      "}");
@@ -254,34 +256,27 @@ QGraphicsView* Board::createRightSideView()
 
     replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
     replaceDuplicateButton->setFixedSize(150, 50);
-    rightSideScene->addWidget(replaceDuplicateButton);
-    replaceDuplicateButton->move(70, 30);
-    replaceDuplicateButton->setText("Replace Duplicate");
+    replaceDuplicateButton->move(70,30);
 
     QGraphicsProxyWidget *proxyWidget = new QGraphicsProxyWidget();
     proxyWidget->setWidget(replaceDuplicateButton);
     rightSideScene->addItem(proxyWidget);
 
-    //QObject::connect(replaceDuplicateButton, &QPushButton::clicked, this, &Board::replaceDuplicateButtonClicked);
-
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
-        hexagon->setFlag(QGraphicsItem::ItemIsSelectable);
-
         hexagon->drawHexagonView(i, rightSideScene);
-        hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
-        hexagon->setRotation(30);
+        currentHexagons.append(hexagon);
+        //hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
+        //hexagon->setRotation(30);
 
-        Token *token = new Token(25,i);
+        Token *token = new Token(i);
         token->drawToken(i, rightSideScene);
-
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
 
     rightSideView->setStyleSheet("QGraphicsView { background-color: " + backgroundColor + "; }");
-
 
     return rightSideView;
 }
