@@ -17,19 +17,14 @@ public:
     void drawHexagonView(int col, QGraphicsScene *scene);
     TileData *getTileData() const;
     void setTileData(bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation);
-    void setBackground(const QPixmap &newBackground);
 
 signals:
     void tileDataSet(int row, int col);
-
-protected:
-    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
 private:
     float hexagonSize;
     QVector<QPointF> hexagonVertices;
     TileData *tileData;
-    QPixmap background;
 };
 
 #endif // HEXAGON_H

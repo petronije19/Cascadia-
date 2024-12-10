@@ -72,15 +72,3 @@ void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QV
 
     emit tileDataSet(tileData->getRow(), tileData->getCol());
 }
-
-void Hexagon::setBackground(const QPixmap &newBackground)
-{
-    background = newBackground;
-    update();
-}
-
-void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
-{
-    painter->drawPixmap(boundingRect().toRect(), background);
-    QGraphicsPolygonItem::paint(painter, option, widget);
-}
