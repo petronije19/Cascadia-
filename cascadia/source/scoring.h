@@ -4,7 +4,7 @@
 #include "hexagongrid.h"
 #include<unordered_set>
 
-class Scoring {
+    class Scoring {
 public:
 
     struct PairHash {

@@ -5,6 +5,7 @@
 #include "setupGame.h"
 #include "board.h"
 #include "player.h"
+#include "gameGui.h"
 
 class Game : public QObject{
     Q_OBJECT
@@ -109,6 +110,10 @@ public:
     void processTurnEnd();
     //std::map<Player, int> calculateScore();
     //Player getWinner();
+
+    std::vector<Tile> currentTiles() const;
+
+    Board *board() const;
 
 public slots:
     void onReplaceDuplicateButtonClicked();

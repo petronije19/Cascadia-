@@ -5,9 +5,9 @@
 #include <QApplication>
 #include <QVector>
 #include <QString>
+#include <QApplication>
 
-int main(int argc, char *argv[])
-{
+int main(int argc, char *argv[]) {
     QApplication a(argc, argv);
     int numOfPlayers = 3;
     std::vector<std::string> playerNames = {"Kiza", "Milica", "Petar"};
@@ -62,7 +62,6 @@ int main(int argc, char *argv[])
 
         auto currentTiles = game.currentTiles();
         qDebug() << "Current tiles count:" << currentTiles.size();
-
     } catch (const std::exception& e) {
         qDebug() << "Exception occurred:" << e.what();
     }

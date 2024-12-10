@@ -3,6 +3,7 @@
 #include <stdexcept>
 #include <QVector>
 #include <random>
+#include <QDebug>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
     : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames) {

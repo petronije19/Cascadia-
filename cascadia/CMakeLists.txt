@@ -31,6 +31,7 @@ add_executable(cascadia
     source/scoring.h source/scoring.cpp
     source/gameGui.h source/gameGui.cpp
     source/settings.cpp source/settings.h
+    source/generate.h source/generate.cpp
 
     network/server.h network/server.cpp
     network/client.h network/client.cpp
