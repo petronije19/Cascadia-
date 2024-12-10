@@ -61,8 +61,7 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     setPen(QPen(Qt::black));
 
     if((row == 11 && col == 9) || (row == 12 && col == 9) || (row == 12 && col == 10)) {
-        this->getTileData()->setIsValid(true);
-        setBrush(QBrush(Qt::red));
+        this->getTileData()->setIsValid(false);
     }
     else {
         this->getTileData()->setIsValid(false);
@@ -94,13 +93,17 @@ void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QV
     tileData->setHabitats(habitats);
     tileData->setRotation(rotation);
 
-    emit tileDataSet(tileData->getRow(), tileData->getCol());
+    QString fileName = habitats[0];
+    if(habitats.size() == 2)
+        fileName += "+" + habitats[1];
+    fileName += ".png";
+    setCurrentPixmap(QPixmap(":resources/tiles/" + fileName));
 }
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsPolygonItem::mousePressEvent(event);
 
-    if(this->getTileData()->getIsValid()) {
+    if(getTileData()->getIsValid()) {
 
         if (currentPixmap.isNull()) {
             qDebug() << "Failed to load pixmap from";

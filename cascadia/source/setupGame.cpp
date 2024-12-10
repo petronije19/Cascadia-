@@ -1,8 +1,8 @@
 #include "setupGame.h"
+#include "tileStorage.h"
 #include <ctime>
 #include <stdexcept>
 #include <QVector>
-#include <random>
 #include <QDebug>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
@@ -176,36 +176,6 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>&
 
     return tmpTokens;
 }
-
-std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numOfPlayers, std::vector<std::string> &playerNames){
-    TileStorage tileStorage("resources/storage.json");
-    std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
-    std::map<std::string, std::vector<Tile>> selectedStartingTiles;
-
-    std::vector<int> numbers;
-    int numberOfStartingSets = 5;
-    for(int i = 0; i < numberOfStartingSets; i++){
-        numbers.push_back(i);
-    }
-
-    std::random_device rd;
-    std::mt19937 rng(rd());
-    std::shuffle(numbers.begin(), numbers.end(), rng);
-
-    QVector<int> randomIndexes(numbers.begin(), numbers.end());
-
-    for (int i = 0; i < numOfPlayers; ++i) {
-        int index = randomIndexes[i];
-        selectedStartingTiles[playerNames[i]] = startingTiles[index];
-    }
-
-    return selectedStartingTiles;
-}
-/*
- * procitas info iz StorageTiles::startingTiles
- * u zavisnosti od broja igraca izvuces toliko setova
- * prosledis funkciji generateBoardData
-*/
 
 bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const{
 

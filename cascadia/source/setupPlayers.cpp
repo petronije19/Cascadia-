@@ -61,7 +61,7 @@ std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles(){
  * u zavisnosti od broja igraca izvuces toliko setova
  * prosledis funkciji generateBoardData
 */
-void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles){
+void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles) {
 
     QVector<QVector<Hexagon *>> playerTiles = player->hexagonGrid()->getBoardTiles();
     QVector<std::pair<int, int>> centralPositions = {{11, 9}, {12, 9}, {12, 10}};

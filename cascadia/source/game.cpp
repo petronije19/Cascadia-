@@ -7,14 +7,14 @@ Game::Game(std::vector<Tile> currentTiles,
            std::vector<std::string> currentTokens,
            std::vector<std::string> allTokens,
            Board* board,
-           std::vector<Player> allPlayers)
+           QVector<Player*> allPlayers)
     : m_currentTiles(std::move(currentTiles)),
     m_allTiles(std::move(allTiles)),
     m_currentTokens(std::move(currentTokens)),
     m_allTokens(std::move(allTokens)),
-    m_board(board),
-    m_playerOrder(std::move(allPlayers))
+    m_board(board)
 {
+    m_playerOrder = allPlayers;
     int m_turnsLeft = 19;
 
     //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);

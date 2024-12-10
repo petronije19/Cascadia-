@@ -4,6 +4,7 @@
 #include "game.h"
 #include "gameGui.h"
 #include "scoring.h"
+#include "setupPlayers.h"
 
 #include <QDesktopServices>
 #include <QPushButton>
@@ -99,12 +100,15 @@ void MainWindow::singlePlayer() {
     board->createBoard();
 
     int numOfPlayers = 1;
-    std::vector<std::string> playerNames;
+    QVector<QString> playerNames;
+    std::vector<std::string> playerNames2;
     playerNames.push_back("Petar");
-    SetupGame *sg = new SetupGame(numOfPlayers, playerNames);
+    playerNames2.push_back("Petar");
+    SetupGame *sg = new SetupGame(numOfPlayers, playerNames2);
     Player player(0, "Petar");
+    SetupPlayers *sp = new SetupPlayers(playerNames);
 
-    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, {player});
+    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
     /*

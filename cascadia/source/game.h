@@ -15,7 +15,7 @@ public:
          std::vector<std::string> currentTokens,
          std::vector<std::string> allTokens,
          Board* board,
-         std::vector<Player> allPlayers
+         QVector<Player*> allPlayers
         );
 
     void processTurnStart();
@@ -122,7 +122,7 @@ public slots:
 private:
     Board* m_board;
     int m_turnsLeft;
-    std::vector<Player> m_playerOrder;
+    QVector<Player*> m_playerOrder;
     Player m_currentPlayer;
     std::vector<Tile> m_currentTiles;
     std::vector<Tile> m_allTiles;
