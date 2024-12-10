@@ -6,6 +6,9 @@
 #include <QGraphicsSceneMouseEvent>
 #include <QRandomGenerator>
 #include <QPainter>
+#include <QPolygonF>
+#include <QTransform>
+
 
 const QStringList Hexagon::imagePaths = {
     ":/resources/tiles/desert.png",
@@ -71,7 +74,16 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     float yOffset = scene->height() / 6 * col;
 
     QPolygonF polygon(hexagonVertices);
+
+    // Kreiraj QTransform objekat za rotaciju poligona za 30 stepeni
+    //QTransform transform;
+    //transform.rotate(30);  // Rotiraj za 30 stepeni
+
+    // Primeni rotaciju na poligon
+    //polygon = transform.map(polygon);
+
     polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
+   // polygon.rotate(30);
     setPolygon(polygon);
     setPen(QPen(Qt::black));
 
@@ -112,6 +124,13 @@ void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
         hexagonPath.addPolygon(polygon());
 
         painter->setClipPath(hexagonPath);
+
+        // Pomeri u centar poligona, rotiraj, pa vrati
+        //painter->translate(boundingBox.center());  // Pomeri koordinatni sistem u centar poligona
+        //painter->rotate(30);  // Rotiraj sliku za 30 stepeni
+        //painter->translate(-boundingBox.center());  // Vratimo koordinatni sistem na početak
+
+
         painter->drawPixmap(boundingBox.topLeft(), scaledPixmap);
     }
 }
