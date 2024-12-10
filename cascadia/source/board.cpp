@@ -298,18 +298,15 @@ QGraphicsView* Board::createRightSideView()
     proxyWidget->setWidget(replaceDuplicateButton);
     rightSideScene->addItem(proxyWidget);
 
-    // Kreiranje hexagona i tokena sa slikama
     for (int i = 0; i < 4; ++i) {
-        // Kreiranje hexagona
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
         hexagon->setFlag(QGraphicsItem::ItemIsSelectable);
         hexagon->drawHexagonView(i, rightSideScene);
         hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
         hexagon->setRotation(30);
 
-        // Kreiranje tokena sa slikom
-        Token *token = new Token(i); // Kreiramo token sa početnim indeksom
-        token->drawToken(i, rightSideScene); // Crtamo token na sceni
+        Token *token = new Token(i);
+        token->drawToken(i, rightSideScene);
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

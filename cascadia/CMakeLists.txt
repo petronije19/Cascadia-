@@ -33,3 +33,5 @@ add_executable(cascadia
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets)
+
+qt_add_resources(resources resources.qrc)
