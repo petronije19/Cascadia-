@@ -84,8 +84,6 @@
         <file>resources/tiles with tokens/allTiles/18.png</file>
         <file>resources/tiles with tokens/allTiles/17.png</file>
         <file>resources/tiles with tokens/allTiles/16.png</file>
-        
-        
         <file>resources/tiles with tokens/allTiles/71.png</file>
         <file>resources/tiles with tokens/allTiles/72.png</file>
         <file>resources/tiles with tokens/allTiles/73.png</file>
@@ -116,5 +114,25 @@
         <file>resources/tiles with tokens/allTiles/98.png</file>
         <file>resources/tiles with tokens/allTiles/99.png</file>
         <file>resources/tiles with tokens/allTiles/100.png</file>
+        <file>resources/tiles with tokens/allTiles/70.png</file>
+        <file>resources/tiles with tokens/allTiles/69.png</file>
+        <file>resources/tiles with tokens/allTiles/68.png</file>
+        <file>resources/tiles with tokens/allTiles/67.png</file>
+        <file>resources/tiles with tokens/allTiles/66.png</file>
+        <file>resources/tiles with tokens/allTiles/65.png</file>
+        <file>resources/tiles with tokens/allTiles/64.png</file>
+        <file>resources/tiles with tokens/allTiles/63.png</file>
+        <file>resources/tiles with tokens/allTiles/62.png</file>
+        <file>resources/tiles with tokens/allTiles/61.png</file>
+        <file>resources/tiles with tokens/allTiles/60.png</file>
+        <file>resources/tiles with tokens/allTiles/59.png</file>
+        <file>resources/tiles with tokens/allTiles/58.png</file>
+        <file>resources/tiles with tokens/allTiles/57.png</file>
+        <file>resources/tiles with tokens/allTiles/56.png</file>
+        <file>resources/tiles with tokens/allTiles/55.png</file>
+        <file>resources/tiles with tokens/allTiles/54.png</file>
+        <file>resources/tiles with tokens/allTiles/53.png</file>
+        <file>resources/tiles with tokens/allTiles/52.png</file>
+        <file>resources/tiles with tokens/allTiles/51.png</file>
     </qresource>
 </RCC>
