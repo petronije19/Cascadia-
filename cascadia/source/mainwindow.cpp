@@ -49,7 +49,7 @@ QString MainWindow::getBackgroundColor() const
     return backgroundColor;
 }
 
-QString MainWindow::getbuttonStyle() const
+QString MainWindow::getButtonStyle() const
 {
     return buttonStyle;
 }

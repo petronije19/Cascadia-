@@ -27,7 +27,15 @@ void LobbyView::renderHostView() {
 
     if (page->layout()) {
         QLayout *oldLayout = page->layout();
-        page->setLayout(nullptr);
+
+        QLayoutItem *item;
+        while ((item = oldLayout->takeAt(0)) != nullptr) {
+            if (item->widget()) {
+                item->widget()->setParent(nullptr);
+            }
+            delete item;
+        }
+
         delete oldLayout;
     }
 
@@ -37,34 +45,23 @@ void LobbyView::renderHostView() {
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Start Game", "Back"};
+
+    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+
     for (const QString &label : buttonLabels) {
         QPushButton *button = new QPushButton(label);
         button->setFixedSize(200, 50);
 
-        // naslediti od klase mainwindow
-
-        // MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
-        // QString backgroundColor = mainWindow->getBackgroundColor();
-
-        // QColor buttonColor(QString("#b05e27"));
-        // buttonColor = buttonColor.darker(120);
-        // buttonStyle = QString("QPushButton {"
-        //                       "   background-color: %1;"
-        //                       "   border: 4px solid #333333;"
-        //                       "   color: white;"
-        //                       "   font-size: 16px;"
-        //                       "   padding: 10px;"
-        //                       "}"
-        //                       ).arg(buttonColor.name());
-        // button->setStyleSheet(buttonStyle);
+        QString buttonStyle = mainWindow->getButtonStyle();
+        button->setStyleSheet(buttonStyle);
 
         btns.append(button);
         VBLayout->addWidget(button, 0, Qt::AlignHCenter);
     }
     page->setLayout(VBLayout);
 
-    // QObject::connect(btns[0], &QPushButton::clicked, , );
-    QObject::connect(btns[1], &QPushButton::clicked, dynamic_cast<MainWindow*>(parentWidget), &MainWindow::backToMainMenu);
+    // TODO: QObject::connect(btns[0], &QPushButton::clicked, lobby, &Lobby::startGame);
+    QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 
     // auto state = (server->isStarted()) ? "1" : "0";
     // QLabel *lblConnectionStatus = new QLabel("Connection Status");
@@ -89,7 +86,15 @@ void LobbyView::renderConnectToHostView() {
 
     if (page->layout()) {
         QLayout *oldLayout = page->layout();
-        page->setLayout(nullptr);
+
+        QLayoutItem *item;
+        while ((item = oldLayout->takeAt(0)) != nullptr) {
+            if (item->widget()) {
+                item->widget()->setParent(nullptr);
+            }
+            delete item;
+        }
+
         delete oldLayout;
     }
 
@@ -111,14 +116,18 @@ void LobbyView::renderConnectToHostView() {
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Join Game", "Back"};
+
+    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    QString buttonStyle = mainWindow->getButtonStyle();
+
     for (const QString &label : buttonLabels) {
         QPushButton *button = new QPushButton(label);
         button->setFixedSize(200, 50);
-        // button->setStyleSheet(buttonStyle);
+        button->setStyleSheet(buttonStyle);
         btns.append(button);
         VBLayout->addWidget(button, 0, Qt::AlignHCenter);
     }
     page->setLayout(VBLayout);
 
-    QObject::connect(btns[1], &QPushButton::clicked, dynamic_cast<MainWindow*>(parentWidget), &MainWindow::backToMainMenu);
+    QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }

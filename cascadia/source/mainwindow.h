@@ -32,7 +32,7 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
     QString getBackgroundColor() const;
-    QString getbuttonStyle() const;
+    QString getButtonStyle() const;
     Ui::CascadiaGame* getUi() const;
     void createLobby();
     void joinLobby();
@@ -57,8 +57,6 @@ private:
     void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
     void connectButtons(QVector<QPushButton*> buttons);
 
-    // zameniti sa signalom i slotom
-    friend class Lobby;
     ServerService *serverService;
 };
 #endif // MAINWINDOW_H
