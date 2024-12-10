@@ -59,8 +59,10 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset, yOffset);
     setPolygon(polygon);
-
     setPen(QPen(Qt::black));
+    setBrush(QBrush(Qt::cyan));
+
+    this->getTileData()->setIsValid(false);
     scene->addItem(this);
 }
 
@@ -71,23 +73,26 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
     setPolygon(polygon);
-
     setPen(QPen(Qt::black));
+
+    this->getTileData()->setIsValid(true);
     scene->addItem(this);
 }
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsPolygonItem::mousePressEvent(event);
 
-    int randomIndex = QRandomGenerator::global()->bounded(imagePaths.size());
-    currentPixmap = QPixmap(imagePaths[randomIndex]);
+    if(this->getTileData()->getIsValid()) {
+        int randomIndex = QRandomGenerator::global()->bounded(imagePaths.size());
+        currentPixmap = QPixmap(imagePaths[randomIndex]);
 
-    if (currentPixmap.isNull()) {
-        qDebug() << "Failed to load pixmap from:" << imagePaths[randomIndex];
-        return;
+        if (currentPixmap.isNull()) {
+            qDebug() << "Failed to load pixmap from:" << imagePaths[randomIndex];
+            return;
+        }
+
+        update();
     }
-
-    update();
 }
 
 void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {

@@ -98,7 +98,6 @@ void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 Token::Token(int i)
     : i(i) {
     changeImage(); // Postavljamo početnu sliku
-    setFlag(QGraphicsItem::ItemIsSelectable);
     setTransformationMode(Qt::SmoothTransformation); // Za glatkiju transformaciju slike
 }
 
