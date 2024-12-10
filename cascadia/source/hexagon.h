@@ -6,9 +6,8 @@
 #include <QVector>
 #include <QPointF>
 #include "tiledata.h"
-#include <QStringList>  // Dodato za listu slika
-#include <QGraphicsPixmapItem> // Za prikaz slika
-
+#include <QStringList>
+#include <QPixmap>
 
 class Hexagon : public QGraphicsPolygonItem {
 public:
@@ -20,18 +19,16 @@ public:
     TileData *getTileData() const;
 
 protected:
-    // Dodato za detekciju klika na heksagon
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+    void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
 private:
     float hexagonSize;
     QVector<QPointF> hexagonVertices;
     TileData *tileData;
 
-    // Dodato: statička lista slika
-    static const QStringList imagePaths;  // Lista slika
-    QPixmap currentPixmap;  // Trenutno postavljena slika
-    QGraphicsPixmapItem *pixmapItem; // Novi item za sliku
+    static const QStringList imagePaths;
+    QPixmap currentPixmap;
 };
 
 #endif // HEXAGON_H

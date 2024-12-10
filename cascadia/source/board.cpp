@@ -317,10 +317,6 @@ QGraphicsView* Board::createRightSideView()
     return rightSideView;
 }
 
-
-
-
-
 void Board::showEnlargedImage(const QString &imagePath)
 {
     QPixmap pixmap(imagePath);
