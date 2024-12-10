@@ -26,12 +26,25 @@
         <file>resources/tiles/desert+swamp.png</file>
         <file>resources/tiles/desert+lake.png</file>
         <file>resources/tiles/desert.png</file>
-        
         <file>resources/tokens/bear.png</file>
         <file>resources/tokens/elk.png</file>
         <file>resources/tokens/fox.png</file>
         <file>resources/tokens/hawk.png</file>
         <file>resources/tokens/salmon.png</file>
-        
+        <file>resources/tiles with tokens/startingTiles/15.png</file>
+        <file>resources/tiles with tokens/startingTiles/14.png</file>
+        <file>resources/tiles with tokens/startingTiles/13.png</file>
+        <file>resources/tiles with tokens/startingTiles/12.png</file>
+        <file>resources/tiles with tokens/startingTiles/11.png</file>
+        <file>resources/tiles with tokens/startingTiles/10.png</file>
+        <file>resources/tiles with tokens/startingTiles/9.png</file>
+        <file>resources/tiles with tokens/startingTiles/8.png</file>
+        <file>resources/tiles with tokens/startingTiles/7.png</file>
+        <file>resources/tiles with tokens/startingTiles/6.png</file>
+        <file>resources/tiles with tokens/startingTiles/5.png</file>
+        <file>resources/tiles with tokens/startingTiles/4.png</file>
+        <file>resources/tiles with tokens/startingTiles/3.png</file>
+        <file>resources/tiles with tokens/startingTiles/2.png</file>
+        <file>resources/tiles with tokens/startingTiles/1.png</file>
     </qresource>
 </RCC>
