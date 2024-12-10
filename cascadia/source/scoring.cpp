@@ -132,9 +132,45 @@ int Scoring::calculateBearScore(HexagonGrid* grid){
     return 0;
 }
 
-int Scoring::calculateHawkScore(HexagonGrid* grid){
-    return 0;
+int Scoring::calculateHawkScore(HexagonGrid* grid) {
+    static const std::unordered_map<int, int> hawkScoringValues = {
+        {0, 0}, {1, 2}, {2, 5}, {3, 8}, {4, 11}, {5, 14}, {6, 18}, {7, 22}, {8, 26}
+    };
+
+    int numIsolatedHawks = 0;
+    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+
+    for (auto& vecHex : playerTiles) {
+        for (auto* hex : vecHex) {
+            TileData* tile = hex->getTileData();
+            if (tile->getPlacedToken() == "hawk") {
+                // Proveri susedne pločice
+                auto neighbours = grid->getNeighbours(tile->getRow(), tile->getCol());
+                bool neighbouringHawks = false;
+
+                for (const auto& neighbour : neighbours) {
+                    TileData* neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+                    if (neighbourTile->getPlacedToken() == "hawk") {
+                        neighbouringHawks = true;
+                        break;
+                    }
+                }
+
+                // Ako nema susednih sokola, povećaj brojač
+                if (!neighbouringHawks) {
+                    numIsolatedHawks++;
+                }
+            }
+        }
+    }
+
+    // Limit sokola
+    numIsolatedHawks = std::min(numIsolatedHawks, 8);
+
+
+    return hawkScoringValues.at(numIsolatedHawks);
 }
+
 
 int Scoring::calculateFoxScore(HexagonGrid* grid){
     return 0;
