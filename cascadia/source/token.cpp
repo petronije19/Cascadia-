@@ -104,7 +104,7 @@ Token::Token(int i)
 void Token::drawToken(int i, QGraphicsScene *scene)
 {
     float xOffset = scene->width() / 2 + scene->width() / 5 - 150;
-    float yOffset = scene->height() / 6 * i + scene->height() / 5;
+    float yOffset = scene->height() / 6 * i + i * 10 + scene->height() / 5;
 
     setPixmap(currentImage); // Postavljanje slike na token
     setPos(xOffset, yOffset); // Postavljanje pozicije

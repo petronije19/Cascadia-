@@ -73,7 +73,7 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
 
 void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     float xOffset = scene->width() / 2;
-    float yOffset = scene->height() / 6 * col;
+    float yOffset = scene->height() / 6 * col + col * 10;
 
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset + scene->width() / 5, yOffset + scene->height() / 4);
