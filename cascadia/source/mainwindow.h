@@ -47,7 +47,6 @@ private slots:
     void settings();
     void exitGame();
 
-
 private:
     Ui::CascadiaGame *ui;
     Board *board;

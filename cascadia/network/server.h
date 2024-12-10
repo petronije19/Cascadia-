@@ -15,18 +15,21 @@ public:
     ~Server();
     bool isStarted() const;
     void printServerAddress();
+    void sendMessageToAllClients(const QString &message, QTcpSocket *senderSocket);
 
 signals:
     void newClientConnected();
     void clientDisconnect();
+    void newMessage(const QString &message);
 
 private slots:
     void on_clientConnecting();
     void on_clientDisconnected();
+    void on_ReadyRead();
 
 private:
     QTcpServer *server;
-    QVector<QTcpSocket*> socketsList; //clients
+    QVector<QTcpSocket*> clients;
     bool _isStarted;
 };
 

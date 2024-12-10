@@ -36,6 +36,15 @@ void Server::printServerAddress() {
     }
 }
 
+void Server::sendMessageToAllClients(const QString &message, QTcpSocket *senderSocket)
+{
+    for(QTcpSocket *client : clients) {
+        if(client != senderSocket) {
+            client->write(message.toUtf8());
+        }
+    }
+}
+
 bool Server::isStarted() const
 {
     return this->_isStarted;
@@ -44,11 +53,12 @@ bool Server::isStarted() const
 void Server::on_clientConnecting()
 {
     qDebug() << "A client connected to server";
-    auto socket = server->nextPendingConnection();
+    auto clientSocket = server->nextPendingConnection();
 
-    // connect(socket, &QTcpSocket::disconnected, this, &DemoTCPServer::clientDisconnected);
+    // TODO: connect(clientSocket, &QTcpSocket::disconnected, this, &Server::clientDisconnected);
+    connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_ReadyRead);
 
-    socketsList.append(socket);
+    clients.append(clientSocket);
 
     emit newClientConnected();
 }
@@ -56,4 +66,12 @@ void Server::on_clientConnecting()
 void Server::on_clientDisconnected()
 {
 
+}
+
+void Server::on_ReadyRead()
+{
+    QTcpSocket *clientSocket = qobject_cast<QTcpSocket *>(sender());
+    QString message = QString(clientSocket->readAll());
+    emit newMessage(message);
+    sendMessageToAllClients(message, clientSocket);
 }

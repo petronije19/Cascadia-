@@ -65,7 +65,65 @@ void LobbyView::renderHostView() {
     page->setLayout(VBLayout);
 
     // TODO: QObject::connect(btns[0], &QPushButton::clicked, lobby, &Lobby::startGame);
+    QObject::connect(btns[0], &QPushButton::clicked, this, &LobbyView::renderStartGameView);
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+}
+
+void LobbyView::renderStartGameView() {
+
+    if (!parentWidget) return;
+
+    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
+        dynamic_cast<QMainWindow *>(parentWidget)
+            ->findChild<QStackedWidget *>("stackedWidget")
+        );
+
+    currentWidget->setCurrentIndex(6);
+    QWidget *page = currentWidget->widget(6);
+    if (!page) return;
+
+    if (page->layout()) {
+        QLayout *oldLayout = page->layout();
+
+        QLayoutItem *item;
+        while ((item = oldLayout->takeAt(0)) != nullptr) {
+            if (item->widget()) {
+                item->widget()->setVisible(false);
+                item->widget()->setParent(nullptr);
+            }
+            delete item;
+        }
+
+        delete oldLayout;
+    }
+
+    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(0);
+    VBLayout->setContentsMargins(20, 20, 20, 20);
+    VBLayout->setAlignment(Qt::AlignCenter);
+
+
+    //ovo sve treba da bude u Board (BoardView)
+    chatBox = new QListWidget(this);
+    messageInput = new QLineEdit(this);
+    sendButton = new QPushButton("Send", this);
+    backButton = new QPushButton("Back", this);
+
+    messageInput->setFixedSize(200, 200);
+    sendButton->setFixedSize(80, 30);
+    backButton->setFixedSize(80, 30);
+
+    VBLayout->addWidget(chatBox);
+    VBLayout->addWidget(messageInput);
+    VBLayout->addWidget(sendButton);
+    VBLayout->addWidget(backButton);
+
+    page->setLayout(VBLayout);
+    page->update();
+
+    QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }
 
 void LobbyView::renderConnectToHostView() {
@@ -134,3 +192,10 @@ void LobbyView::addClientToList()
 {
     clientListWidget->addItem("new_client");
 }
+
+void LobbyView::displayMessage(const QString &message)
+{
+    chatBox->addItem(message);
+}
+
+

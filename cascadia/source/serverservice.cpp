@@ -12,6 +12,7 @@ void ServerService::startServer() {
 
         connect(server, &Server::newClientConnected, this, &ServerService::on_newClientConnected);
         connect(server, &Server::clientDisconnect, this, &ServerService::on_clientDisconnected);
+        connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
     }
 }
 
@@ -26,4 +27,10 @@ void ServerService::on_newClientConnected() {
 
 void ServerService::on_clientDisconnected() {
 
+}
+
+void ServerService::on_messageReceived(const QString &message)
+{
+    qDebug() << "Message received from client:" << message;
+    emit messageReceived(message);
 }

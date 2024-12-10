@@ -37,7 +37,8 @@ MainWindow::MainWindow(QWidget *parent)
     serverService = new ServerService();
     lobbyView = new LobbyView(this);
 
-    QObject::connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
+    connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
+    connect(serverService, &ServerService::messageReceived, lobbyView, &LobbyView::displayMessage);
 }
 
 MainWindow::~MainWindow()

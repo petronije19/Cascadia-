@@ -22,13 +22,21 @@ public:
 
     void renderHostView();
     void renderConnectToHostView();
+    void renderStartGameView();
 
 public slots:
     void addClientToList();
+    void displayMessage(const QString &message);
 
 private:
     QWidget *parentWidget;
     QListWidget *clientListWidget;
+
+    //TODO: premestiti u drugu klasu
+    QListWidget *chatBox;
+    QLineEdit *messageInput;
+    QPushButton *sendButton;
+    QPushButton *backButton;
 };
 
 #endif // LobbyView_H
