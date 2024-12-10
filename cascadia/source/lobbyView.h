@@ -11,6 +11,7 @@
 #include <QPushButton>
 #include <QLabel>
 #include <QLineEdit>
+#include <QListWidget>
 
 class LobbyView : public QWidget {
     Q_OBJECT
@@ -22,8 +23,12 @@ public:
     void renderHostView();
     void renderConnectToHostView();
 
+public slots:
+    void addClientToList();
+
 private:
     QWidget *parentWidget;
+    QListWidget *clientListWidget;
 };
 
 #endif // LobbyView_H

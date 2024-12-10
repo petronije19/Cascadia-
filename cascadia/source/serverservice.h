@@ -12,6 +12,9 @@ public:
     ServerService();
     void startServer();
 
+signals:
+    void clientConnected();
+
 private slots:
     void on_btnStartGame_clicked();
     void on_newClientConnected();

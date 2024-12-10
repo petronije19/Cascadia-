@@ -16,11 +16,12 @@ void ServerService::startServer() {
 }
 
 void ServerService::on_btnStartGame_clicked() {
-
+    //ovde ili u lobiju
 }
 
 void ServerService::on_newClientConnected() {
 
+    emit clientConnected();
 }
 
 void ServerService::on_clientDisconnected() {

@@ -41,7 +41,11 @@ void LobbyView::renderHostView() {
 
     QVBoxLayout *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(7);
-    VBLayout->setContentsMargins(0, 0, 0, 0);
+    VBLayout->setContentsMargins(10, 10, 10, 10);
+
+    clientListWidget = new QListWidget();
+    clientListWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
+    VBLayout->addWidget(clientListWidget);
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Start Game", "Back"};
@@ -62,12 +66,6 @@ void LobbyView::renderHostView() {
 
     // TODO: QObject::connect(btns[0], &QPushButton::clicked, lobby, &Lobby::startGame);
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
-
-    // auto state = (server->isStarted()) ? "1" : "0";
-    // QLabel *lblConnectionStatus = new QLabel("Connection Status");
-    // lblConnectionStatus->setProperty("state", state);
-    // TODO: dodati style
-    // style()->polish(ui->lblConnectionStatus);
 }
 
 void LobbyView::renderConnectToHostView() {
@@ -130,4 +128,9 @@ void LobbyView::renderConnectToHostView() {
     page->setLayout(VBLayout);
 
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+}
+
+void LobbyView::addClientToList()
+{
+    clientListWidget->addItem("new_client");
 }

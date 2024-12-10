@@ -35,6 +35,9 @@ MainWindow::MainWindow(QWidget *parent)
     connectButtons(mainBtns);
 
     serverService = new ServerService();
+    lobbyView = new LobbyView(this);
+
+    QObject::connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
 }
 
 MainWindow::~MainWindow()
@@ -142,13 +145,13 @@ void MainWindow::multiPlayer() {
 }
 
 void MainWindow::createLobby() {
-    LobbyView *lobbyView = new LobbyView(this);
+
     lobbyView->renderHostView();
     serverService->startServer();
 }
 
 void MainWindow::joinLobby() {
-    LobbyView *lobbyView = new LobbyView(this);
+
     lobbyView->renderConnectToHostView();
 }
 

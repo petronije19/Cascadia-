@@ -5,6 +5,7 @@
 #include <QObject>
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QNetworkInterface>
 
 class Server : public QObject {
     Q_OBJECT
@@ -13,6 +14,7 @@ public:
     Server(int port, QObject *parent = nullptr);
     ~Server();
     bool isStarted() const;
+    void printServerAddress();
 
 signals:
     void newClientConnected();

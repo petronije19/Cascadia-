@@ -41,14 +41,15 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <enum>QFrame::Shape::NoFrame</enum>
       </property>
       <property name="currentIndex">
-       <number>4</number>
+       <number>0</number>
       </property>
       <widget class="QWidget" name="mainPage">
        <property name="styleSheet">
-        <string notr="true">&quot;background-image: url(:/resources/images/background.png);&quot;
+        <string notr="true">mainPage-&gt;setStyleSheet( &quot;background-image: url(:/resources/images/background.png);&quot;
         &quot;background-position: center;&quot;
         &quot;background-repeat: no-repeat;&quot;
-        &quot;background-size: cover;&quot;</string>
+        &quot;background-size: cover;&quot;
+);</string>
        </property>
       </widget>
       <widget class="QWidget" name="multiPlayer"/>

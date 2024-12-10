@@ -52,11 +52,13 @@ private:
     Ui::CascadiaGame *ui;
     Board *board;
 
+    LobbyView *lobbyView;
+    ServerService *serverService;
+
     QString backgroundColor;
     QString buttonStyle;
     void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
     void connectButtons(QVector<QPushButton*> buttons);
 
-    ServerService *serverService;
 };
 #endif // MAINWINDOW_H
