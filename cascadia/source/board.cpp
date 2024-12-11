@@ -109,7 +109,7 @@ QGraphicsView* Board::createTopView()
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
+    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
 
     return view;
 }
@@ -149,7 +149,7 @@ QGraphicsView* Board::createBottomView()
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
+    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
 
     return view;
 }
@@ -200,7 +200,7 @@ QGraphicsView* Board::createLeftSideView()
     leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setObjectName("leftSideView");
-    leftSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
+    leftSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
 
     // Back
     QPushButton *backButton = new QPushButton();
@@ -289,7 +289,7 @@ QGraphicsView* Board::createRightSideView()
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    rightSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
+    rightSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
 
     return rightSideView;
 }
