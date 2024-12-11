@@ -30,7 +30,6 @@ MainWindow::MainWindow(QWidget *parent)
                           "   border: 4px solid #333333;"
                           "   color: white;"
                           "   font-size: 16px;"
-                          "   padding: 10px;"
                           "}"
                           ).arg(buttonColor.name());
 

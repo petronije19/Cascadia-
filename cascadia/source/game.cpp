@@ -238,7 +238,12 @@ void Game::enableReplaceDuplicate(){
 
 void Game::onReplaceDuplicateButtonClicked()
 {
-    qDebug() << "The Replace Duplicate button was clicked.";
+    qDebug() << "Replace Duplicate button clicked.";
+}
+
+void Game::onUsePineconeButtonClicked()
+{
+    qDebug() << "Use Pinecone button clicked.";
 }
 
 Board *Game::board() const

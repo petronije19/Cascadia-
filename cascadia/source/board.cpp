@@ -38,12 +38,14 @@ void Board::createBoard(int i)
     QGraphicsView *topView = createTopView();
     QGraphicsView *centralView = createCentralView();
     QGraphicsView *bottomView = createBottomView();
+    QGraphicsView *chatView = createChatBox();
 
     views.append(leftSideView);
     views.append(rightSideView);
     views.append(topView);
     views.append(centralView);
     views.append(bottomView);
+    views.append(chatView);
 
     QVBoxLayout *verticalBoxLayout = new QVBoxLayout();
     verticalBoxLayout->setSpacing(2);
@@ -56,12 +58,7 @@ void Board::createBoard(int i)
     verticalBoxLayoutRight->setSpacing(2);
     verticalBoxLayoutRight->setContentsMargins(0, 0, 0, 0);
     verticalBoxLayoutRight->addWidget(rightSideView);
-
-    if(getIsMultiplayer()) {
-        QGraphicsView *chatView = createChatBox();
-        views.append(chatView);
-        verticalBoxLayoutRight->addWidget(chatView);
-    }
+    verticalBoxLayoutRight->addWidget(chatView);
 
     gameLayout->addWidget(leftSideView);
     gameLayout->addLayout(verticalBoxLayout);
@@ -103,6 +100,11 @@ void Board::setCurrentPlayer(Player *newCurrentPlayer)
     currentPlayer = newCurrentPlayer;
 }
 
+QPushButton *Board::getUsePineconeButton() const
+{
+    return usePineconeButton;
+}
+
 Player *Board::getCurrentPlayer() const
 {
     return currentPlayer;
@@ -124,6 +126,16 @@ QGraphicsView* Board::createTopView()
     QGraphicsView *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
     view->setFixedSize(viewWidth, viewHeight);
+
+    replaceDuplicateButton = new QPushButton("Replace Duplicate", view);
+    replaceDuplicateButton->setFixedSize(150, 50);
+    replaceDuplicateButton->move(0, 10);
+    replaceDuplicateButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    scene->addWidget(replaceDuplicateButton);
+
+    QGraphicsProxyWidget *buttonProxy = new QGraphicsProxyWidget();
+    buttonProxy->setWidget(replaceDuplicateButton);
+    scene->addItem(buttonProxy);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -275,26 +287,45 @@ QGraphicsView* Board::createLeftSideView()
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 250, 550);
+    rightSideScene->setSceneRect(0, 0, 250, 600);
 
     QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
     rightSideView->setScene(rightSideScene);
-    rightSideView->setFixedSize(250, 550);
+    rightSideView->setFixedSize(250, 600);
     rightSideView->setStyleSheet("QGraphicsView {"
                                  "background-color: " + backgroundColor + ";"
                                                      "}");
     rightSideView->setObjectName("rightSideView");
 
-    replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
-    replaceDuplicateButton->setFixedSize(150, 50);
-    replaceDuplicateButton->move(50, 20);
+    QWidget *pineconeWidget = new QWidget();
+    pineconeWidget->setFixedSize(250, 70);
+    pineconeWidget->setStyleSheet("QWidget { background-color: " + backgroundColor + "}");
 
-    QGraphicsProxyWidget *proxyWidget = new QGraphicsProxyWidget();
-    proxyWidget->setWidget(replaceDuplicateButton);
-    rightSideScene->addItem(proxyWidget);
+    QHBoxLayout *hLayout = new QHBoxLayout(pineconeWidget);
+    hLayout->setSpacing(10);
+
+    QLabel *pineconeImage = new QLabel();
+    pineconeImage->setFixedSize(60, 60);
+    pineconeImage->setPixmap(QPixmap(":/resources/images/pinecone.png"));
+    hLayout->addWidget(pineconeImage);
+
+    pineconeText = new QLabel("0");
+    pineconeText->setFixedSize(30, 60);
+    pineconeText->setStyleSheet("QLabel { background-color: " + backgroundColor + "; color: white; font-size: 24px;}");
+    hLayout->addWidget(pineconeText);
+
+    usePineconeButton = new QPushButton("Use", pineconeWidget);
+    usePineconeButton->setFixedSize(100, 50);
+    usePineconeButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    hLayout->addWidget(usePineconeButton);
+
+    QGraphicsProxyWidget *pineconeProxy = new QGraphicsProxyWidget();
+    pineconeProxy->setWidget(pineconeWidget);
+    pineconeProxy->setPos(0, 0);
+    rightSideScene->addItem(pineconeProxy);
 
     for (int i = 0; i < 4; ++i) {
-        Hexagon *hexagon = new Hexagon(false,50, 0, 0);
+        Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
         hexagon->drawHexagonView(i, rightSideScene);
         currentHexagons.append(hexagon);
         // NE BRISI -> TREBA NA DRUGOM MESTU ISKORISTITI
@@ -326,7 +357,7 @@ QGraphicsView* Board::createChatBox() {
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
+    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
 
     if(getIsMultiplayer()) {
 
