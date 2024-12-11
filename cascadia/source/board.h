@@ -7,6 +7,8 @@
 #include <QGraphicsScene>
 #include <QPushButton>
 #include <QLabel>
+#include <QListWidget>
+#include <QLineEdit>
 #include <QDialog>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
@@ -27,12 +29,15 @@ public:
     Board(QWidget *parent, const QString &backgroundColor);
     ~Board();
     void createBoard(int i);
-    void createChatBox(QGraphicsScene *rightSideScene);
+    QGraphicsView* createChatBox();
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int> > getCentralPositions() const;
     HexagonGrid *getHexagonGrid() const;
     QVector<Hexagon *> getCurrentHexagons() const;
+
+    bool getIsMultiplayer() const;
+    void setIsMultiplayer(bool newIsMultiplayer);
 
 signals:
     void replaceDuplicateButtonClicked();
@@ -45,6 +50,9 @@ private:
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
     QVector<Hexagon*> currentHexagons;
+    QListWidget *chatBox;
+    QLineEdit *messageInput;
+    bool isMultiplayer;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();

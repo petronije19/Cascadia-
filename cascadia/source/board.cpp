@@ -3,8 +3,10 @@
 #include "token.h"
 #include "mainwindow.h"
 
+#include <QListWidget>
+
 Board::Board(QWidget *parent, const QString &col)
-    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {
+    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false) {
     centralPositions += {{11, 9}, {12, 9}, {12, 10}};
 }
 
@@ -28,7 +30,7 @@ void Board::createBoard(int i)
     dynamic_cast<MainWindow *>(parentWidget)->setFixedSize(1600, 800);
 
     QHBoxLayout *gameLayout = new QHBoxLayout(currentWidget);
-    gameLayout->setSpacing(10);
+    gameLayout->setSpacing(2);
     gameLayout->setContentsMargins(0, 0, 0, 0);
 
     QGraphicsView *leftSideView = createLeftSideView();
@@ -36,24 +38,31 @@ void Board::createBoard(int i)
     QGraphicsView *topView = createTopView();
     QGraphicsView *centralView = createCentralView();
     QGraphicsView *bottomView = createBottomView();
+    QGraphicsView *chatView = createChatBox();
 
     views.append(leftSideView);
     views.append(rightSideView);
     views.append(topView);
     views.append(centralView);
     views.append(bottomView);
+    views.append(chatView);
 
     QVBoxLayout *verticalBoxLayout = new QVBoxLayout();
-    verticalBoxLayout->setSpacing(5);
+    verticalBoxLayout->setSpacing(2);
     verticalBoxLayout->setContentsMargins(0, 0, 0, 0);
-
     verticalBoxLayout->addWidget(topView);
     verticalBoxLayout->addWidget(centralView);
     verticalBoxLayout->addWidget(bottomView);
 
+    QVBoxLayout *verticalBoxLayoutRight = new QVBoxLayout();
+    verticalBoxLayoutRight->setSpacing(2);
+    verticalBoxLayoutRight->setContentsMargins(0, 0, 0, 0);
+    verticalBoxLayoutRight->addWidget(rightSideView);
+    verticalBoxLayoutRight->addWidget(chatView);
+
     gameLayout->addWidget(leftSideView);
     gameLayout->addLayout(verticalBoxLayout);
-    gameLayout->addWidget(rightSideView);
+    gameLayout->addLayout(verticalBoxLayoutRight);
 
     currentWidget->setLayout(gameLayout);
 }
@@ -76,6 +85,16 @@ QVector<Hexagon *> Board::getCurrentHexagons() const
     return currentHexagons;
 }
 
+bool Board::getIsMultiplayer() const
+{
+    return isMultiplayer;
+}
+
+void Board::setIsMultiplayer(bool newIsMultiplayer)
+{
+    isMultiplayer = newIsMultiplayer;
+}
+
 QGraphicsView* Board::createTopView()
 {
     const int viewWidth = 1150;
@@ -90,10 +109,7 @@ QGraphicsView* Board::createTopView()
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-
-    view->setStyleSheet("QGraphicsView {"
-                        "background-color: " + backgroundColor + ";"
-                                            "}");
+    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
 
     return view;
 }
@@ -133,10 +149,7 @@ QGraphicsView* Board::createBottomView()
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-
-    view->setStyleSheet("QGraphicsView {"
-                        "background-color: " + backgroundColor + ";"
-                                            "}");
+    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
 
     return view;
 }
@@ -187,9 +200,7 @@ QGraphicsView* Board::createLeftSideView()
     leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     leftSideView->setObjectName("leftSideView");
-    leftSideView->setStyleSheet("QGraphicsView {"
-                                "background-color: " + backgroundColor + ";"
-                                                    "}");
+    leftSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
 
     // Back
     QPushButton *backButton = new QPushButton();
@@ -246,11 +257,11 @@ QGraphicsView* Board::createLeftSideView()
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 350, 600);
+    rightSideScene->setSceneRect(0, 0, 250, 550);
 
     QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
     rightSideView->setScene(rightSideScene);
-    rightSideView->setFixedSize(250, 600);
+    rightSideView->setFixedSize(250, 550);
     rightSideView->setStyleSheet("QGraphicsView {"
                                  "background-color: " + backgroundColor + ";"
                                                      "}");
@@ -258,7 +269,7 @@ QGraphicsView* Board::createRightSideView()
 
     replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
     replaceDuplicateButton->setFixedSize(150, 50);
-    replaceDuplicateButton->move(70,30);
+    replaceDuplicateButton->move(50, 20);
 
     QGraphicsProxyWidget *proxyWidget = new QGraphicsProxyWidget();
     proxyWidget->setWidget(replaceDuplicateButton);
@@ -268,6 +279,7 @@ QGraphicsView* Board::createRightSideView()
         Hexagon *hexagon = new Hexagon(false,50, 0, 0);
         hexagon->drawHexagonView(i, rightSideScene);
         currentHexagons.append(hexagon);
+        // NE BRISI -> TREBA NA DRUGOM MESTU ISKORISTITI
         //hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
         //hexagon->setRotation(30);
 
@@ -277,34 +289,49 @@ QGraphicsView* Board::createRightSideView()
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-
-    rightSideView->setStyleSheet("QGraphicsView { background-color: " + backgroundColor + "; }");
+    rightSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
 
     return rightSideView;
 }
 
-void Board::createChatBox(QGraphicsScene *rightSideScene) {
+QGraphicsView* Board::createChatBox() {
 
-    // chatBox = new QListWidget(this);
-    // messageInput = new QLineEdit(this);
-    // sendButton = new QPushButton("Send", this);
-    // backButton = new QPushButton("Back", this);
+    const int viewWidth = 250;
+    const int viewHeight = 200;
 
-    // messageInput->setFixedSize(200, 200);
-    // sendButton->setFixedSize(80, 30);
-    // backButton->setFixedSize(80, 30);
+    QGraphicsScene *scene = new QGraphicsScene();
+    scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
-    // QVBoxLayout *VBLayout = new QVBoxLayout();
-    // VBLayout->setSpacing(0);
-    // VBLayout->setContentsMargins(20, 20, 20, 20);
-    // VBLayout->setAlignment(Qt::AlignCenter);
+    QGraphicsView *view = new QGraphicsView(parentWidget);
+    view->setScene(scene);
+    view->setFixedSize(viewWidth, viewHeight);
 
-    // VBLayout->addWidget(chatBox);
-    // VBLayout->addWidget(messageInput);
-    // VBLayout->addWidget(sendButton);
-    // VBLayout->addWidget(backButton);
+    view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + ";}");
 
-    // rightSideScene->addItem(VBLayout);
+    if(getIsMultiplayer()) {
+
+        QColor bgColor(backgroundColor);
+        QColor inputColor = bgColor.lighter(140);
+        QColor chatBoxColor = bgColor.lighter(120);
+
+        messageInput = new QLineEdit();
+        messageInput->setFixedSize(viewWidth, 20);
+        messageInput->setStyleSheet("QLineEdit { background-color: " + inputColor.name() + "; border: 1px solid #aaa;" +
+                                                                                           "color: black; }");
+
+        chatBox = new QListWidget();
+        chatBox->setFixedSize(viewWidth, viewHeight - messageInput->height());
+        chatBox->setStyleSheet("QListWidget { background-color: " + chatBoxColor.name() + "; border: 1px solid #aaa;" +
+                                                                                          "color: black; }");
+
+        scene->addWidget(messageInput)->setPos(0, 0);
+        scene->addWidget(chatBox)->setPos(0, messageInput->height());
+
+    }
+
+    return view;
 }
 
 void Board::showEnlargedImage(const QString &imagePath)
