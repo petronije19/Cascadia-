@@ -50,7 +50,7 @@ std::vector<std::string> SetupGame::currentTokens() const{
 }
 
 std::vector<Tile> SetupGame::setupTiles(int numOfPlayers){
-        TileStorage tileStorage("://resources/storage.json");
+        TileStorage tileStorage("://resources/storage.json", "allTiles");
 
         std::vector<Tile> tiles = tileStorage.allTiles();
 

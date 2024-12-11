@@ -84,8 +84,9 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     scene->addItem(this);
 }
 
-void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation)
+void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation)
 {
+    tileData->setId(id);
     tileData->setPlacedTile(placedTile);
     tileData->setIsValid(isValid);
     tileData->setPlacedToken(placedToken);
@@ -93,12 +94,12 @@ void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QV
     tileData->setHabitats(habitats);
     tileData->setRotation(rotation);
 
-    QString fileName = habitats[0];
-    if(habitats.size() == 2)
-        fileName += "+" + habitats[1];
-    fileName += ".png";
+    // QString fileName = habitats[0];
+    // if(habitats.size() == 2)
+    //     fileName += "+" + habitats[1];
+    QString fileName = "20.png";
     qDebug() << "TEST " << fileName;
-    setCurrentPixmap(QPixmap(":resources/tiles/" + fileName));
+    setCurrentPixmap(QPixmap(":/resources/tiles with tokens/allTiles/" + fileName));
 }
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {

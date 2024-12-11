@@ -76,3 +76,13 @@ void TileData::setRotation(int newRotation)
 {
     rotation = newRotation;
 }
+
+int TileData::getId() const
+{
+    return id;
+}
+
+void TileData::setId(int newId)
+{
+    id = newId;
+}

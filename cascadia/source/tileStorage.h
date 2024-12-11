@@ -7,15 +7,16 @@
 
 class TileStorage {
 public:
-    TileStorage(const QString& jsonFilePath);
+    TileStorage(const QString& jsonFilePath, const QString& parseType);
 
     const std::vector<Tile>& allTiles() const;
 
     const std::vector<std::vector<Tile>>& startingTiles() const;
 
-private:
-    void parseTilesFromJson(const QString& jsonFilePath);
+    void parseAllTilesFromJson(const QString& jsonFilePath);
+    void parseStartingTilesFromJson(const QString& jsonFilePath);
 
+private:
     std::vector<Tile> m_allTiles;
     std::vector<std::vector<Tile>> m_startingTiles;
 };
