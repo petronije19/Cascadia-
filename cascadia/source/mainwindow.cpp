@@ -3,10 +3,12 @@
 #include "setupGame.h"
 #include "game.h"
 #include "lobbyView.h"
-
+#include "gameGui.h"
+#include "setupPlayers.h"
 #include <QDesktopServices>
 #include <QPushButton>
 #include <QLineEdit>
+#include <QDesktopServices>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -16,19 +18,20 @@ MainWindow::MainWindow(QWidget *parent)
     setFixedSize(800, 600);
     backgroundColor = QString("#b05e27");
     board = nullptr;
+    settings = new Settings();
 
     ui->stackedWidget->setStyleSheet(QString("QWidget { background-color: %1; }").arg(backgroundColor));
 
     QColor buttonColor(backgroundColor);
     buttonColor = buttonColor.darker(120);
     buttonStyle = QString("QPushButton {"
-                                  "   background-color: %1;"
-                                  "   border: 4px solid #333333;"
-                                  "   color: white;"
-                                  "   font-size: 16px;"
-                                  "   padding: 10px;"
-                                  "}"
-                                  ).arg(buttonColor.name());
+                          "   background-color: %1;"
+                          "   border: 4px solid #333333;"
+                          "   color: white;"
+                          "   font-size: 16px;"
+                          "   padding: 10px;"
+                          "}"
+                          ).arg(buttonColor.name());
 
     QVector<QPushButton*> mainBtns;
     setupMainMenu(ui->stackedWidget->widget(0), mainBtns);
@@ -44,8 +47,8 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    if(board)
-        delete board;
+    delete board;
+    delete settings;
 }
 
 QString MainWindow::getBackgroundColor() const
@@ -53,17 +56,12 @@ QString MainWindow::getBackgroundColor() const
     return backgroundColor;
 }
 
-QString MainWindow::getButtonStyle() const
-{
-    return buttonStyle;
-}
-
 Ui::CascadiaGame *MainWindow::getUi() const
 {
     return ui;
 }
 
-void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons) {
+void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons) {
     if (currentWidget) {
         QVBoxLayout *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
@@ -83,11 +81,11 @@ void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &bu
     }
 }
 
-void MainWindow::connectButtons(QVector<QPushButton*> buttons) {
+void MainWindow::connectButtons(QVector<QPushButton*>& buttons) {
     connect(buttons[0], &QPushButton::clicked, this, &MainWindow::singlePlayer);
     connect(buttons[1], &QPushButton::clicked, this, &MainWindow::multiPlayer);
     connect(buttons[2], &QPushButton::clicked, this, &MainWindow::displayRules);
-    connect(buttons[3], &QPushButton::clicked, this, &MainWindow::settings);
+    connect(buttons[3], &QPushButton::clicked, this, &MainWindow::settingsWindow);
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
@@ -114,9 +112,37 @@ void MainWindow::singlePlayer() {
     board->createBoard(1);
 
     int numOfPlayers = 1;
-    std::vector<std::string> playerNames = {"Petar"};
-    SetupGame sg(numOfPlayers, playerNames);
-    Game game(sg.allTiles(), sg.currentTiles(), sg.allTokens(), sg.currentTokens(), board);
+    QVector<QString> playerNames;
+    std::vector<std::string> playerNames2;
+    playerNames.push_back("Petar");
+    playerNames2.push_back("Petar");
+    SetupGame *sg = new SetupGame(numOfPlayers, playerNames2);
+    Player player(0, "Petar");
+    SetupPlayers *sp = new SetupPlayers(playerNames);
+
+    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
+    GameGui *gameGui = new GameGui(game);
+    gameGui->setupUi();
+    /*
+    HexagonGrid* grid = board->getHexagonGrid();
+    QVector<QVector<Hexagon *>> playerTiles =grid->getBoardTiles();
+    playerTiles[9][5]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[9][6]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[9][7]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[9][8]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[9][9]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[9][10]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[9][11]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[9][12]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+
+    playerTiles[14][5]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[14][6]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    playerTiles[14][7]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    player.setHexagonGrid(grid);
+    Scoring* score = new Scoring(player);
+    qDebug() << score->playerAnimalScore();
+*/
+    qDebug()<< "RADIII :-D";
 }
 
 void MainWindow::multiPlayer() {
@@ -163,10 +189,48 @@ void MainWindow::displayRules() {
     }
 }
 
-void MainWindow::settings() {
+Settings *MainWindow::getSettings() const
+{
+    return settings;
+}
+
+QString MainWindow::getButtonStyle() const
+{
+    return buttonStyle;
+}
+
+void MainWindow::settingsWindow() {
     ui->stackedWidget->setCurrentIndex(5);
     if (ui->stackedWidget->widget(5)->layout())
         delete ui->stackedWidget->widget(5)->layout();
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(30);
+    VBLayout->setContentsMargins(0, 0, 0, 0);
+    VBLayout->setAlignment(Qt::AlignCenter);
+    settings->getToggleButton()->setStyleSheet(buttonStyle);
+    VBLayout->addWidget(settings->getToggleButton(), 0, Qt::AlignHCenter);
+
+    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    buttonLayout->setSpacing(20);
+    settings->getDecreaseButton()->setStyleSheet(buttonStyle);
+    buttonLayout->addWidget(settings->getDecreaseButton(), 0, Qt::AlignHCenter);
+    buttonLayout->addWidget(settings->getVolumeLabel(), 0, Qt::AlignHCenter);
+    settings->getIncreaseButton()->setStyleSheet(buttonStyle);
+    buttonLayout->addWidget(settings->getIncreaseButton(), 0, Qt::AlignHCenter);
+    VBLayout->addLayout(buttonLayout);
+
+    QHBoxLayout *bottomLayout = new QHBoxLayout();
+    bottomLayout->setContentsMargins(0, 70, 0, 0);
+    settings->getBackButton()->setStyleSheet(buttonStyle);
+    bottomLayout->addWidget(settings->getBackButton(), 0, Qt::AlignLeft);
+    VBLayout->addLayout(bottomLayout);
+
+    ui->stackedWidget->widget(5)->setLayout(VBLayout);
+    QObject::connect(settings->getBackButton(), &QPushButton::clicked, this, &MainWindow::backToMainMenu);
+    QObject::connect(settings->getToggleButton(), &QPushButton::clicked, settings, &Settings::toggleMusic);
+    QObject::connect(settings->getIncreaseButton(), &QPushButton::clicked, settings, &Settings::increaseVolume);
+    QObject::connect(settings->getDecreaseButton(), &QPushButton::clicked, settings, &Settings::decreaseVolume);
 }
 
 void MainWindow::exitGame() {

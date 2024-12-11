@@ -1,5 +1,6 @@
 #include "tile.h"
-#include <numeric> 
+#include <numeric>
+#include <string>
 
 Tile::Tile() : m_tileNumber(0), m_rotation(0) {}
 
@@ -10,24 +11,20 @@ int Tile::tileNumber() const {
     return m_tileNumber;
 }
 
-void Tile::setTileNumber(int tileNumber) {
-    m_tileNumber = tileNumber;
+QVector<QString> Tile::habitats() const {
+    QVector<QString> tmp;
+    for(auto& str : m_habitats){
+        tmp.append(QString::fromStdString(str));
+    }
+    return tmp;
 }
 
-std::vector<std::string> Tile::habitats() const {
-    return m_habitats;
-}
-
-void Tile::setHabitats(const std::vector<std::string>& habitats) {
-    m_habitats = habitats;
-}
-
-std::vector<std::string> Tile::animals() const {
-    return m_animals;
-}
-
-void Tile::setAnimals(const std::vector<std::string>& animals) {
-    m_animals = animals;
+QVector<QString> Tile::animals() const {
+    QVector<QString> tmp;
+    for(const auto& str : m_animals){
+        tmp.append(QString::fromStdString(str));
+    }
+    return tmp;
 }
 
 int Tile::rotation() const {
@@ -49,14 +46,14 @@ void Tile::rotateCounterClockwise() {
 
 QString Tile::type() const {
     QString habitatList = QString::fromStdString(
-        std::accumulate(m_habitats.begin(), m_habitats.end(), std::string(), 
+        std::accumulate(m_habitats.begin(), m_habitats.end(), std::string(),
                         [](const std::string& a, const std::string& b) {
                             return a.empty() ? b : a + ", " + b;
                         })
     );
 
     QString animalList = QString::fromStdString(
-        std::accumulate(m_animals.begin(), m_animals.end(), std::string(), 
+        std::accumulate(m_animals.begin(), m_animals.end(), std::string(),
                         [](const std::string& a, const std::string& b) {
                             return a.empty() ? b : a + ", " + b;
                         })

@@ -1,11 +1,12 @@
 #include "setupGame.h"
+#include "tileStorage.h"
 #include <ctime>
-#include <set>
 #include <stdexcept>
-#include <iostream>
+#include <QVector>
+#include <QDebug>
 
 SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
-    : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames){
+    : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames) {
     m_allTiles = setupTiles(m_numOfPlayers);
     m_allTokens = setupTokens();
     m_currentTiles = setupCurrentTiles(m_allTiles);
@@ -175,34 +176,6 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>&
 
     return tmpTokens;
 }
-
-std::map<std::string, std::vector<Tile> > SetupGame::setupStartingTiles(int numOfPlayers, std::vector<std::string> &playerNames){
-    TileStorage tileStorage("resources/storage.json");
-    std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
-    std::map<std::string, std::vector<Tile>> selectedStartingTiles;
-
-    std::set<int> uniqueNumbers;
-    std::srand(std::time(0));
-
-    while(uniqueNumbers.size() < numOfPlayers){
-        int randomNumber = std::rand() % 5;
-        uniqueNumbers.insert(randomNumber);
-    }
-
-    std::vector<int> randomIndexes(uniqueNumbers.begin(), uniqueNumbers.end());
-
-    for (int i = 0; i < numOfPlayers; ++i) {
-        int index = randomIndexes[i];
-        selectedStartingTiles[playerNames[i]] = startingTiles[index];
-    }
-
-    return selectedStartingTiles;
-}
-/*
- * procitas info iz StorageTiles::startingTiles
- * u zavisnosti od broja igraca izvuces toliko setova
- * prosledis funkciji generateBoardData
-*/
 
 bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const{
 

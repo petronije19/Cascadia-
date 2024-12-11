@@ -1,0 +1,31 @@
+#include "gameGui.h"
+#include "game.h"
+
+GameGui::GameGui(Game *game, QObject* parent)
+    : QObject(parent), m_game(game) {
+
+    drawTiles();
+
+}
+
+void GameGui::setupUi() {
+
+    QPushButton* replaceDuplicateButton = m_game->board()->getReplaceDuplicateButton();
+
+    if(replaceDuplicateButton && m_game){
+        QObject::connect(replaceDuplicateButton, &QPushButton::clicked, m_game, &Game::onReplaceDuplicateButtonClicked);
+    }
+}
+
+void GameGui::drawTiles()
+{
+    std::vector<Tile> tiles = m_game->currentTiles();
+    QVector<Hexagon*> hexagons = m_game->board()->getCurrentHexagons();
+    for(int i = 0; i < tiles.size(); i++) {
+        QString fileName = tiles[i].habitats()[0];
+        if(tiles[i].habitats().size() == 2)
+            fileName += "+" + tiles[i].habitats()[1];
+        fileName += ".png";
+        hexagons[i]->setCurrentPixmap(QPixmap(":resources/tiles/" + fileName));
+    }
+}

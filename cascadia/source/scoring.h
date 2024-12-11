@@ -2,19 +2,43 @@
 #define SCORING_H
 #include "player.h"
 #include "hexagongrid.h"
+#include<unordered_set>
 
-class Scoring {
+    class Scoring {
 public:
+
+    struct PairHash {
+        template <typename T1, typename T2>
+        std::size_t operator()(const std::pair<T1, T2>& pair) const {
+            return std::hash<T1>()(pair.first) ^ std::hash<T2>()(pair.second);
+        }
+    };
+
     Scoring(Player player);
 
     int calculatePlayerAnimalScore(Player player);
     int calculatePlayerHabitatsScore(Player player);
 
-    int calculateElkScore(HexagonGrid grid);
-    int calculateBearScore(HexagonGrid grid);
-    int calculateHawkScore(HexagonGrid grid);
-    int calculateFoxScore(HexagonGrid grid);
-    int calculateSalmonScore(HexagonGrid grid);
+
+    int calculateElkScore(HexagonGrid* grid);
+    int calculateBearScore(HexagonGrid* grid);
+    int calculateHawkScore(HexagonGrid* grid);
+    int calculateFoxScore(HexagonGrid* grid);
+    int calculateSalmonScore(HexagonGrid* grid);
+
+    std::vector<std::pair<int, int>>findSalmonRun(HexagonGrid* grid, const std::pair<int, int>& startTile);
+
+    void generateAllElkLines(HexagonGrid* grid, std::vector<std::pair<int, int>>& allElkTokens,
+                             std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
+                             std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
+
+    void processStandaloneElkLine(std::vector<std::pair<int, int>>& elkLine, std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
+                                  std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
+
+    void findElkLine(HexagonGrid* grid,
+                     const std::pair<int, int>& startToken,
+                     std::vector<std::pair<int, int>>& elkLine,
+                     std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
 
     int checkNumberOfNeighboursWithSameToken(int row, int col, QString token);
 
@@ -23,6 +47,8 @@ public:
     // int calculatePrerieScore(HexagonGrid grid);
     // int calculateRiverScore(HexagonGrid grid);
     // int calculateForestScore(HexagonGrid grid);
+
+    int playerAnimalScore() const;
 
 private:
     Player m_player;

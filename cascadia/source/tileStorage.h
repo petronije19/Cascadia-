@@ -2,7 +2,7 @@
 #define TILESTORAGE_H
 
 #include "tile.h"
-#include <vector>
+#include <QVector>
 #include <QString>
 
 class TileStorage {
@@ -16,8 +16,8 @@ public:
 private:
     void parseTilesFromJson(const QString& jsonFilePath);
 
-    std::vector<Tile> m_allTiles;                        
-    std::vector<std::vector<Tile>> m_startingTiles;      
+    std::vector<Tile> m_allTiles;
+    std::vector<std::vector<Tile>> m_startingTiles;
 };
 
 #endif // TILESTORAGE_H

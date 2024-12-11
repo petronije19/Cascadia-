@@ -2,8 +2,7 @@
 #define TILE_H
 
 #include <QString>
-#include <vector>
-#include <string>
+#include <QVector>
 
 class Tile {
 public:
@@ -11,13 +10,10 @@ public:
     Tile(int tileNumber, const std::vector<std::string>& habitats, const std::vector<std::string>& animals, int rotation);
 
     int tileNumber() const;
-    std::vector<std::string> habitats() const;
-    std::vector<std::string> animals() const;
+    QVector<QString> habitats() const;
+    QVector<QString> animals() const;
     int rotation() const;
 
-    void setTileNumber(int tileNumber);
-    void setHabitats(const std::vector<std::string>& habitats);
-    void setAnimals(const std::vector<std::string>& animals);
     void setRotation(int rotation);
 
     void rotateClockwise();
@@ -27,8 +23,8 @@ public:
 
 private:
     int m_tileNumber;                  
-    std::vector<std::string> m_habitats; 
-    std::vector<std::string> m_animals;  
+    std::vector<std::string> m_habitats;
+    std::vector<std::string> m_animals;
     int m_rotation;                     
 };
 

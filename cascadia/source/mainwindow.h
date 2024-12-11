@@ -17,6 +17,7 @@
 #include "board.h"
 #include "lobbyView.h"
 #include "serverservice.h"
+#include "settings.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -38,6 +39,7 @@ public:
     Ui::CascadiaGame* getUi() const;
     void createLobby();
     void joinLobby();
+    Settings *getSettings() const;
 
 public slots:
     void backToMainMenu();
@@ -46,11 +48,12 @@ private slots:
     void singlePlayer();
     void multiPlayer();
     void displayRules();
-    void settings();
+    void settingsWindow();
     void exitGame();
 
 private:
     Ui::CascadiaGame *ui;
+    Settings *settings;
     Board *board;
 
     LobbyView *lobbyView;
@@ -58,10 +61,10 @@ private:
 
     QString backgroundColor;
     QString buttonStyle;
-    void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
-    void connectButtons(QVector<QPushButton*> buttons);
+
+    void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons);
+    void connectButtons(QVector<QPushButton*>& buttons);
 
     friend class LobbyView;
-
 };
 #endif // MAINWINDOW_H

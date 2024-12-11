@@ -1,8 +1,12 @@
 #include "player.h"
+#include "hexagongrid.h"
 
-Player::Player(int playerID, HexagonGrid grid, std::string playerName)
-    : m_playerId(playerID), m_hexagonGrid(grid), m_playerName(playerName)
+Player::Player(){}
+
+Player::Player(int playerID, QString playerName)
+    : m_playerId(playerID), m_playerName(playerName)
 {
+    m_hexagonGrid = new HexagonGrid(30, 30, 60);
     m_pineconeNumber = 0;
     m_pineconeButtonActivated = false;
     m_myTurn = false;
@@ -12,11 +16,11 @@ int Player::playerId() const{
     return m_playerId;
 }
 
-HexagonGrid Player::hexagonGrid() const{
+HexagonGrid* Player::hexagonGrid() const{
     return m_hexagonGrid;
 }
 
-std::string Player::playerName() const{
+QString Player::playerName() const{
     return m_playerName;
 }
 
@@ -58,4 +62,9 @@ bool Player::myTurn() const{
 
 void Player::setMyTurn(bool newMyTurn){
     m_myTurn = newMyTurn;
+}
+
+void Player::setHexagonGrid(HexagonGrid *newHexagonGrid)
+{
+    m_hexagonGrid = newHexagonGrid;
 }

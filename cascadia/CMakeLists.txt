@@ -9,7 +9,7 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network)
+find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Multimedia)
 
 add_executable(cascadia
     source/mainwindow.ui
@@ -19,6 +19,7 @@ add_executable(cascadia
     source/hexagongrid.h source/hexagongrid.cpp
     source/customgraphicsview.h source/customgraphicsview.cpp
     source/hexagon.h source/hexagon.cpp
+    source/setupPlayers.h source/setupPlayers.cpp
     source/setupGame.cpp source/setupGame.h
     source/tile.cpp source/tile.h
     source/tileStorage.cpp source/tileStorage.h
@@ -28,6 +29,9 @@ add_executable(cascadia
     source/game.h source/game.cpp
     source/player.h source/player.cpp
     source/scoring.h source/scoring.cpp
+    source/gameGui.h source/gameGui.cpp
+    source/settings.cpp source/settings.h
+    source/generate.h source/generate.cpp
 
     network/server.h network/server.cpp
     network/client.h network/client.cpp
@@ -35,4 +39,4 @@ add_executable(cascadia
     source/serverservice.h source/serverservice.cpp
 )
 
-target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network)
+target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia)

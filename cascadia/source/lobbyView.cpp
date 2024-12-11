@@ -1,4 +1,4 @@
-#include "LobbyView.h"
+#include "lobbyView.h"
 #include "mainwindow.h"
 
 LobbyView::LobbyView(QWidget *parent)
@@ -104,7 +104,6 @@ void LobbyView::renderStartGameView() {
 
             mainWindow->board = nullptr;
         }
-        qDebug() << "test";
         mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor);
         mainWindow->board->createBoard(6);
     } else {

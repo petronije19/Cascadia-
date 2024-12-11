@@ -2,14 +2,16 @@
 #define PLAYER_H
 #include "hexagongrid.h"
 #include <map>
+#include <QString>
 
 class Player {
 public:
-    Player(int playerID, HexagonGrid grid, std::string playerName);
+    Player();
+    Player(int playerID, QString playerName);
 
     int playerId() const;
-    HexagonGrid hexagonGrid() const;
-    std::string playerName() const;
+    HexagonGrid* hexagonGrid() const;
+    QString playerName() const;
     int pineconeNumber() const;
     void setPineconeNumber(int newPineconeNumber);
     bool pineconeButtonActivated() const;
@@ -21,10 +23,12 @@ public:
     bool myTurn() const;
     void setMyTurn(bool newMyTurn);
 
+    void setHexagonGrid(HexagonGrid *newHexagonGrid);
+
 private:
     int m_playerId;
-    HexagonGrid m_hexagonGrid;
-    std::string m_playerName;
+    HexagonGrid* m_hexagonGrid;
+    QString m_playerName;
     int m_pineconeNumber;
     bool m_pineconeButtonActivated;
     int m_animalPoints;
