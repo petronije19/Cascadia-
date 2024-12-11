@@ -19,6 +19,7 @@ public:
     int calculatePlayerAnimalScore(Player player);
     int calculatePlayerHabitatsScore(Player player);
 
+    QVector<std::pair<int, int>> findNeighborsWithToken(HexagonGrid* grid, const std::pair<int, int>& startTile, const QString& token);
 
     int calculateElkScore(HexagonGrid* grid);
     int calculateBearScore(HexagonGrid* grid);
@@ -39,8 +40,6 @@ public:
                      const std::pair<int, int>& startToken,
                      std::vector<std::pair<int, int>>& elkLine,
                      std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
-
-    int checkNumberOfNeighboursWithSameToken(int row, int col, QString token);
 
     // int calculateMountainScore(HexagonGrid grid);
     // int calculateMarshScore(HexagonGrid grid);

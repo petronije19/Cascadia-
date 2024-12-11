@@ -30,6 +30,23 @@ int Scoring::calculatePlayerAnimalScore(Player player){
     return sum;
 }
 
+QVector<std::pair<int, int>> Scoring::findNeighborsWithToken(HexagonGrid* grid,
+                                                                 const std::pair<int, int>& startTile,
+                                                                 const QString& token) {
+    QVector<std::pair<int, int>> neighborsWithToken;
+    auto neighbours = grid->getNeighbours(startTile.first, startTile.second);
+    QVector<QVector<Hexagon *>> playerTiles = grid->getBoardTiles();
+
+    for (const auto& neighbour : neighbours) {
+        TileData* neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+        if (neighbourTile->getPlacedToken() == token) {
+            neighborsWithToken.push_back(neighbour);
+        }
+    }
+
+    return neighborsWithToken;
+}
+
 int Scoring::calculateElkScore(HexagonGrid* grid) {
     std::vector<std::pair<int, int>> allElkTokens;
     std::unordered_set<std::pair<int, int>, PairHash> usedElkTokenIDs;
@@ -128,9 +145,69 @@ void Scoring::findElkLine(HexagonGrid* grid,
 }
 
 
-int Scoring::calculateBearScore(HexagonGrid* grid){
-    return 0;
+int Scoring::calculateBearScore(HexagonGrid* grid) {
+    static const std::unordered_map<int, int> bearScoringValues = {
+        {1, 4}, {2, 11}, {3, 19}, {4, 27}
+    };
+
+    std::unordered_set<std::pair<int, int>, PairHash> usedBearTokens;
+    int confirmedBearPairs = 0;
+
+    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+    for(auto& vecHex : playerTiles) {
+        for(auto* hex : vecHex) {
+            TileData* tile = hex->getTileData();
+            if(tile->getPlacedToken() == "bear") {
+                auto tokenPos = std::make_pair(tile->getRow(), tile->getCol());
+
+                if(usedBearTokens.find(tokenPos) != usedBearTokens.end()) {
+                    continue;
+                }
+
+                std::vector<std::pair<int, int>> potentialBearPairs;
+                auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());
+
+                // Provera da li susedna plocica sadrzi medveda
+                for(const auto& neighbour : neighbourTiles) {
+                    auto neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+                    if(neighbourTile->getPlacedToken() == "bear") {
+                        potentialBearPairs.push_back({neighbour.first, neighbour.second});
+                    }
+                }
+
+                // Ako postoji tacno jedan sused
+                if(potentialBearPairs.size() == 1) {
+                    auto potentialNeighbour = potentialBearPairs[0];
+                    auto pairNeighbourTiles = grid->getNeighbours(potentialNeighbour.first, potentialNeighbour.second);
+                    std::vector<std::pair<int, int>> additionalBears;
+                    for(const auto& neighbour : pairNeighbourTiles) {
+                        auto neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+                        if(neighbourTile->getPlacedToken() == "bear") {
+                            additionalBears.push_back({neighbour.first, neighbour.second});
+                        }
+                    }
+
+                    // Ako susedan medved ima samo jednog suseda(pocetnog medveda)
+                    if(additionalBears.size() == 1) {
+                        confirmedBearPairs++;
+                    }
+                }
+
+                // Oznaci da je tekuci par iskoriscen
+                usedBearTokens.insert(tokenPos);
+                usedBearTokens.insert(potentialBearPairs.begin(), potentialBearPairs.end());
+            }
+        }
+    }
+
+    int totalBearScore = 0;
+    if(confirmedBearPairs != 0) {
+        totalBearScore = bearScoringValues.at(std::min(confirmedBearPairs, 4));  // Max 4 pairs
+    }
+
+    return totalBearScore;
 }
+
 
 int Scoring::calculateHawkScore(HexagonGrid* grid) {
     static const std::unordered_map<int, int> hawkScoringValues = {
@@ -172,8 +249,42 @@ int Scoring::calculateHawkScore(HexagonGrid* grid) {
 }
 
 
-int Scoring::calculateFoxScore(HexagonGrid* grid){
-    return 0;
+int Scoring::calculateFoxScore(HexagonGrid* grid) {
+    static const std::unordered_map<int, int> foxScoringValues = {
+        {1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}
+    };
+
+    int totalFoxScore = 0;
+    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+
+    for (auto& vecHex : playerTiles) {
+        for (auto* hex : vecHex) {
+            TileData* tile = hex->getTileData();
+            if (tile->getPlacedToken() == "fox") {
+                //auto tokenPos = std::make_pair(tile->getRow(), tile->getCol());
+
+                // Pronadji sve jedinstvene susede
+                auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());
+                std::unordered_set<QString> neighbouringAnimals;
+
+                for (const auto& neighbour : neighbourTiles) {
+                    TileData* neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+                    QString neighbourToken = neighbourTile->getPlacedToken();
+                    if (neighbourToken != "") {
+                        neighbouringAnimals.insert(neighbourToken);
+                    }
+                }
+
+                int numUniqueAnimals = neighbouringAnimals.size();
+
+                if (foxScoringValues.find(numUniqueAnimals) != foxScoringValues.end()) {
+                    totalFoxScore += foxScoringValues.at(numUniqueAnimals);
+                }
+            }
+        }
+    }
+
+    return totalFoxScore;
 }
 
 int Scoring::calculateSalmonScore(HexagonGrid* grid) {
@@ -233,10 +344,6 @@ std::vector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const
     }
 
     return runTiles;
-}
-
-int Scoring::checkNumberOfNeighboursWithSameToken(int row, int col, QString token){
-    return 0;
 }
 
 int Scoring::playerAnimalScore() const

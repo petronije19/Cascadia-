@@ -5,6 +5,7 @@
 #include "lobbyView.h"
 #include "gameGui.h"
 #include "setupPlayers.h"
+#include "scoring.h"
 #include <QDesktopServices>
 #include <QPushButton>
 #include <QLineEdit>
@@ -123,25 +124,25 @@ void MainWindow::singlePlayer() {
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
-    /*
-    HexagonGrid* grid = board->getHexagonGrid();
-    QVector<QVector<Hexagon *>> playerTiles =grid->getBoardTiles();
-    playerTiles[9][5]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[9][6]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[9][7]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[9][8]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[9][9]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[9][10]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[9][11]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[9][12]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
 
-    playerTiles[14][5]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[14][6]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    playerTiles[14][7]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
-    player.setHexagonGrid(grid);
-    Scoring* score = new Scoring(player);
-    qDebug() << score->playerAnimalScore();
-*/
+    // HexagonGrid* grid = board->getHexagonGrid();
+    // QVector<QVector<Hexagon *>> playerTiles =grid->getBoardTiles();
+    // playerTiles[9][5]->setTileData(true, false, "hawk", {"salmon"}, {"forest", "swamp"}, 0);
+    // playerTiles[9][6]->setTileData(true, false, "elk", {"salmon"}, {"desert"}, 0);
+    // playerTiles[9][7]->setTileData(true, false, "fox", {"salmon"}, {"desert"}, 0);
+    // playerTiles[9][8]->setTileData(true, false, "bear", {"salmon"}, {"forest"}, 0);
+    // playerTiles[10][8]->setTileData(true, false, "fox", {"salmon"}, {"desert"}, 0);
+    // playerTiles[9][10]->setTileData(true, false, "salmon", {"salmon"}, {"forest"}, 0);
+    // playerTiles[9][11]->setTileData(true, false, "salmon", {"salmon"}, {"desert"}, 0);
+    // playerTiles[9][12]->setTileData(true, false, "salmon", {"salmon"}, {"forest"}, 0);
+
+    // playerTiles[14][5]->setTileData(true, false, "bear", {"salmon"}, {"desert"}, 0);
+    // playerTiles[14][6]->setTileData(true, false, "bear", {"salmon"}, {"forest"}, 0);
+    // playerTiles[14][7]->setTileData(true, false, "hawk", {"salmon"}, {"desert"}, 0);
+    // player.setHexagonGrid(grid);
+    // Scoring* score = new Scoring(player);
+    // qDebug() << score->playerAnimalScore();
+
     qDebug()<< "RADIII :-D";
 }
 
