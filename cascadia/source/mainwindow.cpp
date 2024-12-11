@@ -110,9 +110,8 @@ void MainWindow::singlePlayer() {
         delete layout;
     }
 
-    setFixedSize(1600, 800);
     board = new Board(this, backgroundColor);
-    board->createBoard();
+    board->createBoard(1);
 
     int numOfPlayers = 1;
     std::vector<std::string> playerNames = {"Petar"};

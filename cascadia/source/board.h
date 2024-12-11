@@ -22,7 +22,8 @@ class Board : public QObject {
 public:
     Board(QWidget *parent, const QString &backgroundColor);
     ~Board();
-    void createBoard();
+    void createBoard(int i);
+    void createChatBox(QGraphicsScene *rightSideScene);
 
 signals:
     void replaceDuplicateButtonClicked();

@@ -78,6 +78,7 @@ void LobbyView::renderStartGameView() {
             ->findChild<QStackedWidget *>("stackedWidget")
         );
 
+
     currentWidget->setCurrentIndex(6);
     QWidget *page = currentWidget->widget(6);
     if (!page) return;
@@ -98,32 +99,24 @@ void LobbyView::renderStartGameView() {
     }
 
     MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    if (mainWindow) {
+        if (mainWindow->board) {
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
-    VBLayout->setSpacing(0);
-    VBLayout->setContentsMargins(20, 20, 20, 20);
-    VBLayout->setAlignment(Qt::AlignCenter);
+            mainWindow->board = nullptr;
+        }
+        qDebug() << "test";
+        mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor);
+        mainWindow->board->createBoard(6);
+    } else {
+        qWarning() << "Parent widget is not MainWindow!";
+    }
 
+    // MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
 
-    //ovo sve treba da bude u Board (BoardView)
-    chatBox = new QListWidget(this);
-    messageInput = new QLineEdit(this);
-    sendButton = new QPushButton("Send", this);
-    backButton = new QPushButton("Back", this);
+    // page->setLayout(VBLayout);
+    // page->update();
 
-    messageInput->setFixedSize(200, 200);
-    sendButton->setFixedSize(80, 30);
-    backButton->setFixedSize(80, 30);
-
-    VBLayout->addWidget(chatBox);
-    VBLayout->addWidget(messageInput);
-    VBLayout->addWidget(sendButton);
-    VBLayout->addWidget(backButton);
-
-    page->setLayout(VBLayout);
-    page->update();
-
-    QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+    // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }
 
 void LobbyView::renderConnectToHostView() {

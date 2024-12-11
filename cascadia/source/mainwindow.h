@@ -24,6 +24,8 @@ class CascadiaGame;
 }
 QT_END_NAMESPACE
 
+class LobbyView;
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
@@ -58,6 +60,8 @@ private:
     QString buttonStyle;
     void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*> &buttons);
     void connectButtons(QVector<QPushButton*> buttons);
+
+    friend class LobbyView;
 
 };
 #endif // MAINWINDOW_H

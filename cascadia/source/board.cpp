@@ -1,6 +1,7 @@
 #include "board.h"
 #include "customgraphicsview.h"
 #include "token.h"
+#include "mainwindow.h"
 
 Board::Board(QWidget *parent, const QString &col)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col) {
@@ -14,15 +15,17 @@ Board::~Board() {
     }
 }
 
-void Board::createBoard()
+void Board::createBoard(int i)
 {
     if (!parentWidget) return;
 
     QWidget *currentWidget = dynamic_cast<QMainWindow *>(parentWidget)
                                  ->findChild<QStackedWidget *>("stackedWidget")
-                                 ->widget(1);
+                                 ->widget(i);
 
     if (!currentWidget) return;
+
+    dynamic_cast<MainWindow *>(parentWidget)->setFixedSize(1600, 800);
 
     QHBoxLayout *gameLayout = new QHBoxLayout(currentWidget);
     gameLayout->setSpacing(10);
@@ -54,7 +57,6 @@ void Board::createBoard()
 
     currentWidget->setLayout(gameLayout);
 }
-
 
 QGraphicsView* Board::createTopView()
 {
@@ -260,6 +262,30 @@ QGraphicsView* Board::createRightSideView()
 
     return rightSideView;
 
+}
+
+void Board::createChatBox(QGraphicsScene *rightSideScene) {
+
+    // chatBox = new QListWidget(this);
+    // messageInput = new QLineEdit(this);
+    // sendButton = new QPushButton("Send", this);
+    // backButton = new QPushButton("Back", this);
+
+    // messageInput->setFixedSize(200, 200);
+    // sendButton->setFixedSize(80, 30);
+    // backButton->setFixedSize(80, 30);
+
+    // QVBoxLayout *VBLayout = new QVBoxLayout();
+    // VBLayout->setSpacing(0);
+    // VBLayout->setContentsMargins(20, 20, 20, 20);
+    // VBLayout->setAlignment(Qt::AlignCenter);
+
+    // VBLayout->addWidget(chatBox);
+    // VBLayout->addWidget(messageInput);
+    // VBLayout->addWidget(sendButton);
+    // VBLayout->addWidget(backButton);
+
+    // rightSideScene->addItem(VBLayout);
 }
 
 void Board::showEnlargedImage(const QString &imagePath)
