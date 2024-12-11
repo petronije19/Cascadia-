@@ -124,6 +124,7 @@ void MainWindow::singlePlayer() {
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
+    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 
     // HexagonGrid* grid = board->getHexagonGrid();
     // QVector<QVector<Hexagon *>> playerTiles =grid->getBoardTiles();

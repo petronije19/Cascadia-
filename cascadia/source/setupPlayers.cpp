@@ -66,8 +66,6 @@ void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles
     QVector<QVector<Hexagon *>> playerTiles = player->hexagonGrid()->getBoardTiles();
     QVector<std::pair<int, int>> centralPositions = {{11, 9}, {12, 9}, {12, 10}};
 
-    qDebug() << &playerTiles[centralPositions[0].first][centralPositions[0].second];
-
     playerTiles[centralPositions[0].first][centralPositions[0].second]->setTileData(startingTiles[0].tileNumber(),
         true, false, "", startingTiles[0].animals(), startingTiles[0].habitats(), 0);
 

@@ -98,6 +98,21 @@ void Board::setIsMultiplayer(bool newIsMultiplayer)
     isMultiplayer = newIsMultiplayer;
 }
 
+void Board::setCurrentPlayer(Player *newCurrentPlayer)
+{
+    currentPlayer = newCurrentPlayer;
+}
+
+Player *Board::getCurrentPlayer() const
+{
+    return currentPlayer;
+}
+
+QGraphicsScene *Board::getCentralScene() const
+{
+    return centralScene;
+}
+
 QGraphicsView* Board::createTopView()
 {
     const int viewWidth = 1150;
@@ -119,16 +134,16 @@ QGraphicsView* Board::createTopView()
 
 QGraphicsView* Board::createCentralView()
 {
-    QGraphicsScene *scene = new QGraphicsScene();
-    scene->setSceneRect(0, 0, 2000, 2000);
+    centralScene = new QGraphicsScene();
+    centralScene->setSceneRect(0, 0, 2000, 2000);
 
     CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
-    view->setScene(scene);
+    view->setScene(centralScene);
     view->setStyleSheet(QString("CustomGraphicsView {border: 4px solid #333333;}"));
     view->setFixedSize(1150, 600);
 
     hexagonGrid = new HexagonGrid(30, 30, 60);
-    hexagonGrid->drawGrid(scene);
+    hexagonGrid->drawGrid(centralScene);
     //for(int i = 0; i < 3; i++)
     //    hexagonGrid->setValidNeighbours(centralPositions[i].first, centralPositions[i].second);
 

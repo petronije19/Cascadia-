@@ -19,6 +19,7 @@
 #include <QMessageBox>
 #include "hexagongrid.h"
 #include "gameGui.h"
+#include "player.h"
 
 //Dodato zbog slika na tokenima
 #include <QGraphicsPixmapItem>
@@ -39,6 +40,12 @@ public:
     bool getIsMultiplayer() const;
     void setIsMultiplayer(bool newIsMultiplayer);
 
+    void setCurrentPlayer(Player *newCurrentPlayer);
+
+    Player *getCurrentPlayer() const;
+
+    QGraphicsScene *getCentralScene() const;
+
 signals:
     void replaceDuplicateButtonClicked();
 
@@ -53,6 +60,8 @@ private:
     QListWidget *chatBox;
     QLineEdit *messageInput;
     bool isMultiplayer;
+    Player *currentPlayer;
+    QGraphicsScene *centralScene;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();
