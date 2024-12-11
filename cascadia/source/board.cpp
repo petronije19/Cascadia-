@@ -38,14 +38,12 @@ void Board::createBoard(int i)
     QGraphicsView *topView = createTopView();
     QGraphicsView *centralView = createCentralView();
     QGraphicsView *bottomView = createBottomView();
-    QGraphicsView *chatView = createChatBox();
 
     views.append(leftSideView);
     views.append(rightSideView);
     views.append(topView);
     views.append(centralView);
     views.append(bottomView);
-    views.append(chatView);
 
     QVBoxLayout *verticalBoxLayout = new QVBoxLayout();
     verticalBoxLayout->setSpacing(2);
@@ -58,7 +56,12 @@ void Board::createBoard(int i)
     verticalBoxLayoutRight->setSpacing(2);
     verticalBoxLayoutRight->setContentsMargins(0, 0, 0, 0);
     verticalBoxLayoutRight->addWidget(rightSideView);
-    verticalBoxLayoutRight->addWidget(chatView);
+
+    if(getIsMultiplayer()) {
+        QGraphicsView *chatView = createChatBox();
+        views.append(chatView);
+        verticalBoxLayoutRight->addWidget(chatView);
+    }
 
     gameLayout->addWidget(leftSideView);
     gameLayout->addLayout(verticalBoxLayout);
