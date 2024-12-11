@@ -107,7 +107,7 @@ void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath){
         QJsonArray rowArray = rowValue.toArray();
         for (const QJsonValue& tileValue : rowArray) {
             QJsonObject tileObj = tileValue.toObject();
-            int tileNumber = tileObj.value("tileNum").toInt();
+            int tileNumber = tileObj.value("tileNum").toString().toInt();
 
             QStringList habitatsList = tileObj.value("habitats").toVariant().toStringList();
             std::vector<std::string> habitats;

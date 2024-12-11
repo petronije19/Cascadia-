@@ -94,12 +94,13 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
     tileData->setHabitats(habitats);
     tileData->setRotation(rotation);
 
-    // QString fileName = habitats[0];
+    QString fileName = QString::number(id) + ".png";
     // if(habitats.size() == 2)
     //     fileName += "+" + habitats[1];
-    QString fileName = "20.png";
-    qDebug() << "TEST " << fileName;
-    setCurrentPixmap(QPixmap(":/resources/tiles with tokens/allTiles/" + fileName));
+    qDebug() << "TEST " << ":/resources/tiles with tokens/startingTiles/" + fileName;
+    currentPixmap = QPixmap(":/resources/tiles with tokens/startingTiles/" + fileName);
+    update();
+    //setCurrentPixmap(QPixmap(":/resources/tiles with tokens/startingTiles/" + fileName));
 }
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {

@@ -31,6 +31,9 @@ void HexagonGrid::drawGrid(QGraphicsScene *scene) {
     for (int row = 0; row < rows; ++row) {
         for (int col = 0; col < cols; ++col) {
             boardTiles[row][col]->drawHexagon(row, col, scene);
+            if(row == 11 && col == 9){
+                qDebug() << &boardTiles[11][9];
+            }
         }
     }
 }
@@ -88,7 +91,7 @@ QVector<std::pair<int, int> > HexagonGrid::getNeighbours(int row, int col){
     return neighbours;
 }
 
-QVector<QVector<Hexagon *>> HexagonGrid::getBoardTiles() const
+QVector<QVector<Hexagon *>> &HexagonGrid::getBoardTiles()
 {
     return boardTiles;
 }
