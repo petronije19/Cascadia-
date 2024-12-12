@@ -126,11 +126,11 @@ void MainWindow::singlePlayer() {
     gameGui->setupUi();
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 
-    // HexagonGrid* grid = board->getHexagonGrid();
-    // QVector<QVector<Hexagon *>> playerTiles =grid->getBoardTiles();
-    // playerTiles[9][5]->setTileData(true, false, "hawk", {"salmon"}, {"forest", "swamp"}, 0);
-    // playerTiles[9][6]->setTileData(true, false, "elk", {"salmon"}, {"desert"}, 0);
-    // playerTiles[9][7]->setTileData(true, false, "fox", {"salmon"}, {"desert"}, 0);
+    //HexagonGrid* grid = board->getHexagonGrid();
+    // QVector<QVector<Hexagon *>> playerTiles = board->getHexagonGrid()->getBoardTiles();
+    // playerTiles[8][7]->setTileData(200,true, false, "hawk", {"salmon", "hawk", "fox"}, {"forest", "desert"}, 0);
+    //playerTiles[9][6]->setTileData(4,true, false, "elk", {"salmon"}, {"desert"}, 0);
+    //playerTiles[9][7]->setTileData(0,true, false, "fox", {"salmon"}, {"desert"}, 0);
     // playerTiles[9][8]->setTileData(true, false, "bear", {"salmon"}, {"forest"}, 0);
     // playerTiles[10][8]->setTileData(true, false, "fox", {"salmon"}, {"desert"}, 0);
     // playerTiles[9][10]->setTileData(true, false, "salmon", {"salmon"}, {"forest"}, 0);
@@ -141,9 +141,6 @@ void MainWindow::singlePlayer() {
     // playerTiles[14][6]->setTileData(true, false, "bear", {"salmon"}, {"forest"}, 0);
     // playerTiles[14][7]->setTileData(true, false, "hawk", {"salmon"}, {"desert"}, 0);
     // player.setHexagonGrid(grid);
-    // Scoring* score = new Scoring(player);
-    // qDebug() << score->playerAnimalScore();
-
     qDebug()<< "RADIII :-D";
 }
 

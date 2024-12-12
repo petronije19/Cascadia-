@@ -22,6 +22,10 @@ public:
 
     void setCurrentPixmap(const QPixmap &newCurrentPixmap);
 
+    QPixmap generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation);
+
+    QPointF getPolygonCenter() const;
+
 signals:
     void tileDataSet(int row, int col);
 
