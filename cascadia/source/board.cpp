@@ -127,16 +127,6 @@ QGraphicsView* Board::createTopView()
     view->setScene(scene);
     view->setFixedSize(viewWidth, viewHeight);
 
-    replaceDuplicateButton = new QPushButton("Replace Duplicate", view);
-    replaceDuplicateButton->setFixedSize(150, 50);
-    replaceDuplicateButton->move(0, 10);
-    replaceDuplicateButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
-    scene->addWidget(replaceDuplicateButton);
-
-    QGraphicsProxyWidget *buttonProxy = new QGraphicsProxyWidget();
-    buttonProxy->setWidget(replaceDuplicateButton);
-    scene->addItem(buttonProxy);
-
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
@@ -152,7 +142,7 @@ QGraphicsView* Board::createCentralView()
     CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
     view->setScene(centralScene);
     view->setStyleSheet(QString("CustomGraphicsView {border: 4px solid #333333;}"));
-    view->setFixedSize(1150, 600);
+    view->setFixedSize(1129, 600);
 
     hexagonGrid = new HexagonGrid(30, 30, 60);
     hexagonGrid->drawGrid(centralScene);
@@ -186,11 +176,43 @@ QGraphicsView* Board::createBottomView()
 
 QGraphicsView* Board::createLeftSideView()
 {
-    const int viewWidth = 101;
+    const int viewWidth = 150;
     const int viewHeight = 750;
 
     QGraphicsScene *leftSideScene = new QGraphicsScene();
     leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
+
+    QWidget *pineconeWidget = new QWidget();
+    pineconeWidget->setFixedSize(viewWidth, 80);
+    pineconeWidget->setStyleSheet("QWidget { background-color: " + backgroundColor + "; }");
+
+    QHBoxLayout *hLayout = new QHBoxLayout(pineconeWidget);
+    hLayout->setSpacing(10);
+
+    usePineconeButton = new QPushButton(pineconeWidget);
+    usePineconeButton->setFixedSize(65, 65);
+    usePineconeButton->setIcon(QIcon(":/resources/images/pinecone.png"));
+    usePineconeButton->setIconSize(QSize(60, 60));
+    usePineconeButton->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"
+        "  border-radius: 30px;"
+        "  background-color: transparent;"
+        "}"
+        "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"  // TODO: ostaviti ili ne?
+        );
+    hLayout->addWidget(usePineconeButton);
+
+    pineconeText = new QLabel("0");
+    pineconeText->setFixedSize(30, 60);
+    pineconeText->setAlignment(Qt::AlignCenter);
+    pineconeText->setStyleSheet("QLabel { color: white; font-size: 24px; }");
+    hLayout->addWidget(pineconeText);
+
+    QGraphicsProxyWidget *pineconeProxy = new QGraphicsProxyWidget();
+    pineconeProxy->setWidget(pineconeWidget);
+    pineconeProxy->setPos(0, 0);
+    leftSideScene->addItem(pineconeProxy);
 
     const int buttonWidth = 101;
     const int buttonHeight = 104;
@@ -198,9 +220,6 @@ QGraphicsView* Board::createLeftSideView()
     const int totalButtonHeight = numButtons * buttonHeight + (numButtons + 1) * 20 + 80;
     const int startY = (viewHeight - totalButtonHeight) / 2;
 
-    // Sound
-
-    // Cards
     QStringList animalIcons1 = {":/resources/images/bear-mobile-end-scoring.jpg", ":/resources/images/elk-mobile-end-scoring.jpg",
                                 ":/resources/images/fox-mobile-end-scoring.jpg", ":/resources/images/hawk-mobile-end-scoring.jpg",
                                 ":/resources/images/salmon-mobile-end-scoring.jpg"};
@@ -287,42 +306,22 @@ QGraphicsView* Board::createLeftSideView()
 QGraphicsView* Board::createRightSideView()
 {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 250, 600);
+    rightSideScene->setSceneRect(0, 0, 230, 560);
 
     QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
     rightSideView->setScene(rightSideScene);
-    rightSideView->setFixedSize(250, 600);
-    rightSideView->setStyleSheet("QGraphicsView {"
-                                 "background-color: " + backgroundColor + ";"
-                                                     "}");
+    rightSideView->setFixedSize(230, 560);
     rightSideView->setObjectName("rightSideView");
 
-    QWidget *pineconeWidget = new QWidget();
-    pineconeWidget->setFixedSize(250, 70);
-    pineconeWidget->setStyleSheet("QWidget { background-color: " + backgroundColor + "}");
+    replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
+    replaceDuplicateButton->setFixedSize(150, 50);
+    replaceDuplicateButton->move((rightSideView->width() - replaceDuplicateButton->width()) / 2, 15);
+    replaceDuplicateButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    rightSideScene->addWidget(replaceDuplicateButton);
 
-    QHBoxLayout *hLayout = new QHBoxLayout(pineconeWidget);
-    hLayout->setSpacing(10);
-
-    QLabel *pineconeImage = new QLabel();
-    pineconeImage->setFixedSize(60, 60);
-    pineconeImage->setPixmap(QPixmap(":/resources/images/pinecone.png"));
-    hLayout->addWidget(pineconeImage);
-
-    pineconeText = new QLabel("0");
-    pineconeText->setFixedSize(30, 60);
-    pineconeText->setStyleSheet("QLabel { background-color: " + backgroundColor + "; color: white; font-size: 24px;}");
-    hLayout->addWidget(pineconeText);
-
-    usePineconeButton = new QPushButton("Use", pineconeWidget);
-    usePineconeButton->setFixedSize(100, 50);
-    usePineconeButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
-    hLayout->addWidget(usePineconeButton);
-
-    QGraphicsProxyWidget *pineconeProxy = new QGraphicsProxyWidget();
-    pineconeProxy->setWidget(pineconeWidget);
-    pineconeProxy->setPos(0, 0);
-    rightSideScene->addItem(pineconeProxy);
+    QGraphicsProxyWidget *buttonProxy = new QGraphicsProxyWidget();
+    buttonProxy->setWidget(replaceDuplicateButton);
+    rightSideScene->addItem(buttonProxy);
 
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
@@ -338,15 +337,15 @@ QGraphicsView* Board::createRightSideView()
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     rightSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    rightSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
+    rightSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none }");
 
     return rightSideView;
 }
 
 QGraphicsView* Board::createChatBox() {
 
-    const int viewWidth = 250;
-    const int viewHeight = 200;
+    const int viewWidth = 230;
+    const int viewHeight = 180;
 
     QGraphicsScene *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, viewWidth, viewHeight);
@@ -357,9 +356,11 @@ QGraphicsView* Board::createChatBox() {
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
+    view->setStyleSheet("QGraphicsView {border: none;}");
 
     if(getIsMultiplayer()) {
+
+        view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: 3px solid #333333; }");
 
         QColor bgColor(backgroundColor);
         QColor inputColor = bgColor.lighter(140);
@@ -367,18 +368,18 @@ QGraphicsView* Board::createChatBox() {
 
         messageInput = new QLineEdit();
         messageInput->setFixedSize(viewWidth, 20);
-        messageInput->setStyleSheet("QLineEdit { background-color: " + inputColor.name() + "; border: 1px solid #aaa;" +
-                                                                                           "color: black; }");
+        messageInput->setStyleSheet("QLineEdit { background-color: " + inputColor.name() + "; border: 1px solid #333333;" +
+                                    "color: black; }");
 
         chatBox = new QListWidget();
         chatBox->setFixedSize(viewWidth, viewHeight - messageInput->height());
-        chatBox->setStyleSheet("QListWidget { background-color: " + chatBoxColor.name() + "; border: 1px solid #aaa;" +
-                                                                                          "color: black; }");
+        chatBox->setStyleSheet("QListWidget { background-color: " + chatBoxColor.name() + "; color: black; }");
 
         scene->addWidget(messageInput)->setPos(0, 0);
         scene->addWidget(chatBox)->setPos(0, messageInput->height());
 
     }
+
 
     return view;
 }
