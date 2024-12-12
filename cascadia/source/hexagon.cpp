@@ -112,10 +112,10 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
 {
     // Dimenzije za pločicu
     int tileSize = 100;  // skaliranje neko
-    int width=88;//BITNO
-    int height=100;//BITNO
-    int xCoord=634/100;
-    int yCoord=-95/100;
+    int width=88; //BITNO
+    int height=100; //BITNO
+    int xCoord=634/100; //JOS BITNIJE
+    int yCoord=-95/100; //JOS BITNIJE
 
     QPixmap finalImage(tileSize, tileSize);
     finalImage.fill(Qt::transparent);  // Transparentna pozadina
@@ -142,77 +142,36 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     }
 
     int animalSize = width / 3;
+    QVector<QPointF> positions;
 
     // 2. Dodaj slike životinja
-    //ako su 3
-    if (animals.size()==3) {
 
-        QVector<QPointF> positions = {
+    //ako su 3 zivotinje
+    if (animals.size()==3) {
+        positions = {
             QPointF(width / 2 - animalSize / 2 + xCoord, height / 4.8),  // Gornja pozicija
             QPointF(width / 3 - animalSize / 2 + xCoord, height / 2.2),  // Leva pozicija
             QPointF(2 * width / 3 - animalSize / 2 + xCoord, height / 2.2)  // Desna pozicija
         };
-
-        for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
-            QString animalPath = ":/resources/tokens/" + animals[i] + ".png";
-            QPixmap animalPixmap(animalPath);
-
-            if (!animalPixmap.isNull()) {
-                QRectF targetRect(positions[i].x(), positions[i].y(), animalSize, animalSize);
-                QRectF sourceRect = QRectF(animalPixmap.rect());
-                painter.drawPixmap(targetRect, animalPixmap, sourceRect);
-            } else {
-                qDebug() << "Failed to load animal image:" << animalPath;
-            }
-        }
     }
-
-    //ako su 2
+    //ako su 2 zivotinje
     else if (animals.size()==2) {
-
-        QVector<QPointF> positions = {
+        positions = {
             QPointF(width /3  - animalSize / 3 , height/ 2 -animalSize/2),  // Leva pozicija
             QPointF(2 * width / 3 - animalSize / 3 , height / 2 -animalSize/2)  // Desna pozicija
         };
-
-        for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
-            QString animalPath = ":/resources/tokens/" + animals[i] + ".png";
-            QPixmap animalPixmap(animalPath);
-
-            if (!animalPixmap.isNull()) {
-                QRectF targetRect(positions[i].x(), positions[i].y(), animalSize, animalSize);
-                QRectF sourceRect = QRectF(animalPixmap.rect());
-                painter.drawPixmap(targetRect, animalPixmap, sourceRect);
-            } else {
-                qDebug() << "Failed to load animal image:" << animalPath;
-            }
-        }
     }
 
-    // ako je 1
+    // ako je 1 zivotinja
     if (animals.size()==1) {
-
-        QVector<QPointF> positions = {
-
+        positions = {
             QPointF(width / 2 - animalSize / 3 , height / 2 - animalSize/2)  //  pozicija
         };
-
-        for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
-            QString animalPath = ":/resources/tokens/" + animals[i] + ".png";
-            QPixmap animalPixmap(animalPath);
-
-            if (!animalPixmap.isNull()) {
-                QRectF targetRect(positions[i].x(), positions[i].y(), animalSize, animalSize);
-                QRectF sourceRect = QRectF(animalPixmap.rect());
-                painter.drawPixmap(targetRect, animalPixmap, sourceRect);
-            } else {
-                qDebug() << "Failed to load animal image:" << animalPath;
-            }
-        }
     }
 
-    painter.end();
+    drawAnimalImages(painter,positions,animals,animalSize);
 
+    painter.end();
 
     // Rotiraj oko definisane tačke
     QPointF rotationPoint = getPolygonCenter(); // Centar poligona
@@ -222,11 +181,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     transform.rotate(rotation);                                // Rotacija za zadati ugao
     transform.translate(-rotationPoint.x(), -rotationPoint.y()); // Vraćanje nazad
 
-
-
-
     QPixmap rotatedImage = finalImage.transformed(transform, Qt::SmoothTransformation);
-
     QPixmap croppedImage = rotatedImage.copy(
         (rotatedImage.width() - width) / 2,
         (rotatedImage.height() - height) / 2,
@@ -235,6 +190,21 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
         );
 
     return croppedImage;;
+}
+
+void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize) {
+    for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
+        QString animalPath = ":/resources/tokens/" + animals[i] + ".png";
+        QPixmap animalPixmap(animalPath);
+
+        if (!animalPixmap.isNull()) {
+            QRectF targetRect(positions[i].x(), positions[i].y(), animalSize, animalSize);
+            QRectF sourceRect = QRectF(animalPixmap.rect());
+            painter.drawPixmap(targetRect, animalPixmap, sourceRect);
+        } else {
+            qDebug() << "Failed to load animal image:" << animalPath;
+        }
+    }
 }
 
 QPointF Hexagon::getPolygonCenter() const {
