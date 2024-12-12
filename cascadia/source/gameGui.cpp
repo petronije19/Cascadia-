@@ -11,10 +11,12 @@ GameGui::GameGui(Game *game, QObject* parent)
 void GameGui::setupUi() {
 
     QPushButton* replaceDuplicateButton = m_game->board()->getReplaceDuplicateButton();
-
-    if(replaceDuplicateButton && m_game){
+    if(replaceDuplicateButton && m_game)
         QObject::connect(replaceDuplicateButton, &QPushButton::clicked, m_game, &Game::onReplaceDuplicateButtonClicked);
-    }
+
+    QPushButton* usePineconeButton = m_game->board()->getUsePineconeButton();
+    if(usePineconeButton && m_game)
+        QObject::connect(usePineconeButton, &QPushButton::clicked, m_game, &Game::onUsePineconeButtonClicked);
 }
 
 void GameGui::drawTiles()

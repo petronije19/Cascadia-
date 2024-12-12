@@ -5,7 +5,6 @@
 #include "lobbyView.h"
 #include "gameGui.h"
 #include "setupPlayers.h"
-#include "scoring.h"
 #include <QDesktopServices>
 #include <QPushButton>
 #include <QLineEdit>
@@ -30,8 +29,8 @@ MainWindow::MainWindow(QWidget *parent)
                           "   border: 4px solid #333333;"
                           "   color: white;"
                           "   font-size: 16px;"
-                          "   padding: 10px;"
                           "}"
+                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
                           ).arg(buttonColor.name());
 
     QVector<QPushButton*> mainBtns;

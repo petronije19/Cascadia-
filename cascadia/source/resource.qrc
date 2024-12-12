@@ -134,5 +134,6 @@
         <file>resources/tiles with tokens/allTiles/53.png</file>
         <file>resources/tiles with tokens/allTiles/52.png</file>
         <file>resources/tiles with tokens/allTiles/51.png</file>
+        <file>resources/images/pinecone.png</file>
     </qresource>
 </RCC>

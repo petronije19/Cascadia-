@@ -8,7 +8,8 @@ Settings::Settings(QWidget *parent)
     : QDialog(parent), m_mediaPlayer(new QMediaPlayer(this)), m_audioOutput(new QAudioOutput(this)), isMusicPlaying(true)
 {
     m_mediaPlayer->setAudioOutput(m_audioOutput);
-    m_audioOutput->setVolume(0);
+    m_audioOutput->setVolume(0.5);
+
     m_mediaPlayer->setSource(QUrl("qrc:/resources/icons and sound/sound.mp3"));
     m_mediaPlayer->play();
 

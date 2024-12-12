@@ -117,7 +117,7 @@ public:
 
 public slots:
     void onReplaceDuplicateButtonClicked();
-
+    void onUsePineconeButtonClicked();
 
 private:
     Board* m_board;

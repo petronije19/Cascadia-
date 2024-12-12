@@ -36,15 +36,14 @@ public:
     QVector<std::pair<int, int> > getCentralPositions() const;
     HexagonGrid *getHexagonGrid() const;
     QVector<Hexagon *> getCurrentHexagons() const;
-
+    Player *getCurrentPlayer() const;
+    QGraphicsScene *getCentralScene() const;
     bool getIsMultiplayer() const;
-    void setIsMultiplayer(bool newIsMultiplayer);
 
+    void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
 
-    Player *getCurrentPlayer() const;
-
-    QGraphicsScene *getCentralScene() const;
+    QPushButton *getUsePineconeButton() const;
 
 signals:
     void replaceDuplicateButtonClicked();
@@ -53,6 +52,7 @@ private:
     QWidget *parentWidget;
     QString backgroundColor;
     QPushButton *replaceDuplicateButton;
+    QPushButton *usePineconeButton;
     HexagonGrid *hexagonGrid;
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
@@ -62,6 +62,7 @@ private:
     bool isMultiplayer;
     Player *currentPlayer;
     QGraphicsScene *centralScene;
+    QLabel *pineconeText;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();
