@@ -26,7 +26,7 @@ void ServerService::on_newClientConnected() {
 }
 
 void ServerService::on_clientDisconnected() {
-
+    emit clientDisconnected();
 }
 
 void ServerService::on_messageReceived(const QString &message)

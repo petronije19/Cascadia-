@@ -55,7 +55,7 @@ void Server::on_clientConnecting()
     qDebug() << "A client connected to server";
     auto clientSocket = server->nextPendingConnection();
 
-    // TODO: connect(clientSocket, &QTcpSocket::disconnected, this, &Server::clientDisconnected);
+    connect(clientSocket, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
     connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_ReadyRead);
 
     clients.append(clientSocket);
@@ -65,7 +65,8 @@ void Server::on_clientConnecting()
 
 void Server::on_clientDisconnected()
 {
-
+    qDebug() << "Client diconnected";
+    emit clientDisconnect();
 }
 
 void Server::on_ReadyRead()

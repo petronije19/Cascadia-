@@ -27,6 +27,7 @@ public:
 public slots:
     void addClientToList();
     void displayMessage(const QString &message);
+    void removeClient();
 
 private:
     QWidget *parentWidget;

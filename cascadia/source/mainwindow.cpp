@@ -42,6 +42,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
     connect(serverService, &ServerService::messageReceived, lobbyView, &LobbyView::displayMessage);
+    connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
 }
 
 MainWindow::~MainWindow()
