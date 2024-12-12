@@ -26,6 +26,8 @@ public:
 
     QPointF getPolygonCenter() const;
 
+    void drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize);
+
 signals:
     void tileDataSet(int row, int col);
 
