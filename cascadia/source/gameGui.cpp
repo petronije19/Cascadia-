@@ -34,16 +34,13 @@ void GameGui::setupUi() {
     if(rotateClockwiseButton && m_game)
         QObject::connect(rotateClockwiseButton, &QPushButton::clicked, m_game, &Game::onRotateClockwiseButtonClicked);
 
-
 }
 
-void GameGui::drawTiles()
-{
+void GameGui::drawTiles() {
     std::vector<Tile> tiles = m_game->currentTiles();
     QVector<Hexagon*> hexagons = m_game->board()->getCurrentHexagons();
     for(int i = 0; i < tiles.size(); i++) {
         QString fileName = QString::number(tiles[i].tileNumber()) + ".png";
-        qDebug() << fileName;
         // if(tiles[i].habitats().size() == 2)
         //     fileName += "+" + tiles[i].habitats()[1];
         // fileName = "20.png";

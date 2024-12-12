@@ -181,14 +181,10 @@ void LobbyView::renderConnectToHostView() {
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }
 
-void LobbyView::addClientToList()
-{
+void LobbyView::addClientToList() {
     clientListWidget->addItem("new_client");
 }
 
-void LobbyView::displayMessage(const QString &message)
-{
+void LobbyView::displayMessage(const QString &message) {
     chatBox->addItem(message);
 }
-
-

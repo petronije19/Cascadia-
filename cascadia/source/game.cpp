@@ -12,8 +12,7 @@ Game::Game(std::vector<Tile> currentTiles,
     m_allTiles(std::move(allTiles)),
     m_currentTokens(std::move(currentTokens)),
     m_allTokens(std::move(allTokens)),
-    m_board(board)
-{
+    m_board(board) {
     m_playerOrder = allPlayers;
     int m_turnsLeft = 19;
     m_board->setCurrentPlayer(m_playerOrder[0]);
@@ -21,12 +20,12 @@ Game::Game(std::vector<Tile> currentTiles,
     //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
 }
 
-void Game::processTurnStart(){
-        m_threeTokensSameChanged = false;
-        checkDuplicateTokens();
+void Game::processTurnStart() {
+    m_threeTokensSameChanged = false;
+    checkDuplicateTokens();
 }
 
-void Game::checkDuplicateTokens(){
+void Game::checkDuplicateTokens() {
     /* 1
  * loop through currentTokens
  * use map to count each token appearances
@@ -39,28 +38,28 @@ void Game::checkDuplicateTokens(){
 */
 
     std::unordered_map<std::string, int>tokenCount;
-    for(const auto& token : m_currentTokens){
+    for(const auto& token : m_currentTokens) {
         tokenCount[token]++;
     }
 
     std::string maxKey;
     int maxCount=0;
-    for(const auto& [key, count] : tokenCount){
+    for(const auto& [key, count] : tokenCount) {
         if(count>maxCount){
             maxCount=count;
             maxKey=key;
         }
     }
-    if(maxCount==4){
+    if(maxCount == 4) {
         clearAllTokens();
-    }else if(maxCount==3 && !m_threeTokensSameChanged){
+    } else if(maxCount == 3 && !m_threeTokensSameChanged) {
         m_threeTokensSame=maxKey;
         enableReplaceDuplicate();
     }
 
 }
 
-void Game::clearDuplicateTokens(){
+void Game::clearDuplicateTokens() {
 /* 2
  * draw 3 new tokens from allTokens
  * replace currentToken == threeTokensSame with new token
@@ -95,8 +94,6 @@ void Game::clearDuplicateTokens(){
 
     SetupGame::shuffleTokens(m_allTokens);
 
-
-
     m_threeTokensSameChanged = true;
     m_threeTokensSame.clear();
 
@@ -106,7 +103,7 @@ void Game::clearDuplicateTokens(){
 
 }
 
-void Game::clearAllTokens(){
+void Game::clearAllTokens() {
 /* 3
  * draw 4 new tokens from allTokens
  * while new tokens are same return them and draw 4 new ones
@@ -171,18 +168,18 @@ void Game::removeSoloTilesAndTokens() {
 
 }
 
-void Game::drawNewTile(){
+void Game::drawNewTile() {
 // 5
 // in currentTiles find the Tile that is missing and draw a new one
 
-    int emptyIndex=-1;
-    for (int i=0; i<4; i++){
-        if(m_currentTiles[i].habitats().empty()){
+    int emptyIndex =- 1;
+    for (int i = 0; i < 4; i++) {
+        if(m_currentTiles[i].habitats().empty()) {
             emptyIndex=i;
         }
     }
 
-    if(!m_allTiles.empty()){
+    if(!m_allTiles.empty()) {
 
         Tile newTile=m_allTiles.back();
         m_allTiles.pop_back();
@@ -212,7 +209,7 @@ void Game::drawNewToken(){
     }
 }
 
-void Game::processTurnEnd(){
+void Game::processTurnEnd() {
 /* 7
  * if playerOrder[3] == currentPlayer
  *      -> currentPlayer = playerOrder[0]
@@ -232,48 +229,39 @@ void Game::processTurnEnd(){
  * processTurnStart()
 */
 }
-void Game::enableReplaceDuplicate(){
+void Game::enableReplaceDuplicate() {
     qDebug() << "Replace Duplicate enabled.";
 }
 
-void Game::onReplaceDuplicateButtonClicked()
-{
+void Game::onReplaceDuplicateButtonClicked() {
     qDebug() << "Replace Duplicate button clicked.";
 }
 
-void Game::onUsePineconeButtonClicked()
-{
+void Game::onUsePineconeButtonClicked() {
     qDebug() << "Use Pinecone button clicked.";
 }
 
-void Game::onCancelButtonClicked()
-{
+void Game::onCancelButtonClicked() {
     qDebug() << "Cancel button clicked.";
 }
 
-void Game::onConfirmButtonClicked()
-{
+void Game::onConfirmButtonClicked() {
     qDebug() << "Confirm button clicked.";
 }
 
-void Game::onRotateCounterClockwiseButtonClicked()
-{
+void Game::onRotateCounterClockwiseButtonClicked() {
     qDebug() << "RotateCounterClockwise button clicked.";
 }
 
-void Game::onRotateClockwiseButtonClicked()
-{
+void Game::onRotateClockwiseButtonClicked() {
     qDebug() << "RotateClockwise button clicked.";
 }
 
 
-Board *Game::board() const
-{
+Board *Game::board() const {
     return m_board;
 }
 
-std::vector<Tile> Game::currentTiles() const
-{
+std::vector<Tile> Game::currentTiles() const {
     return m_currentTiles;
 }
-

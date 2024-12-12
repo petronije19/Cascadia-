@@ -43,7 +43,6 @@ void Tile::rotateCounterClockwise() {
     m_rotation = (m_rotation - 60 + 360) % 360;
 }
 
-
 QString Tile::type() const {
     QString habitatList = QString::fromStdString(
         std::accumulate(m_habitats.begin(), m_habitats.end(), std::string(),
