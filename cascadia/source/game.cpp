@@ -246,6 +246,27 @@ void Game::onUsePineconeButtonClicked()
     qDebug() << "Use Pinecone button clicked.";
 }
 
+void Game::onCancelButtonClicked()
+{
+    qDebug() << "Cancel button clicked.";
+}
+
+void Game::onConfirmButtonClicked()
+{
+    qDebug() << "Confirm button clicked.";
+}
+
+void Game::onRotateCounterClockwiseButtonClicked()
+{
+    qDebug() << "RotateCounterClockwise button clicked.";
+}
+
+void Game::onRotateClockwiseButtonClicked()
+{
+    qDebug() << "RotateClockwise button clicked.";
+}
+
+
 Board *Game::board() const
 {
     return m_board;

@@ -118,6 +118,10 @@ public:
 public slots:
     void onReplaceDuplicateButtonClicked();
     void onUsePineconeButtonClicked();
+    void onCancelButtonClicked();
+    void onConfirmButtonClicked();
+    void onRotateCounterClockwiseButtonClicked();
+    void onRotateClockwiseButtonClicked();
 
 private:
     Board* m_board;

@@ -45,8 +45,18 @@ public:
 
     QPushButton *getUsePineconeButton() const;
 
+    QPushButton *getCancelButton() const;
+    QPushButton *getConfirmButton() const;
+    QPushButton *getRotateCounterClockwiseButton() const;
+    QPushButton *getRotateClockwiseButton() const;
+
+
 signals:
     void replaceDuplicateButtonClicked();
+    void cancelButtonClicked();
+    void confirmButtonClicked();
+    void rotateCounterClockwiseButtonClicked();
+    void rotateClockwiseButtonClicked();
 
 private:
     QWidget *parentWidget;

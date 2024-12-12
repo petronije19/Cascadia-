@@ -71,6 +71,23 @@ QPushButton *Board::getReplaceDuplicateButton() const{
     return replaceDuplicateButton;
 }
 
+QPushButton *Board::getCancelButton() const{
+    return cancelButton;
+}
+
+QPushButton *Board::getConfirmButton() const{
+    return confirmButton;
+}
+
+QPushButton *Board::getRotateCounterClockwiseButton() const{
+    return rotateCounterClockwiseButton;
+}
+
+QPushButton *Board::getRotateClockwiseButton() const{
+    return rotateClockwiseButton;
+}
+
+
 QVector<std::pair<int, int> > Board::getCentralPositions() const{
     return centralPositions;
 }
