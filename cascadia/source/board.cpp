@@ -206,6 +206,64 @@ QGraphicsView* Board::createBottomView()
     view->setScene(scene);
     view->setFixedSize(viewWidth, viewHeight);
 
+
+    cancelButton = new QPushButton("Cancel", view);
+    cancelButton->setFixedSize(150, 50);
+    cancelButton->move((view->width() - 7.5*cancelButton->width())/2 ,0);
+    cancelButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    scene->addWidget(cancelButton);
+
+    QGraphicsProxyWidget *buttonProxy1 = new QGraphicsProxyWidget();
+    buttonProxy1->setWidget(cancelButton);
+    scene->addItem(buttonProxy1);
+
+
+    confirmButton = new QPushButton("Confirm", view);
+    confirmButton->setFixedSize(150, 50);
+    confirmButton->move((view->width() - 5*confirmButton->width())/2 ,0);
+    confirmButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    scene->addWidget(confirmButton);
+
+    QGraphicsProxyWidget *buttonProxy2 = new QGraphicsProxyWidget();
+    buttonProxy2->setWidget(confirmButton);
+    scene->addItem(buttonProxy2);
+
+
+
+    turnsLeftLabel = new QLabel("turnsLeftLabel", view);
+    turnsLeftLabel->setFixedSize(150, 50);
+    turnsLeftLabel->move((view->width() - turnsLeftLabel->width()) / 2 - 50, 0);
+    turnsLeftLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
+    scene->addWidget(turnsLeftLabel);
+
+    QGraphicsProxyWidget *labelProxy = new QGraphicsProxyWidget();
+    labelProxy->setWidget(turnsLeftLabel);
+    scene->addItem(labelProxy);
+
+
+    rotateCounterClockwiseButton = new QPushButton("Rotate counter - clockwise", view);
+    rotateCounterClockwiseButton->setFixedSize(250, 50);
+    rotateCounterClockwiseButton->move((view->width() - rotateCounterClockwiseButton->width())/2 +200 ,0);
+    rotateCounterClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    scene->addWidget(rotateCounterClockwiseButton);
+
+    QGraphicsProxyWidget *buttonProxy3 = new QGraphicsProxyWidget();
+    buttonProxy3->setWidget(rotateCounterClockwiseButton);
+    scene->addItem(buttonProxy3);
+
+
+    rotateClockwiseButton = new QPushButton("Rotate clockwise", view);
+    rotateClockwiseButton->setFixedSize(200, 50);
+    rotateClockwiseButton->move((view->width() - rotateClockwiseButton->width())/2+450 ,0);
+    rotateClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    scene->addWidget(rotateClockwiseButton);
+
+    QGraphicsProxyWidget *buttonProxy4 = new QGraphicsProxyWidget();
+    buttonProxy4->setWidget(rotateClockwiseButton);
+    scene->addItem(buttonProxy4);
+
+
+
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");

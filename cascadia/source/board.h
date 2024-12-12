@@ -64,6 +64,12 @@ private:
     QGraphicsScene *centralScene;
     QLabel *pineconeText;
 
+    QPushButton *cancelButton;
+    QPushButton *confirmButton;
+    QPushButton *rotateCounterClockwiseButton;
+    QPushButton *rotateClockwiseButton;
+    QLabel *turnsLeftLabel;
+
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();
     QGraphicsView *createBottomView();
