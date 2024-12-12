@@ -45,8 +45,18 @@ public:
 
     QPushButton *getUsePineconeButton() const;
 
+    QPushButton *getCancelButton() const;
+    QPushButton *getConfirmButton() const;
+    QPushButton *getRotateCounterClockwiseButton() const;
+    QPushButton *getRotateClockwiseButton() const;
+
+
 signals:
     void replaceDuplicateButtonClicked();
+    void cancelButtonClicked();
+    void confirmButtonClicked();
+    void rotateCounterClockwiseButtonClicked();
+    void rotateClockwiseButtonClicked();
 
 private:
     QWidget *parentWidget;
@@ -63,6 +73,12 @@ private:
     Player *currentPlayer;
     QGraphicsScene *centralScene;
     QLabel *pineconeText;
+
+    QPushButton *cancelButton;
+    QPushButton *confirmButton;
+    QPushButton *rotateCounterClockwiseButton;
+    QPushButton *rotateClockwiseButton;
+    QLabel *turnsLeftLabel;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();

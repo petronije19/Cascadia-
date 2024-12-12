@@ -17,6 +17,24 @@ void GameGui::setupUi() {
     QPushButton* usePineconeButton = m_game->board()->getUsePineconeButton();
     if(usePineconeButton && m_game)
         QObject::connect(usePineconeButton, &QPushButton::clicked, m_game, &Game::onUsePineconeButtonClicked);
+
+    QPushButton* cancelButton = m_game->board()->getCancelButton();
+    if(cancelButton && m_game)
+        QObject::connect(cancelButton, &QPushButton::clicked, m_game, &Game::onCancelButtonClicked);
+
+    QPushButton* confirmButton = m_game->board()->getConfirmButton();
+    if(confirmButton && m_game)
+        QObject::connect(confirmButton, &QPushButton::clicked, m_game, &Game::onConfirmButtonClicked);
+
+    QPushButton* rotateCounterClockwiseButton = m_game->board()->getRotateCounterClockwiseButton();
+    if(rotateCounterClockwiseButton && m_game)
+        QObject::connect(rotateCounterClockwiseButton, &QPushButton::clicked, m_game, &Game::onRotateCounterClockwiseButtonClicked);
+
+    QPushButton* rotateClockwiseButton = m_game->board()->getRotateClockwiseButton();
+    if(rotateClockwiseButton && m_game)
+        QObject::connect(rotateClockwiseButton, &QPushButton::clicked, m_game, &Game::onRotateClockwiseButtonClicked);
+
+
 }
 
 void GameGui::drawTiles()
