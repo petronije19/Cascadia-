@@ -115,6 +115,7 @@ QGraphicsScene *Board::getCentralScene() const
     return centralScene;
 }
 
+
 QGraphicsView* Board::createTopView()
 {
     const int viewWidth = 1150;
@@ -130,6 +131,44 @@ QGraphicsView* Board::createTopView()
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
+
+    QWidget *container = new QWidget(view);
+    QHBoxLayout *layout = new QHBoxLayout(container);
+
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(15);
+
+    QPushButton *leftArrowButton = new QPushButton("\u2190");
+    QPushButton *undoButton = new QPushButton("Undo");
+    QLabel *currentPlayerLabel = new QLabel("Current Player");
+    QPushButton *rulesButton = new QPushButton("Rules");
+    QPushButton *rightArrowButton = new QPushButton("\u2192");
+
+    QString buttonStyle = dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle();
+    leftArrowButton->setStyleSheet(buttonStyle);
+    undoButton->setStyleSheet(buttonStyle);
+    rulesButton->setStyleSheet(buttonStyle);
+    rightArrowButton->setStyleSheet(buttonStyle);
+
+    QSize elementSize(90, 50);
+    leftArrowButton->setFixedSize(elementSize);
+    undoButton->setFixedSize(elementSize);
+    rulesButton->setFixedSize(elementSize);
+    rightArrowButton->setFixedSize(elementSize);
+    currentPlayerLabel->setFixedSize(100, 30);
+
+    currentPlayerLabel->setAlignment(Qt::AlignCenter);
+
+    layout->addStretch();
+    layout->addWidget(leftArrowButton);
+    layout->addWidget(undoButton);
+    layout->addWidget(currentPlayerLabel);
+    layout->addWidget(rulesButton);
+    layout->addWidget(rightArrowButton);
+    layout->addStretch();
+
+    container->setLayout(layout);
+    container->setGeometry(0, 0, viewWidth, viewHeight);
 
     return view;
 }
