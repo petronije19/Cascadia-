@@ -30,7 +30,7 @@ MainWindow::MainWindow(QWidget *parent)
                           "   color: white;"
                           "   font-size: 16px;"
                           "}"
-                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
+                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }" // TODO: ostaviti?
                           ).arg(buttonColor.name());
 
     QVector<QPushButton*> mainBtns;

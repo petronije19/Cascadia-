@@ -238,7 +238,7 @@ QGraphicsView* Board::createLeftSideView()
         "  border-radius: 30px;"
         "  background-color: transparent;"
         "}"
-        "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"  // TODO: ostaviti ili ne?
+        "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"  // TODO: ostaviti?
         );
     hLayout->addWidget(usePineconeButton);
 
