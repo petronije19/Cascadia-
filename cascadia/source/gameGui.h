@@ -16,6 +16,7 @@ public:
     void setupUi();
 
     void drawTiles();
+    void drawTokens();
 
 private:
     Game* m_game;

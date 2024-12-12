@@ -351,6 +351,11 @@ int Scoring::playerAnimalScore() const
     return m_playerAnimalScore;
 }
 
+int Scoring::playerHabitatScore() const
+{
+    return m_playerHabitatScore;
+}
+
 
 int Scoring::calculatePlayerHabitatsScore(Player player){
     HexagonGrid* grid = player.hexagonGrid();

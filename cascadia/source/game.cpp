@@ -17,6 +17,7 @@ Game::Game(std::vector<Tile> currentTiles,
     m_playerOrder = allPlayers;
     int m_turnsLeft = 19;
     m_board->setCurrentPlayer(m_playerOrder[0]);
+    processTurnStart();
 
     //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
 }
@@ -231,6 +232,32 @@ void Game::processTurnEnd(){
  * display changes
  * processTurnStart()
 */
+
+    if(m_playerOrder[-1] == m_currentPlayer){
+        m_currentPlayer = m_playerOrder[0];
+        m_turnsLeft--;
+        if(m_turnsLeft == 0){
+            calculateScore();
+            return;
+            //display player names and points in new window
+            //end game
+        }
+    }
+    else{
+        int index = m_playerOrder.indexOf(m_currentPlayer);
+        m_currentPlayer = m_playerOrder[index+1];
+    }
+
+    //if placedTokenTile has only one habitat -> player pinecone number++
+    drawNewTile();
+    drawNewToken();
+    processTurnStart();
+}
+
+void Game::calculateScore(){
+    for(auto& player : m_playerOrder){
+        player->calculateScore();
+    }
 }
 void Game::enableReplaceDuplicate(){
     qDebug() << "Replace Duplicate enabled.";
@@ -244,6 +271,11 @@ void Game::onReplaceDuplicateButtonClicked()
 void Game::onUsePineconeButtonClicked()
 {
     qDebug() << "Use Pinecone button clicked.";
+}
+
+std::vector<std::string> Game::currentTokens() const
+{
+    return m_currentTokens;
 }
 
 Board *Game::board() const

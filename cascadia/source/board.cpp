@@ -1,6 +1,5 @@
 #include "board.h"
 #include "customgraphicsview.h"
-#include "token.h"
 #include "mainwindow.h"
 
 #include <QListWidget>
@@ -103,6 +102,11 @@ void Board::setCurrentPlayer(Player *newCurrentPlayer)
 QPushButton *Board::getUsePineconeButton() const
 {
     return usePineconeButton;
+}
+
+QVector<Token *> Board::getCurrentTokens() const
+{
+    return currentTokens;
 }
 
 Player *Board::getCurrentPlayer() const
@@ -327,12 +331,18 @@ QGraphicsView* Board::createRightSideView()
         Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
         hexagon->drawHexagonView(i, rightSideScene);
         currentHexagons.append(hexagon);
-        // NE BRISI -> TREBA NA DRUGOM MESTU ISKORISTITI
+        // NE BRISI -> MOZDA TREBA NA DRUGOM MESTU ISKORISTITI
         //hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
         //hexagon->setRotation(30);
 
         Token *token = new Token(i);
-        token->drawToken(i, rightSideScene);
+
+        float xOffset = rightSideScene->width() / 2 - 100;
+        float yOffset = rightSideScene->height() / 5.2 * i + rightSideScene->height() / 5;
+
+        token->setPos(xOffset, yOffset);
+        rightSideScene->addItem(token);
+        currentTokens.append(token);
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

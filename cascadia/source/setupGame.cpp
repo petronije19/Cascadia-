@@ -28,8 +28,8 @@ std::map<std::string, int> SetupGame::tokenNumbers(){
     mapToken["bear"] = 20;
     mapToken["fox"] = 20;
     mapToken["salmon"] = 20;
-    mapToken["eagle"] = 20;
-    mapToken["deer"] = 20;
+    mapToken["hawk"] = 20;
+    mapToken["elk"] = 20;
 
     return mapToken;
 }

@@ -108,12 +108,14 @@ public:
     void drawNewToken();
 
     void processTurnEnd();
-    //std::map<Player, int> calculateScore();
+    void calculateScore();
     //Player getWinner();
 
     std::vector<Tile> currentTiles() const;
 
     Board *board() const;
+
+    std::vector<std::string> currentTokens() const;
 
 public slots:
     void onReplaceDuplicateButtonClicked();
@@ -123,7 +125,7 @@ private:
     Board* m_board;
     int m_turnsLeft;
     QVector<Player*> m_playerOrder;
-    Player m_currentPlayer;
+    Player* m_currentPlayer;
     std::vector<Tile> m_currentTiles;
     std::vector<Tile> m_allTiles;
     std::vector<std::string> m_currentTokens;

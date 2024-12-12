@@ -49,6 +49,8 @@ public:
 
     int playerAnimalScore() const;
 
+    int playerHabitatScore() const;
+
 private:
     Player m_player;
     int m_playerAnimalScore;

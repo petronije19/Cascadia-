@@ -68,7 +68,7 @@ class Token : public QGraphicsPixmapItem {
 public:
     Token(int i);
     void drawToken(int i, QGraphicsScene *scene);
-    void changeImage(); // Funkcija za menjanje slike
+    void displayTokenImage(QString animal); // Funkcija za menjanje slike
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override; // Obrada klika

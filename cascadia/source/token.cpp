@@ -97,32 +97,35 @@ void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 
 Token::Token(int i)
     : i(i) {
-    changeImage(); // Postavljamo početnu sliku
+    //displayTokenImage("bear"); // Postavljamo početnu sliku
     setTransformationMode(Qt::SmoothTransformation); // Za glatkiju transformaciju slike
 }
 
-void Token::drawToken(int i, QGraphicsScene *scene) {
-    float xOffset = scene->width() / 2 - 100;
-    float yOffset = scene->height() / 5.2 * i + scene->height() / 5;
+// void Token::drawToken(int i, QGraphicsScene *scene) {
+//     float xOffset = scene->width() / 2 - 100;
+//     float yOffset = scene->height() / 5.2 * i + scene->height() / 5;
 
-    setPixmap(currentImage);
-    setPos(xOffset, yOffset);
+//     setPixmap(currentImage);
+//     setPos(xOffset, yOffset);
 
-    scene->addItem(this);
-}
+//     scene->addItem(this);
+// }
 
 // Funkcija koja menja sliku na slučajnu
-void Token::changeImage() {
-    int randomIndex = QRandomGenerator::global()->bounded(images.size()); // Biramo random indeks
-    qDebug() << "Changing image to index:" << randomIndex;
-    currentImage = QPixmap(images[randomIndex]); // Postavljamo odgovarajuću sliku
-    setPixmap(currentImage); //dodata linija za azuriranje tokena, token se menja
+void Token::displayTokenImage(QString animal) {
+    //int randomIndex = QRandomGenerator::global()->bounded(images.size()); // Biramo random indeks
+    //qDebug() << "Changing image to index:" << randomIndex;
+
+    QString fileName = animal + ".png";
+
+    //currentImage = QPixmap(images[randomIndex]); // Postavljamo odgovarajuću sliku
+    setPixmap(QPixmap(":/resources/tokens/" + fileName)); //dodata linija za azuriranje tokena, token se menja
 }
 
 void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-    qDebug() << "Token clicked!";
+    //qDebug() << "Token clicked!";
 
     // Kada se klikne na token, menja sliku
-    changeImage();
+    //changeImage();
     QGraphicsPixmapItem::mousePressEvent(event); // Poziva osnovnu funkciju za obradu klika
 }

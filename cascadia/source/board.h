@@ -20,6 +20,7 @@
 #include "hexagongrid.h"
 #include "gameGui.h"
 #include "player.h"
+#include "token.h"
 
 //Dodato zbog slika na tokenima
 #include <QGraphicsPixmapItem>
@@ -45,6 +46,8 @@ public:
 
     QPushButton *getUsePineconeButton() const;
 
+    QVector<Token *> getCurrentTokens() const;
+
 signals:
     void replaceDuplicateButtonClicked();
 
@@ -57,6 +60,7 @@ private:
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
     QVector<Hexagon*> currentHexagons;
+    QVector<Token*> currentTokens;
     QListWidget *chatBox;
     QLineEdit *messageInput;
     bool isMultiplayer;

@@ -17,13 +17,12 @@ public:
     bool pineconeButtonActivated() const;
     void setPineconeButtonActivated(bool newPineconeButtonActivated);
     int animalPoints() const;
-    void setAnimalPoints(int newAnimalPoints);
-    std::map<std::string, int> habitatScore() const;
-    void setHabitatScore(const std::map<std::string, int> &newHabitatScore);
+    int habitatScore() const;
     bool myTurn() const;
     void setMyTurn(bool newMyTurn);
 
     void setHexagonGrid(HexagonGrid *newHexagonGrid);
+    void calculateScore();
 
 private:
     int m_playerId;
@@ -32,7 +31,7 @@ private:
     int m_pineconeNumber;
     bool m_pineconeButtonActivated;
     int m_animalPoints;
-    std::map<std::string, int>m_habitatScore;
+    int m_habitatScore;
     bool m_myTurn;
 };
 

@@ -140,7 +140,7 @@ void MainWindow::singlePlayer() {
     // playerTiles[14][6]->setTileData(true, false, "bear", {"salmon"}, {"forest"}, 0);
     // playerTiles[14][7]->setTileData(true, false, "hawk", {"salmon"}, {"desert"}, 0);
     // player.setHexagonGrid(grid);
-    qDebug()<< "RADIII :-D";
+    // qDebug()<< "RADIII :-D";
 }
 
 void MainWindow::multiPlayer() {
