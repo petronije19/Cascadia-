@@ -31,12 +31,11 @@ add_executable(cascadia
     source/scoring.h source/scoring.cpp
     source/gameGui.h source/gameGui.cpp
     source/settings.cpp source/settings.h
-    source/generate.h source/generate.cpp
+    source/lobbyView.h source/lobbyView.cpp
+    source/serverservice.h source/serverservice.cpp
 
     network/server.h network/server.cpp
     network/client.h network/client.cpp
-    source/lobbyView.h source/lobbyView.cpp
-    source/serverservice.h source/serverservice.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia)

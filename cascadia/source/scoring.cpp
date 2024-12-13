@@ -13,12 +13,12 @@ struct PairHash {
 };
 
 Scoring::Scoring(Player player)
-    : m_player(player){
+    : m_player(player) {
     m_playerAnimalScore = calculatePlayerAnimalScore(player);
     m_playerHabitatScore = calculatePlayerHabitatsScore(player);
 }
 
-int Scoring::calculatePlayerAnimalScore(Player player){
+int Scoring::calculatePlayerAnimalScore(Player player) {
     HexagonGrid* grid = player.hexagonGrid();
     int sum = 0;
     sum += calculateElkScore(grid);
@@ -144,7 +144,6 @@ void Scoring::findElkLine(HexagonGrid* grid,
     }
 }
 
-
 int Scoring::calculateBearScore(HexagonGrid* grid) {
     static const std::unordered_map<int, int> bearScoringValues = {
         {1, 4}, {2, 11}, {3, 19}, {4, 27}
@@ -244,10 +243,8 @@ int Scoring::calculateHawkScore(HexagonGrid* grid) {
     // Limit sokola
     numIsolatedHawks = std::min(numIsolatedHawks, 8);
 
-
     return hawkScoringValues.at(numIsolatedHawks);
 }
-
 
 int Scoring::calculateFoxScore(HexagonGrid* grid) {
     static const std::unordered_map<int, int> foxScoringValues = {
@@ -291,7 +288,6 @@ int Scoring::calculateSalmonScore(HexagonGrid* grid) {
     static const std::unordered_map<int, int> salmonScoringValues = {
         {1, 2}, {2, 4}, {3, 7}, {4, 11}, {5, 15}, {6, 20}, {7, 26}
     };
-
 
     std::unordered_set<std::pair<int, int>,PairHash> usedSalmonTiles;
     int totalScore = 0;
@@ -346,18 +342,15 @@ std::vector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const
     return runTiles;
 }
 
-int Scoring::playerAnimalScore() const
-{
+int Scoring::playerAnimalScore() const {
     return m_playerAnimalScore;
 }
 
-int Scoring::playerHabitatScore() const
-{
+int Scoring::playerHabitatScore() const {
     return m_playerHabitatScore;
 }
 
-
-int Scoring::calculatePlayerHabitatsScore(Player player){
+int Scoring::calculatePlayerHabitatsScore(Player player) {
     HexagonGrid* grid = player.hexagonGrid();
     // int sum = 0;
     // sum += calculateMountainScore(grid);

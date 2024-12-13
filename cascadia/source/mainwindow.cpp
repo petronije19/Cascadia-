@@ -29,8 +29,9 @@ MainWindow::MainWindow(QWidget *parent)
                           "   border: 4px solid #333333;"
                           "   color: white;"
                           "   font-size: 16px;"
+                          "   font-weight: bold;"
                           "}"
-                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
+                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }" // TODO: ostaviti?
                           ).arg(buttonColor.name());
 
     QVector<QPushButton*> mainBtns;
@@ -44,25 +45,28 @@ MainWindow::MainWindow(QWidget *parent)
     connect(serverService, &ServerService::messageReceived, lobbyView, &LobbyView::displayMessage);
 }
 
-MainWindow::~MainWindow()
-{
+MainWindow::~MainWindow() {
     delete ui;
     delete board;
     delete settings;
 }
 
-QString MainWindow::getBackgroundColor() const
-{
+QString MainWindow::getBackgroundColor() const {
     return backgroundColor;
 }
 
-Ui::CascadiaGame *MainWindow::getUi() const
-{
+Ui::CascadiaGame *MainWindow::getUi() const {
     return ui;
 }
 
 void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons) {
     if (currentWidget) {
+
+        if (board) {
+            delete board;
+            board = nullptr;
+        }
+
         QVBoxLayout *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
         VBLayout->setContentsMargins(0, 0, 0, 0);
@@ -187,13 +191,11 @@ void MainWindow::displayRules() {
     }
 }
 
-Settings *MainWindow::getSettings() const
-{
+Settings *MainWindow::getSettings() const {
     return settings;
 }
 
-QString MainWindow::getButtonStyle() const
-{
+QString MainWindow::getButtonStyle() const {
     return buttonStyle;
 }
 

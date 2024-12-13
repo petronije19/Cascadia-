@@ -13,15 +13,15 @@ SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
     m_currentTokens = setupCurrentTokens(m_allTokens);
 }
 
-int SetupGame::numOfPlayers(){
+int SetupGame::numOfPlayers() {
     return m_numOfPlayers;
 }
 
-std::vector<std::string> SetupGame::playerNames(){
+std::vector<std::string> SetupGame::playerNames() {
     return m_playerNames;
 }
 
-std::map<std::string, int> SetupGame::tokenNumbers(){
+std::map<std::string, int> SetupGame::tokenNumbers() {
     std::map<std::string, int> mapToken;
 
     //change numbers to customize game
@@ -34,22 +34,22 @@ std::map<std::string, int> SetupGame::tokenNumbers(){
     return mapToken;
 }
 
-std::vector<Tile> SetupGame::allTiles() const{
+std::vector<Tile> SetupGame::allTiles() const {
     return m_allTiles;
 }
 
-std::vector<std::string> SetupGame::allTokens() const{
+std::vector<std::string> SetupGame::allTokens() const {
     return m_allTokens;
 }
 
-std::vector<Tile> SetupGame::currentTiles() const{
+std::vector<Tile> SetupGame::currentTiles() const {
     return m_currentTiles;
 }
-std::vector<std::string> SetupGame::currentTokens() const{
+std::vector<std::string> SetupGame::currentTokens() const {
     return m_currentTokens;
 }
 
-std::vector<Tile> SetupGame::setupTiles(int numOfPlayers){
+std::vector<Tile> SetupGame::setupTiles(int numOfPlayers) {
         TileStorage tileStorage("://resources/storage.json", "allTiles");
 
         std::vector<Tile> tiles = tileStorage.allTiles();
@@ -89,7 +89,7 @@ std::vector<Tile> SetupGame::setupTiles(int numOfPlayers){
  * za 1/2: 43, 3: 63, 4: 83
  * postavis u allTiles
 */
-std::vector<std::string> SetupGame::setupTokens(){
+std::vector<std::string> SetupGame::setupTokens() {
 /*
  * uzmes info iz tokenNumbers
  * popunis m_allTokens
@@ -127,7 +127,7 @@ void SetupGame::shuffleTiles(std::vector<Tile>& data) {
     n=n-1
 */
 
-void SetupGame::shuffleTokens(std::vector<std::string>& allTokens){
+void SetupGame::shuffleTokens(std::vector<std::string>& allTokens) {
 /*
     n = data.length
     n number of times generate random number between 0 and data.length-1
@@ -144,12 +144,11 @@ void SetupGame::shuffleTokens(std::vector<std::string>& allTokens){
     }
 }
 
-std::vector<Tile> SetupGame::setupCurrentTiles(std::vector<Tile>& allTiles){
+std::vector<Tile> SetupGame::setupCurrentTiles(std::vector<Tile>& allTiles) {
 /*
  * izvuces 4 plocice iz allTiles
  * postavis u currentTiles
 */
-
 
     std::vector<Tile>tmpTiles(allTiles.begin(), allTiles.begin()+4);
 
@@ -158,7 +157,7 @@ std::vector<Tile> SetupGame::setupCurrentTiles(std::vector<Tile>& allTiles){
     return tmpTiles;
 }
 
-std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>& allTokens){
+std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>& allTokens) {
     /*
  * izvuces 4 tokena iz allTokens
  * sa checkDuplicateTokens proveris da li su sva 4 ista
@@ -177,7 +176,7 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>&
     return tmpTokens;
 }
 
-bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const{
+bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const {
 
     if(tokens.empty()){
         return false;

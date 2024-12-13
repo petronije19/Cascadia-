@@ -5,8 +5,7 @@
 #include <QHBoxLayout>
 
 Settings::Settings(QWidget *parent)
-    : QDialog(parent), m_mediaPlayer(new QMediaPlayer(this)), m_audioOutput(new QAudioOutput(this)), isMusicPlaying(true)
-{
+    : QDialog(parent), m_mediaPlayer(new QMediaPlayer(this)), m_audioOutput(new QAudioOutput(this)), isMusicPlaying(true) {
     m_mediaPlayer->setAudioOutput(m_audioOutput);
     m_audioOutput->setVolume(0.5);
 
@@ -31,14 +30,12 @@ Settings::Settings(QWidget *parent)
     backButton->setFixedSize(150, 50);
 }
 
-Settings::~Settings()
-{
+Settings::~Settings() {
     delete m_mediaPlayer;
     delete m_audioOutput;
 }
 
-void Settings::toggleMusic()
-{
+void Settings::toggleMusic() {
     if (isMusicPlaying) {
         m_mediaPlayer->stop();
     } else {
@@ -48,13 +45,11 @@ void Settings::toggleMusic()
     updateToggleIcon();
 }
 
-QLabel *Settings::getVolumeLabel() const
-{
+QLabel *Settings::getVolumeLabel() const {
     return volumeLabel;
 }
 
-void Settings::increaseVolume()
-{
+void Settings::increaseVolume() {
     int currentVolume = static_cast<int>(m_audioOutput->volume() * 100);
     if (currentVolume < 100) {
         currentVolume += 10;
@@ -63,8 +58,7 @@ void Settings::increaseVolume()
     }
 }
 
-void Settings::decreaseVolume()
-{
+void Settings::decreaseVolume() {
     int currentVolume = static_cast<int>(m_audioOutput->volume() * 100);
     if (currentVolume > 0) {
         currentVolume -= 10;
@@ -74,31 +68,25 @@ void Settings::decreaseVolume()
 }
 
 
-QPushButton *Settings::getDecreaseButton() const
-{
+QPushButton *Settings::getDecreaseButton() const {
     return decreaseButton;
 }
 
-QPushButton *Settings::getIncreaseButton() const
-{
+QPushButton *Settings::getIncreaseButton() const {
     return increaseButton;
 }
 
-QPushButton *Settings::getToggleButton() const
-{
+QPushButton *Settings::getToggleButton() const {
     return toggleButton;
 }
 
-QPushButton *Settings::getBackButton() const
-{
+QPushButton *Settings::getBackButton() const {
     return backButton;
 }
 
-void Settings::updateToggleIcon()
-{
-    if (isMusicPlaying) {
+void Settings::updateToggleIcon() {
+    if (isMusicPlaying)
         toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
-    } else {
+    else
         toggleButton->setIcon(QIcon("://resources/icons and sound/turn_off.png"));
-    }
 }

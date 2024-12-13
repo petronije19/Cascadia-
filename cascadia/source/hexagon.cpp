@@ -84,8 +84,7 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     scene->addItem(this);
 }
 
-void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation)
-{
+void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation) {
     tileData->setId(id);
     tileData->setPlacedTile(placedTile);
     tileData->setIsValid(isValid);
@@ -106,6 +105,7 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
     //update();
     //update();
     //setCurrentPixmap(currentPixmap);
+
 }
 
 QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation)
@@ -261,8 +261,7 @@ void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
     }
 }
 
-void Hexagon::setCurrentPixmap(const QPixmap &newCurrentPixmap)
-{
+void Hexagon::setCurrentPixmap(const QPixmap &newCurrentPixmap) {
     currentPixmap = newCurrentPixmap;
     update();
 }

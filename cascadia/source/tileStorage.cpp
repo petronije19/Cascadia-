@@ -85,7 +85,7 @@ void TileStorage::parseAllTilesFromJson(const QString& jsonFilePath) {
     // }
 }
 
-void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath){
+void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath) {
     QFile file(jsonFilePath);
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {

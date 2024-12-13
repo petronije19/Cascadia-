@@ -2,6 +2,11 @@
 #ifndef BOARD_H
 #define BOARD_H
 
+#include "hexagongrid.h"
+#include "gameGui.h"
+#include "player.h"
+#include "token.h"
+
 #include <QObject>
 #include <QGraphicsView>
 #include <QGraphicsScene>
@@ -12,24 +17,19 @@
 #include <QDialog>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
-#include <QGraphicsProxyWidget>
 #include <QFileInfo>
 #include <QMainWindow>
 #include <QStackedWidget>
 #include <QMessageBox>
-#include "hexagongrid.h"
-#include "gameGui.h"
-#include "player.h"
-#include "token.h"
-
-//Dodato zbog slika na tokenima
 #include <QGraphicsPixmapItem>
+#include <QGraphicsProxyWidget>
 
 class Board : public QObject {
     Q_OBJECT
 public:
     Board(QWidget *parent, const QString &backgroundColor);
     ~Board();
+
     void createBoard(int i);
     QGraphicsView* createChatBox();
 
@@ -39,17 +39,34 @@ public:
     QVector<Hexagon *> getCurrentHexagons() const;
     Player *getCurrentPlayer() const;
     QGraphicsScene *getCentralScene() const;
+    QPushButton *getUsePineconeButton() const;
+    QPushButton *getCancelButton() const;
+    QPushButton *getConfirmButton() const;
+    QPushButton *getRotateCounterClockwiseButton() const;
+    QPushButton *getRotateClockwiseButton() const;
+    QPushButton* getLeftArrowButton() const;
+    QPushButton* getUndoButton() const;
+    QPushButton* getRulesButton() const;
+    QPushButton* getRightArrowButton() const;
     bool getIsMultiplayer() const;
 
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
 
-    QPushButton *getUsePineconeButton() const;
+    QLabel *getCurrentPlayerLabel() const;
 
     QVector<Token *> getCurrentTokens() const;
 
 signals:
     void replaceDuplicateButtonClicked();
+    void cancelButtonClicked();
+    void confirmButtonClicked();
+    void rotateCounterClockwiseButtonClicked();
+    void rotateClockwiseButtonClicked();
+    void leftArrowButtonClicked();
+    void undoButtonClicked();
+    void rulesButtonClicked();
+    void rightArrowButtonClicked();
 
 private:
     QWidget *parentWidget;
@@ -63,10 +80,20 @@ private:
     QVector<Token*> currentTokens;
     QListWidget *chatBox;
     QLineEdit *messageInput;
-    bool isMultiplayer;
     Player *currentPlayer;
     QGraphicsScene *centralScene;
     QLabel *pineconeText;
+    QPushButton *cancelButton;
+    QPushButton *confirmButton;
+    QPushButton *rotateCounterClockwiseButton;
+    QPushButton *rotateClockwiseButton;
+    QLabel *turnsLeftLabel;
+    QLabel *currentPlayerLabel;
+    QPushButton *leftArrowButton;
+    QPushButton *undoButton;
+    QPushButton *rulesButton;
+    QPushButton *rightArrowButton;
+    bool isMultiplayer;
 
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();

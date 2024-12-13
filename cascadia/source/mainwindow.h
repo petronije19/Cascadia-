@@ -1,11 +1,15 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "board.h"
+#include "lobbyView.h"
+#include "serverservice.h"
+#include "settings.h"
+
 #include <QMainWindow>
 #include <QVBoxLayout>
 #include <QGraphicsScene>
 #include <QGraphicsView>
-#include <QGraphicsProxyWidget>
 #include <QPushButton>
 #include <QLabel>
 #include <QDialog>
@@ -13,11 +17,6 @@
 #include <QObject>
 #include <QFileInfo>
 #include <QVector>
-
-#include "board.h"
-#include "lobbyView.h"
-#include "serverservice.h"
-#include "settings.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {

@@ -1,10 +1,9 @@
 #include "setupPlayers.h"
-#include "tiledata.h"
 #include <vector>
 #include <random>
 
 SetupPlayers::SetupPlayers(QVector<QString> &playerNames)
-    : m_playerNames(playerNames){
+    : m_playerNames(playerNames) {
 
     m_numOfPlayers = m_playerNames.size();
     setupPlayerOrder(playerNames);
@@ -34,7 +33,7 @@ void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
     }
 }
 
-std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles(){
+std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles() {
     TileStorage tileStorage("://resources/storage.json", "startingTiles");
     std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
     std::map<int, std::vector<Tile>> selectedStartingTiles;
@@ -77,7 +76,6 @@ void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles
 
 }
 
-QVector<Player*> SetupPlayers::playerOrder() const
-{
+QVector<Player*> SetupPlayers::playerOrder() const {
     return m_playerOrder;
 }

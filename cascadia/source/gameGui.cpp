@@ -18,6 +18,43 @@ void GameGui::setupUi() {
     QPushButton* usePineconeButton = m_game->board()->getUsePineconeButton();
     if(usePineconeButton && m_game)
         QObject::connect(usePineconeButton, &QPushButton::clicked, m_game, &Game::onUsePineconeButtonClicked);
+
+    QPushButton* cancelButton = m_game->board()->getCancelButton();
+    if(cancelButton && m_game)
+        QObject::connect(cancelButton, &QPushButton::clicked, m_game, &Game::onCancelButtonClicked);
+
+    QPushButton* confirmButton = m_game->board()->getConfirmButton();
+    if(confirmButton && m_game)
+        QObject::connect(confirmButton, &QPushButton::clicked, m_game, &Game::onConfirmButtonClicked);
+
+    QPushButton* rotateCounterClockwiseButton = m_game->board()->getRotateCounterClockwiseButton();
+    if(rotateCounterClockwiseButton && m_game)
+        QObject::connect(rotateCounterClockwiseButton, &QPushButton::clicked, m_game, &Game::onRotateCounterClockwiseButtonClicked);
+
+    QPushButton* rotateClockwiseButton = m_game->board()->getRotateClockwiseButton();
+    if(rotateClockwiseButton && m_game)
+        QObject::connect(rotateClockwiseButton, &QPushButton::clicked, m_game, &Game::onRotateClockwiseButtonClicked);
+
+    QPushButton* leftArrowButton = m_game->board()->getLeftArrowButton();
+    if (leftArrowButton && m_game) {
+        QObject::connect(leftArrowButton, &QPushButton::clicked, m_game, &Game::onLeftArrowButtonClicked);
+    }
+
+    QPushButton* undoButton = m_game->board()->getUndoButton();
+    if (undoButton && m_game) {
+        QObject::connect(undoButton, &QPushButton::clicked, m_game, &Game::onUndoButtonClicked);
+    }
+
+    QPushButton* rulesButton = m_game->board()->getRulesButton();
+    if (rulesButton && m_game) {
+        QObject::connect(rulesButton, &QPushButton::clicked, m_game, &Game::onRulesButtonClicked);
+    }
+
+    QPushButton* rightArrowButton = m_game->board()->getRightArrowButton();
+    if (rightArrowButton && m_game) {
+        QObject::connect(rightArrowButton, &QPushButton::clicked, m_game, &Game::onRightArrowButtonClicked);
+    }
+
 }
 
 void GameGui::drawTiles() {
@@ -33,6 +70,7 @@ void GameGui::drawTiles() {
         // fileName = "20.png";
         //hexagons[i]->setCurrentPixmap(QPixmap(":/resources/tiles with tokens/allTiles/" + fileName));
     }
+
 }
 
 void GameGui::drawTokens() {
@@ -44,5 +82,3 @@ void GameGui::drawTokens() {
         tokens[i]->displayTokenImage(animal);
     }
 }
-
-
