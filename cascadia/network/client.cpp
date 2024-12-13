@@ -2,11 +2,13 @@
 #include <QHostAddress>
 #include <QDebug>
 
-Client::Client(QString ipAddress, QString username, QObject* parent)
+Client::Client(QString ipAddress, int port, QString username, QObject* parent)
     : QObject(parent), m_socket(new QTcpSocket(this)) {
 
-    connect(m_socket, &QTcpSocket::connected, this, &Client::clientConnected);
-    connect(m_socket, &QTcpSocket::disconnected, this, &Client::disconnectedFromServer);
+    m_socket->connectToHost(QHostAddress(ipAddress), port);
+
+    connect(m_socket, &QTcpSocket::connected, this, &Client::on_connectClient);
+    connect(m_socket, &QTcpSocket::disconnected, this, &Client::on_disconnectedFromServer);
 }
 
 Client::~Client() {
@@ -16,34 +18,41 @@ Client::~Client() {
     delete m_socket;
 }
 
+// void Client::sendMessage(const QString &message)
+// {
+
+// }
+
 void Client::setUsername(const QString &username) {
     m_username = username;
 }
 
-bool Client::connectClient(QString ipAddress, quint16 port) {
-    m_socket->connectToHost(QHostAddress(ipAddress), port);
+void Client::on_connectClient() {
 
     if (m_socket->waitForConnected(5000)) {
         qDebug() << "Successfully connected to server!";
         emit clientConnected();
-        return true;
     } else {
         qDebug() << "Connection failed: " << m_socket->errorString();
-        return false;
     }
 }
 
-void Client::disconnectClient() {
+void Client::on_disconnectClient() {
     if (m_socket->isOpen()) {
         m_socket->disconnectFromHost();
     }
 }
 
-void Client::disconnectedFromServer() {
+void Client::on_disconnectedFromServer() {
     qDebug() << "Disconnected from server!";
     emit clientDisconnected();
 }
 
 QTcpSocket* Client::getSocket() {
     return m_socket;
+}
+
+bool Client::isConnected() const
+{
+    return m_connected;
 }

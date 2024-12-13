@@ -37,6 +37,7 @@ add_executable(cascadia
     network/client.h network/client.cpp
     source/lobbyView.h source/lobbyView.cpp
     source/serverservice.h source/serverservice.cpp
+    source/clientservice.h source/clientservice.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia)

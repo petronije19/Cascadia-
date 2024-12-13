@@ -71,6 +71,11 @@ void LobbyView::renderHostView() {
 
 void LobbyView::renderStartGameView() {
 
+    //server zna ko je sve igrac iz liste igraca
+    //server ce proslediti signal game-u da inicijalizuje igru za svakog igraca
+    //server ce proslediti signal da se renderuje board svakom igracu (trenutno se renderuje na klik)
+    //ko ce da renderuje board?
+
     if (!parentWidget) return;
 
     QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
@@ -116,7 +121,7 @@ void LobbyView::renderStartGameView() {
     // page->setLayout(VBLayout);
     // page->update();
 
-    // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+    // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);    
 }
 
 void LobbyView::renderConnectToHostView() {
