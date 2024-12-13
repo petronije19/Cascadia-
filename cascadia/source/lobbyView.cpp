@@ -191,6 +191,16 @@ void LobbyView::renderConnectToHostView() {
     }
     page->setLayout(VBLayout);
 
+    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput]() {
+        QString serverIp = ipInput->text();
+        if (serverIp.isEmpty()) {
+            qDebug() << "Server IP is empty!";
+            return;
+        }
+        // TODO: fix port and username
+        emit connectToServer(serverIp, 12345, "username");
+    });
+
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }
 

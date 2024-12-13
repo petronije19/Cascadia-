@@ -45,6 +45,7 @@ MainWindow::MainWindow(QWidget *parent)
     connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
 
     connect(lobbyView, &LobbyView::stopServer, serverService, &ServerService::on_stopServerRequested);
+    connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
 
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::notifyHost);
     connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessageToClient);

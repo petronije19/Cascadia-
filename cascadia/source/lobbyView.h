@@ -26,6 +26,7 @@ public:
 
 signals:
     void stopServer();
+    void connectToServer(const QString &hostAddress, int, QString);
 
 public slots:
     void addClientToList();
