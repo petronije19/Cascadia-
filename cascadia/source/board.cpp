@@ -223,19 +223,11 @@ QGraphicsView* Board::createBottomView() {
     cancelButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     scene->addWidget(cancelButton);
 
-    QGraphicsProxyWidget *buttonProxy1 = new QGraphicsProxyWidget();
-    buttonProxy1->setWidget(cancelButton);
-    scene->addItem(buttonProxy1);
-
     confirmButton = new QPushButton("Confirm", view);
     confirmButton->setFixedSize(150, 50);
     confirmButton->move((view->width() - 5*confirmButton->width())/2 ,0);
     confirmButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     scene->addWidget(confirmButton);
-
-    QGraphicsProxyWidget *buttonProxy2 = new QGraphicsProxyWidget();
-    buttonProxy2->setWidget(confirmButton);
-    scene->addItem(buttonProxy2);
 
     turnsLeftLabel = new QLabel("turnsLeftLabel", view);
     turnsLeftLabel->setFixedSize(150, 50);
@@ -243,29 +235,17 @@ QGraphicsView* Board::createBottomView() {
     turnsLeftLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
     scene->addWidget(turnsLeftLabel);
 
-    QGraphicsProxyWidget *labelProxy = new QGraphicsProxyWidget();
-    labelProxy->setWidget(turnsLeftLabel);
-    scene->addItem(labelProxy);
-
     rotateCounterClockwiseButton = new QPushButton("Rotate counter - clockwise", view);
     rotateCounterClockwiseButton->setFixedSize(250, 50);
     rotateCounterClockwiseButton->move((view->width() - rotateCounterClockwiseButton->width())/2 +200 ,0);
     rotateCounterClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     scene->addWidget(rotateCounterClockwiseButton);
 
-    QGraphicsProxyWidget *buttonProxy3 = new QGraphicsProxyWidget();
-    buttonProxy3->setWidget(rotateCounterClockwiseButton);
-    scene->addItem(buttonProxy3);
-
     rotateClockwiseButton = new QPushButton("Rotate clockwise", view);
     rotateClockwiseButton->setFixedSize(200, 50);
     rotateClockwiseButton->move((view->width() - rotateClockwiseButton->width())/2+450 ,0);
     rotateClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     scene->addWidget(rotateClockwiseButton);
-
-    QGraphicsProxyWidget *buttonProxy4 = new QGraphicsProxyWidget();
-    buttonProxy4->setWidget(rotateClockwiseButton);
-    scene->addItem(buttonProxy4);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -299,7 +279,7 @@ QGraphicsView* Board::createLeftSideView() {
         "  border-radius: 30px;"
         "  background-color: transparent;"
         "}"
-        "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"  // TODO: ostaviti?
+        "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
         );
     hLayout->addWidget(usePineconeButton);
 
@@ -309,10 +289,8 @@ QGraphicsView* Board::createLeftSideView() {
     pineconeText->setStyleSheet("QLabel { color: white; font-size: 24px; }");
     hLayout->addWidget(pineconeText);
 
-    QGraphicsProxyWidget *pineconeProxy = new QGraphicsProxyWidget();
-    pineconeProxy->setWidget(pineconeWidget);
-    pineconeProxy->setPos(0, 0);
-    leftSideScene->addItem(pineconeProxy);
+    QGraphicsWidget *pineconeGraphicsWidget = leftSideScene->addWidget(pineconeWidget);
+    pineconeGraphicsWidget->setPos(0, 0);
 
     const int buttonWidth = 101;
     const int buttonHeight = 104;
@@ -320,13 +298,21 @@ QGraphicsView* Board::createLeftSideView() {
     const int totalButtonHeight = numButtons * buttonHeight + (numButtons + 1) * 20 + 80;
     const int startY = (viewHeight - totalButtonHeight) / 2;
 
-    QStringList animalIcons1 = {":/resources/images/bear-mobile-end-scoring.jpg", ":/resources/images/elk-mobile-end-scoring.jpg",
-                                ":/resources/images/fox-mobile-end-scoring.jpg", ":/resources/images/hawk-mobile-end-scoring.jpg",
-                                ":/resources/images/salmon-mobile-end-scoring.jpg"};
+    QStringList animalIcons1 = {
+        ":/resources/images/bear-mobile-end-scoring.jpg",
+        ":/resources/images/elk-mobile-end-scoring.jpg",
+        ":/resources/images/fox-mobile-end-scoring.jpg",
+        ":/resources/images/hawk-mobile-end-scoring.jpg",
+        ":/resources/images/salmon-mobile-end-scoring.jpg"
+    };
 
-    QStringList animalIcons2 = {":/resources/images/Bear.jpg", ":/resources/images/Elk.jpg",
-                                ":/resources/images/Fox.jpg", ":/resources/images/Hawk.jpg",
-                                ":/resources/images/Salmon.jpg"};
+    QStringList animalIcons2 = {
+        ":/resources/images/Bear.jpg",
+        ":/resources/images/Elk.jpg",
+        ":/resources/images/Fox.jpg",
+        ":/resources/images/Hawk.jpg",
+        ":/resources/images/Salmon.jpg"
+    };
 
     for (int i = 0; i < numButtons; ++i) {
         QPushButton *button = new QPushButton();
@@ -334,8 +320,8 @@ QGraphicsView* Board::createLeftSideView() {
         button->setIcon(QIcon(animalIcons1[i]));
         button->setIconSize(QSize(buttonWidth, buttonHeight));
 
-        QGraphicsProxyWidget *proxy = leftSideScene->addWidget(button);
-        proxy->setPos((viewWidth - buttonWidth) / 2, startY + (i + 1) * (buttonHeight / 2 + 70) - 50);
+        QGraphicsWidget *buttonGraphicsWidget = leftSideScene->addWidget(button);
+        buttonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2, startY + (i + 1) * (buttonHeight / 2 + 70) - 50);
 
         QObject::connect(button, &QPushButton::clicked, parentWidget, [this, i, animalIcons2]() {
             qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
@@ -343,20 +329,13 @@ QGraphicsView* Board::createLeftSideView() {
         });
     }
 
-    QGraphicsView *leftSideView = new QGraphicsView(parentWidget);
-    leftSideView->setScene(leftSideScene);
-    leftSideView->setFixedSize(viewWidth, viewHeight);
-    leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    leftSideView->setObjectName("leftSideView");
-    leftSideView->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
-
     QPushButton *backButton = new QPushButton();
     backButton->setFixedSize(101, 40);
     backButton->setText("Back");
     backButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
-    QGraphicsProxyWidget *proxy = leftSideScene->addWidget(backButton);
-    proxy->setPos((viewWidth - buttonWidth) / 2, startY + 6 * (buttonHeight / 2 + 70) - 50);
+
+    QGraphicsWidget *backButtonGraphicsWidget = leftSideScene->addWidget(backButton);
+    backButtonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2, startY + 6 * (buttonHeight / 2 + 70) - 50);
 
     QObject::connect(backButton, &QPushButton::clicked, parentWidget, [this]() {
         QMessageBox msgBox(parentWidget);
@@ -400,6 +379,14 @@ QGraphicsView* Board::createLeftSideView() {
         }
     });
 
+    QGraphicsView *leftSideView = new QGraphicsView(parentWidget);
+    leftSideView->setScene(leftSideScene);
+    leftSideView->setFixedSize(viewWidth, viewHeight);
+    leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    leftSideView->setObjectName("leftSideView");
+    leftSideView->setStyleSheet("QGraphicsView { background-color: " + backgroundColor + "; border: none; }");
+
     return leftSideView;
 }
 
@@ -417,10 +404,6 @@ QGraphicsView* Board::createRightSideView() {
     replaceDuplicateButton->move((rightSideView->width() - replaceDuplicateButton->width()) / 2, 15);
     replaceDuplicateButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     rightSideScene->addWidget(replaceDuplicateButton);
-
-    QGraphicsProxyWidget *buttonProxy = new QGraphicsProxyWidget();
-    buttonProxy->setWidget(replaceDuplicateButton);
-    rightSideScene->addItem(buttonProxy);
 
     for (int i = 0; i < 4; ++i) {
         Hexagon *hexagon = new Hexagon(false, 50, 0, 0);

@@ -2,6 +2,10 @@
 #ifndef BOARD_H
 #define BOARD_H
 
+#include "hexagongrid.h"
+#include "gameGui.h"
+#include "player.h"
+
 #include <QObject>
 #include <QGraphicsView>
 #include <QGraphicsScene>
@@ -12,17 +16,12 @@
 #include <QDialog>
 #include <QVBoxLayout>
 #include <QHBoxLayout>
-#include <QGraphicsProxyWidget>
 #include <QFileInfo>
 #include <QMainWindow>
 #include <QStackedWidget>
 #include <QMessageBox>
-#include "hexagongrid.h"
-#include "gameGui.h"
-#include "player.h"
-
-//Dodato zbog slika na tokenima
 #include <QGraphicsPixmapItem>
+#include <QGraphicsProxyWidget>
 
 class Board : public QObject {
     Q_OBJECT
