@@ -499,3 +499,20 @@ void Board::showEnlargedImage(const QString &imagePath) {
     imageDialog->exec();
 
 }
+
+
+QPushButton* Board::getLeftArrowButton() const {
+    return leftArrowButton;
+}
+
+QPushButton* Board::getUndoButton() const {
+    return undoButton;
+}
+
+QPushButton* Board::getRulesButton() const {
+    return rulesButton;
+}
+
+QPushButton* Board::getRightArrowButton() const {
+    return rightArrowButton;
+}

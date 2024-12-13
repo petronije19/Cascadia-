@@ -34,6 +34,26 @@ void GameGui::setupUi() {
     if(rotateClockwiseButton && m_game)
         QObject::connect(rotateClockwiseButton, &QPushButton::clicked, m_game, &Game::onRotateClockwiseButtonClicked);
 
+    QPushButton* leftArrowButton = m_game->board()->getLeftArrowButton();
+    if (leftArrowButton && m_game) {
+        QObject::connect(leftArrowButton, &QPushButton::clicked, m_game, &Game::onLeftArrowButtonClicked);
+    }
+
+    QPushButton* undoButton = m_game->board()->getUndoButton();
+    if (undoButton && m_game) {
+        QObject::connect(undoButton, &QPushButton::clicked, m_game, &Game::onUndoButtonClicked);
+    }
+
+    QPushButton* rulesButton = m_game->board()->getRulesButton();
+    if (rulesButton && m_game) {
+        QObject::connect(rulesButton, &QPushButton::clicked, m_game, &Game::onRulesButtonClicked);
+    }
+
+    QPushButton* rightArrowButton = m_game->board()->getRightArrowButton();
+    if (rightArrowButton && m_game) {
+        QObject::connect(rightArrowButton, &QPushButton::clicked, m_game, &Game::onRightArrowButtonClicked);
+    }
+
 }
 
 void GameGui::drawTiles() {

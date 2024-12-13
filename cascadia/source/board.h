@@ -44,6 +44,10 @@ public:
     QPushButton *getConfirmButton() const;
     QPushButton *getRotateCounterClockwiseButton() const;
     QPushButton *getRotateClockwiseButton() const;
+    QPushButton* getLeftArrowButton() const;
+    QPushButton* getUndoButton() const;
+    QPushButton* getRulesButton() const;
+    QPushButton* getRightArrowButton() const;
     bool getIsMultiplayer() const;
 
     void setIsMultiplayer(bool newIsMultiplayer);
@@ -55,6 +59,10 @@ signals:
     void confirmButtonClicked();
     void rotateCounterClockwiseButtonClicked();
     void rotateClockwiseButtonClicked();
+    void leftArrowButtonClicked();
+    void undoButtonClicked();
+    void rulesButtonClicked();
+    void rightArrowButtonClicked();
 
 private:
     QWidget *parentWidget;
@@ -77,6 +85,10 @@ private:
     QLabel *turnsLeftLabel;
     bool isMultiplayer;
 
+    QPushButton* leftArrowButton;
+    QPushButton* undoButton;
+    QPushButton* rulesButton;
+    QPushButton* rightArrowButton;
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();
     QGraphicsView *createBottomView();

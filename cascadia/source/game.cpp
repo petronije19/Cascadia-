@@ -257,6 +257,21 @@ void Game::onRotateClockwiseButtonClicked() {
     qDebug() << "RotateClockwise button clicked.";
 }
 
+void Game::onLeftArrowButtonClicked() {
+    qDebug() << "Left Arrow button clicked.";
+}
+
+void Game::onUndoButtonClicked() {
+    qDebug() << "Undo button clicked.";
+}
+
+void Game::onRulesButtonClicked() {
+    qDebug() << "Rules button clicked.";
+}
+
+void Game::onRightArrowButtonClicked() {
+    qDebug() << "Right Arrow button clicked.";
+}
 
 Board *Game::board() const {
     return m_board;

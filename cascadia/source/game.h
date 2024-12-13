@@ -122,6 +122,10 @@ public slots:
     void onConfirmButtonClicked();
     void onRotateCounterClockwiseButtonClicked();
     void onRotateClockwiseButtonClicked();
+    void onLeftArrowButtonClicked();
+    void onUndoButtonClicked();
+    void onRulesButtonClicked();
+    void onRightArrowButtonClicked();
 
 private:
     Board* m_board;
