@@ -53,6 +53,8 @@ public:
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
 
+    QLabel *getCurrentPlayerLabel() const;
+
 signals:
     void replaceDuplicateButtonClicked();
     void cancelButtonClicked();
@@ -83,12 +85,13 @@ private:
     QPushButton *rotateCounterClockwiseButton;
     QPushButton *rotateClockwiseButton;
     QLabel *turnsLeftLabel;
+    QLabel *currentPlayerLabel;
+    QPushButton *leftArrowButton;
+    QPushButton *undoButton;
+    QPushButton *rulesButton;
+    QPushButton *rightArrowButton;
     bool isMultiplayer;
 
-    QPushButton* leftArrowButton;
-    QPushButton* undoButton;
-    QPushButton* rulesButton;
-    QPushButton* rightArrowButton;
     QGraphicsView *createTopView();
     QGraphicsView *createCentralView();
     QGraphicsView *createBottomView();

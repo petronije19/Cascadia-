@@ -61,6 +61,12 @@ Ui::CascadiaGame *MainWindow::getUi() const {
 
 void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons) {
     if (currentWidget) {
+
+        if (board) {
+            delete board;
+            board = nullptr;
+        }
+
         QVBoxLayout *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
         VBLayout->setContentsMargins(0, 0, 0, 0);

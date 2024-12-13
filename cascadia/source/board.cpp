@@ -11,10 +11,11 @@ Board::Board(QWidget *parent, const QString &col)
 }
 
 Board::~Board() {
+    for(auto h : currentHexagons)
+        delete h;
     delete hexagonGrid;
-    for(auto v : views) {
+    for(auto v : views)
         delete v;
-    }
 }
 
 void Board::createBoard(int i) {
@@ -111,6 +112,11 @@ void Board::setCurrentPlayer(Player *newCurrentPlayer) {
     currentPlayer = newCurrentPlayer;
 }
 
+QLabel *Board::getCurrentPlayerLabel() const
+{
+    return currentPlayerLabel;
+}
+
 QPushButton *Board::getUsePineconeButton() const
 {
     return usePineconeButton;
@@ -145,11 +151,11 @@ QGraphicsView* Board::createTopView() {
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(15);
 
-    QPushButton *leftArrowButton = new QPushButton("\u2190");
-    QPushButton *undoButton = new QPushButton("Undo");
-    QLabel *currentPlayerLabel = new QLabel("Current Player");
-    QPushButton *rulesButton = new QPushButton("Rules");
-    QPushButton *rightArrowButton = new QPushButton("\u2192");
+    leftArrowButton = new QPushButton("\u2190");
+    undoButton = new QPushButton("Undo");
+    currentPlayerLabel = new QLabel("Current Player");
+    rulesButton = new QPushButton("Rules");
+    rightArrowButton = new QPushButton("\u2192");
 
     QString buttonStyle = dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle();
     leftArrowButton->setStyleSheet(buttonStyle);
@@ -165,6 +171,7 @@ QGraphicsView* Board::createTopView() {
 
     currentPlayerLabel->setFixedSize(100, 30);
     currentPlayerLabel->setAlignment(Qt::AlignCenter);
+    currentPlayerLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
 
     layout->addStretch();
     layout->addWidget(leftArrowButton);
@@ -384,8 +391,9 @@ QGraphicsView* Board::createLeftSideView() {
             if (stackedWidget) {
                 stackedWidget->setCurrentIndex(0);
                 QMainWindow *mainWindow = dynamic_cast<QMainWindow*>(parentWidget);
-                if (mainWindow)
+                if (mainWindow) {
                     mainWindow->setFixedSize(800, 600);
+                }
             } else {
                 qDebug() << "QStackedWidget not found!";
             }
@@ -499,7 +507,6 @@ void Board::showEnlargedImage(const QString &imagePath) {
     imageDialog->exec();
 
 }
-
 
 QPushButton* Board::getLeftArrowButton() const {
     return leftArrowButton;
