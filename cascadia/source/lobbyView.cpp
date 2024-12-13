@@ -191,14 +191,24 @@ void LobbyView::addClientToList()
     clientListWidget->addItem("new client");
 }
 
-void LobbyView::displayMessage(const QString &message)
+void LobbyView::removeClient()
+{
+    clientListWidget->addItem("client disconnected");
+}
+
+void LobbyView::notifyHost()
+{
+
+}
+
+void LobbyView::displayMessageToClient(const QString &message)
 {
     chatBox->addItem(message);
 }
 
-void LobbyView::removeClient()
+void LobbyView::returnToMainMenu()
 {
-    clientListWidget->addItem("client disconnected");
+
 }
 
 

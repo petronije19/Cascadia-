@@ -38,11 +38,15 @@ MainWindow::MainWindow(QWidget *parent)
     connectButtons(mainBtns);
 
     serverService = new ServerService();
+    clientService = new ClientService();
     lobbyView = new LobbyView(this);
 
     connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
-    connect(serverService, &ServerService::messageReceived, lobbyView, &LobbyView::displayMessage);
     connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
+
+    connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::notifyHost);
+    connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessageToClient);
+    connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
 }
 
 MainWindow::~MainWindow()

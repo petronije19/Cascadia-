@@ -26,8 +26,11 @@ public:
 
 public slots:
     void addClientToList();
-    void displayMessage(const QString &message);
     void removeClient();
+
+    void notifyHost();
+    void displayMessageToClient(const QString &message);
+    void returnToMainMenu();
 
 private:
     QWidget *parentWidget;

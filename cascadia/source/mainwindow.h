@@ -17,6 +17,7 @@
 #include "board.h"
 #include "lobbyView.h"
 #include "serverservice.h"
+#include "clientservice.h"
 #include "settings.h"
 
 QT_BEGIN_NAMESPACE
@@ -58,6 +59,7 @@ private:
 
     LobbyView *lobbyView;
     ServerService *serverService;
+    ClientService *clientService;
 
     QString backgroundColor;
     QString buttonStyle;
