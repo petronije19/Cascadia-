@@ -24,6 +24,9 @@ public:
     void renderConnectToHostView();
     void renderStartGameView();
 
+signals:
+    void stopServer();
+
 public slots:
     void addClientToList();
     void removeClient();
@@ -31,6 +34,7 @@ public slots:
     void notifyHost();
     void displayMessageToClient(const QString &message);
     void returnToMainMenu();
+    void stopServerRequested();
 
 private:
     QWidget *parentWidget;

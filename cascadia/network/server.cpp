@@ -24,7 +24,12 @@ Server::Server(int port, QObject *parent)
 
 Server::~Server()
 {
+    // QTcpServer ce automatski biti oslobodjen, a klijenti u stopServer() metodi
+    if (_isStarted) {
+        stopServer();
+    }
 
+    qDebug() << "Server destructor called. Resources have been cleaned up.";
 }
 
 void Server::printServerAddress() {
@@ -56,7 +61,7 @@ void Server::on_clientConnecting()
     auto clientSocket = server->nextPendingConnection();
 
     connect(clientSocket, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
-    connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_ReadyRead);
+    connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_readyRead);
 
     clients.append(clientSocket);
 
@@ -69,10 +74,21 @@ void Server::on_clientDisconnected()
     emit clientDisconnect();
 }
 
-void Server::on_ReadyRead()
+void Server::on_readyRead()
 {
     QTcpSocket *clientSocket = qobject_cast<QTcpSocket *>(sender());
     QString message = QString(clientSocket->readAll());
     emit newMessage(message);
     sendMessageToAllClients(message, clientSocket);
+}
+
+void Server::stopServer() {
+    for (QTcpSocket *client : clients) {
+        client->disconnectFromHost();
+        client->deleteLater();
+    }
+    clients.clear();
+    server->close();
+    _isStarted = false;
+    qDebug() << "Server stopped.";
 }

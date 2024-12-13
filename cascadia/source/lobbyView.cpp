@@ -66,7 +66,15 @@ void LobbyView::renderHostView() {
 
     // TODO: QObject::connect(btns[0], &QPushButton::clicked, lobby, &Lobby::startGame);
     QObject::connect(btns[0], &QPushButton::clicked, this, &LobbyView::renderStartGameView);
-    QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+    QObject::connect(btns[1], &QPushButton::clicked, this, &LobbyView::stopServerRequested);
+}
+
+void LobbyView::stopServerRequested() {
+
+    emit stopServer();
+
+    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    mainWindow->backToMainMenu();
 }
 
 void LobbyView::renderStartGameView() {

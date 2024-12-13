@@ -22,10 +22,13 @@ signals:
     void clientDisconnect();
     void newMessage(const QString &message);
 
+public slots:
+    void stopServer();
+
 private slots:
     void on_clientConnecting();
     void on_clientDisconnected();
-    void on_ReadyRead();
+    void on_readyRead();
 
 private:
     QTcpServer *server;

@@ -4,6 +4,7 @@
 
 #include <QObject>
 #include "../network/server.h"
+#include "lobbyView.h"
 
 class ServerService : public QObject {
     Q_OBJECT
@@ -18,6 +19,10 @@ signals:
     void clientConnected();
     void messageReceived(const QString &message);
     void clientDisconnected();
+    void stopServer();
+
+public slots:
+    void on_stopServerRequested();
 
 private slots:
     void on_btnStartGame_clicked();
