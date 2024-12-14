@@ -18,10 +18,12 @@ signals:
     void disconnectedFromServer();
     void messageReceived(const QString &message);
 
+public slots:
+    void on_disconnectedFromServer();
+
 private slots:
-    void on_ConnectedToServer();
-    void on_DisconnectedFromServer();
-    // void on_MessageReceived(const QString &message);
+    void on_connectedToServer();
+    // void on_messageReceived(const QString &message);
 
 private:
     Client *client;

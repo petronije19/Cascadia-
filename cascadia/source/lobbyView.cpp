@@ -224,6 +224,56 @@ void LobbyView::addClientToList(const QString &username)
     clientListWidget->addItem(username);
 }
 
+void LobbyView::openClientWaitingWindow() {
+
+    if (!parentWidget) return;
+
+    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
+        dynamic_cast<QMainWindow *>(parentWidget)
+            ->findChild<QStackedWidget *>("stackedWidget")
+        );
+
+    currentWidget->setCurrentIndex(6);
+
+    QWidget *page = currentWidget->widget(6);
+    if (!page) return;
+
+    if (page->layout()) {
+        QLayout *oldLayout = page->layout();
+        QLayoutItem *item;
+        while ((item = oldLayout->takeAt(0)) != nullptr) {
+            if (item->widget()) {
+                item->widget()->setParent(nullptr);
+            }
+            delete item;
+        }
+        delete oldLayout;
+    }
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(10);
+    VBLayout->setContentsMargins(20, 20, 20, 20);
+    VBLayout->setAlignment(Qt::AlignCenter);
+
+    QLabel *waitingLabel = new QLabel("Waiting for other players...");
+    waitingLabel->setAlignment(Qt::AlignCenter);
+    waitingLabel->setStyleSheet("font-size: 18px; color: white;");
+    VBLayout->addWidget(waitingLabel, 0, Qt::AlignCenter);
+
+    QPushButton *cancelButton = new QPushButton("Cancel");
+    cancelButton->setFixedSize(150, 40);
+    cancelButton->setStyleSheet("font-size: 16px; background-color: #d71b1b; color: white;");
+    VBLayout->addWidget(cancelButton, 0, Qt::AlignCenter);
+
+    page->setLayout(VBLayout);
+
+    QObject::connect(cancelButton, &QPushButton::clicked, this, [this]() {
+        emit cancelWaiting();
+        MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+        mainWindow->backToMainMenu();
+    });
+}
+
 void LobbyView::removeClient()
 {
     clientListWidget->addItem("client disconnected");

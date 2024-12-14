@@ -45,6 +45,11 @@ void Client::on_connectClient() {
 void Client::on_disconnectClient() {
     if (m_socket->isOpen()) {
         m_socket->disconnectFromHost();
+
+        if (m_socket->state() != QAbstractSocket::UnconnectedState) {
+            m_socket->waitForDisconnected(5000);
+        }
+        qDebug() << "Client disconnected from server.";
     }
 }
 

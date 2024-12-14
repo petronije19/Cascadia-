@@ -27,12 +27,14 @@ public:
 signals:
     void stopServer();
     void connectToServer(const QString &hostAddress, int, const QString &username);
+    void cancelWaiting();
 
 public slots:
     void addClientToList(const QString &username);
     void removeClient();
 
     void notifyHost();
+    void openClientWaitingWindow();
     void displayMessageToClient(const QString &message);
     void returnToMainMenu();
     void stopServerRequested();
