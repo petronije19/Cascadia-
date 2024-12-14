@@ -260,6 +260,29 @@ void LobbyView::openClientWaitingWindow() {
     waitingLabel->setStyleSheet("font-size: 18px; color: white;");
     VBLayout->addWidget(waitingLabel, 0, Qt::AlignCenter);
 
+    QSpacerItem *spacer = new QSpacerItem(0, 10, QSizePolicy::Minimum, QSizePolicy::Fixed);
+    VBLayout->addItem(spacer);
+
+    QMovie *loadingGif = new QMovie("://resources/icons and sound/loading.gif");
+    if (!loadingGif->isValid()) {
+        qDebug() << "GIF could not be loaded!";
+    } else {
+        loadingGif->start();
+    }
+    loadingGif->setScaledSize(QSize(40, 40));
+    connect(loadingGif, &QMovie::finished, this, [](){
+        qDebug() << "GIF finished!";
+    });
+
+    QLabel *loadingLabel = new QLabel();
+    loadingLabel->resize(40, 40);
+    loadingLabel->setAlignment(Qt::AlignCenter);
+    loadingLabel->setMovie(loadingGif);
+    loadingGif->start();
+    VBLayout->addWidget(loadingLabel, 0, Qt::AlignCenter);
+
+    VBLayout->addItem(spacer);
+
     QPushButton *cancelButton = new QPushButton("Cancel");
     cancelButton->setFixedSize(150, 40);
     cancelButton->setStyleSheet("font-size: 16px; background-color: #d71b1b; color: white;");
