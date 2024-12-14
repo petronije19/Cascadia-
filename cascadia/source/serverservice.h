@@ -16,7 +16,7 @@ public:
     // void sendMessage(const QString &message);
 
 signals:
-    void clientConnected();
+    void clientConnected(const QString &username);
     void messageReceived(const QString &message);
     void clientDisconnected();
     void stopServer();
@@ -26,7 +26,7 @@ public slots:
 
 private slots:
     void on_btnStartGame_clicked();
-    void on_newClientConnected();
+    void on_newClientConnected(const QString &username);
     void on_clientDisconnected();
     void on_messageReceived(const QString &message);
 

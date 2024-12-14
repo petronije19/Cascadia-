@@ -26,10 +26,10 @@ public:
 
 signals:
     void stopServer();
-    void connectToServer(const QString &hostAddress, int, QString);
+    void connectToServer(const QString &hostAddress, int, const QString &username);
 
 public slots:
-    void addClientToList();
+    void addClientToList(const QString &username);
     void removeClient();
 
     void notifyHost();

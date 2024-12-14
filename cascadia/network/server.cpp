@@ -9,7 +9,21 @@ Server::Server(int port, QObject *parent)
     }
 
     server = new QTcpServer(this);
-    connect(server, &QTcpServer::newConnection, this, &Server::on_clientConnecting);
+
+    connect(server, &QTcpServer::newConnection, this, [this]() {
+        QTcpSocket* clientSocket = server->nextPendingConnection();
+
+        connect(clientSocket, &QTcpSocket::readyRead, this, [this, clientSocket]() {
+            QByteArray usernameData = clientSocket->readAll();
+            QString username = QString::fromUtf8(usernameData);
+
+            qDebug() << "New client connected with username:" << username;
+
+            on_clientConnecting(username, clientSocket);
+        });
+    });
+
+    // connect(server, &QTcpServer::newConnection, this, &Server::on_clientConnecting);
 
     auto _isStarted = server->listen(QHostAddress::Any, port);
     if(!_isStarted) {
@@ -55,17 +69,16 @@ bool Server::isStarted() const
     return this->_isStarted;
 }
 
-void Server::on_clientConnecting()
+void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSocket)
 {
-    qDebug() << "A client connected to server";
-    auto clientSocket = server->nextPendingConnection();
+    qDebug() << "A client connected to server: " << username;
 
     connect(clientSocket, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
     connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_readyRead);
 
     clients.append(clientSocket);
 
-    emit newClientConnected();
+    emit newClientConnected(username);
 }
 
 void Server::on_clientDisconnected()

@@ -165,6 +165,16 @@ void LobbyView::renderConnectToHostView() {
     VBLayout->setContentsMargins(0, 0, 0, 0);
     VBLayout->setAlignment(Qt::AlignCenter);
 
+    QLabel *usernameLabel = new QLabel("Enter Username:");
+    usernameLabel->setAlignment(Qt::AlignHCenter);
+    usernameLabel->setStyleSheet("font-size: 16px; color: white;");
+    VBLayout->addWidget(usernameLabel, 0, Qt::AlignHCenter);
+
+    QLineEdit *usernameInput = new QLineEdit();
+    usernameInput->setFixedSize(200, 30);
+    usernameInput->setStyleSheet("font-size: 16px;");
+    VBLayout->addWidget(usernameInput, 0, Qt::AlignHCenter);
+
     QLabel *ipLabel = new QLabel("Enter Server IP Address:");
     ipLabel->setAlignment(Qt::AlignHCenter);
     ipLabel->setStyleSheet("font-size: 16px; color: white;");
@@ -175,6 +185,9 @@ void LobbyView::renderConnectToHostView() {
     ipInput->setPlaceholderText("e.g. 192.168.1.1");
     ipInput->setStyleSheet("font-size: 16px;");
     VBLayout->addWidget(ipInput, 0, Qt::AlignHCenter);
+
+    QSpacerItem *spacer = new QSpacerItem(0, 20, QSizePolicy::Minimum, QSizePolicy::Fixed);
+    VBLayout->addSpacerItem(spacer);
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Join Game", "Back"};
@@ -191,22 +204,24 @@ void LobbyView::renderConnectToHostView() {
     }
     page->setLayout(VBLayout);
 
-    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput]() {
+    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, usernameInput]() {
         QString serverIp = ipInput->text();
+        QString username = usernameInput->text();
         if (serverIp.isEmpty()) {
             qDebug() << "Server IP is empty!";
             return;
         }
-        // TODO: fix port and username
-        emit connectToServer(serverIp, 12345, "username");
+        qDebug() << "Connect Join Game button to server";
+        // TODO: fix port
+        emit connectToServer(serverIp, 12345, username);
     });
 
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }
 
-void LobbyView::addClientToList()
+void LobbyView::addClientToList(const QString &username)
 {
-    clientListWidget->addItem("new client");
+    clientListWidget->addItem(username);
 }
 
 void LobbyView::removeClient()

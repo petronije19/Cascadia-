@@ -3,7 +3,7 @@
 #include <QDebug>
 
 Client::Client(QString ipAddress, int port, QString username, QObject* parent)
-    : QObject(parent), m_socket(new QTcpSocket(this)) {
+    : QObject(parent), m_socket(new QTcpSocket(this)), m_username(username) {
 
     m_socket->connectToHost(QHostAddress(ipAddress), port);
 
@@ -31,6 +31,11 @@ void Client::on_connectClient() {
 
     if (m_socket->waitForConnected(5000)) {
         qDebug() << "Successfully connected to server!";
+
+        QByteArray usernameData = m_username.toUtf8();
+        m_socket->write(usernameData);
+        m_socket->flush();
+
         emit clientConnected();
     } else {
         qDebug() << "Connection failed: " << m_socket->errorString();

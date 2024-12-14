@@ -10,7 +10,7 @@ class ClientService : public QObject {
 
 public:
     ClientService();
-    void connectToServer(const QString &hostAddress, int port, QString username);
+    void connectToServer(const QString &hostAddress, int port, const QString &username);
     // void sendMessageToServer(const QString &message);
 
 signals:

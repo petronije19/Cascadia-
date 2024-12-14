@@ -22,9 +22,9 @@ void ServerService::on_btnStartGame_clicked() {
     //ovde ili u lobiju
 }
 
-void ServerService::on_newClientConnected() {
+void ServerService::on_newClientConnected(const QString &username) {
 
-    emit clientConnected();
+    emit clientConnected(username);
 }
 
 void ServerService::on_clientDisconnected() {
