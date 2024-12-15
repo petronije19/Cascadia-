@@ -91,3 +91,13 @@ QVector<std::pair<int, int> > HexagonGrid::getNeighbours(int row, int col) {
 QVector<QVector<Hexagon *>> &HexagonGrid::getBoardTiles() {
     return boardTiles;
 }
+
+int HexagonGrid::getRows() const
+{
+    return rows;
+}
+
+int HexagonGrid::getCols() const
+{
+    return cols;
+}

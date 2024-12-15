@@ -17,6 +17,10 @@ public:
     QVector<std::pair<int, int>> getNeighbours(int row, int col);
     QVector<QVector<Hexagon *> > &getBoardTiles();
 
+    int getRows() const;
+
+    int getCols() const;
+
 private:
     int rows;
     int cols;
