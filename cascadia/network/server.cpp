@@ -1,4 +1,5 @@
 #include "server.h"
+#include <QDebug>
 
 Server::Server(int port, QObject *parent)
     : QObject{parent}
@@ -38,7 +39,6 @@ Server::Server(int port, QObject *parent)
 
 Server::~Server()
 {
-    // QTcpServer ce automatski biti oslobodjen, a klijenti u stopServer() metodi
     if (_isStarted) {
         stopServer();
     }
@@ -83,7 +83,7 @@ void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSock
 
 void Server::on_clientDisconnected()
 {
-    qDebug() << "Client diconnected";
+    qDebug() << "Client diconnected.";
     emit clientDisconnect();
 }
 
@@ -97,8 +97,10 @@ void Server::on_readyRead()
 
 void Server::stopServer() {
     for (QTcpSocket *client : clients) {
+        // Kada server pozove disconnectFromHost, soketi ne budu odmah diskonektovani.
+        // Potrebno je vreme za razmenu FIN/ACK paketa u TCP vezi.
+        // Klijenti sami sebe unistavaju.
         client->disconnectFromHost();
-        client->deleteLater();
     }
     clients.clear();
     server->close();

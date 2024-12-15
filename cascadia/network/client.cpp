@@ -42,20 +42,28 @@ void Client::on_connectClient() {
     }
 }
 
+//kada klijent prekine vezu (iz GUI)
 void Client::on_disconnectClient() {
-    if (m_socket->isOpen()) {
+    if (m_socket && m_socket->isOpen()) {
         m_socket->disconnectFromHost();
 
         if (m_socket->state() != QAbstractSocket::UnconnectedState) {
-            m_socket->waitForDisconnected(5000);
+            m_socket->waitForDisconnected();
         }
         qDebug() << "Client disconnected from server.";
+
+        m_socket->deleteLater();
+        m_socket = nullptr;
     }
 }
 
+//kada server prekine vezu
 void Client::on_disconnectedFromServer() {
     qDebug() << "Disconnected from server!";
     emit clientDisconnected();
+
+    //oslobodi resurse koje server nije kad se zatvorio
+    on_disconnectClient();
 }
 
 QTcpSocket* Client::getSocket() {

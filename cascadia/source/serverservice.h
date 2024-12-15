@@ -19,7 +19,6 @@ signals:
     void clientConnected(const QString &username);
     void messageReceived(const QString &message);
     void clientDisconnected();
-    void stopServer();
 
 public slots:
     void on_stopServerRequested();

@@ -1,5 +1,6 @@
 #include "lobbyView.h"
 #include "mainwindow.h"
+#include <QDebug>
 
 LobbyView::LobbyView(QWidget *parent)
     : parentWidget(dynamic_cast<QWidget*>(parent)) {
@@ -224,7 +225,7 @@ void LobbyView::addClientToList(const QString &username)
     clientListWidget->addItem(username);
 }
 
-void LobbyView::openClientWaitingWindow() {
+void LobbyView::renderClientWaitingView() {
 
     if (!parentWidget) return;
 
@@ -314,7 +315,52 @@ void LobbyView::displayMessageToClient(const QString &message)
 
 void LobbyView::returnToMainMenu()
 {
+    if (!parentWidget) return;
 
+    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
+        dynamic_cast<QMainWindow *>(parentWidget)
+            ->findChild<QStackedWidget *>("stackedWidget")
+        );
+
+    currentWidget->setCurrentIndex(6);
+
+    QWidget *page = currentWidget->widget(6);
+    if (!page) return;
+
+    if (page->layout()) {
+        QLayout *oldLayout = page->layout();
+        QLayoutItem *item;
+        while ((item = oldLayout->takeAt(0)) != nullptr) {
+            if (item->widget()) {
+                item->widget()->setParent(nullptr);
+            }
+            delete item;
+        }
+        delete oldLayout;
+    }
+
+    QVBoxLayout *VBLayout = new QVBoxLayout();
+    VBLayout->setSpacing(10);
+    VBLayout->setContentsMargins(20, 20, 20, 20);
+    VBLayout->setAlignment(Qt::AlignCenter);
+
+    QLabel *label = new QLabel("Connection lost. Server is closed.");
+    label->setAlignment(Qt::AlignCenter);
+    label->setStyleSheet("font-size: 18px; color: white;");
+    VBLayout->addWidget(label, 0, Qt::AlignCenter);
+
+    QSpacerItem *spacer = new QSpacerItem(0, 10, QSizePolicy::Minimum, QSizePolicy::Fixed);
+    VBLayout->addItem(spacer);
+
+    QPushButton *backButton = new QPushButton("Back");
+    backButton->setFixedSize(150, 40);
+    backButton->setStyleSheet("font-size: 16px; background-color: #d71b1b; color: white;");
+    VBLayout->addWidget(backButton, 0, Qt::AlignCenter);
+
+    page->setLayout(VBLayout);
+
+    QObject::connect(backButton, &QPushButton::clicked, this, [this]() {
+        MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+        mainWindow->backToMainMenu();
+    });
 }
-
-

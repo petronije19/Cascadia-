@@ -20,6 +20,7 @@ signals:
 
 public slots:
     void on_disconnectedFromServer();
+    void on_clientDisconnected();
 
 private slots:
     void on_connectedToServer();

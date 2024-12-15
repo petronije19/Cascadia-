@@ -9,6 +9,7 @@
 #include <QPushButton>
 #include <QLineEdit>
 #include <QDesktopServices>
+#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -46,10 +47,10 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(lobbyView, &LobbyView::stopServer, serverService, &ServerService::on_stopServerRequested);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
-    connect(lobbyView, &LobbyView::cancelWaiting, clientService, &ClientService::on_disconnectedFromServer);
+    connect(lobbyView, &LobbyView::cancelWaiting, clientService, &ClientService::on_clientDisconnected);
 
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::notifyHost);
-    connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::openClientWaitingWindow);
+    connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::renderClientWaitingView);
     connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessageToClient);
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
 }
