@@ -352,126 +352,126 @@ int Scoring::playerHabitatScore() const {
 
 int Scoring::calculatePlayerHabitatsScore(Player player) {
 
-    // std::map<QString, int> habitatScores;
-    // habitatScores["mountain"] = 0;
-    // habitatScores["swamp"] = 0;
-    // habitatScores["desert"] = 0;
-    // habitatScores["forest"] = 0;
-    // habitatScores["lake"] = 0;
+    std::map<QString, int> habitatScores;
+    habitatScores["mountain"] = 0;
+    habitatScores["swamp"] = 0;
+    habitatScores["desert"] = 0;
+    habitatScores["forest"] = 0;
+    habitatScores["lake"] = 0;
 
-    // HexagonGrid *grid = player.hexagonGrid();
-    // QVector<QVector<Hexagon*>> tiles = grid->getBoardTiles();
-    // int rows = grid->getRows();
-    // int cols = grid->getCols();
-    // for(int row = 0; row < rows; row++)
-    //     for(int col = 0; col < cols; col++) {
-    //         if(tiles[row][col]->getTileData()->getPlacedTile()) {
-    //             QVector<QString> habitats = tiles[row][col]->getTileData()->getHabitats();
-    //             QVector<QVector<bool>> visited(rows, QVector<bool>(cols, false));
-    //             int newScore = calculateHabitat(tiles, row, col, habitats[0], 0, visited);
-    //             habitatScores[habitats[0]] = std::max(habitatScores[habitats[0]], newScore);
-    //             if(habitats.size() == 2) {
-    //                 for (int row = 0; row < visited.size(); ++row)
-    //                     visited[row].fill(false);
-    //                 newScore = calculateHabitat(tiles, row, col, habitats[1], 0, visited);
-    //                 habitatScores[habitats[1]] = std::max(habitatScores[habitats[1]], newScore);
-    //             }
-    //         }
-    //     }
+    HexagonGrid *grid = player.hexagonGrid();
+    QVector<QVector<Hexagon*>> tiles = grid->getBoardTiles();
+    int rows = grid->getRows();
+    int cols = grid->getCols();
+    for(int row = 0; row < rows; row++)
+        for(int col = 0; col < cols; col++) {
+            if(tiles[row][col]->getTileData()->getPlacedTile()) {
+                QVector<QString> habitats = tiles[row][col]->getTileData()->getHabitats();
+                QVector<QVector<bool>> visited(rows, QVector<bool>(cols, false));
+                int newScore = calculateHabitat(tiles, row, col, habitats[0], 0, visited);
+                habitatScores[habitats[0]] = std::max(habitatScores[habitats[0]], newScore);
+                if(habitats.size() == 2) {
+                    for (int row = 0; row < visited.size(); ++row)
+                        visited[row].fill(false);
+                    newScore = calculateHabitat(tiles, row, col, habitats[1], 0, visited);
+                    habitatScores[habitats[1]] = std::max(habitatScores[habitats[1]], newScore);
+                }
+            }
+        }
 
-    // return 0;
+    return 0;
 }
 
 int Scoring::calculateHabitat(QVector<QVector<Hexagon*>> tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited) {
-    // TileData *tileData = tiles[row][col]->getTileData();
-    // visited[row][col] = true;
-    // if(tileData->getHabitats().size() == 1) {
-    //     score += 6;
-    //     QVector<std::pair<int, int>> neighbours = getNeighbours(tiles, row, col);
-    //     for(auto n : neighbours)
-    //         if(tiles[n.first][n.second]->getTileData()->getPlacedTile() && !visited[n.first][n.second]) {
-    //             std::map<QString, QString> sides = habitatSides(tiles, n.first, n.second);
-    //             QString side = getAdjacentSide(row, col, n.first, n.second);
-    //             if(sides[side] == habitat)
-    //                 score += calculateHabitat(tiles, n.first, n.second, habitat, score, visited);
-    //         }
-    // }
-    // else {
-    //     score += 3;
+    TileData *tileData = tiles[row][col]->getTileData();
+    visited[row][col] = true;
+    if(tileData->getHabitats().size() == 1) {
+        score += 6;
+        QVector<std::pair<int, int>> neighbours = getNeighbours(tiles, row, col);
+        for(auto n : neighbours)
+            if(tiles[n.first][n.second]->getTileData()->getPlacedTile() && !visited[n.first][n.second]) {
+                std::map<QString, QString> sides = habitatSides(tiles, n.first, n.second);
+                QString side = getAdjacentSide(row, col, n.first, n.second);
+                if(sides[side] == habitat)
+                    score += calculateHabitat(tiles, n.first, n.second, habitat, score, visited);
+            }
+    }
+    else {
+        score += 3;
 
-    // }
-    // return score;
+    }
+    return score;
 }
 
 QVector<std::pair<int, int> > Scoring::getNeighbours(QVector<QVector<Hexagon *>> boardTiles, int row, int col) {
-    // QVector<std::pair<int, int>> neighbours;
+    QVector<std::pair<int, int>> neighbours;
 
-    // int colOffsetEvenRow[] = {-1, -1, 0, 1, -1, 0};
-    // int rowOffsetEvenRow[] = {0, -1, -1, 0, 1, 1};
-    // int colOffsetOddRow[] = {-1, 0, 1, 1, 0, 1};
-    // int rowOffsetOddRow[] = {0, -1, -1, 0, 1, 1};
+    int colOffsetEvenRow[] = {-1, -1, 0, 1, -1, 0};
+    int rowOffsetEvenRow[] = {0, -1, -1, 0, 1, 1};
+    int colOffsetOddRow[] = {-1, 0, 1, 1, 0, 1};
+    int rowOffsetOddRow[] = {0, -1, -1, 0, 1, 1};
 
-    // const int* colOffset = (row % 2 == 0) ? colOffsetEvenRow : colOffsetOddRow;
-    // const int* rowOffset = (row % 2 == 0) ? rowOffsetEvenRow : rowOffsetOddRow;
+    const int* colOffset = (row % 2 == 0) ? colOffsetEvenRow : colOffsetOddRow;
+    const int* rowOffset = (row % 2 == 0) ? rowOffsetEvenRow : rowOffsetOddRow;
 
-    // for (int i = 0; i < 6; ++i) {
-    //     int newRow = row + rowOffset[i];
-    //     int newCol = col + colOffset[i];
-    //     if (newRow >= 0 && newRow < boardTiles.size() &&
-    //         newCol >= 0 && newCol < boardTiles[newRow].size()) {
-    //         neighbours.append({newRow, newCol});
-    //     }
-    // }
-    // return neighbours;
+    for (int i = 0; i < 6; ++i) {
+        int newRow = row + rowOffset[i];
+        int newCol = col + colOffset[i];
+        if (newRow >= 0 && newRow < boardTiles.size() &&
+            newCol >= 0 && newCol < boardTiles[newRow].size()) {
+            neighbours.append({newRow, newCol});
+        }
+    }
+    return neighbours;
 }
 
 std::map<QString, QString> Scoring::habitatSides(QVector<QVector<Hexagon *>> boardTiles, int row, int col) {
-    // std::map<QString, QString> sides;
-    // QVector<QString> sideNames = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
-    // QVector<QString> habitats = boardTiles[row][col]->getTileData()->getHabitats();
-    // if(habitats.size() == 1)
-    //     for(auto sn : sideNames)
-    //         sides[sn] = habitats[0];
-    // else {
-    //     std::vector<QString> habs = {habitats[0], habitats[1], habitats[1], habitats[1], habitats[0], habitats[0]};
-    //     int rotation = boardTiles[row][col]->getTileData()->getRotation();
-    //     std::rotate(habs.rbegin(), habs.rbegin() + (rotation % 60), habs.rend());
-    //     for(int i = 0; i < 6; i++)
-    //         sides[sideNames[i]] = habs[i];
-    // }
-    // return sides;
+    std::map<QString, QString> sides;
+    QVector<QString> sideNames = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
+    QVector<QString> habitats = boardTiles[row][col]->getTileData()->getHabitats();
+    if(habitats.size() == 1)
+        for(auto sn : sideNames)
+            sides[sn] = habitats[0];
+    else {
+        std::vector<QString> habs = {habitats[0], habitats[1], habitats[1], habitats[1], habitats[0], habitats[0]};
+        int rotation = boardTiles[row][col]->getTileData()->getRotation();
+        std::rotate(habs.rbegin(), habs.rbegin() + (rotation % 60), habs.rend());
+        for(int i = 0; i < 6; i++)
+            sides[sideNames[i]] = habs[i];
+    }
+    return sides;
 }
 
 QString Scoring::getAdjacentSide(int row, int col, int neighbourRow, int neighbourCol) {
 
-    // QVector<std::pair<int, int>> directionsEvenRow = {
-    //     {0, -1},   // Top-Left
-    //     {-1, -1},  // Top-Right
-    //     {-1, 0},   // Right
-    //     {0, 1},    // Bottom-Right
-    //     {1, 0},    // Bottom-Left
-    //     {1, -1}    // Left
-    // };
+    QVector<std::pair<int, int>> directionsEvenRow = {
+        {0, -1},   // Top-Left
+        {-1, -1},  // Top-Right
+        {-1, 0},   // Right
+        {0, 1},    // Bottom-Right
+        {1, 0},    // Bottom-Left
+        {1, -1}    // Left
+    };
 
-    // QVector<std::pair<int, int>> directionsOddRow = {
-    //     {0, -1},   // Top-Left
-    //     {-1, 0},   // Top-Right
-    //     {-1, 1},   // Right
-    //     {0, 1},    // Bottom-Right
-    //     {1, 1},    // Bottom-Left
-    //     {1, 0}     // Left
-    // };
+    QVector<std::pair<int, int>> directionsOddRow = {
+        {0, -1},   // Top-Left
+        {-1, 0},   // Top-Right
+        {-1, 1},   // Right
+        {0, 1},    // Bottom-Right
+        {1, 1},    // Bottom-Left
+        {1, 0}     // Left
+    };
 
-    // QVector<QString> sideNames = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
+    QVector<QString> sideNames = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
 
-    // QVector<std::pair<int, int>> directions = (row % 2 == 0) ? directionsEvenRow : directionsOddRow;
+    QVector<std::pair<int, int>> directions = (row % 2 == 0) ? directionsEvenRow : directionsOddRow;
 
-    // int deltaRow = neighbourRow - row;
-    // int deltaCol = neighbourCol - col;
+    int deltaRow = neighbourRow - row;
+    int deltaCol = neighbourCol - col;
 
-    // for (int i = 0; i < directions.size(); ++i)
-    //     if (directions[i].first == deltaRow && directions[i].second == deltaCol)
-    //         return sideNames[i];
+    for (int i = 0; i < directions.size(); ++i)
+        if (directions[i].first == deltaRow && directions[i].second == deltaCol)
+            return sideNames[i];
 
-    // return "Unknown";
+    return "Unknown";
 }
