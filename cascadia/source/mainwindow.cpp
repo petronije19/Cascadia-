@@ -127,7 +127,7 @@ void MainWindow::singlePlayer() {
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+    //board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 
     QVector<QVector<Hexagon*>> playerTiles = board->getCurrentPlayer()->hexagonGrid()->getBoardTiles();
     playerTiles[8][7]->setTileData(11, true, false, "hawk", {"salmon", "hawk", "fox"}, {"forest", "desert"}, 120);
@@ -148,7 +148,10 @@ void MainWindow::singlePlayer() {
     playerTiles[10][10]->setTileData(19, true, false, "elk", {"salmon"}, {"forest", "swamp"}, 120);
     playerTiles[13][10]->setTileData(20, true, false, "elk", {"salmon"}, {"mountain"}, 0);
 
+    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+
     board->getCurrentPlayer()->calculateScore();
+
 }
 
 void MainWindow::multiPlayer() {
