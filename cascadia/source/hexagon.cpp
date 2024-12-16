@@ -222,7 +222,6 @@ QPointF Hexagon::getPolygonCenter() const {
     return QPointF(centerX, centerY);
 }
 
-
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsPolygonItem::mousePressEvent(event);
 

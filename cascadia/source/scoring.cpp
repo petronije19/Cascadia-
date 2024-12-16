@@ -391,9 +391,7 @@ int Scoring::calculatePlayerHabitatsScore(Player player) {
 int Scoring::calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited) {
     TileData *tileData = tiles[row][col]->getTileData();
     visited[row][col] = true;
-
-    // TODO: da li se ovako boduje?
-    score = (tileData->getHabitats().size() == 1 ? score + 6 : score + 3);
+    score += 1;
 
     std::map<QString, QString> currentSides = habitatSides(tiles, row, col);
     QVector<std::pair<int, int>> neighbours = getNeighbours(tiles, row, col);
