@@ -55,6 +55,22 @@ void GameGui::setupUi() {
         QObject::connect(rightArrowButton, &QPushButton::clicked, m_game, &Game::onRightArrowButtonClicked);
     }
 
+    QVector<Player*> playerOrder = m_game->playerOrder();
+    for(int i = 0; i < playerOrder.size(); i++){
+        QVector<QVector<Hexagon*>> hexagons = playerOrder[i]->hexagonGrid()->getBoardTiles();
+        for (auto& vecHex : hexagons) {
+            for (auto* hex : vecHex) {
+                //if(hex->getTileData()->getIsValid()){
+                QObject::connect(hex, &Hexagon::hexagonClicked, m_game, &Game::onHexagonClicked);
+                //}
+            }
+        }
+    }
+
+    QVector<Hexagon*> currentHexagons = m_game->board()->getCurrentHexagons();
+    for(int i = 0; i < currentHexagons.size(); i++){
+        QObject::connect(currentHexagons[i], &Hexagon::hexagonClicked, m_game, &Game::onCurrentHexagonClicked);
+    }
 }
 
 void GameGui::drawTiles() {
@@ -62,7 +78,8 @@ void GameGui::drawTiles() {
     std::vector<Tile> tiles = m_game->currentTiles();
     QVector<Hexagon*> hexagons = m_game->board()->getCurrentHexagons();
     for(int i = 0; i < tiles.size(); i++) {
-        hexagons[i]->setTileData(101, true, false, "", tiles[i].animals(), tiles[i].habitats(), tiles[i].rotation());
+        hexagons[i]->setTileData(tiles[i].tileNumber(), true, false, "", tiles[i].animals(), tiles[i].habitats(), tiles[i].rotation());
+        //qDebug() << tiles[i].tileNumber();
         // QString fileName = QString::number(tiles[i].tileNumber()) + ".png";
         // qDebug() << fileName;
         // if(tiles[i].habitats().size() == 2)

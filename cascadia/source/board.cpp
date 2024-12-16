@@ -100,6 +100,24 @@ bool Board::getIsMultiplayer() const {
     return isMultiplayer;
 }
 
+void Board::enableCancelButton() const {
+    cancelButton->setEnabled(true);
+}
+
+void Board::enableConfirmButton() const {
+    confirmButton->setEnabled(true);
+}
+
+void Board::enableRotateCounterClockwiseButton() const {
+    rotateCounterClockwiseButton->setEnabled(true);
+    rotateCounterClockwiseButton->setVisible(true);
+}
+
+void Board::enablegetRotateClockwiseButton() const {
+    rotateClockwiseButton->setEnabled(true);
+    rotateClockwiseButton->setVisible(true);
+}
+
 void Board::setIsMultiplayer(bool newIsMultiplayer) {
     isMultiplayer = newIsMultiplayer;
 }
@@ -223,12 +241,14 @@ QGraphicsView* Board::createBottomView() {
     cancelButton->setFixedSize(150, 50);
     cancelButton->move((view->width() - 7.5*cancelButton->width())/2 ,0);
     cancelButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    cancelButton->setEnabled(false);
     scene->addWidget(cancelButton);
 
     confirmButton = new QPushButton("Confirm", view);
     confirmButton->setFixedSize(150, 50);
     confirmButton->move((view->width() - 5*confirmButton->width())/2 ,0);
     confirmButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    confirmButton->setEnabled(false);
     scene->addWidget(confirmButton);
 
     turnsLeftLabel = new QLabel("turnsLeftLabel", view);
@@ -241,12 +261,16 @@ QGraphicsView* Board::createBottomView() {
     rotateCounterClockwiseButton->setFixedSize(250, 50);
     rotateCounterClockwiseButton->move((view->width() - rotateCounterClockwiseButton->width())/2 +200 ,0);
     rotateCounterClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    rotateCounterClockwiseButton->setEnabled(false);
+    rotateCounterClockwiseButton->setVisible(false);
     scene->addWidget(rotateCounterClockwiseButton);
 
     rotateClockwiseButton = new QPushButton("Rotate clockwise", view);
     rotateClockwiseButton->setFixedSize(200, 50);
     rotateClockwiseButton->move((view->width() - rotateClockwiseButton->width())/2+450 ,0);
     rotateClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    rotateClockwiseButton->setEnabled(false);
+    rotateClockwiseButton->setVisible(false);
     scene->addWidget(rotateClockwiseButton);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

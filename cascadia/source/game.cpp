@@ -14,8 +14,13 @@ Game::Game(std::vector<Tile> currentTiles,
     m_allTokens(std::move(allTokens)),
     m_board(board) {
     m_playerOrder = allPlayers;
-    int m_turnsLeft = 19;
-    m_board->setCurrentPlayer(m_playerOrder[0]);
+    m_currentSelectedTile = nullptr;
+    m_lastPlacedTile = nullptr;
+    m_currentSelectedToken = "";
+    m_placedTokenTile = nullptr;
+    m_turnsLeft = 19;
+    m_currentPlayer = m_playerOrder[0];
+    m_board->setCurrentPlayer(m_currentPlayer);
     processTurnStart();
 
     //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
@@ -302,6 +307,43 @@ void Game::onRulesButtonClicked() {
 
 void Game::onRightArrowButtonClicked() {
     qDebug() << "Right Arrow button clicked.";
+}
+
+void Game::onHexagonClicked(Hexagon* hexagon) {
+    TileData* tileData = hexagon->getTileData();
+    qDebug() << "Hexagon clicked at row:" << tileData->getRow()
+             << "col:" << tileData->getCol()
+             << tileData->getPlacedTile();
+    if(m_currentSelectedTile != nullptr && !tileData->getPlacedTile()){
+        hexagon->setTileData(m_currentSelectedTile->getId(), true, false, "", m_currentSelectedTile->getAnimals(), m_currentSelectedTile->getHabitats(), m_currentSelectedTile->getRotation());
+        m_lastPlacedTile = m_currentSelectedTile;
+        m_currentSelectedTile = nullptr;
+        m_board->enableCancelButton();
+        m_board->enableConfirmButton();
+        m_board->enablegetRotateClockwiseButton();
+        m_board->enableRotateCounterClockwiseButton();
+    }
+
+}
+
+void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
+    qDebug() << "Current hexagon clicked at row:" << hexagon->getTileData()->getRow()
+    << "col:" << hexagon->getTileData()->getCol()
+    << hexagon->getTileData()->getId();
+    if(m_lastPlacedTile == nullptr){
+        m_currentSelectedTile = hexagon->getTileData();
+        for(int i = 0; i < m_currentTiles.size(); i++){
+            if(m_currentTiles[i].tileNumber() == m_currentSelectedTile->getId()){
+                m_currentSelectedTileIndex = i;
+                qDebug() << i;
+            }
+        }
+    }
+}
+
+QVector<Player*> Game::playerOrder() const
+{
+    return m_playerOrder;
 }
 
 Board *Game::board() const {

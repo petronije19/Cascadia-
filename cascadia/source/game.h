@@ -117,6 +117,8 @@ public:
 
     std::vector<std::string> currentTokens() const;
 
+    QVector<Player*> playerOrder() const;
+
 public slots:
     void onReplaceDuplicateButtonClicked();
     void onUsePineconeButtonClicked();
@@ -128,6 +130,8 @@ public slots:
     void onUndoButtonClicked();
     void onRulesButtonClicked();
     void onRightArrowButtonClicked();
+    void onHexagonClicked(Hexagon* hexagon);
+    void onCurrentHexagonClicked(Hexagon* hexagon);
 
 private:
     Board* m_board;
@@ -138,18 +142,18 @@ private:
     std::vector<Tile> m_allTiles;
     std::vector<std::string> m_currentTokens;
     std::vector<std::string> m_allTokens;
-    //PlacedTileData m_lastPlacedTile;
-    Tile m_currentSelectedTile;
+    TileData* m_lastPlacedTile;
+    TileData* m_currentSelectedTile;
     int m_currentSelectedTileIndex;
     std::string m_currentSelectedToken;
-    //PlacedTileData m_placedTokenTile;
+    TileData* m_placedTokenTile;
     std::string m_threeTokensSame;
     bool m_threeTokensSameChanged;
     //bool m_allTokensSame;
     bool m_currentPlayerUsedPineconeChooseAny;
     bool m_currentPlayerUsedPineconeClearAllTokens;
-    //std::vector<PlacedTileData> m_allPlacedTiles;
-    std::vector<std::string> m_allPlacedTokens;
+    QVector<TileData*> m_allPlacedTiles;
+    QVector<QString> m_allPlacedTokens;
 };
 
 #endif // GAME_H

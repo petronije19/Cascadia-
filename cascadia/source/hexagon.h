@@ -29,6 +29,7 @@ public:
     void drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize);
 
 signals:
+    void hexagonClicked(Hexagon* hexagon);
     void tileDataSet(int row, int col);
 
 protected:

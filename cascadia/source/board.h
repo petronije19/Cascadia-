@@ -48,6 +48,11 @@ public:
     QPushButton* getRightArrowButton() const;
     bool getIsMultiplayer() const;
 
+    void enableCancelButton() const;
+    void enableConfirmButton() const;
+    void enableRotateCounterClockwiseButton() const;
+    void enablegetRotateClockwiseButton() const;
+
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
 
