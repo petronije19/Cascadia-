@@ -34,7 +34,6 @@ public:
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int> > getCentralPositions() const;
-    //HexagonGrid *getHexagonGrid() const;
     QVector<Hexagon *> getCurrentHexagons() const;
     Player *getCurrentPlayer() const;
     QGraphicsScene *getCentralScene() const;
@@ -56,8 +55,6 @@ public:
 
     QVector<Token *> getCurrentTokens() const;
 
-    //void setHexagonGrid(HexagonGrid *newHexagonGrid);
-
 signals:
     void replaceDuplicateButtonClicked();
     void cancelButtonClicked();
@@ -74,7 +71,6 @@ private:
     QString backgroundColor;
     QPushButton *replaceDuplicateButton;
     QPushButton *usePineconeButton;
-    //HexagonGrid *hexagonGrid;
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
     QVector<Hexagon*> currentHexagons;

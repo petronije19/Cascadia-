@@ -67,7 +67,6 @@ void Settings::decreaseVolume() {
     }
 }
 
-
 QPushButton *Settings::getDecreaseButton() const {
     return decreaseButton;
 }

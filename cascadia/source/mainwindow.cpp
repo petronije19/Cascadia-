@@ -145,7 +145,7 @@ void MainWindow::singlePlayer() {
     playerTiles[11][7]->setTileData(16, true, false, "elk", {"salmon"}, {"swamp"}, 60);
     playerTiles[12][8]->setTileData(17, true, false, "elk", {"salmon"}, {"desert", "swamp"}, 0);
     playerTiles[13][8]->setTileData(18, true, false, "elk", {"salmon"}, {"swamp"}, 60);
-    playerTiles[10][10]->setTileData(19, true, false, "elk", {"salmon"}, {"forest", "swamp"}, 0);
+    playerTiles[10][10]->setTileData(19, true, false, "elk", {"salmon"}, {"forest", "swamp"}, 120);
     playerTiles[13][10]->setTileData(20, true, false, "elk", {"salmon"}, {"mountain"}, 0);
 
     board->getCurrentPlayer()->calculateScore();
