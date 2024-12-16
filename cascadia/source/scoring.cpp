@@ -441,64 +441,66 @@ std::map<QString, QString> Scoring::habitatSides(QVector<QVector<Hexagon*>>& til
     else {
         std::vector<QString> habs = {habitats[0], habitats[1], habitats[1], habitats[1], habitats[0], habitats[0]};
         int rotation = tiles[row][col]->getTileData()->getRotation();
-        std::rotate(habs.rbegin(), habs.rbegin() + (rotation % 60), habs.rend());
+        std::rotate(habs.rbegin(), habs.rbegin() + (rotation / 60), habs.rend());
         for(int i = 0; i < 6; i++)
             sides[sideNames[i]] = habs[i];
     }
     return sides;
 }
 
-QString Scoring::getAdjacentSide(int row, int col, int neighbourRow, int neighbourCol) {
+QString Scoring::getAdjacentSide(int row, int col, int neighborRow, int neighborCol) {
 
-    QVector<std::pair<int, int>> directionsEvenRow = {
-        {0, -1},   // Top-Left
-        {-1, -1},  // Top-Right
-        {-1, 0},   // Right
-        {0, 1},    // Bottom-Right
-        {1, 0},    // Bottom-Left
-        {1, -1}    // Left
-    };
-
-    QVector<std::pair<int, int>> directionsOddRow = {
-        {0, -1},   // Top-Left
-        {-1, 0},   // Top-Right
-        {-1, 1},   // Right
-        {0, 1},    // Bottom-Right
-        {1, 1},    // Bottom-Left
-        {1, 0}     // Left
-    };
-
-    QVector<QString> sideNames = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
-
-    QVector<std::pair<int, int>> directions = (row % 2 == 0) ? directionsEvenRow : directionsOddRow;
-
-    int deltaRow = neighbourRow - row;
-    int deltaCol = neighbourCol - col;
-
-    for (int i = 0; i < directions.size(); ++i)
-        if (directions[i].first == deltaRow && directions[i].second == deltaCol)
-            return sideNames[i];
-
-    return "Unknown";
-}
-
-QString Scoring::getSide(int row, int col, int neighborRow, int neighborCol) {
     static const QVector<QPair<QPoint, QString>> evenRowOffsets = {
+        {{1, 0}, "Top-Left"},
+        {{0, -1}, "Top-Right"},
+        {{1, -1}, "Right"},
         {{1, 0}, "Bottom-Right"},
-        {{0, -1}, "Left"},
-        {{-1, -1}, "Top-Left"},
-        {{-1, 0}, "Top-Right"},
-        {{-1, 1}, "Right"},
+        {{1, 1}, "Left"},
         {{0, 1}, "Bottom-Left"}
     };
 
     static const QVector<QPair<QPoint, QString>> oddRowOffsets = {
+        {{1, 0}, "Top-Left"},
+        {{1, -1}, "Top-Right"},
+        {{0, -1}, "Right"},
+        {{-1, 0}, "Bottom-Right"},
+        {{0, 1}, "Left"},
+        {{-1, 1}, "Bottom-Left"}
+    };
+
+    QVector<QPair<QPoint, QString>> offsets = (neighborRow % 2 == 0) ? evenRowOffsets : oddRowOffsets;
+
+    int deltaRow = row - neighborRow;
+    int deltaCol = col - neighborCol;
+
+    for (const auto& offset : offsets) {
+        if (offset.first.x() == deltaRow && offset.first.y() == deltaCol) {
+            return offset.second;
+        }
+    }
+
+    return "Unknown";
+}
+
+
+QString Scoring::getSide(int row, int col, int neighborRow, int neighborCol) {
+
+    static const QVector<QPair<QPoint, QString>> evenRowOffsets = {
+        {{-1, 0}, "Top-Right"},
+        {{0, -1}, "Top-Left"},
+        {{1, -1}, "Left"},
+        {{1, 0}, "Bottom-Left"},
+        {{1, 1}, "Bottom-Right"},
+        {{0, 1}, "Right"}
+    };
+
+    static const QVector<QPair<QPoint, QString>> oddRowOffsets = {
         {{1, 0}, "Bottom-Right"},
-        {{1, -1}, "Bottom-Left"},
+        {{1, 1}, "Bottom-Left"},
         {{0, -1}, "Left"},
         {{-1, 0}, "Top-Right"},
         {{0, 1}, "Right"},
-        {{1, 1}, "Top-Left"}
+        {{-1, -1}, "Top-Left"}
     };
 
     QVector<QPair<QPoint, QString>> offsets = (row % 2 == 0) ? evenRowOffsets : oddRowOffsets;
@@ -506,9 +508,11 @@ QString Scoring::getSide(int row, int col, int neighborRow, int neighborCol) {
     int deltaRow = neighborRow - row;
     int deltaCol = neighborCol - col;
 
-    for (const auto& offset : offsets)
-        if (offset.first.x() == deltaRow && offset.first.y() == deltaCol)
+    for (const auto& offset : offsets) {
+        if (offset.first.x() == deltaRow && offset.first.y() == deltaCol) {
             return offset.second;
+        }
+    }
 
     return "Unknown";
 }
