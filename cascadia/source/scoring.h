@@ -19,10 +19,9 @@ public:
     int calculatePlayerAnimalScore(Player player);
     int calculatePlayerHabitatsScore(Player player);
     int calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited);
-    QVector<std::pair<int, int>> getNeighbours(QVector<QVector<Hexagon *>>& tiles, int row, int col);
-    QString getAdjacentSide(int row, int col, int neighbourRow, int neighbourCol);
+    QVector<std::tuple<int, int, QString>> getNeighbours(QVector<QVector<Hexagon*>>& tiles, int row, int col);
+    QString getAdjacentSide(QString side);
     std::map<QString, QString> habitatSides(QVector<QVector<Hexagon *>>& tiles, int row, int col);
-    QString getSide(int row, int col, int neighborRow, int neighborCol);
 
     QVector<std::pair<int, int>> findNeighborsWithToken(HexagonGrid* grid, const std::pair<int, int>& startTile, const QString& token);
 

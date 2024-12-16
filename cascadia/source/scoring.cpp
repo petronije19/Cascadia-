@@ -389,28 +389,28 @@ int Scoring::calculatePlayerHabitatsScore(Player player) {
 }
 
 int Scoring::calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited) {
-    TileData *tileData = tiles[row][col]->getTileData();
+
     visited[row][col] = true;
     score += 1;
 
     std::map<QString, QString> currentSides = habitatSides(tiles, row, col);
-    QVector<std::pair<int, int>> neighbours = getNeighbours(tiles, row, col);
+    QVector<std::tuple<int, int, QString>> neighbours = getNeighbours(tiles, row, col);
 
-    for(auto n : neighbours)
-        if(tiles[n.first][n.second]->getTileData()->getPlacedTile() && !visited[n.first][n.second]) {
-            QString currentSide = getSide(row, col, n.first, n.second);
-            if(currentSides[currentSide] == habitat) {
-                std::map<QString, QString> nbhSides = habitatSides(tiles, n.first, n.second);
-                QString nbhSide = getAdjacentSide(row, col, n.first, n.second);
-                if(currentSides[currentSide] == habitat && currentSides[currentSide] == nbhSides[nbhSide])
-                    score += calculateHabitat(tiles, n.first, n.second, habitat, score, visited);
-            }
+    for(auto& n : neighbours) {
+        auto [nRow, nCol, currentSide] = n;
+        if(currentSides[currentSide] == habitat && tiles[nRow][nCol]->getTileData()->getPlacedTile() && !visited[nRow][nCol]) {
+            std::map<QString, QString> nbhSides = habitatSides(tiles, nRow, nCol);
+            QString nbhSide = getAdjacentSide(currentSide);
+            if(currentSides[currentSide] == nbhSides[nbhSide])
+                score += calculateHabitat(tiles, nRow, nCol, habitat, score, visited);
         }
+    }
     return score;
 }
 
-QVector<std::pair<int, int> > Scoring::getNeighbours(QVector<QVector<Hexagon*>>& tiles, int row, int col) {
-    QVector<std::pair<int, int>> neighbours;
+QVector<std::tuple<int, int, QString>> Scoring::getNeighbours(QVector<QVector<Hexagon*>>& tiles, int row, int col) {
+
+    QVector<std::tuple<int, int, QString>> neighbours;
 
     int colOffsetEvenRow[] = {-1, -1, 0, 1, -1, 0};
     int rowOffsetEvenRow[] = {0, -1, -1, 0, 1, 1};
@@ -420,14 +420,16 @@ QVector<std::pair<int, int> > Scoring::getNeighbours(QVector<QVector<Hexagon*>>&
     const int* colOffset = (row % 2 == 0) ? colOffsetEvenRow : colOffsetOddRow;
     const int* rowOffset = (row % 2 == 0) ? rowOffsetEvenRow : rowOffsetOddRow;
 
+    QVector<QString> directions = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
+
     for (int i = 0; i < 6; ++i) {
         int newRow = row + rowOffset[i];
         int newCol = col + colOffset[i];
-        if (newRow >= 0 && newRow < tiles.size() &&
-            newCol >= 0 && newCol < tiles[newRow].size()) {
-            neighbours.append({newRow, newCol});
-        }
+
+        if (newRow >= 0 && newRow < tiles.size() && newCol >= 0 && newCol < tiles[newRow].size())
+            neighbours.append({newRow, newCol, directions[i]});
     }
+
     return neighbours;
 }
 
@@ -448,71 +450,19 @@ std::map<QString, QString> Scoring::habitatSides(QVector<QVector<Hexagon*>>& til
     return sides;
 }
 
-QString Scoring::getAdjacentSide(int row, int col, int neighborRow, int neighborCol) {
-
-    static const QVector<QPair<QPoint, QString>> evenRowOffsets = {
-        {{1, 0}, "Top-Left"},
-        {{0, -1}, "Top-Right"},
-        {{1, -1}, "Right"},
-        {{1, 0}, "Bottom-Right"},
-        {{1, 1}, "Left"},
-        {{0, 1}, "Bottom-Left"}
-    };
-
-    static const QVector<QPair<QPoint, QString>> oddRowOffsets = {
-        {{1, 0}, "Top-Left"},
-        {{1, -1}, "Top-Right"},
-        {{0, -1}, "Right"},
-        {{-1, 0}, "Bottom-Right"},
-        {{0, 1}, "Left"},
-        {{-1, 1}, "Bottom-Left"}
-    };
-
-    QVector<QPair<QPoint, QString>> offsets = (neighborRow % 2 == 0) ? evenRowOffsets : oddRowOffsets;
-
-    int deltaRow = row - neighborRow;
-    int deltaCol = col - neighborCol;
-
-    for (const auto& offset : offsets) {
-        if (offset.first.x() == deltaRow && offset.first.y() == deltaCol) {
-            return offset.second;
-        }
-    }
-
-    return "Unknown";
-}
-
-
-QString Scoring::getSide(int row, int col, int neighborRow, int neighborCol) {
-
-    static const QVector<QPair<QPoint, QString>> evenRowOffsets = {
-        {{-1, 0}, "Top-Right"},
-        {{0, -1}, "Top-Left"},
-        {{1, -1}, "Left"},
-        {{1, 0}, "Bottom-Left"},
-        {{1, 1}, "Bottom-Right"},
-        {{0, 1}, "Right"}
-    };
-
-    static const QVector<QPair<QPoint, QString>> oddRowOffsets = {
-        {{1, 0}, "Bottom-Right"},
-        {{1, 1}, "Bottom-Left"},
-        {{0, -1}, "Left"},
-        {{-1, 0}, "Top-Right"},
-        {{0, 1}, "Right"},
-        {{-1, -1}, "Top-Left"}
-    };
-
-    QVector<QPair<QPoint, QString>> offsets = (row % 2 == 0) ? evenRowOffsets : oddRowOffsets;
-
-    int deltaRow = neighborRow - row;
-    int deltaCol = neighborCol - col;
-
-    for (const auto& offset : offsets) {
-        if (offset.first.x() == deltaRow && offset.first.y() == deltaCol) {
-            return offset.second;
-        }
-    }
-
-    return "Unknown";
+QString Scoring::getAdjacentSide(QString side) {
+    if (side == "Top-Right")
+        return "Bottom-Left";
+    else if (side == "Top-Left")
+        return "Bottom-Right";
+    else if (side == "Right")
+        return "Left";
+    else if (side == "Left")
+        return "Right";
+    else if (side == "Bottom-Right")
+        return "Top-Left";
+    else if (side == "Bottom-Left")
+        return "Top-Right";
+    else
+        return "Unknown";
 }
