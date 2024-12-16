@@ -4,15 +4,12 @@
 
 #include <QListWidget>
 
-Board::Board(QWidget *parent, const QString &col)
-    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false) {
+Board::Board(QWidget *parent, const QString &col, Player *player)
+    : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false), currentPlayer(player) {
     centralPositions += {{11, 9}, {12, 9}, {12, 10}};
 }
 
 Board::~Board() {
-    for(auto h : currentHexagons)
-        delete h;
-    delete hexagonGrid;
     for(auto v : views)
         delete v;
 }
@@ -91,9 +88,9 @@ QVector<std::pair<int, int> > Board::getCentralPositions() const {
     return centralPositions;
 }
 
-HexagonGrid *Board::getHexagonGrid() const {
-    return hexagonGrid;
-}
+// HexagonGrid *Board::getHexagonGrid() const {
+//     return hexagonGrid;
+// }
 
 QVector<Hexagon *> Board::getCurrentHexagons() const {
     return currentHexagons;
@@ -125,6 +122,11 @@ QVector<Token *> Board::getCurrentTokens() const
 {
     return currentTokens;
 }
+
+// void Board::setHexagonGrid(HexagonGrid *newHexagonGrid)
+// {
+//     hexagonGrid = newHexagonGrid;
+// }
 
 Player *Board::getCurrentPlayer() const {
     return currentPlayer;
@@ -201,7 +203,7 @@ QGraphicsView* Board::createCentralView()
     view->setStyleSheet(QString("CustomGraphicsView {border: 4px solid #333333;}"));
     view->setFixedSize(1129, 600);
 
-    hexagonGrid = new HexagonGrid(30, 30, 60);
+    HexagonGrid *hexagonGrid = getCurrentPlayer()->hexagonGrid();
     hexagonGrid->drawGrid(centralScene);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

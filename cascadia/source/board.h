@@ -2,7 +2,6 @@
 #ifndef BOARD_H
 #define BOARD_H
 
-#include "hexagongrid.h"
 #include "gameGui.h"
 #include "player.h"
 #include "token.h"
@@ -27,7 +26,7 @@
 class Board : public QObject {
     Q_OBJECT
 public:
-    Board(QWidget *parent, const QString &backgroundColor);
+    Board(QWidget *parent, const QString &backgroundColor, Player *player);
     ~Board();
 
     void createBoard(int i);
@@ -35,7 +34,7 @@ public:
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int> > getCentralPositions() const;
-    HexagonGrid *getHexagonGrid() const;
+    //HexagonGrid *getHexagonGrid() const;
     QVector<Hexagon *> getCurrentHexagons() const;
     Player *getCurrentPlayer() const;
     QGraphicsScene *getCentralScene() const;
@@ -57,6 +56,8 @@ public:
 
     QVector<Token *> getCurrentTokens() const;
 
+    //void setHexagonGrid(HexagonGrid *newHexagonGrid);
+
 signals:
     void replaceDuplicateButtonClicked();
     void cancelButtonClicked();
@@ -73,7 +74,7 @@ private:
     QString backgroundColor;
     QPushButton *replaceDuplicateButton;
     QPushButton *usePineconeButton;
-    HexagonGrid *hexagonGrid;
+    //HexagonGrid *hexagonGrid;
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
     QVector<Hexagon*> currentHexagons;

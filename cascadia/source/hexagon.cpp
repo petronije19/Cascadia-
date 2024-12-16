@@ -226,6 +226,8 @@ QPointF Hexagon::getPolygonCenter() const {
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsPolygonItem::mousePressEvent(event);
 
+    qDebug() << getTileData()->getRow() << getTileData()->getCol();
+
     if(getTileData()->getIsValid()) {
 
         if (currentPixmap.isNull()) {
