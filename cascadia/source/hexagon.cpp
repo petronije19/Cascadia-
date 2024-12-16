@@ -48,6 +48,7 @@ Hexagon::~Hexagon() {
     delete tileData;
 }
 
+
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     float yOffset = row * 1.5 * hexagonSize;
     float xOffset = col * sqrt(3) * hexagonSize;
@@ -96,15 +97,7 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
     QString fileName =habitats[0];
     if(habitats.size() == 2)
         fileName += "+" + habitats[1];
-    //qDebug() << "TEST " << ":/resources/tiles with tokens/startingTiles/" + fileName;
-    //currentPixmap = QPixmap(":/resources/tiles/"+fileName+".png");
     currentPixmap=generateImage(animals, habitats, rotation);
-
-    //currentPixmap=QPixmap(":/resources/tiles/forest.png");
-    //curPixmap=generateImage(animals, habitats, cols, rows);
-    //update();
-    //update();
-    //setCurrentPixmap(currentPixmap);
 
 }
 
