@@ -45,8 +45,8 @@ int Player::animalPoints() const{
     return m_animalPoints;
 }
 
-int Player::habitatScore() const{
-    return m_habitatScore;
+std::map<QString, int> Player::habitatScores() const{
+    return m_habitatScores;
 }
 
 bool Player::myTurn() const{
@@ -66,5 +66,11 @@ void Player::calculateScore()
 {
     Scoring score(*this);
     m_animalPoints = score.playerAnimalScore();
-    m_habitatScore = score.playerHabitatScore();
+    m_habitatScores = score.playerHabitatScores();
+
+    // TODO: Remove
+    qDebug() << "\n*****HABITAT SCORE*****";
+    for(auto& h : m_habitatScores)
+        qDebug() << h.first.toUtf8().constData() << "-" << h.second;
+    qDebug() << "\n";
 }

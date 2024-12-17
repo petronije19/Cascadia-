@@ -17,7 +17,7 @@ public:
     bool pineconeButtonActivated() const;
     void setPineconeButtonActivated(bool newPineconeButtonActivated);
     int animalPoints() const;
-    int habitatScore() const;
+    std::map<QString, int> habitatScores() const;
     bool myTurn() const;
     void setMyTurn(bool newMyTurn);
 
@@ -31,7 +31,7 @@ private:
     int m_pineconeNumber;
     bool m_pineconeButtonActivated;
     int m_animalPoints;
-    int m_habitatScore;
+    std::map<QString, int> m_habitatScores;
     bool m_myTurn;
 };
 
