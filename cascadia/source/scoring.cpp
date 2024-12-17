@@ -364,6 +364,8 @@ int Scoring::calculatePlayerHabitatsScore(Player player) {
     int rows = grid->getRows();
     int cols = grid->getCols();
 
+
+
     for(int row = 0; row < rows; row++)
         for(int col = 0; col < cols; col++) {
             if(tiles[row][col]->getTileData()->getPlacedTile()) {
@@ -382,39 +384,25 @@ int Scoring::calculatePlayerHabitatsScore(Player player) {
             }
         }
 
-    for(auto& hs : habitatScores)
-        qDebug() << hs.first << hs.second << "\n";
-
-    return 0;
+    return 0; // TODO: sta dalje?
 }
 
 int Scoring::calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited) {
-
-    if(visited[row][col])
-        return score;
 
     visited[row][col] = true;
     score += 1;
 
     std::map<QString, QString> currentSides = habitatSides(tiles, row, col);
     QVector<std::tuple<int, int, QString>> neighbours = getNeighbours(tiles, row, col);
-    if(row == 10 && col == 9)
-        qDebug() << "\n**********************\n";
     for(auto& n : neighbours) {
         auto [nRow, nCol, currentSide] = n;
         if(currentSides[currentSide] == habitat && tiles[nRow][nCol]->getTileData()->getPlacedTile() && !visited[nRow][nCol]) {
             std::map<QString, QString> nbhSides = habitatSides(tiles, nRow, nCol);
             QString nbhSide = getAdjacentSide(currentSide);
-            if(row == 10 && col == 9) {
-                qDebug() << "Sides: " << currentSide << " - " << nbhSide << "\n";
-                qDebug() << "Habitats: " << currentSides[currentSide] << " - " << nbhSides[nbhSide] << "\n";
-            }
             if(currentSides[currentSide] == nbhSides[nbhSide])
-                score += calculateHabitat(tiles, nRow, nCol, habitat, score, visited);
+                score += calculateHabitat(tiles, nRow, nCol, habitat, 0, visited);
         }
     }
-    if(row == 10 && col == 9)
-        qDebug() << "\n**********************\n";
     return score;
 }
 
@@ -422,11 +410,11 @@ QVector<std::tuple<int, int, QString>> Scoring::getNeighbours(QVector<QVector<He
 
     QVector<std::tuple<int, int, QString>> neighbours;
 
-    int colOffsetEvenRow[] = {-1, -1, 0, 1,  1,  0};
-    int rowOffsetEvenRow[] = {-1,  0, 1, 0, -1, -1};
+    int colOffsetEvenRow[] = {-1,  0, 1, 0, -1, -1};
+    int rowOffsetEvenRow[] = {-1, -1, 0, 1,  1,  0};
 
-    int colOffsetOddRow[] = {-1, -1, 0, 1, 1,  0};
-    int rowOffsetOddRow[] = { 0,  1, 1, 1, 0, -1};
+    int colOffsetOddRow[] = { 0,  1, 1, 1, 0, -1};
+    int rowOffsetOddRow[] = {-1, -1, 0, 1, 1,  0};
 
     const int* colOffset = (row % 2 == 0) ? colOffsetEvenRow : colOffsetOddRow;
     const int* rowOffset = (row % 2 == 0) ? rowOffsetEvenRow : rowOffsetOddRow;
