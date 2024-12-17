@@ -96,7 +96,7 @@ void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 #include <QRandomGenerator>
 
 Token::Token(int i)
-    : i(i) {
+    : index(i) {
     //displayTokenImage("bear"); // Postavljamo početnu sliku
     setTransformationMode(Qt::SmoothTransformation); // Za glatkiju transformaciju slike
 }
@@ -128,4 +128,11 @@ void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     // Kada se klikne na token, menja sliku
     //changeImage();
     QGraphicsPixmapItem::mousePressEvent(event); // Poziva osnovnu funkciju za obradu klika
+
+    emit tokenClicked(this);
+}
+
+int Token::getIndex() const
+{
+    return index;
 }

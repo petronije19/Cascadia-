@@ -132,6 +132,7 @@ public slots:
     void onRightArrowButtonClicked();
     void onHexagonClicked(Hexagon* hexagon);
     void onCurrentHexagonClicked(Hexagon* hexagon);
+    void onCurrentTokenClicked(Token* token);
 
 private:
     Board* m_board;
@@ -142,10 +143,13 @@ private:
     std::vector<Tile> m_allTiles;
     std::vector<std::string> m_currentTokens;
     std::vector<std::string> m_allTokens;
+    QVector<Hexagon*> m_currentHexagons;
+    QVector<Token*> m_currentHexagonTokens;
     TileData* m_lastPlacedTile;
     TileData* m_currentSelectedTile;
     int m_currentSelectedTileIndex;
     QString m_currentSelectedToken;
+    int m_currentSelectedTokenIndex;
     Hexagon* m_placedTokenTile;
     Hexagon* m_lastPlacedHexagon;
     std::string m_threeTokensSame;

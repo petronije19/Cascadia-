@@ -71,6 +71,11 @@ void GameGui::setupUi() {
     for(int i = 0; i < currentHexagons.size(); i++){
         QObject::connect(currentHexagons[i], &Hexagon::hexagonClicked, m_game, &Game::onCurrentHexagonClicked);
     }
+
+    QVector<Token*> currentTokens = m_game->board()->getCurrentTokens();
+    for(int i = 0; i < currentTokens.size(); i++){
+        QObject::connect(currentTokens[i], &Token::tokenClicked, m_game, &Game::onCurrentTokenClicked);
+    }
 }
 
 void GameGui::drawTiles() {

@@ -124,6 +124,10 @@ void Board::enableUndoButton() const {
     undoButton->setEnabled(true);
 }
 
+void Board::enableTokenButton(int i) const{
+    currentTokens[i]->setEnabled(true);
+}
+
 void Board::disableCancelButton() const {
     cancelButton->setEnabled(false);
     cancelButton->setVisible(false);
@@ -146,6 +150,10 @@ void Board::disablegetRotateClockwiseButton() const {
 
 void Board::disableUndoButton() const {
     undoButton->setEnabled(false);
+}
+
+void Board::disableTokenButton(int i) const{
+    currentTokens[i]->setEnabled(false);
 }
 
 void Board::setIsMultiplayer(bool newIsMultiplayer) {
@@ -479,6 +487,7 @@ QGraphicsView* Board::createRightSideView() {
         float yOffset = rightSideScene->height() / 5.2 * i + rightSideScene->height() / 5;
 
         token->setPos(xOffset, yOffset);
+        token->setEnabled(false);
         rightSideScene->addItem(token);
         currentTokens.append(token);
     }

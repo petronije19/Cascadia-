@@ -14,8 +14,11 @@ Game::Game(std::vector<Tile> currentTiles,
     m_allTokens(std::move(allTokens)),
     m_board(board) {
     m_playerOrder = allPlayers;
+    m_currentHexagons = m_board->getCurrentHexagons();
+    m_currentHexagonTokens = m_board->getCurrentTokens();
     m_currentSelectedTile = nullptr;
     m_lastPlacedTile = nullptr;
+    m_lastPlacedHexagon = nullptr;
     m_currentSelectedToken = "";
     m_placedTokenTile = nullptr;
     m_turnsLeft = 19;
@@ -28,6 +31,8 @@ Game::Game(std::vector<Tile> currentTiles,
 
 void Game::processTurnStart() {
     m_confirmButtonClicked = false;
+    m_currentPlayerUsedPineconeChooseAny = false;
+    m_currentPlayerUsedPineconeClearAllTokens = false;
     m_threeTokensSameChanged = false;
     checkDuplicateTokens();
 }
@@ -179,41 +184,44 @@ void Game::drawNewTile() {
 // 5
 // in currentTiles find the Tile that is missing and draw a new one
 
-    int emptyIndex =- 1;
-    for (int i = 0; i < 4; i++) {
-        if(m_currentTiles[i].habitats().empty()) {
-            emptyIndex=i;
-        }
-    }
+    // int emptyIndex =- 1;
+    // for (int i = 0; i < 4; i++) {
+    //     if(m_currentTiles[i].habitats().empty()) {
+    //         qDebug() << "ok";
+    //         emptyIndex=i;
+    //     }
+    // }
 
+    Tile newTile;
     if(!m_allTiles.empty()) {
-
-        Tile newTile=m_allTiles.back();
+        newTile = m_allTiles.back();
         m_allTiles.pop_back();
-
-        m_currentTiles[emptyIndex]=newTile;
+        qDebug() << newTile.habitats();
+        m_currentTiles[m_currentSelectedTileIndex]=newTile;
     }
 
+    m_currentHexagons[m_currentSelectedTileIndex]->setTileData(newTile.tileNumber(), true, false, "", newTile.animals(), newTile.habitats(), newTile.rotation());
 }
 
 void Game::drawNewToken(){
 // 6
 // in currentToken find the Token that is missing and draw a new one
-    int emptyIndex=-1;
-    for (int i=0; i<4; i++){
-        if(m_currentTokens[i].empty()){
-            emptyIndex=i;
-            break;
-        }
-    }
+    // int emptyIndex=-1;
+    // for (int i=0; i<4; i++){
+    //     if(m_currentTokens[i].empty()){
+    //         emptyIndex=i;
+    //         break;
+    //     }
+    // }
 
+    std::string newToken;
     if(!m_allTokens.empty()){
-
-        std::string newToken=m_allTokens.back();
+        newToken=m_allTokens.back();
         m_allTokens.pop_back();
-
-        m_currentTokens[emptyIndex]=newToken;
+        m_currentTokens[m_currentSelectedTokenIndex]=newToken;
     }
+
+    m_currentHexagonTokens[m_currentSelectedTokenIndex]->displayTokenImage(QString::fromStdString(newToken));
 }
 
 void Game::processTurnEnd() {
@@ -235,7 +243,8 @@ void Game::processTurnEnd() {
  * display changes
  * processTurnStart()
 */
-    if(m_playerOrder[-1] == m_currentPlayer){
+    qDebug() << m_turnsLeft;
+    if(m_playerOrder.last() == m_currentPlayer){
         m_currentPlayer = m_playerOrder[0];
         m_turnsLeft--;
         if(m_turnsLeft == 0){
@@ -249,7 +258,6 @@ void Game::processTurnEnd() {
         int index = m_playerOrder.indexOf(m_currentPlayer);
         m_currentPlayer = m_playerOrder[index+1];
     }
-
     //if placedTokenTile has only one habitat -> player pinecone number++
     drawNewTile();
     drawNewToken();
@@ -279,6 +287,8 @@ std::vector<std::string> Game::currentTokens() const {
 
 void Game::onCancelButtonClicked() {
     qDebug() << "Cancel button clicked.";
+    TileData* tileData = m_lastPlacedHexagon->getTileData();
+    m_currentHexagons[m_currentSelectedTileIndex]->setTileData(tileData->getId(), true, false, "", tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
     m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
     m_lastPlacedHexagon = nullptr;
     m_lastPlacedTile = nullptr;
@@ -297,6 +307,14 @@ void Game::onConfirmButtonClicked() {
     m_board->disableConfirmButton();
     m_board->disablegetRotateClockwiseButton();
     m_board->disableRotateCounterClockwiseButton();
+    if(m_currentPlayerUsedPineconeChooseAny){
+        for(int i = 0; i < m_board->getCurrentTokens().size(); i++){
+            m_board->enableTokenButton(i);
+        }
+    }
+    else{
+        m_board->enableTokenButton(m_currentSelectedTileIndex);
+    }
 }
 
 void Game::onRotateCounterClockwiseButtonClicked() {
@@ -314,8 +332,18 @@ void Game::onLeftArrowButtonClicked() {
 void Game::onUndoButtonClicked() {
     qDebug() << "Undo button clicked.";
     m_confirmButtonClicked = false;
+    TileData* tileData = m_lastPlacedHexagon->getTileData();
+    m_currentHexagons[m_currentSelectedTileIndex]->setTileData(tileData->getId(), true, false, "", tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
     m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
     m_lastPlacedHexagon = nullptr;
+    if(m_currentPlayerUsedPineconeChooseAny){
+        for(int i = 0; i < m_board->getCurrentTokens().size(); i++){
+            m_board->disableTokenButton(i);
+        }
+    }
+    else{
+        m_board->disableTokenButton(m_currentSelectedTileIndex);
+    }
     m_board->disableUndoButton();
 }
 
@@ -333,9 +361,11 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
              << "col:" << tileData->getCol()
              << tileData->getPlacedTile();
     if(m_currentSelectedTile != nullptr && !tileData->getPlacedTile() && tileData->getIsValid()){
+        qDebug() << "ok";
         hexagon->setTileData(m_currentSelectedTile->getId(), true, false, "", m_currentSelectedTile->getAnimals(), m_currentSelectedTile->getHabitats(), m_currentSelectedTile->getRotation());
-        m_lastPlacedTile = m_currentSelectedTile;
+        m_lastPlacedTile = hexagon->getTileData();
         m_currentSelectedTile = nullptr;
+        m_currentHexagons[m_currentSelectedTileIndex]->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
         m_lastPlacedHexagon = hexagon;
         m_board->enableCancelButton();
         m_board->enableConfirmButton();
@@ -343,16 +373,19 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
         m_board->enableRotateCounterClockwiseButton();
     }
     else if(m_lastPlacedTile != nullptr && m_currentSelectedToken == "" && !tileData->getPlacedTile() && tileData->getIsValid()){
+        qDebug() << m_lastPlacedTile->getId() << m_lastPlacedTile->getHabitats();
         hexagon->setTileData(m_lastPlacedTile->getId(), true, false, "", m_lastPlacedTile->getAnimals(), m_lastPlacedTile->getHabitats(), m_lastPlacedTile->getRotation());
         m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
         m_lastPlacedHexagon = hexagon;
+        m_lastPlacedTile = m_lastPlacedHexagon->getTileData();
     }
     else if(m_currentSelectedToken != ""
                && tileData->getPlacedTile()
                && tileData->getPlacedToken() == ""
                && tileData->getAnimals().contains(m_currentSelectedToken)){
+        hexagon->setTileData(tileData->getId(), true, false, m_currentSelectedToken, tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
         m_placedTokenTile = hexagon;
-        //disable undo
+        m_board->disableUndoButton();
         m_lastPlacedTile = nullptr;
         m_lastPlacedHexagon = nullptr;
         m_currentSelectedToken = nullptr;
@@ -364,7 +397,7 @@ void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
     qDebug() << "Current hexagon clicked at row:" << hexagon->getTileData()->getRow()
     << "col:" << hexagon->getTileData()->getCol()
     << hexagon->getTileData()->getId();
-    if(m_lastPlacedTile == nullptr && !m_confirmButtonClicked){
+    if(m_lastPlacedHexagon == nullptr && !m_confirmButtonClicked){
         m_currentSelectedTile = hexagon->getTileData();
         for(int i = 0; i < m_currentTiles.size(); i++){
             if(m_currentTiles[i].tileNumber() == m_currentSelectedTile->getId()){
@@ -373,6 +406,12 @@ void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
             }
         }
     }
+}
+
+void Game::onCurrentTokenClicked(Token* token){
+    qDebug() << "Current token clicked:" << token->getIndex();
+    m_currentSelectedToken = QString::fromStdString(m_currentTokens[token->getIndex()]);
+    m_currentSelectedTokenIndex = token->getIndex();
 }
 
 QVector<Player*> Game::playerOrder() const

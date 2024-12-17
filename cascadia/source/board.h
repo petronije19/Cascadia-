@@ -53,11 +53,13 @@ public:
     void enableRotateCounterClockwiseButton() const;
     void enablegetRotateClockwiseButton() const;
     void enableUndoButton() const;
+    void enableTokenButton(int i) const;
     void disableCancelButton() const;
     void disableConfirmButton() const;
     void disableRotateCounterClockwiseButton() const;
     void disablegetRotateClockwiseButton() const;
     void disableUndoButton() const;
+    void disableTokenButton(int i) const;
 
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
