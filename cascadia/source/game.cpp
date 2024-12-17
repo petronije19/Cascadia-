@@ -23,6 +23,8 @@ Game::Game(std::vector<Tile> currentTiles,
     m_turnsLeft = 19;
     m_currentPlayer = m_playerOrder[0];
     m_board->setCurrentPlayer(m_currentPlayer);
+    m_board->updateCurrentPlayerLabel();
+
     processTurnStart();
 
     //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);

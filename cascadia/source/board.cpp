@@ -181,6 +181,14 @@ QGraphicsScene *Board::getCentralScene() const {
     return centralScene;
 }
 
+void Board::updateCurrentPlayerLabel() {
+    if (currentPlayerLabel && currentPlayer) {
+        currentPlayerLabel->setText(currentPlayer->playerName());
+    }
+}
+
+
+
 QGraphicsView* Board::createTopView() {
     const int viewWidth = 1150;
     const int viewHeight = 60;
@@ -204,7 +212,12 @@ QGraphicsView* Board::createTopView() {
 
     leftArrowButton = new QPushButton("\u2190");
     undoButton = new QPushButton("Undo");
-    currentPlayerLabel = new QLabel("Current Player");
+
+    currentPlayerLabel = new QLabel(getCurrentPlayer()->playerName());
+    currentPlayerLabel->setFixedSize(200, 30);
+    currentPlayerLabel->setAlignment(Qt::AlignCenter);
+    currentPlayerLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
+
     rulesButton = new QPushButton("Rules");
     rightArrowButton = new QPushButton("\u2192");
 
@@ -219,10 +232,6 @@ QGraphicsView* Board::createTopView() {
     undoButton->setFixedSize(elementSize);
     rulesButton->setFixedSize(elementSize);
     rightArrowButton->setFixedSize(elementSize);
-
-    currentPlayerLabel->setFixedSize(100, 30);
-    currentPlayerLabel->setAlignment(Qt::AlignCenter);
-    currentPlayerLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
 
     undoButton->setEnabled(false);
 
@@ -239,6 +248,7 @@ QGraphicsView* Board::createTopView() {
 
     return view;
 }
+
 
 QGraphicsView* Board::createCentralView() {
     centralScene = new QGraphicsScene();

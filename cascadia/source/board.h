@@ -1,4 +1,4 @@
-#pragma once
+// board.h
 #ifndef BOARD_H
 #define BOARD_H
 
@@ -33,15 +33,15 @@ public:
     QGraphicsView* createChatBox();
 
     QPushButton* getReplaceDuplicateButton() const;
-    QVector<std::pair<int, int> > getCentralPositions() const;
-    QVector<Hexagon *> getCurrentHexagons() const;
-    Player *getCurrentPlayer() const;
-    QGraphicsScene *getCentralScene() const;
-    QPushButton *getUsePineconeButton() const;
-    QPushButton *getCancelButton() const;
-    QPushButton *getConfirmButton() const;
-    QPushButton *getRotateCounterClockwiseButton() const;
-    QPushButton *getRotateClockwiseButton() const;
+    QVector<std::pair<int, int>> getCentralPositions() const;
+    QVector<Hexagon*> getCurrentHexagons() const;
+    Player* getCurrentPlayer() const;
+    QGraphicsScene* getCentralScene() const;
+    QPushButton* getUsePineconeButton() const;
+    QPushButton* getCancelButton() const;
+    QPushButton* getConfirmButton() const;
+    QPushButton* getRotateCounterClockwiseButton() const;
+    QPushButton* getRotateClockwiseButton() const;
     QPushButton* getLeftArrowButton() const;
     QPushButton* getUndoButton() const;
     QPushButton* getRulesButton() const;
@@ -62,9 +62,10 @@ public:
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
 
-    QLabel *getCurrentPlayerLabel() const;
+    QLabel* getCurrentPlayerLabel() const;
 
-    QVector<Token *> getCurrentTokens() const;
+    QVector<Token*> getCurrentTokens() const;
+    void updateCurrentPlayerLabel();
 
 signals:
     void replaceDuplicateButtonClicked();
@@ -76,40 +77,42 @@ signals:
     void undoButtonClicked();
     void rulesButtonClicked();
     void rightArrowButtonClicked();
-
+    // Ukloni signal updateCurrentPlayerLabel jer je sada obična funkcija
 private:
-    QWidget *parentWidget;
+    QWidget* parentWidget;
     QString backgroundColor;
-    QPushButton *replaceDuplicateButton;
-    QPushButton *usePineconeButton;
+    QPushButton* replaceDuplicateButton;
+    QPushButton* usePineconeButton;
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
     QVector<Hexagon*> currentHexagons;
     QVector<Token*> currentTokens;
-    QListWidget *chatBox;
-    QLineEdit *messageInput;
-    Player *currentPlayer;
-    QGraphicsScene *centralScene;
-    QLabel *pineconeText;
-    QPushButton *cancelButton;
-    QPushButton *confirmButton;
-    QPushButton *rotateCounterClockwiseButton;
-    QPushButton *rotateClockwiseButton;
-    QLabel *turnsLeftLabel;
-    QLabel *currentPlayerLabel;
-    QPushButton *leftArrowButton;
-    QPushButton *undoButton;
-    QPushButton *rulesButton;
-    QPushButton *rightArrowButton;
+    QListWidget* chatBox;
+    QLineEdit* messageInput;
+    Player* currentPlayer;
+    QGraphicsScene* centralScene;
+    QLabel* pineconeText;
+    QPushButton* cancelButton;
+    QPushButton* confirmButton;
+    QPushButton* rotateCounterClockwiseButton;
+    QPushButton* rotateClockwiseButton;
+    QLabel* turnsLeftLabel;
+    QLabel* currentPlayerLabel;
+    QPushButton* leftArrowButton;
+    QPushButton* undoButton;
+    QPushButton* rulesButton;
+    QPushButton* rightArrowButton;
     bool isMultiplayer;
 
-    QGraphicsView *createTopView();
-    QGraphicsView *createCentralView();
-    QGraphicsView *createBottomView();
-    QGraphicsView *createRightSideView();
-    QGraphicsView *createLeftSideView();
-    void showEnlargedImage(const QString &imagePath);
+    QGraphicsView* createTopView();
+    QGraphicsView* createCentralView();
+    QGraphicsView* createBottomView();
+    QGraphicsView* createRightSideView();
+    QGraphicsView* createLeftSideView();
+    void showEnlargedImage(const QString& imagePath);
     void showSettingsWindow();
+
+
 };
 
 #endif // BOARD_H
