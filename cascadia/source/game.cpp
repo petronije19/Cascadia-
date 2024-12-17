@@ -416,6 +416,23 @@ void Game::onRotateCounterClockwiseButtonClicked() {
 
 void Game::onRotateClockwiseButtonClicked() {
     qDebug() << "RotateClockwise button clicked.";
+
+    if (m_lastPlacedHexagon != nullptr && m_lastPlacedTile != nullptr) {
+        TileData * info = m_lastPlacedHexagon->getTileData();
+        int rot = info->getRotation();
+        rot -= 60; // Rotacija u suprotnom smeru kazaljke na satu
+
+        // da ne predje 360
+        if (rot < 0) {
+            rot += 360;
+        }
+
+        m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
+
+        qDebug() << "Nova rotacija trenutne pločice:" << rot;
+    } else {
+        qDebug() << "Nema selektovane pločice za rotaciju.";
+    }
 }
 
 void Game::onLeftArrowButtonClicked() {
