@@ -115,10 +115,9 @@ void LobbyView::renderStartGameView() {
     MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
     if (mainWindow) {
         if (mainWindow->board) {
-
             mainWindow->board = nullptr;
         }
-        mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor);
+        mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor, new Player(0, "David"));
         mainWindow->board->setIsMultiplayer(true);
         mainWindow->board->createBoard(6);
     } else {
@@ -224,8 +223,7 @@ void LobbyView::renderConnectToHostView() {
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }
 
-void LobbyView::addClientToList(const QString &username)
-{
+void LobbyView::addClientToList(const QString &username) {
     clientListWidget->addItem(username);
 }
 
@@ -302,24 +300,20 @@ void LobbyView::renderClientWaitingView() {
     });
 }
 
-void LobbyView::removeClient()
-{
+void LobbyView::removeClient() {
     clientListWidget->addItem("client disconnected");
 }
 
-void LobbyView::notifyHost()
-{
+void LobbyView::notifyHost() {
 
 }
 
-void LobbyView::displayMessageToClient(const QString &message)
-{
+void LobbyView::displayMessageToClient(const QString &message) {
     chatBox->addItem(message);
 }
 
 // prekid aplikacije kada dodje do ove metode
-void LobbyView::returnToMainMenu()
-{
+void LobbyView::returnToMainMenu() {
     if (!parentWidget) return;
 
     QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(

@@ -1,9 +1,9 @@
 #include "scoring.h"
-#include<unordered_set>
+
+#include <unordered_set>
 #include <vector>
 #include <utility>
-#include<algorithm>
-
+#include <algorithm>
 
 struct PairHash {
     template <typename T1, typename T2>
@@ -13,12 +13,12 @@ struct PairHash {
 };
 
 Scoring::Scoring(Player player)
-    : m_player(player){
+    : m_player(player) {
     m_playerAnimalScore = calculatePlayerAnimalScore(player);
-    m_playerHabitatScore = calculatePlayerHabitatsScore(player);
+    m_playerHabitatScores = calculatePlayerHabitatsScore(player);
 }
 
-int Scoring::calculatePlayerAnimalScore(Player player){
+int Scoring::calculatePlayerAnimalScore(Player player) {
     HexagonGrid* grid = player.hexagonGrid();
     int sum = 0;
     sum += calculateElkScore(grid);
@@ -30,7 +30,25 @@ int Scoring::calculatePlayerAnimalScore(Player player){
     return sum;
 }
 
+QVector<std::pair<int, int>> Scoring::findNeighborsWithToken(HexagonGrid* grid,
+                                                                 const std::pair<int, int>& startTile,
+                                                                 const QString& token) {
+    QVector<std::pair<int, int>> neighborsWithToken;
+    auto neighbours = grid->getNeighbours(startTile.first, startTile.second);
+    QVector<QVector<Hexagon *>> playerTiles = grid->getBoardTiles();
+
+    for (const auto& neighbour : neighbours) {
+        TileData* neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+        if (neighbourTile->getPlacedToken() == token) {
+            neighborsWithToken.push_back(neighbour);
+        }
+    }
+
+    return neighborsWithToken;
+}
+
 int Scoring::calculateElkScore(HexagonGrid* grid) {
+
     std::vector<std::pair<int, int>> allElkTokens;
     std::unordered_set<std::pair<int, int>, PairHash> usedElkTokenIDs;
     std::vector<std::vector<std::pair<int, int>>> confirmedElkLines;
@@ -127,10 +145,69 @@ void Scoring::findElkLine(HexagonGrid* grid,
     }
 }
 
+int Scoring::calculateBearScore(HexagonGrid* grid) {
+    static const std::unordered_map<int, int> bearScoringValues = {
+        {1, 4}, {2, 11}, {3, 19}, {4, 27}
+    };
 
-int Scoring::calculateBearScore(HexagonGrid* grid){
-    return 0;
+    std::unordered_set<std::pair<int, int>, PairHash> usedBearTokens;
+    int confirmedBearPairs = 0;
+
+    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+    for(auto& vecHex : playerTiles) {
+        for(auto* hex : vecHex) {
+            TileData* tile = hex->getTileData();
+            if(tile->getPlacedToken() == "bear") {
+                auto tokenPos = std::make_pair(tile->getRow(), tile->getCol());
+
+                if(usedBearTokens.find(tokenPos) != usedBearTokens.end()) {
+                    continue;
+                }
+
+                std::vector<std::pair<int, int>> potentialBearPairs;
+                auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());
+
+                // Provera da li susedna plocica sadrzi medveda
+                for(const auto& neighbour : neighbourTiles) {
+                    auto neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+                    if(neighbourTile->getPlacedToken() == "bear") {
+                        potentialBearPairs.push_back({neighbour.first, neighbour.second});
+                    }
+                }
+
+                // Ako postoji tacno jedan sused
+                if(potentialBearPairs.size() == 1) {
+                    auto potentialNeighbour = potentialBearPairs[0];
+                    auto pairNeighbourTiles = grid->getNeighbours(potentialNeighbour.first, potentialNeighbour.second);
+                    std::vector<std::pair<int, int>> additionalBears;
+                    for(const auto& neighbour : pairNeighbourTiles) {
+                        auto neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+                        if(neighbourTile->getPlacedToken() == "bear") {
+                            additionalBears.push_back({neighbour.first, neighbour.second});
+                        }
+                    }
+
+                    // Ako susedan medved ima samo jednog suseda(pocetnog medveda)
+                    if(additionalBears.size() == 1) {
+                        confirmedBearPairs++;
+                    }
+                }
+
+                // Oznaci da je tekuci par iskoriscen
+                usedBearTokens.insert(tokenPos);
+                usedBearTokens.insert(potentialBearPairs.begin(), potentialBearPairs.end());
+            }
+        }
+    }
+
+    int totalBearScore = 0;
+    if(confirmedBearPairs != 0) {
+        totalBearScore = bearScoringValues.at(std::min(confirmedBearPairs, 4));  // Max 4 pairs
+    }
+
+    return totalBearScore;
 }
+
 
 int Scoring::calculateHawkScore(HexagonGrid* grid) {
     static const std::unordered_map<int, int> hawkScoringValues = {
@@ -167,20 +244,51 @@ int Scoring::calculateHawkScore(HexagonGrid* grid) {
     // Limit sokola
     numIsolatedHawks = std::min(numIsolatedHawks, 8);
 
-
     return hawkScoringValues.at(numIsolatedHawks);
 }
 
+int Scoring::calculateFoxScore(HexagonGrid* grid) {
+    static const std::unordered_map<int, int> foxScoringValues = {
+        {1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}
+    };
 
-int Scoring::calculateFoxScore(HexagonGrid* grid){
-    return 0;
+    int totalFoxScore = 0;
+    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+
+    for (auto& vecHex : playerTiles) {
+        for (auto* hex : vecHex) {
+            TileData* tile = hex->getTileData();
+            if (tile->getPlacedToken() == "fox") {
+                //auto tokenPos = std::make_pair(tile->getRow(), tile->getCol());
+
+                // Pronadji sve jedinstvene susede
+                auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());
+                std::unordered_set<QString> neighbouringAnimals;
+
+                for (const auto& neighbour : neighbourTiles) {
+                    TileData* neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
+                    QString neighbourToken = neighbourTile->getPlacedToken();
+                    if (neighbourToken != "") {
+                        neighbouringAnimals.insert(neighbourToken);
+                    }
+                }
+
+                int numUniqueAnimals = neighbouringAnimals.size();
+
+                if (foxScoringValues.find(numUniqueAnimals) != foxScoringValues.end()) {
+                    totalFoxScore += foxScoringValues.at(numUniqueAnimals);
+                }
+            }
+        }
+    }
+
+    return totalFoxScore;
 }
 
 int Scoring::calculateSalmonScore(HexagonGrid* grid) {
     static const std::unordered_map<int, int> salmonScoringValues = {
         {1, 2}, {2, 4}, {3, 7}, {4, 11}, {5, 15}, {6, 20}, {7, 26}
     };
-
 
     std::unordered_set<std::pair<int, int>,PairHash> usedSalmonTiles;
     int totalScore = 0;
@@ -235,26 +343,124 @@ std::vector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const
     return runTiles;
 }
 
-int Scoring::checkNumberOfNeighboursWithSameToken(int row, int col, QString token){
-    return 0;
-}
-
-int Scoring::playerAnimalScore() const
-{
+int Scoring::playerAnimalScore() const {
     return m_playerAnimalScore;
 }
 
+std::map<QString, int> Scoring::playerHabitatScores() const {
+    return m_playerHabitatScores;
+}
 
-int Scoring::calculatePlayerHabitatsScore(Player player){
-    HexagonGrid* grid = player.hexagonGrid();
-    // int sum = 0;
-    // sum += calculateMountainScore(grid);
-    // sum += calculateMarshScore(grid);
-    // sum += calculatePrerieScore(grid);
-    // sum += calculateRiverScore(grid);
-    // sum += calculateForestScore(grid);
+std::map<QString, int> Scoring::calculatePlayerHabitatsScore(Player player) {
 
-    // return sum;
+    std::map<QString, int> habitatScores;
+    habitatScores["mountain"] = 0;
+    habitatScores["swamp"] = 0;
+    habitatScores["desert"] = 0;
+    habitatScores["forest"] = 0;
+    habitatScores["lake"] = 0;
 
-    return 0;
+    HexagonGrid *grid = player.hexagonGrid();
+    QVector<QVector<Hexagon*>> tiles = grid->getBoardTiles();
+    int rows = grid->getRows();
+    int cols = grid->getCols();
+
+    for(int row = 0; row < rows; row++)
+        for(int col = 0; col < cols; col++)
+            if(tiles[row][col]->getTileData()->getPlacedTile()) {
+                QVector<QString> habitats = tiles[row][col]->getTileData()->getHabitats();
+                QVector<QVector<bool>> visited(rows, QVector<bool>(cols, false));
+                int newScore = calculateHabitat(tiles, row, col, habitats[0], 0, visited);
+                habitatScores[habitats[0]] = std::max(habitatScores[habitats[0]], newScore);
+
+                if(habitats.size() == 2) {
+                    for (int row = 0; row < visited.size(); ++row)
+                        visited[row].fill(false);
+                    newScore = calculateHabitat(tiles, row, col, habitats[1], 0, visited);
+                    habitatScores[habitats[1]] = std::max(habitatScores[habitats[1]], newScore);
+                }
+            }
+
+    return habitatScores;
+}
+
+int Scoring::calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited) {
+
+    visited[row][col] = true;
+    score += 1;
+
+    std::map<QString, QString> currentSides = habitatSides(tiles, row, col);
+    QVector<std::tuple<int, int, QString>> neighbours = getNeighbours(tiles, row, col);
+
+    for(auto& [nRow, nCol, currentSide] : neighbours)
+        if(currentSides[currentSide] == habitat && tiles[nRow][nCol]->getTileData()->getPlacedTile() && !visited[nRow][nCol]) {
+            std::map<QString, QString> nbhSides = habitatSides(tiles, nRow, nCol);
+            QString nbhSide = getAdjacentSide(currentSide);
+            if(currentSides[currentSide] == nbhSides[nbhSide])
+                score += calculateHabitat(tiles, nRow, nCol, habitat, 0, visited);
+        }
+
+    return score;
+}
+
+QVector<std::tuple<int, int, QString>> Scoring::getNeighbours(QVector<QVector<Hexagon*>>& tiles, int row, int col) {
+
+    QVector<std::tuple<int, int, QString>> neighbours;
+
+    int colOffsetEvenRow[] = {-1,  0, 1, 0, -1, -1};
+    int rowOffsetEvenRow[] = {-1, -1, 0, 1,  1,  0};
+
+    int colOffsetOddRow[] = { 0,  1, 1, 1, 0, -1};
+    int rowOffsetOddRow[] = {-1, -1, 0, 1, 1,  0};
+
+    const int* colOffset = (row % 2 == 0) ? colOffsetEvenRow : colOffsetOddRow;
+    const int* rowOffset = (row % 2 == 0) ? rowOffsetEvenRow : rowOffsetOddRow;
+
+    QVector<QString> directions = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
+
+    for (int i = 0; i < 6; ++i) {
+        int newRow = row + rowOffset[i];
+        int newCol = col + colOffset[i];
+        if (newRow >= 0 && newRow < tiles.size() && newCol >= 0 && newCol < tiles[newRow].size())
+            neighbours.append({newRow, newCol, directions[i]});
+    }
+
+    return neighbours;
+}
+
+std::map<QString, QString> Scoring::habitatSides(QVector<QVector<Hexagon*>>& tiles, int row, int col) {
+
+    std::map<QString, QString> sides;
+    QVector<QString> sideNames = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
+    QVector<QString> habitats = tiles[row][col]->getTileData()->getHabitats();
+
+    if(habitats.size() == 1)
+        for(const auto& sn : sideNames)
+            sides[sn] = habitats[0];
+    else {
+        std::vector<QString> habs = {habitats[0], habitats[1], habitats[1], habitats[1], habitats[0], habitats[0]};
+        int rotation = tiles[row][col]->getTileData()->getRotation();
+        std::rotate(habs.rbegin(), habs.rbegin() + (rotation / 60), habs.rend());
+        for(int i = 0; i < 6; i++)
+            sides[sideNames[i]] = habs[i];
+    }
+
+    return sides;
+}
+
+QString Scoring::getAdjacentSide(QString side) {
+    if (side == "Top-Right")
+        return "Bottom-Left";
+    else if (side == "Top-Left")
+        return "Bottom-Right";
+    else if (side == "Right")
+        return "Left";
+    else if (side == "Left")
+        return "Right";
+    else if (side == "Bottom-Right")
+        return "Top-Left";
+    else if (side == "Bottom-Left")
+        return "Top-Right";
+    else
+        return "Unknown";
 }

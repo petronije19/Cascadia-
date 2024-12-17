@@ -28,7 +28,11 @@ public:
     int getRotation() const;
     void setRotation(int newRotation);
 
+    int getId() const;
+    void setId(int newId);
+
 private:
+    int id;
     int row;
     int col;
     bool placedTile;

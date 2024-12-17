@@ -96,36 +96,43 @@ void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 #include <QRandomGenerator>
 
 Token::Token(int i)
-    : i(i) {
-    changeImage(); // Postavljamo početnu sliku
+    : index(i) {
+    //displayTokenImage("bear"); // Postavljamo početnu sliku
     setTransformationMode(Qt::SmoothTransformation); // Za glatkiju transformaciju slike
 }
 
-void Token::drawToken(int i, QGraphicsScene *scene)
-{
-    float xOffset = scene->width() / 2 + scene->width() / 5 - 150;
-    float yOffset = scene->height() / 6 * i + i * 10 + scene->height() / 5;
+// void Token::drawToken(int i, QGraphicsScene *scene) {
+//     float xOffset = scene->width() / 2 - 100;
+//     float yOffset = scene->height() / 5.2 * i + scene->height() / 5;
 
-    setPixmap(currentImage); // Postavljanje slike na token
-    setPos(xOffset, yOffset); // Postavljanje pozicije
+//     setPixmap(currentImage);
+//     setPos(xOffset, yOffset);
 
-    scene->addItem(this);
-}
+//     scene->addItem(this);
+// }
 
 // Funkcija koja menja sliku na slučajnu
-void Token::changeImage()
-{
-    int randomIndex = QRandomGenerator::global()->bounded(images.size()); // Biramo random indeks
-    qDebug() << "Changing image to index:" << randomIndex;
-    currentImage = QPixmap(images[randomIndex]); // Postavljamo odgovarajuću sliku
-    setPixmap(currentImage); //dodata linija za azuriranje tokena, token se menja
+void Token::displayTokenImage(QString animal) {
+    //int randomIndex = QRandomGenerator::global()->bounded(images.size()); // Biramo random indeks
+    //qDebug() << "Changing image to index:" << randomIndex;
+
+    QString fileName = animal + ".png";
+
+    //currentImage = QPixmap(images[randomIndex]); // Postavljamo odgovarajuću sliku
+    setPixmap(QPixmap(":/resources/tokens/" + fileName)); //dodata linija za azuriranje tokena, token se menja
 }
 
-void Token::mousePressEvent(QGraphicsSceneMouseEvent *event)
-{
-    qDebug() << "Token clicked!";
+void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
+    //qDebug() << "Token clicked!";
 
     // Kada se klikne na token, menja sliku
-    changeImage();
+    //changeImage();
     QGraphicsPixmapItem::mousePressEvent(event); // Poziva osnovnu funkciju za obradu klika
+
+    emit tokenClicked(this);
+}
+
+int Token::getIndex() const
+{
+    return index;
 }

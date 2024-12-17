@@ -108,38 +108,58 @@ public:
     void drawNewToken();
 
     void processTurnEnd();
-    //std::map<Player, int> calculateScore();
+    void calculateScore();
     //Player getWinner();
 
     std::vector<Tile> currentTiles() const;
 
     Board *board() const;
 
+    std::vector<std::string> currentTokens() const;
+
+    QVector<Player*> playerOrder() const;
+
 public slots:
     void onReplaceDuplicateButtonClicked();
-
+    void onUsePineconeButtonClicked();
+    void onCancelButtonClicked();
+    void onConfirmButtonClicked();
+    void onRotateCounterClockwiseButtonClicked();
+    void onRotateClockwiseButtonClicked();
+    void onLeftArrowButtonClicked();
+    void onUndoButtonClicked();
+    void onRulesButtonClicked();
+    void onRightArrowButtonClicked();
+    void onHexagonClicked(Hexagon* hexagon);
+    void onCurrentHexagonClicked(Hexagon* hexagon);
+    void onCurrentTokenClicked(Token* token);
 
 private:
     Board* m_board;
     int m_turnsLeft;
     QVector<Player*> m_playerOrder;
-    Player m_currentPlayer;
+    Player* m_currentPlayer;
     std::vector<Tile> m_currentTiles;
     std::vector<Tile> m_allTiles;
     std::vector<std::string> m_currentTokens;
     std::vector<std::string> m_allTokens;
-    //PlacedTileData m_lastPlacedTile;
-    Tile m_currentSelectedTile;
+    QVector<Hexagon*> m_currentHexagons;
+    QVector<Token*> m_currentHexagonTokens;
+    TileData* m_lastPlacedTile;
+    TileData* m_currentSelectedTile;
     int m_currentSelectedTileIndex;
-    std::string m_currentSelectedToken;
-    //PlacedTileData m_placedTokenTile;
+    QString m_currentSelectedToken;
+    int m_currentSelectedTokenIndex;
+    Hexagon* m_placedTokenTile;
+    Hexagon* m_lastPlacedHexagon;
     std::string m_threeTokensSame;
+    bool m_confirmButtonClicked;
     bool m_threeTokensSameChanged;
     //bool m_allTokensSame;
     bool m_currentPlayerUsedPineconeChooseAny;
     bool m_currentPlayerUsedPineconeClearAllTokens;
-    //std::vector<PlacedTileData> m_allPlacedTiles;
-    std::vector<std::string> m_allPlacedTokens;
+    QVector<TileData*> m_allPlacedTiles;
+    QVector<QString> m_allPlacedTokens;
 };
 
 #endif // GAME_H

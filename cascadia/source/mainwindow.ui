@@ -41,7 +41,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
        <enum>QFrame::Shape::NoFrame</enum>
       </property>
       <property name="currentIndex">
-       <number>6</number>
+       <number>5</number>
       </property>
       <widget class="QWidget" name="mainPage">
        <property name="styleSheet">
@@ -52,21 +52,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
       <widget class="QWidget" name="singlePlayer"/>
       <widget class="QWidget" name="createLobby"/>
       <widget class="QWidget" name="joinLobby"/>
-      <widget class="QWidget" name="settings">
-       <widget class="QPushButton" name="pbBackSettings">
-        <property name="geometry">
-         <rect>
-          <x>130</x>
-          <y>490</y>
-          <width>105</width>
-          <height>30</height>
-         </rect>
-        </property>
-        <property name="text">
-         <string>Nazad</string>
-        </property>
-       </widget>
-      </widget>
+      <widget class="QWidget" name="settings"/>
       <widget class="QWidget" name="startGameLobby"/>
      </widget>
     </item>
@@ -78,7 +64,7 @@ border-color: qradialgradient(spread:repeat, cx:0.5, cy:0.5, radius:0.077, fx:0.
      <x>0</x>
      <y>0</y>
      <width>837</width>
-     <height>21</height>
+     <height>26</height>
     </rect>
    </property>
   </widget>

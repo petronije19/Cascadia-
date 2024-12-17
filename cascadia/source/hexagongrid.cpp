@@ -27,12 +27,35 @@ void HexagonGrid::initializeHexagons() {
     }
 }
 
+void HexagonGrid::drawSelectableTiles(){
+    for(int row=0; row< rows; ++row){
+        for(int col=0; col<cols; ++col){
+            Hexagon* hex=boardTiles[row][col];
+            TileData* tileData=hex->getTileData();
+
+            tileData->setIsValid(false);
+
+        }
+    }
+
+    for(int row=0; row< rows; ++row){
+        for(int col=0; col<cols; ++col){
+            TileData* tileData=boardTiles[row][col]->getTileData();
+
+            if(tileData->getPlacedTile()){
+                setValidNeighbours(row,col);
+            }
+        }
+    }
+}
+
 void HexagonGrid::drawGrid(QGraphicsScene *scene) {
     for (int row = 0; row < rows; ++row) {
         for (int col = 0; col < cols; ++col) {
             boardTiles[row][col]->drawHexagon(row, col, scene);
         }
     }
+    drawSelectableTiles();
 }
 
 void HexagonGrid::setValidNeighbours(int row, int col) {
@@ -52,21 +75,20 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
         if (newRow >= 0 && newRow < boardTiles.size() &&
             newCol >= 0 && newCol < boardTiles[newRow].size()) {
             neighbours.append({newRow, newCol});
-        }
-    }
+            Hexagon*hex=boardTiles[newRow][newCol];
+            TileData* tile=hex->getTileData();
 
-    for (auto n : neighbours) {
-        Hexagon* hex = boardTiles[n.first][n.second];
-        auto tile = hex->getTileData();
-        if (!tile->getPlacedTile()) {
-            tile->setIsValid(true);
-            hex->setBrush(QBrush(QColor(242, 138, 109)));
-            hex->setFlag(QGraphicsItem::ItemIsSelectable);
+            if(!tile->getPlacedTile()){
+                tile->setIsValid(true);
+                // qDebug()<<"sused: "<<newRow<<", "<<newCol;
+                hex->setBrush(QBrush(QColor(219, 224, 157)));
+
+            }
         }
     }
 }
 
-QVector<std::pair<int, int> > HexagonGrid::getNeighbours(int row, int col){
+QVector<std::pair<int, int> > HexagonGrid::getNeighbours(int row, int col) {
     QVector<std::pair<int, int>> neighbours;
 
     int colOffsetEvenRow[] = {-1, -1, 0, 1, -1, 0};
@@ -88,7 +110,16 @@ QVector<std::pair<int, int> > HexagonGrid::getNeighbours(int row, int col){
     return neighbours;
 }
 
-QVector<QVector<Hexagon *>> HexagonGrid::getBoardTiles() const
-{
+QVector<QVector<Hexagon *>> &HexagonGrid::getBoardTiles() {
     return boardTiles;
+}
+
+int HexagonGrid::getRows() const
+{
+    return rows;
+}
+
+int HexagonGrid::getCols() const
+{
+    return cols;
 }

@@ -64,17 +64,23 @@ private:
 #include <QPixmap>
 #include <QStringList>
 
-class Token : public QGraphicsPixmapItem {
+class Token : public QObject, public QGraphicsPixmapItem {
+    Q_OBJECT
 public:
     Token(int i);
     void drawToken(int i, QGraphicsScene *scene);
-    void changeImage(); // Funkcija za menjanje slike
+    void displayTokenImage(QString animal); // Funkcija za menjanje slike
+
+    int getIndex() const;
+
+signals:
+    void tokenClicked(Token* token);
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override; // Obrada klika
 
 private:
-    int i;
+    int index;
     QPixmap currentImage; // Držimo trenutno postavljenu sliku
     const QStringList images = { ":/resources/tokens/bear.png", ":/resources/tokens/elk.png",
                                   ":/resources/tokens/fox.png", ":/resources/tokens/hawk.png",

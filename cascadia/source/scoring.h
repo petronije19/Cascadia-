@@ -17,8 +17,13 @@ public:
     Scoring(Player player);
 
     int calculatePlayerAnimalScore(Player player);
-    int calculatePlayerHabitatsScore(Player player);
+    std::map<QString, int> calculatePlayerHabitatsScore(Player player);
+    int calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited);
+    QVector<std::tuple<int, int, QString>> getNeighbours(QVector<QVector<Hexagon*>>& tiles, int row, int col);
+    QString getAdjacentSide(QString side);
+    std::map<QString, QString> habitatSides(QVector<QVector<Hexagon *>>& tiles, int row, int col);
 
+    QVector<std::pair<int, int>> findNeighborsWithToken(HexagonGrid* grid, const std::pair<int, int>& startTile, const QString& token);
 
     int calculateElkScore(HexagonGrid* grid);
     int calculateBearScore(HexagonGrid* grid);
@@ -40,20 +45,13 @@ public:
                      std::vector<std::pair<int, int>>& elkLine,
                      std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
 
-    int checkNumberOfNeighboursWithSameToken(int row, int col, QString token);
-
-    // int calculateMountainScore(HexagonGrid grid);
-    // int calculateMarshScore(HexagonGrid grid);
-    // int calculatePrerieScore(HexagonGrid grid);
-    // int calculateRiverScore(HexagonGrid grid);
-    // int calculateForestScore(HexagonGrid grid);
-
     int playerAnimalScore() const;
+    std::map<QString, int> playerHabitatScores() const;
 
 private:
     Player m_player;
     int m_playerAnimalScore;
-    int m_playerHabitatScore;
+    std::map<QString, int> m_playerHabitatScores;
 };
 
 #endif // SCORING_H

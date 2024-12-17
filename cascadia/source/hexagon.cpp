@@ -48,6 +48,7 @@ Hexagon::~Hexagon() {
     delete tileData;
 }
 
+
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     float yOffset = row * 1.5 * hexagonSize;
     float xOffset = col * sqrt(3) * hexagonSize;
@@ -84,8 +85,8 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     scene->addItem(this);
 }
 
-void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation)
-{
+void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation) {
+    tileData->setId(id);
     tileData->setPlacedTile(placedTile);
     tileData->setIsValid(isValid);
     tileData->setPlacedToken(placedToken);
@@ -93,16 +94,138 @@ void Hexagon::setTileData(bool placedTile, bool isValid, QString placedToken, QV
     tileData->setHabitats(habitats);
     tileData->setRotation(rotation);
 
-    QString fileName = habitats[0];
-    if(habitats.size() == 2)
-        fileName += "+" + habitats[1];
-    fileName += ".png";
-    qDebug() << "TEST " << fileName;
-    setCurrentPixmap(QPixmap(":resources/tiles/" + fileName));
+    if(habitats.size() != 0){
+        QString fileName =habitats[0];
+        if(habitats.size() == 2)
+            fileName += "+" + habitats[1];
+        currentPixmap=generateImage(animals, habitats, rotation);
+    }
+    else{
+        currentPixmap = QPixmap();
+        setBrush(QBrush(QColor(219, 224, 157)));
+    }
+}
+
+QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation)
+{
+    // Dimenzije za pločicu
+    int tileSize = 100;  // skaliranje neko
+    int width=88; //BITNO
+    int height=100; //BITNO
+    int xCoord=634/100; //JOS BITNIJE
+    int yCoord=-95/100; //JOS BITNIJE
+
+    QPixmap finalImage(tileSize, tileSize);
+    finalImage.fill(Qt::transparent);  // Transparentna pozadina
+
+    QPainter painter(&finalImage);
+    painter.setRenderHint(QPainter::Antialiasing, true);
+
+
+
+    // 1. Učitaj i nacrtaj osnovni habitat
+    QString habitatPath = ":/resources/tiles/";
+    habitatPath += habitats[0];
+    if (habitats.size() > 1) {
+        habitatPath += "+" + habitats[1];
+    }
+    habitatPath += ".png";
+
+    QPixmap habitatPixmap(habitatPath);
+
+    if (!habitatPixmap.isNull()) {
+        painter.drawPixmap(xCoord, yCoord, width, height, habitatPixmap);
+    } else {
+         qDebug() << "Failed to load habitat image:" << habitatPath;
+    }
+
+    int animalSize = width / 3;
+    QVector<QPointF> positions;
+
+    // 2. Dodaj slike životinja
+
+    //ako su 3 zivotinje
+    if (animals.size()==3) {
+        positions = {
+            QPointF(width / 2 - animalSize / 2 + xCoord, height / 4.8),  // Gornja pozicija
+            QPointF(width / 3 - animalSize / 2 + xCoord, height / 2.2),  // Leva pozicija
+            QPointF(2 * width / 3 - animalSize / 2 + xCoord, height / 2.2)  // Desna pozicija
+        };
+    }
+    //ako su 2 zivotinje
+    else if (animals.size()==2) {
+        positions = {
+            QPointF(width /3  - animalSize / 3 , height/ 2 -animalSize/2),  // Leva pozicija
+            QPointF(2 * width / 3 - animalSize / 3 , height / 2 -animalSize/2)  // Desna pozicija
+        };
+    }
+
+    // ako je 1 zivotinja
+    if (animals.size()==1) {
+        positions = {
+            QPointF(width / 2 - animalSize / 3 , height / 2 - animalSize/2)  //  pozicija
+        };
+    }
+
+    drawAnimalImages(painter,positions,animals,animalSize);
+
+    painter.end();
+
+    // Rotiraj oko definisane tačke
+    QPointF rotationPoint = getPolygonCenter(); // Centar poligona
+
+    QTransform transform;
+    transform.translate(rotationPoint.x(), rotationPoint.y()); // Premeštanje tačke u (0,0)
+    transform.rotate(rotation);                                // Rotacija za zadati ugao
+    transform.translate(-rotationPoint.x(), -rotationPoint.y()); // Vraćanje nazad
+
+    QPixmap rotatedImage = finalImage.transformed(transform, Qt::SmoothTransformation);
+    QPixmap croppedImage = rotatedImage.copy(
+        (rotatedImage.width() - width) / 2,
+        (rotatedImage.height() - height) / 2,
+        width,
+        height
+        );
+
+    return croppedImage;;
+}
+
+void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize) {
+    for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
+        QString animalPath = ":/resources/tokens/" + animals[i] + ".png";
+        QPixmap animalPixmap(animalPath);
+
+        if (!animalPixmap.isNull()) {
+            QRectF targetRect(positions[i].x(), positions[i].y(), animalSize, animalSize);
+            QRectF sourceRect = QRectF(animalPixmap.rect());
+            painter.drawPixmap(targetRect, animalPixmap, sourceRect);
+        } else {
+            qDebug() << "Failed to load animal image:" << animalPath;
+        }
+    }
+}
+
+QPointF Hexagon::getPolygonCenter() const {
+    QPolygonF poly = polygon();
+    qreal centerX = 0, centerY = 0;
+
+    for (const QPointF &point : poly) {
+        centerX += point.x();
+        centerY += point.y();
+    }
+
+    centerX /= poly.size();
+    centerY /= poly.size();
+
+    return QPointF(centerX, centerY);
 }
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsPolygonItem::mousePressEvent(event);
+
+    emit hexagonClicked(this);
+
+    qDebug() << getTileData()->getRow() << getTileData()->getCol();
 
     if(getTileData()->getIsValid()) {
 
@@ -122,22 +245,24 @@ void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
 
     if (!currentPixmap.isNull()) {
         QRectF boundingBox = polygon().boundingRect();
+        QPainterPath hexagonPath;
+        hexagonPath.addPolygon(polygon());
+        painter->setClipPath(hexagonPath);
+
         QPixmap scaledPixmap = currentPixmap.scaled(
             boundingBox.size().toSize(),
             Qt::KeepAspectRatioByExpanding,
             Qt::SmoothTransformation
             );
 
-        QPainterPath hexagonPath;
-        hexagonPath.addPolygon(polygon());
 
-        painter->setClipPath(hexagonPath);
+
+
         painter->drawPixmap(boundingBox.topLeft(), scaledPixmap);
     }
 }
 
-void Hexagon::setCurrentPixmap(const QPixmap &newCurrentPixmap)
-{
+void Hexagon::setCurrentPixmap(const QPixmap &newCurrentPixmap) {
     currentPixmap = newCurrentPixmap;
     update();
 }

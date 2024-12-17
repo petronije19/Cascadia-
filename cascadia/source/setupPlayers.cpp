@@ -1,10 +1,9 @@
 #include "setupPlayers.h"
-#include "tiledata.h"
 #include <vector>
 #include <random>
 
 SetupPlayers::SetupPlayers(QVector<QString> &playerNames)
-    : m_playerNames(playerNames){
+    : m_playerNames(playerNames) {
 
     m_numOfPlayers = m_playerNames.size();
     setupPlayerOrder(playerNames);
@@ -34,8 +33,8 @@ void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
     }
 }
 
-std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles(){
-    TileStorage tileStorage("://resources/storage.json");
+std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles() {
+    TileStorage tileStorage("://resources/storage.json", "startingTiles");
     std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
     std::map<int, std::vector<Tile>> selectedStartingTiles;
 
@@ -66,18 +65,17 @@ void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles
     QVector<QVector<Hexagon *>> playerTiles = player->hexagonGrid()->getBoardTiles();
     QVector<std::pair<int, int>> centralPositions = {{11, 9}, {12, 9}, {12, 10}};
 
-    playerTiles[centralPositions[0].first][centralPositions[0].second]->setTileData(
+    playerTiles[centralPositions[0].first][centralPositions[0].second]->setTileData(startingTiles[0].tileNumber(),
         true, false, "", startingTiles[0].animals(), startingTiles[0].habitats(), 0);
 
-    playerTiles[centralPositions[1].first][centralPositions[1].second]->setTileData(
+    playerTiles[centralPositions[1].first][centralPositions[1].second]->setTileData(startingTiles[1].tileNumber(),
         true, false, "", startingTiles[1].animals(), startingTiles[1].habitats(), startingTiles[1].rotation());
 
-    playerTiles[centralPositions[2].first][centralPositions[2].second]->setTileData(
+    playerTiles[centralPositions[2].first][centralPositions[2].second]->setTileData(startingTiles[2].tileNumber(),
         true, false, "", startingTiles[2].animals(), startingTiles[2].habitats(), startingTiles[2].rotation());
 
 }
 
-QVector<Player*> SetupPlayers::playerOrder() const
-{
+QVector<Player*> SetupPlayers::playerOrder() const {
     return m_playerOrder;
 }
