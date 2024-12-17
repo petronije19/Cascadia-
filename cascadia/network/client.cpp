@@ -6,6 +6,7 @@ Client::Client(QString ipAddress, quint16 port, QString username, QObject* paren
     : QObject(parent), m_socket(new QTcpSocket(this)), m_username(username) {
 
     m_socket->connectToHost(QHostAddress(ipAddress), port);
+    qDebug() << "New client connected...";
 
     connect(m_socket, &QTcpSocket::connected, this, &Client::on_connectClient);
     connect(m_socket, &QTcpSocket::disconnected, this, &Client::on_disconnectedFromServer);
@@ -37,7 +38,10 @@ void Client::on_connectClient() {
         m_socket->write(usernameData);
         m_socket->flush();
 
+        qDebug() << "Username sent to server!";
+
         emit clientConnected();
+
     } else {
         qDebug() << "Connection failed: " << m_socket->errorString();
     }

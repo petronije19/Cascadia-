@@ -33,7 +33,7 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
     for (quint16 port = startPort; port <= endPort; ++port) {
         if (server->listen(QHostAddress::Any, port)) {
             qDebug() << "Server started successfully on port:" << port;
-            // currentPort = port;
+            currentPort = port;
             _isStarted = true;
             printServerAddress();
             break;
@@ -101,6 +101,11 @@ void Server::on_readyRead()
     QString message = QString(clientSocket->readAll());
     emit newMessage(message);
     sendMessageToAllClients(message, clientSocket);
+}
+
+quint16 Server::getCurrentPort() const
+{
+    return currentPort;
 }
 
 void Server::on_stopServer() {

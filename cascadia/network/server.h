@@ -17,6 +17,8 @@ public:
     void printServerAddress();
     void sendMessageToAllClients(const QString &message, QTcpSocket *senderSocket);
 
+    quint16 getCurrentPort() const;
+
 signals:
     void newClientConnected(const QString &username);
     void clientDisconnect();
@@ -36,6 +38,7 @@ private:
     QVector<QTcpSocket*> clients;
     bool _isStarted;
     int numClients = 0;
+    quint16 currentPort = 0;
 };
 
 #endif // SERVER_H

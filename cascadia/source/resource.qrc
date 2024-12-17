@@ -35,5 +35,6 @@
         <file>resources/tokens/hawk.png</file>
         <file>resources/tokens/salmon.png</file>
         <file>resources/images/pinecone.png</file>
+        <file>resources/icons and sound/loading.gif</file>
     </qresource>
 </RCC>

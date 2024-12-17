@@ -11,7 +11,7 @@ class ServerService : public QObject {
 
 public:
     ServerService();
-    void startServer();
+    quint16 startServer();
     // TODO: za validaciju, formatiranje poruke ili broadcast
     // void sendMessage(const QString &message);
 

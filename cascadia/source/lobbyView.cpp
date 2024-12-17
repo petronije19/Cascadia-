@@ -204,7 +204,10 @@ void LobbyView::renderConnectToHostView() {
     }
     page->setLayout(VBLayout);
 
-    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, usernameInput]() {
+    //ne azurira se port?
+    quint16 port = mainWindow->getCurrentPort();
+
+    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, port, usernameInput]() {
         QString serverIp = ipInput->text();
         QString username = usernameInput->text();
         if (serverIp.isEmpty()) {
@@ -216,8 +219,9 @@ void LobbyView::renderConnectToHostView() {
             return;
         }
         qDebug() << "Connect Join Game button to server";
-        // TODO: fix port
-        emit connectToServer(serverIp, 12345, username);
+        qDebug() << "Port: " << port;
+
+        emit connectToServer(serverIp, port, username);
     });
 
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
@@ -241,17 +245,18 @@ void LobbyView::renderClientWaitingView() {
     QWidget *page = currentWidget->widget(6);
     if (!page) return;
 
-    if (page->layout()) {
-        QLayout *oldLayout = page->layout();
-        QLayoutItem *item;
-        while ((item = oldLayout->takeAt(0)) != nullptr) {
-            if (item->widget()) {
-                item->widget()->setParent(nullptr);
-            }
-            delete item;
-        }
-        delete oldLayout;
-    }
+    // ne radi kada se brise ovako
+    // if (page->layout()) {
+    //     QLayout *oldLayout = page->layout();
+    //     QLayoutItem *item;
+    //     while ((item = oldLayout->takeAt(0)) != nullptr) {
+    //         if (item->widget()) {
+    //             item->widget()->setParent(nullptr);
+    //         }
+    //         delete item;
+    //     }
+    //     delete oldLayout;
+    // }
 
     QVBoxLayout *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(10);

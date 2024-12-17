@@ -196,7 +196,9 @@ void MainWindow::multiPlayer() {
 void MainWindow::createLobby() {
 
     lobbyView->renderHostView();
-    serverService->startServer();
+    //TODO: premestiti u Controller
+    currentPort = serverService->startServer();
+    qDebug() << "New port: " << currentPort;
 }
 
 void MainWindow::joinLobby() {
@@ -256,6 +258,11 @@ void MainWindow::settingsWindow() {
 
 void MainWindow::exitGame() {
     close();
+}
+
+quint16 MainWindow::getCurrentPort() const
+{
+    return currentPort;
 }
 
 void MainWindow::backToMainMenu() {

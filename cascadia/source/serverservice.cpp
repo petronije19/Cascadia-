@@ -3,7 +3,7 @@
 
 ServerService::ServerService() : server{nullptr} {}
 
-void ServerService::startServer() {
+quint16 ServerService::startServer() {
 
     if (server == nullptr) {
         server = new Server(12345, 12355);
@@ -13,6 +13,9 @@ void ServerService::startServer() {
         connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
         connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
     }
+
+    qDebug() << "Server port: " << server->getCurrentPort();
+    return server->getCurrentPort();
 }
 
 void ServerService::on_btnStartGame_clicked() {

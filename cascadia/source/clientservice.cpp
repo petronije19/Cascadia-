@@ -4,7 +4,9 @@
 ClientService::ClientService() : client{nullptr} {}
 
 void ClientService::connectToServer(const QString &hostAddress, quint16 port, const QString &username) {
+    qDebug() << "ClientService::connectToServer";
     if (client == nullptr) {
+        qDebug() << "client == nullptr";
         client = new Client(hostAddress, port, username);
 
         connect(client, &Client::clientConnected, this, &ClientService::on_connectedToServer);
@@ -23,10 +25,12 @@ void ClientService::on_connectedToServer() {
 
 void ClientService::on_disconnectedFromServer() {
     emit disconnectedFromServer();
+    client = nullptr;
 }
 
 void ClientService::on_clientDisconnected() {
     client->on_disconnectClient();
+    client = nullptr;
 }
 
 // void ClientService::on_messageReceived(const QString &message) {
