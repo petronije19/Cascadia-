@@ -1,9 +1,9 @@
 #include "scoring.h"
-#include<unordered_set>
+
+#include <unordered_set>
 #include <vector>
 #include <utility>
-#include<algorithm>
-
+#include <algorithm>
 
 struct PairHash {
     template <typename T1, typename T2>
@@ -15,7 +15,7 @@ struct PairHash {
 Scoring::Scoring(Player player)
     : m_player(player) {
     m_playerAnimalScore = calculatePlayerAnimalScore(player);
-    m_playerHabitatScore = calculatePlayerHabitatsScore(player);
+    m_playerHabitatScores = calculatePlayerHabitatsScore(player);
 }
 
 int Scoring::calculatePlayerAnimalScore(Player player) {
@@ -48,6 +48,7 @@ QVector<std::pair<int, int>> Scoring::findNeighborsWithToken(HexagonGrid* grid,
 }
 
 int Scoring::calculateElkScore(HexagonGrid* grid) {
+
     std::vector<std::pair<int, int>> allElkTokens;
     std::unordered_set<std::pair<int, int>, PairHash> usedElkTokenIDs;
     std::vector<std::vector<std::pair<int, int>>> confirmedElkLines;
@@ -346,11 +347,11 @@ int Scoring::playerAnimalScore() const {
     return m_playerAnimalScore;
 }
 
-int Scoring::playerHabitatScore() const {
-    return m_playerHabitatScore;
+std::map<QString, int> Scoring::playerHabitatScores() const {
+    return m_playerHabitatScores;
 }
 
-int Scoring::calculatePlayerHabitatsScore(Player player) {
+std::map<QString, int> Scoring::calculatePlayerHabitatsScore(Player player) {
 
     std::map<QString, int> habitatScores;
     habitatScores["mountain"] = 0;
@@ -364,12 +365,9 @@ int Scoring::calculatePlayerHabitatsScore(Player player) {
     int rows = grid->getRows();
     int cols = grid->getCols();
 
-
-
     for(int row = 0; row < rows; row++)
-        for(int col = 0; col < cols; col++) {
+        for(int col = 0; col < cols; col++)
             if(tiles[row][col]->getTileData()->getPlacedTile()) {
-
                 QVector<QString> habitats = tiles[row][col]->getTileData()->getHabitats();
                 QVector<QVector<bool>> visited(rows, QVector<bool>(cols, false));
                 int newScore = calculateHabitat(tiles, row, col, habitats[0], 0, visited);
@@ -382,9 +380,8 @@ int Scoring::calculatePlayerHabitatsScore(Player player) {
                     habitatScores[habitats[1]] = std::max(habitatScores[habitats[1]], newScore);
                 }
             }
-        }
 
-    return 0; // TODO: sta dalje?
+    return habitatScores;
 }
 
 int Scoring::calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited) {
@@ -394,15 +391,15 @@ int Scoring::calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int co
 
     std::map<QString, QString> currentSides = habitatSides(tiles, row, col);
     QVector<std::tuple<int, int, QString>> neighbours = getNeighbours(tiles, row, col);
-    for(auto& n : neighbours) {
-        auto [nRow, nCol, currentSide] = n;
+
+    for(auto& [nRow, nCol, currentSide] : neighbours)
         if(currentSides[currentSide] == habitat && tiles[nRow][nCol]->getTileData()->getPlacedTile() && !visited[nRow][nCol]) {
             std::map<QString, QString> nbhSides = habitatSides(tiles, nRow, nCol);
             QString nbhSide = getAdjacentSide(currentSide);
             if(currentSides[currentSide] == nbhSides[nbhSide])
                 score += calculateHabitat(tiles, nRow, nCol, habitat, 0, visited);
         }
-    }
+
     return score;
 }
 
@@ -432,9 +429,11 @@ QVector<std::tuple<int, int, QString>> Scoring::getNeighbours(QVector<QVector<He
 }
 
 std::map<QString, QString> Scoring::habitatSides(QVector<QVector<Hexagon*>>& tiles, int row, int col) {
+
     std::map<QString, QString> sides;
     QVector<QString> sideNames = {"Top-Left", "Top-Right", "Right", "Bottom-Right", "Bottom-Left", "Left"};
     QVector<QString> habitats = tiles[row][col]->getTileData()->getHabitats();
+
     if(habitats.size() == 1)
         for(const auto& sn : sideNames)
             sides[sn] = habitats[0];
