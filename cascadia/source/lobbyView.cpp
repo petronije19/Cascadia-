@@ -317,6 +317,7 @@ void LobbyView::displayMessageToClient(const QString &message)
     chatBox->addItem(message);
 }
 
+// prekid aplikacije kada dodje do ove metode
 void LobbyView::returnToMainMenu()
 {
     if (!parentWidget) return;
@@ -326,9 +327,9 @@ void LobbyView::returnToMainMenu()
             ->findChild<QStackedWidget *>("stackedWidget")
         );
 
-    currentWidget->setCurrentIndex(6);
+    currentWidget->setCurrentIndex(4);
 
-    QWidget *page = currentWidget->widget(6);
+    QWidget *page = currentWidget->widget(4);
     if (!page) return;
 
     if (page->layout()) {

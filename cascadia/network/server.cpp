@@ -71,6 +71,8 @@ bool Server::isStarted() const
 
 void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSocket)
 {
+    numClients++;
+
     qDebug() << "A client connected to server: " << username;
 
     connect(clientSocket, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
@@ -83,8 +85,16 @@ void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSock
 
 void Server::on_clientDisconnected()
 {
-    qDebug() << "Client diconnected.";
+    numClients--;
+    qDebug() << "Client diconnected from this server.";
     emit clientDisconnect();
+
+    if(!numClients) {
+        clients.clear();
+        server->close();
+        _isStarted = false;
+        qDebug() << "Server stopped.";
+    }
 }
 
 void Server::on_readyRead()
@@ -101,11 +111,9 @@ void Server::on_stopServer() {
 
         client->write("disconnect");
         client->flush();
+
+        // radi i bez ovoga, ovako bi se dva puta pozivalo on_clientDisconnected()
+        // connect(client, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
     }
     emit stopServer();
-
-    clients.clear();
-    server->close();
-    _isStarted = false;
-    qDebug() << "Server stopped.";
 }

@@ -35,6 +35,7 @@ private:
     QTcpServer *server;
     QVector<QTcpSocket*> clients;
     bool _isStarted;
+    int numClients = 0;
 };
 
 #endif // SERVER_H

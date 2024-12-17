@@ -53,30 +53,19 @@ void Client::on_readyRead() {
 //kada klijent prekine vezu (iz GUI)
 void Client::on_disconnectClient() {
 
-    qDebug() << "1Client disconnected from server.";
     if (m_socket) {
-
-        qDebug() << "2Client disconnected from server.";
 
         //sve signal-slot veze koje su rucno definisane
         //ne utice na interne, ugradjene veze sa serverom (preko QTcpSocket-a)
         disconnect(m_socket, nullptr, nullptr, nullptr);
 
-        qDebug() << "3Client disconnected from server.";
-
         if (m_socket->isOpen()) {
-
-            qDebug() << "4Client disconnected from server.";
             m_socket->disconnectFromHost();
-
-            qDebug() << "5Client disconnected from server.";
+            qDebug() << "Client disconnected from server.";
 
             if (m_socket->state() != QAbstractSocket::UnconnectedState) {
-
-                qDebug() << "6Client disconnected from server.";
                 m_socket->waitForDisconnected();
             }
-            qDebug() << "7Client disconnected from server.";
         }
         m_socket->deleteLater();
         m_socket = nullptr;
