@@ -145,9 +145,11 @@ private:
     TileData* m_lastPlacedTile;
     TileData* m_currentSelectedTile;
     int m_currentSelectedTileIndex;
-    std::string m_currentSelectedToken;
-    TileData* m_placedTokenTile;
+    QString m_currentSelectedToken;
+    Hexagon* m_placedTokenTile;
+    Hexagon* m_lastPlacedHexagon;
     std::string m_threeTokensSame;
+    bool m_confirmButtonClicked;
     bool m_threeTokensSameChanged;
     //bool m_allTokensSame;
     bool m_currentPlayerUsedPineconeChooseAny;

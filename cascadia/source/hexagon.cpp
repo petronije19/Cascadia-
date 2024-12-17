@@ -94,11 +94,16 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
     tileData->setHabitats(habitats);
     tileData->setRotation(rotation);
 
-    QString fileName =habitats[0];
-    if(habitats.size() == 2)
-        fileName += "+" + habitats[1];
-    currentPixmap=generateImage(animals, habitats, rotation);
-
+    if(habitats.size() != 0){
+        QString fileName =habitats[0];
+        if(habitats.size() == 2)
+            fileName += "+" + habitats[1];
+        currentPixmap=generateImage(animals, habitats, rotation);
+    }
+    else{
+        currentPixmap = QPixmap();
+        setBrush(QBrush(QColor(219, 224, 157)));
+    }
 }
 
 QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation)

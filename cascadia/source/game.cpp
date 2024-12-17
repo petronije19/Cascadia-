@@ -27,6 +27,7 @@ Game::Game(std::vector<Tile> currentTiles,
 }
 
 void Game::processTurnStart() {
+    m_confirmButtonClicked = false;
     m_threeTokensSameChanged = false;
     checkDuplicateTokens();
 }
@@ -234,7 +235,6 @@ void Game::processTurnEnd() {
  * display changes
  * processTurnStart()
 */
-
     if(m_playerOrder[-1] == m_currentPlayer){
         m_currentPlayer = m_playerOrder[0];
         m_turnsLeft--;
@@ -279,10 +279,24 @@ std::vector<std::string> Game::currentTokens() const {
 
 void Game::onCancelButtonClicked() {
     qDebug() << "Cancel button clicked.";
+    m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
+    m_lastPlacedHexagon = nullptr;
+    m_lastPlacedTile = nullptr;
+    m_board->disableCancelButton();
+    m_board->disableConfirmButton();
+    m_board->disablegetRotateClockwiseButton();
+    m_board->disableRotateCounterClockwiseButton();
 }
 
 void Game::onConfirmButtonClicked() {
     qDebug() << "Confirm button clicked.";
+    m_lastPlacedTile = nullptr;
+    m_confirmButtonClicked = true;
+    m_board->enableUndoButton();
+    m_board->disableCancelButton();
+    m_board->disableConfirmButton();
+    m_board->disablegetRotateClockwiseButton();
+    m_board->disableRotateCounterClockwiseButton();
 }
 
 void Game::onRotateCounterClockwiseButtonClicked() {
@@ -299,6 +313,10 @@ void Game::onLeftArrowButtonClicked() {
 
 void Game::onUndoButtonClicked() {
     qDebug() << "Undo button clicked.";
+    m_confirmButtonClicked = false;
+    m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
+    m_lastPlacedHexagon = nullptr;
+    m_board->disableUndoButton();
 }
 
 void Game::onRulesButtonClicked() {
@@ -314,23 +332,39 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
     qDebug() << "Hexagon clicked at row:" << tileData->getRow()
              << "col:" << tileData->getCol()
              << tileData->getPlacedTile();
-    if(m_currentSelectedTile != nullptr && !tileData->getPlacedTile()){
+    if(m_currentSelectedTile != nullptr && !tileData->getPlacedTile() && tileData->getIsValid()){
         hexagon->setTileData(m_currentSelectedTile->getId(), true, false, "", m_currentSelectedTile->getAnimals(), m_currentSelectedTile->getHabitats(), m_currentSelectedTile->getRotation());
         m_lastPlacedTile = m_currentSelectedTile;
         m_currentSelectedTile = nullptr;
+        m_lastPlacedHexagon = hexagon;
         m_board->enableCancelButton();
         m_board->enableConfirmButton();
         m_board->enablegetRotateClockwiseButton();
         m_board->enableRotateCounterClockwiseButton();
     }
-
+    else if(m_lastPlacedTile != nullptr && m_currentSelectedToken == "" && !tileData->getPlacedTile() && tileData->getIsValid()){
+        hexagon->setTileData(m_lastPlacedTile->getId(), true, false, "", m_lastPlacedTile->getAnimals(), m_lastPlacedTile->getHabitats(), m_lastPlacedTile->getRotation());
+        m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
+        m_lastPlacedHexagon = hexagon;
+    }
+    else if(m_currentSelectedToken != ""
+               && tileData->getPlacedTile()
+               && tileData->getPlacedToken() == ""
+               && tileData->getAnimals().contains(m_currentSelectedToken)){
+        m_placedTokenTile = hexagon;
+        //disable undo
+        m_lastPlacedTile = nullptr;
+        m_lastPlacedHexagon = nullptr;
+        m_currentSelectedToken = nullptr;
+        processTurnEnd();
+    }
 }
 
 void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
     qDebug() << "Current hexagon clicked at row:" << hexagon->getTileData()->getRow()
     << "col:" << hexagon->getTileData()->getCol()
     << hexagon->getTileData()->getId();
-    if(m_lastPlacedTile == nullptr){
+    if(m_lastPlacedTile == nullptr && !m_confirmButtonClicked){
         m_currentSelectedTile = hexagon->getTileData();
         for(int i = 0; i < m_currentTiles.size(); i++){
             if(m_currentTiles[i].tileNumber() == m_currentSelectedTile->getId()){

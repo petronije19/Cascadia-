@@ -102,10 +102,12 @@ bool Board::getIsMultiplayer() const {
 
 void Board::enableCancelButton() const {
     cancelButton->setEnabled(true);
+    cancelButton->setVisible(true);
 }
 
 void Board::enableConfirmButton() const {
     confirmButton->setEnabled(true);
+    confirmButton->setVisible(true);
 }
 
 void Board::enableRotateCounterClockwiseButton() const {
@@ -116,6 +118,34 @@ void Board::enableRotateCounterClockwiseButton() const {
 void Board::enablegetRotateClockwiseButton() const {
     rotateClockwiseButton->setEnabled(true);
     rotateClockwiseButton->setVisible(true);
+}
+
+void Board::enableUndoButton() const {
+    undoButton->setEnabled(true);
+}
+
+void Board::disableCancelButton() const {
+    cancelButton->setEnabled(false);
+    cancelButton->setVisible(false);
+}
+
+void Board::disableConfirmButton() const {
+    confirmButton->setEnabled(false);
+    confirmButton->setVisible(false);
+}
+
+void Board::disableRotateCounterClockwiseButton() const {
+    rotateCounterClockwiseButton->setEnabled(false);
+    rotateCounterClockwiseButton->setVisible(false);
+}
+
+void Board::disablegetRotateClockwiseButton() const {
+    rotateClockwiseButton->setEnabled(false);
+    rotateClockwiseButton->setVisible(false);
+}
+
+void Board::disableUndoButton() const {
+    undoButton->setEnabled(false);
 }
 
 void Board::setIsMultiplayer(bool newIsMultiplayer) {
@@ -194,6 +224,8 @@ QGraphicsView* Board::createTopView() {
     currentPlayerLabel->setAlignment(Qt::AlignCenter);
     currentPlayerLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
 
+    undoButton->setEnabled(false);
+
     layout->addStretch();
     layout->addWidget(leftArrowButton);
     layout->addWidget(undoButton);
@@ -242,6 +274,7 @@ QGraphicsView* Board::createBottomView() {
     cancelButton->move((view->width() - 7.5*cancelButton->width())/2 ,0);
     cancelButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     cancelButton->setEnabled(false);
+    cancelButton->setVisible(false);
     scene->addWidget(cancelButton);
 
     confirmButton = new QPushButton("Confirm", view);
@@ -249,6 +282,7 @@ QGraphicsView* Board::createBottomView() {
     confirmButton->move((view->width() - 5*confirmButton->width())/2 ,0);
     confirmButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     confirmButton->setEnabled(false);
+    confirmButton->setVisible(false);
     scene->addWidget(confirmButton);
 
     turnsLeftLabel = new QLabel("turnsLeftLabel", view);

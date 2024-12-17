@@ -60,7 +60,7 @@ void GameGui::setupUi() {
         QVector<QVector<Hexagon*>> hexagons = playerOrder[i]->hexagonGrid()->getBoardTiles();
         for (auto& vecHex : hexagons) {
             for (auto* hex : vecHex) {
-                //if(hex->getTileData()->getIsValid()){
+                //if(hex->getTileData()->getIsValid() || hex->getTileData()->getPlacedTile()){
                 QObject::connect(hex, &Hexagon::hexagonClicked, m_game, &Game::onHexagonClicked);
                 //}
             }
