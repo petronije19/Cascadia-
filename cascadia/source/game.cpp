@@ -1,6 +1,8 @@
 #include "game.h"
 #include "setupGame.h"
 #include <QDebug>
+#include <QDesktopServices>
+
 
 Game::Game(std::vector<Tile> currentTiles,
            std::vector<Tile> allTiles,
@@ -24,6 +26,8 @@ Game::Game(std::vector<Tile> currentTiles,
     m_turnsLeft = 19;
     m_currentPlayer = m_playerOrder[0];
     m_board->setCurrentPlayer(m_currentPlayer);
+    m_board->updateCurrentPlayerLabel();
+
     processTurnStart();
 
     //QObject::connect(board, &Board::replaceDuplicateButtonClicked, this, &Game::onReplaceDuplicateButtonClicked);
@@ -349,6 +353,11 @@ void Game::onUndoButtonClicked() {
 
 void Game::onRulesButtonClicked() {
     qDebug() << "Rules button clicked.";
+    QUrl url("https://drive.google.com/file/d/1fY8-__M2f0QSxvBi0P2oycG6F0l1yJiI/view");
+
+    if (!QDesktopServices::openUrl(url)) {
+        qDebug() << "Failed to open PDF.";
+    }
 }
 
 void Game::onRightArrowButtonClicked() {
