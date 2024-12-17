@@ -153,6 +153,7 @@ private:
     Hexagon* m_placedTokenTile;
     Hexagon* m_lastPlacedHexagon;
     std::string m_threeTokensSame;
+    bool m_singleplayer;
     bool m_confirmButtonClicked;
     bool m_threeTokensSameChanged;
     //bool m_allTokensSame;

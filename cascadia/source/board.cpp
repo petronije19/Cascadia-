@@ -128,6 +128,10 @@ void Board::enableTokenButton(int i) const{
     currentTokens[i]->setEnabled(true);
 }
 
+void Board::enableReplaceDuplicateButton() const{
+    replaceDuplicateButton->setEnabled(true);
+}
+
 void Board::disableCancelButton() const {
     cancelButton->setEnabled(false);
     cancelButton->setVisible(false);
@@ -154,6 +158,10 @@ void Board::disableUndoButton() const {
 
 void Board::disableTokenButton(int i) const{
     currentTokens[i]->setEnabled(false);
+}
+
+void Board::disableReplaceDuplicateButton() const{
+    replaceDuplicateButton->setEnabled(false);
 }
 
 void Board::setIsMultiplayer(bool newIsMultiplayer) {
@@ -481,6 +489,7 @@ QGraphicsView* Board::createRightSideView() {
     replaceDuplicateButton->setFixedSize(170, 50);
     replaceDuplicateButton->move((rightSideView->width() - replaceDuplicateButton->width()) / 2, 15);
     replaceDuplicateButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
+    replaceDuplicateButton->setEnabled(false);
     rightSideScene->addWidget(replaceDuplicateButton);
 
     for (int i = 0; i < 4; ++i) {
