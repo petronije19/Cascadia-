@@ -104,6 +104,8 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
         currentPixmap = QPixmap();
         setBrush(QBrush(QColor(219, 224, 157)));
     }
+
+    update();
 }
 
 QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation)

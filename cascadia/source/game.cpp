@@ -409,7 +409,7 @@ void Game::onRotateCounterClockwiseButtonClicked() {
         }
 
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
-        m_lastPlacedHexagon->update();
+        //m_lastPlacedHexagon->update();
         qDebug() << "Nova rotacija trenutne pločice:" << rot;
     } else {
         qDebug() << "Nema selektovane pločice za rotaciju.";
@@ -431,7 +431,7 @@ void Game::onRotateClockwiseButtonClicked() {
         }
         //void setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation);
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
-        m_lastPlacedHexagon->update();
+        //m_lastPlacedHexagon->update();
         qDebug() << "Nova rotacija trenutne pločice:" << rot;
     } else {
         qDebug() << "Nema selektovane pločice za rotaciju.";
