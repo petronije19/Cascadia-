@@ -21,9 +21,10 @@ signals:
     void newClientConnected(const QString &username);
     void clientDisconnect();
     void newMessage(const QString &message);
+    void stopServer();
 
 public slots:
-    void stopServer();
+    void on_stopServer();
 
 private slots:
     void on_clientConnecting(const QString& username, QTcpSocket *clientSocket);

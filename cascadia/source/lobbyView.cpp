@@ -212,6 +212,10 @@ void LobbyView::renderConnectToHostView() {
             qDebug() << "Server IP is empty!";
             return;
         }
+        if (username.isEmpty()) {
+            qDebug() << "Username is empty!";
+            return;
+        }
         qDebug() << "Connect Join Game button to server";
         // TODO: fix port
         emit connectToServer(serverIp, 12345, username);

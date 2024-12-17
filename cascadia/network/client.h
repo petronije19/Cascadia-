@@ -26,6 +26,7 @@ public slots:
     void on_connectClient();
     void on_disconnectClient();
     void on_disconnectedFromServer();
+    void on_readyRead();
     // void on_readMessageFromServer(); // TODO: citanje pristigle poruke sa servera
 
 private:

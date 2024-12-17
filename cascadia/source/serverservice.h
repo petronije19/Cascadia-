@@ -19,9 +19,11 @@ signals:
     void clientConnected(const QString &username);
     void messageReceived(const QString &message);
     void clientDisconnected();
+    void serverStopped();
 
 public slots:
     void on_stopServerRequested();
+    void on_stopServer();
 
 private slots:
     void on_btnStartGame_clicked();

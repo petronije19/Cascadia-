@@ -95,13 +95,15 @@ void Server::on_readyRead()
     sendMessageToAllClients(message, clientSocket);
 }
 
-void Server::stopServer() {
+void Server::on_stopServer() {
+
     for (QTcpSocket *client : clients) {
-        // Kada server pozove disconnectFromHost, soketi ne budu odmah diskonektovani.
-        // Potrebno je vreme za razmenu FIN/ACK paketa u TCP vezi.
-        // Klijenti sami sebe unistavaju.
-        client->disconnectFromHost();
+
+        client->write("disconnect");
+        client->flush();
     }
+    emit stopServer();
+
     clients.clear();
     server->close();
     _isStarted = false;

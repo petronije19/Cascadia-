@@ -1,9 +1,7 @@
 #include "serverservice.h"
 #include <QDebug>
 
-ServerService::ServerService() {
-    server = nullptr;
-}
+ServerService::ServerService() : server{nullptr} {}
 
 void ServerService::startServer() {
 
@@ -38,5 +36,10 @@ void ServerService::on_messageReceived(const QString &message)
 
 void ServerService::on_stopServerRequested()
 {
-    server->stopServer();
+    server->on_stopServer();
+}
+
+void ServerService::on_stopServer()
+{
+    emit serverStopped();
 }
