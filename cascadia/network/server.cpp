@@ -1,11 +1,15 @@
 #include "server.h"
 #include <QDebug>
 
-Server::Server(int port, QObject *parent)
+Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
     : QObject{parent}
 {
-    if (port <= 0) {
-        qDebug() << "Invalid port value:" << port;
+    if (startPort <= 0) {
+        qDebug() << "Invalid start port value:" << startPort;
+        return;
+    }
+    if (endPort <= 0) {
+        qDebug() << "Invalid end port value:" << endPort;
         return;
     }
 
@@ -24,16 +28,18 @@ Server::Server(int port, QObject *parent)
         });
     });
 
-    // connect(server, &QTcpServer::newConnection, this, &Server::on_clientConnecting);
-
-    auto _isStarted = server->listen(QHostAddress::Any, port);
-    if(!_isStarted) {
-        qDebug() << "Server could not start";
-    } else {
-        qDebug() << "Server started at port:" << port;
-        // ako su server i klijent na razlicitim racunarima u istoj lokalnoj mrezi:
-        // koristi se IP adresa servera: 192.168.x.x
-        printServerAddress();
+    // Kada se TCP veza zatvori soket moze ostati u TIME_WAIT stanju neko vreme,
+    // sto znaci da port nece jos uvek biti dostupan za novu vezu
+    for (quint16 port = startPort; port <= endPort; ++port) {
+        if (server->listen(QHostAddress::Any, port)) {
+            qDebug() << "Server started successfully on port:" << port;
+            // currentPort = port;
+            _isStarted = true;
+            printServerAddress();
+            break;
+        } else {
+            qDebug() << "Failed to start server on port:" << port << "-" << server->errorString();
+        }
     }
 }
 
@@ -42,7 +48,6 @@ Server::~Server()
     if (_isStarted) {
         stopServer();
     }
-
     qDebug() << "Server destructor called. Resources have been cleaned up.";
 }
 
@@ -88,13 +93,6 @@ void Server::on_clientDisconnected()
     numClients--;
     qDebug() << "Client diconnected from this server.";
     emit clientDisconnect();
-
-    if(!numClients) {
-        clients.clear();
-        server->close();
-        _isStarted = false;
-        qDebug() << "Server stopped.";
-    }
 }
 
 void Server::on_readyRead()
@@ -111,9 +109,18 @@ void Server::on_stopServer() {
 
         client->write("disconnect");
         client->flush();
-
-        // radi i bez ovoga, ovako bi se dva puta pozivalo on_clientDisconnected()
-        // connect(client, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
     }
     emit stopServer();
+
+    if(!numClients) {
+        clients.clear();
+        if (server->isListening()) {
+            server->close();
+        }
+        delete server;
+        server = nullptr;
+        _isStarted = false;
+        numClients = 0;
+        qDebug() << "Server stopped.";
+    }
 }

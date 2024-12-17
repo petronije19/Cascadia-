@@ -8,7 +8,7 @@
 class Client : public QObject {
     Q_OBJECT
 public:
-    Client(QString ipAddress, int port, QString username, QObject* parent = nullptr);
+    Client(QString ipAddress, quint16 port, QString username, QObject* parent = nullptr);
     ~Client();
 
     // void sendMessage(const QString& message); // TODO: slanje poruke serveru

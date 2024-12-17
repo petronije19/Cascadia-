@@ -11,7 +11,7 @@ class Server : public QObject {
     Q_OBJECT
 
 public:
-    Server(int port, QObject *parent = nullptr);
+    Server(quint16 startPort, quint16 endPort, QObject *parent = nullptr);
     ~Server();
     bool isStarted() const;
     void printServerAddress();

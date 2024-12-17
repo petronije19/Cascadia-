@@ -3,7 +3,7 @@
 
 ClientService::ClientService() : client{nullptr} {}
 
-void ClientService::connectToServer(const QString &hostAddress, int port, const QString &username) {
+void ClientService::connectToServer(const QString &hostAddress, quint16 port, const QString &username) {
     if (client == nullptr) {
         client = new Client(hostAddress, port, username);
 

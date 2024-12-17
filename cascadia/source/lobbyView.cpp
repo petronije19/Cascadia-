@@ -312,7 +312,6 @@ void LobbyView::displayMessageToClient(const QString &message) {
     chatBox->addItem(message);
 }
 
-// prekid aplikacije kada dodje do ove metode
 void LobbyView::returnToMainMenu() {
     if (!parentWidget) return;
 
@@ -343,7 +342,7 @@ void LobbyView::returnToMainMenu() {
     VBLayout->setContentsMargins(20, 20, 20, 20);
     VBLayout->setAlignment(Qt::AlignCenter);
 
-    QLabel *label = new QLabel("Connection lost. Server is closed.");
+    QLabel *label = new QLabel("The server has been shut down by the host. You have been disconnected.");
     label->setAlignment(Qt::AlignCenter);
     label->setStyleSheet("font-size: 18px; color: white;");
     VBLayout->addWidget(label, 0, Qt::AlignCenter);

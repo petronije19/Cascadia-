@@ -2,7 +2,7 @@
 #include <QHostAddress>
 #include <QDebug>
 
-Client::Client(QString ipAddress, int port, QString username, QObject* parent)
+Client::Client(QString ipAddress, quint16 port, QString username, QObject* parent)
     : QObject(parent), m_socket(new QTcpSocket(this)), m_username(username) {
 
     m_socket->connectToHost(QHostAddress(ipAddress), port);

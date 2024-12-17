@@ -6,12 +6,12 @@ ServerService::ServerService() : server{nullptr} {}
 void ServerService::startServer() {
 
     if (server == nullptr) {
-        int port = std::atoi("12345");
-        server = new Server(port);
+        server = new Server(12345, 12355);
 
         connect(server, &Server::newClientConnected, this, &ServerService::on_newClientConnected);
         connect(server, &Server::clientDisconnect, this, &ServerService::on_clientDisconnected);
         connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
+        connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
     }
 }
 
@@ -41,5 +41,7 @@ void ServerService::on_stopServerRequested()
 
 void ServerService::on_stopServer()
 {
+    server = nullptr;
+    qDebug() << "Server is nullptr again";
     emit serverStopped();
 }
