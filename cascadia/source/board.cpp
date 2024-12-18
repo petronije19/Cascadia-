@@ -203,6 +203,10 @@ void Board::updateCurrentPlayerLabel() {
     }
 }
 
+QLabel *Board::getTurnsLeftLabel() const {
+    return turnsLeftLabel;
+}
+
 
 
 QGraphicsView* Board::createTopView() {
@@ -311,7 +315,7 @@ QGraphicsView* Board::createBottomView() {
     confirmButton->setVisible(false);
     scene->addWidget(confirmButton);
 
-    turnsLeftLabel = new QLabel("turnsLeftLabel", view);
+    turnsLeftLabel = new QLabel("Turns left:  19", view);
     turnsLeftLabel->setFixedSize(150, 50);
     turnsLeftLabel->move((view->width() - turnsLeftLabel->width()) / 2 - 50, 0);
     turnsLeftLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");

@@ -71,6 +71,8 @@ public:
     QVector<Token*> getCurrentTokens() const;
     void updateCurrentPlayerLabel();
 
+    QLabel *getTurnsLeftLabel() const;
+
 signals:
     void replaceDuplicateButtonClicked();
     void cancelButtonClicked();

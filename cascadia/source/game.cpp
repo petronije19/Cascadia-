@@ -307,6 +307,7 @@ void Game::processTurnEnd() {
     if(m_playerOrder.last() == m_currentPlayer){
         m_currentPlayer = m_playerOrder[0];
         m_turnsLeft--;
+        m_board->getTurnsLeftLabel()->setText("Turns left:  " + QString::number(m_turnsLeft));
         if(m_turnsLeft == 0){
             calculateScore();
             return;
