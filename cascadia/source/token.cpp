@@ -119,7 +119,9 @@ void Token::displayTokenImage(QString animal) {
     QString fileName = animal + ".png";
 
     //currentImage = QPixmap(images[randomIndex]); // Postavljamo odgovarajuću sliku
-    setPixmap(QPixmap(":/resources/tokens/" + fileName)); //dodata linija za azuriranje tokena, token se menja
+    setPixmap(QPixmap(":/resources/tokens/" + fileName)); //dodata linija za azuriranje tokena, token se menja\
+
+    update();
 }
 
 void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {

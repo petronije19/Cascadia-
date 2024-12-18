@@ -99,7 +99,7 @@ void Game::clearDuplicateTokens() {
     for(int i = 0; i < 3 && !m_allTokens.empty(); ++i){
         if(m_currentTokens[i] == m_threeTokensSame){
             std::string newToken = m_allTokens.back();
-            qDebug() << newToken;
+            //qDebug() << newToken;
             m_allTokens.pop_back();
             oldTokens.push_back(m_currentTokens[i]);
             m_currentTokens[i] = newToken;
@@ -149,38 +149,54 @@ void Game::clearAllTokens() {
  *       -> checkDuplicateTokens()
 */
 
-    std::vector<std::string> newTokens;
-
-    while (newTokens.size() < 4 && !m_allTokens.empty()) {
-        newTokens.push_back(m_allTokens.back());
+    std::vector<std::string> oldTokens;
+    for(int i = 0; i < 4 && !m_allTokens.empty(); ++i){
+        std::string newToken = m_allTokens.back();
         m_allTokens.pop_back();
+        oldTokens.push_back(m_currentTokens[i]);
+        m_currentTokens[i] = newToken;
+        m_currentHexagonTokens[i]->displayTokenImage(QString::fromStdString(newToken));
     }
 
-    //mozda i ne treba u while newTokens.size() - proveriti ?
-    while (newTokens.size() == 4 && std::all_of(newTokens.begin(), newTokens.end(),
-                                                [&] (const std::string& token) { return token == newTokens[0]; })) {
-        // ako su svi isti vrati anzad
-        m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
-        // mesaj tokene iz setupgame???
-        SetupGame::shuffleTokens(m_allTokens);
-        // ponovo izvlaci
-        newTokens.clear();
-        for (int i = 0; i < 4 && !m_allTokens.empty(); ++i) {
-            newTokens.push_back(m_allTokens.back());
-            m_allTokens.pop_back();
-        }
+    for (auto &t : oldTokens) {
+        m_allTokens.push_back(t);
     }
 
-    // postavi trenutne tokene
-    m_currentTokens = newTokens;
-    //vrati tokene u sve tokene za kasnije opet
-    m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
-    // mesaj tokene iz setupgame??
     SetupGame::shuffleTokens(m_allTokens);
+    checkDuplicateTokens();
 
-    //display change!!!!!!!
-    if(m_threeTokensSameChanged == false) // ako ih je tri skoci gore
-        checkDuplicateTokens();
+    // std::vector<std::string> newTokens;
+
+    // while (newTokens.size() < 4 && !m_allTokens.empty()) {
+    //     newTokens.push_back(m_allTokens.back());
+    //     m_allTokens.pop_back();
+    // }
+
+    // //mozda i ne treba u while newTokens.size() - proveriti ?
+    // while (newTokens.size() == 4 && std::all_of(newTokens.begin(), newTokens.end(),
+    //                                             [&] (const std::string& token) { return token == newTokens[0]; })) {
+    //     // ako su svi isti vrati anzad
+    //     m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
+    //     // mesaj tokene iz setupgame???
+    //     SetupGame::shuffleTokens(m_allTokens);
+    //     // ponovo izvlaci
+    //     newTokens.clear();
+    //     for (int i = 0; i < 4 && !m_allTokens.empty(); ++i) {
+    //         newTokens.push_back(m_allTokens.back());
+    //         m_allTokens.pop_back();
+    //     }
+    // }
+
+    // // postavi trenutne tokene
+    // m_currentTokens = newTokens;
+    // //vrati tokene u sve tokene za kasnije opet
+    // m_allTokens.insert(m_allTokens.end(), newTokens.begin(), newTokens.end());
+    // // mesaj tokene iz setupgame??
+    // SetupGame::shuffleTokens(m_allTokens);
+
+    // //display change!!!!!!!
+    // if(m_threeTokensSameChanged == false) // ako ih je tri skoci gore
+    //     checkDuplicateTokens();
 
 }
 
@@ -193,10 +209,10 @@ void Game::removeSoloTilesAndTokens() {
 
     int randomIndex = rand() % 4;
 
-    if (!m_currentTiles.empty() && !m_currentTokens.empty()) {
-        m_currentTiles.erase(m_currentTiles.begin() + randomIndex);
-        m_currentTokens.erase(m_currentTokens.begin() + randomIndex);
-    }
+    // if (!m_currentTiles.empty() && !m_currentTokens.empty()) {
+    //     m_currentTiles.erase(m_currentTiles.begin() + randomIndex);
+    //     m_currentTokens.erase(m_currentTokens.begin() + randomIndex);
+    // }
     qDebug() << randomIndex;
     //m_currentHexagons[randomIndex]->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
 
