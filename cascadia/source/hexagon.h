@@ -22,11 +22,11 @@ public:
 
     void setCurrentPixmap(const QPixmap &newCurrentPixmap);
 
-    QPixmap generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation);
+    QPixmap generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation, QString placedToken);
 
     QPointF getPolygonCenter() const;
 
-    void drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize);
+    void drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize, bool placed);
 
 signals:
     void hexagonClicked(Hexagon* hexagon);
