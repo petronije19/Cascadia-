@@ -145,7 +145,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     int animalSize = width / 3;
     QVector<QPointF> positions;
 
-    qDebug()<<"placedToke:: "<<placedToken;
+    //qDebug()<<"placedToke:: "<<placedToken;
     if(placedToken==""){
         // 2. Dodaj slike životinja
 
@@ -248,7 +248,7 @@ void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 
     emit hexagonClicked(this);
 
-    qDebug() << getTileData()->getRow() << getTileData()->getCol();
+    //qDebug() << getTileData()->getRow() << getTileData()->getCol();
 
     if(getTileData()->getIsValid()) {
 

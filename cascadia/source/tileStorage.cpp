@@ -33,7 +33,7 @@ void TileStorage::parseAllTilesFromJson(const QString& jsonFilePath) {
     QJsonObject root = doc.object();
 
     QJsonArray allTilesArray = root.value("allTiles").toArray();
-    qDebug() << "All Tiles Array size:" << allTilesArray.size();
+    // qDebug() << "All Tiles Array size:" << allTilesArray.size();
     for (const QJsonValue& tileValue : allTilesArray) {
         QJsonObject tileObj = tileValue.toObject();
         int tileNumber = tileObj.value("tileNum").toString().toInt();
