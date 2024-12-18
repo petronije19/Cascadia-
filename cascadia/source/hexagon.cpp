@@ -209,10 +209,13 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
 
 void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize, bool placed) {
     for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
+        QString animalPath;
         if(placed){
-            QString animalPath = ":/resources/placedTokens/" + animals[i] + ".png";
+            animalPath = ":/resources/placedTokens/" + animals[i] + ".png";
         }
-        QString animalPath = ":/resources/tokens/" + animals[i] + ".png";
+        else{
+            animalPath = ":/resources/tokens/" + animals[i] + ".png";
+        }
         QPixmap animalPixmap(animalPath);
 
         if (!animalPixmap.isNull()) {
