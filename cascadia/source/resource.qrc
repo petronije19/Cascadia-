@@ -35,5 +35,10 @@
         <file>resources/tokens/hawk.png</file>
         <file>resources/tokens/salmon.png</file>
         <file>resources/images/pinecone.png</file>
+        <file>resources/placedTokens/salmon.png</file>
+        <file>resources/placedTokens/hawk.png</file>
+        <file>resources/placedTokens/fox.png</file>
+        <file>resources/placedTokens/elk.png</file>
+        <file>resources/placedTokens/bear.png</file>
     </qresource>
 </RCC>
