@@ -74,3 +74,4 @@ void Player::calculateScore()
         qDebug() << h.first.toUtf8().constData() << "-" << h.second;
     qDebug() << "\n";
 }
+

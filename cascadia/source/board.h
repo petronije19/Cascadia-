@@ -78,6 +78,7 @@ public:
     void updateCurrentPlayerLabel();
 
     QLabel *getTurnsLeftLabel() const;
+    QPushButton* getFreeChoiceButton() const;
     void onFreeChoiceClicked();
 
 signals:
@@ -90,6 +91,8 @@ signals:
     void undoButtonClicked();
     void rulesButtonClicked();
     void rightArrowButtonClicked();
+    void freeChoiceClicked();
+
 
 
 private:

@@ -55,6 +55,11 @@ void GameGui::setupUi() {
         QObject::connect(rightArrowButton, &QPushButton::clicked, m_game, &Game::onRightArrowButtonClicked);
     }
 
+    QPushButton* freeChoiceButton = m_game->board()->getFreeChoiceButton();
+    if (freeChoiceButton && m_game) {
+        QObject::connect(freeChoiceButton, &QPushButton::clicked, m_game, &Game::onFreeChoiceButtonClicked);
+    }
+
     QVector<Player*> playerOrder = m_game->playerOrder();
     for(int i = 0; i < playerOrder.size(); i++){
         QVector<QVector<Hexagon*>> hexagons = playerOrder[i]->hexagonGrid()->getBoardTiles();

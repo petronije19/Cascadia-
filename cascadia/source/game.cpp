@@ -25,6 +25,8 @@ Game::Game(std::vector<Tile> currentTiles,
     m_placedTokenTile = nullptr;
     m_turnsLeft = 7;
     m_currentPlayer = m_playerOrder[0];
+    m_currentPlayer->setPineconeNumber(5);
+
     m_board->setCurrentPlayer(m_currentPlayer);
     m_board->updateCurrentPlayerLabel();
     if(m_playerOrder.size() == 1){
@@ -609,3 +611,15 @@ Board *Game::board() const {
 std::vector<Tile> Game::currentTiles() const {
     return m_currentTiles;
 }
+
+void Game::onFreeChoiceButtonClicked() {
+    if (m_currentPlayer->pineconeNumber() > 0 && !m_currentPlayerUsedPineconeChooseAny) {
+        m_currentPlayerUsedPineconeChooseAny = true;
+        m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() - 1);
+        qDebug() << "Free choice activated. Pinecones left: " << m_currentPlayer->pineconeNumber();
+    } else {
+        qDebug() << "Free choice not allowed.";
+    }
+}
+
+

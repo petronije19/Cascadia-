@@ -24,6 +24,7 @@ public:
     void setHexagonGrid(HexagonGrid *newHexagonGrid);
     void calculateScore();
 
+
 private:
     int m_playerId;
     HexagonGrid* m_hexagonGrid;

@@ -408,7 +408,6 @@ QGraphicsView* Board::createLeftSideView() {
         msgBox.setText("Please choose how would you like to use the nature token.");
         QPushButton *option1Button = msgBox.addButton("Free choice", QMessageBox::ActionRole);
         QPushButton *option2Button = msgBox.addButton("Token exchange", QMessageBox::ActionRole);
-        QPushButton *cancelButton = msgBox.addButton("Cancel", QMessageBox::RejectRole);
 
         msgBox.setStyleSheet(
             "QMessageBox {"
@@ -436,8 +435,6 @@ QGraphicsView* Board::createLeftSideView() {
             onFreeChoiceClicked();
         } else if (msgBox.clickedButton() == option2Button) {
             qDebug() << "Token exchange";
-        } else if (msgBox.clickedButton() == cancelButton) {
-            qDebug() << "Canceled.";
         }
     });
 
@@ -802,45 +799,11 @@ QPushButton* Board::getRightArrowButton() const {
 }
 
 
- void Board::onFreeChoiceClicked() {
-    qDebug() << "Free choice clicked.";
-
-    for (int i = 0; i < currentTokens.size(); ++i) {
-        currentTokens[i]->setEnabled(true);
-        QObject::connect(currentTokens[i], &Token::tokenClicked, this, [this, i]() {
-            qDebug() << "Token chosen:" << i;
-
-            for (Hexagon* hex : currentHexagons) {
-                hex->setEnabled(true);
-
-                QObject::connect(hex, &Hexagon::hexagonClicked, this, [this, i, hex]() {
-                    qDebug() << "Hexagon chosen for token:" << i;
-
-                    if (!hex->getTileData()->getPlacedTile() && hex->getTileData()->getIsValid()) {
-                        hex->setTileData(hex->getTileData()->getId(),
-                                         true, false,
-                                         QString::number(currentTokens[i]->getIndex()),
-                                         hex->getTileData()->getAnimals(),
-                                         hex->getTileData()->getHabitats(),
-                                         hex->getTileData()->getRotation());
-
-                        for (Hexagon* h : currentHexagons) {
-                            h->setEnabled(false);
-                        }
-
-                        currentTokens[i]->setEnabled(false);
-                        QObject::disconnect(currentTokens[i], &Token::tokenClicked, nullptr, nullptr);
-
-                        qDebug() << "Token successfully placed on the hexagon.";
-
-                        for (Hexagon* h : currentHexagons) {
-                            QObject::disconnect(h, &Hexagon::hexagonClicked, nullptr, nullptr);
-                        }
-                    } else {
-                        qDebug() << "Invalid hexagon for placement.";
-                    }
-                });
-            }
-        });
-    }
+QPushButton *Board::getFreeChoiceButton() const {
+    return usePineconeButton;
 }
+
+void Board::onFreeChoiceClicked() {
+    emit freeChoiceClicked();
+}
+
