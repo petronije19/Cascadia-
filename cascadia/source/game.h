@@ -133,6 +133,7 @@ public slots:
     void onHexagonClicked(Hexagon* hexagon);
     void onCurrentHexagonClicked(Hexagon* hexagon);
     void onCurrentTokenClicked(Token* token);
+    //void onOption2ButtonClicked();
 
 private:
     Board* m_board;
