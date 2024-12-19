@@ -801,7 +801,8 @@ QPushButton* Board::getRightArrowButton() const {
     return rightArrowButton;
 }
 
-void Board::onFreeChoiceClicked() {
+
+ void Board::onFreeChoiceClicked() {
     qDebug() << "Free choice clicked.";
 
     for (int i = 0; i < currentTokens.size(); ++i) {
@@ -809,27 +810,35 @@ void Board::onFreeChoiceClicked() {
         QObject::connect(currentTokens[i], &Token::tokenClicked, this, [this, i]() {
             qDebug() << "Token chosen:" << i;
 
-
             for (Hexagon* hex : currentHexagons) {
                 hex->setEnabled(true);
+
                 QObject::connect(hex, &Hexagon::hexagonClicked, this, [this, i, hex]() {
                     qDebug() << "Hexagon chosen for token:" << i;
 
-                    hex->setTileData(hex->getTileData()->getId(),
-                                     true, false,
-                                     QString::number(currentTokens[i]->getIndex()),
-                                     hex->getTileData()->getAnimals(),
-                                     hex->getTileData()->getHabitats(),
-                                     hex->getTileData()->getRotation());
+                    if (!hex->getTileData()->getPlacedTile() && hex->getTileData()->getIsValid()) {
+                        hex->setTileData(hex->getTileData()->getId(),
+                                         true, false,
+                                         QString::number(currentTokens[i]->getIndex()),
+                                         hex->getTileData()->getAnimals(),
+                                         hex->getTileData()->getHabitats(),
+                                         hex->getTileData()->getRotation());
 
-                    for (Hexagon* h : currentHexagons) {
-                        h->setEnabled(false);
-                    }
-                    for (Token* t : currentTokens) {
-                        t->setEnabled(false);
-                    }
+                        for (Hexagon* h : currentHexagons) {
+                            h->setEnabled(false);
+                        }
 
-                    qDebug() << "Token successfully placed on the hexagon.";
+                        currentTokens[i]->setEnabled(false);
+                        QObject::disconnect(currentTokens[i], &Token::tokenClicked, nullptr, nullptr);
+
+                        qDebug() << "Token successfully placed on the hexagon.";
+
+                        for (Hexagon* h : currentHexagons) {
+                            QObject::disconnect(h, &Hexagon::hexagonClicked, nullptr, nullptr);
+                        }
+                    } else {
+                        qDebug() << "Invalid hexagon for placement.";
+                    }
                 });
             }
         });
