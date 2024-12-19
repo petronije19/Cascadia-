@@ -72,6 +72,7 @@ public:
     void updateCurrentPlayerLabel();
 
     QLabel *getTurnsLeftLabel() const;
+    void onFreeChoiceClicked();
 
 signals:
     void replaceDuplicateButtonClicked();
@@ -83,7 +84,8 @@ signals:
     void undoButtonClicked();
     void rulesButtonClicked();
     void rightArrowButtonClicked();
-    // Ukloni signal updateCurrentPlayerLabel jer je sada obična funkcija
+
+
 private:
     QWidget* parentWidget;
     QString backgroundColor;

@@ -1,6 +1,7 @@
 #include "board.h"
 #include "customgraphicsview.h"
 #include "mainwindow.h"
+#include "game.h"
 
 #include <QListWidget>
 
@@ -386,8 +387,8 @@ QGraphicsView* Board::createLeftSideView() {
         QMessageBox msgBox(parentWidget);
         msgBox.setWindowTitle("Msg");
         msgBox.setText("Please choose how would you like to use the nature token.");
-        QPushButton *option1Button = msgBox.addButton("1.Free choice", QMessageBox::ActionRole);
-        QPushButton *option2Button = msgBox.addButton("2.Token exchange", QMessageBox::ActionRole);
+        QPushButton *option1Button = msgBox.addButton("Free choice", QMessageBox::ActionRole);
+        QPushButton *option2Button = msgBox.addButton("Token exchange", QMessageBox::ActionRole);
         QPushButton *cancelButton = msgBox.addButton("Cancel", QMessageBox::RejectRole);
 
         msgBox.setStyleSheet(
@@ -413,13 +414,11 @@ QGraphicsView* Board::createLeftSideView() {
 
         if (msgBox.clickedButton() == option1Button) {
             qDebug() << "Free choice.";
-            // Implementacija za prvu opciju
+            onFreeChoiceClicked();
         } else if (msgBox.clickedButton() == option2Button) {
             qDebug() << "Token exchange";
-            // Implementacija za drugu opciju
         } else if (msgBox.clickedButton() == cancelButton) {
             qDebug() << "Canceled.";
-            // Otkazivanje - prozor se zatvara
         }
     });
 
@@ -492,9 +491,6 @@ QGraphicsView* Board::createLeftSideView() {
             "   color: #333333;"
             "}"
             );
-
-        msgBox.button(QMessageBox::Yes)->setText("Yes");
-        msgBox.button(QMessageBox::No)->setText("No");
 
         if (msgBox.exec() == QMessageBox::Yes) {
             QStackedWidget* stackedWidget = parentWidget->findChild<QStackedWidget*>();
@@ -780,4 +776,39 @@ QPushButton* Board::getRulesButton() const {
 
 QPushButton* Board::getRightArrowButton() const {
     return rightArrowButton;
+}
+
+void Board::onFreeChoiceClicked() {
+    qDebug() << "Free choice clicked.";
+
+    for (int i = 0; i < currentTokens.size(); ++i) {
+        currentTokens[i]->setEnabled(true);
+        QObject::connect(currentTokens[i], &Token::tokenClicked, this, [this, i]() {
+            qDebug() << "Token chosen:" << i;
+
+
+            for (Hexagon* hex : currentHexagons) {
+                hex->setEnabled(true);
+                QObject::connect(hex, &Hexagon::hexagonClicked, this, [this, i, hex]() {
+                    qDebug() << "Hexagon chosen for token:" << i;
+
+                    hex->setTileData(hex->getTileData()->getId(),
+                                     true, false,
+                                     QString::number(currentTokens[i]->getIndex()),
+                                     hex->getTileData()->getAnimals(),
+                                     hex->getTileData()->getHabitats(),
+                                     hex->getTileData()->getRotation());
+
+                    for (Hexagon* h : currentHexagons) {
+                        h->setEnabled(false);
+                    }
+                    for (Token* t : currentTokens) {
+                        t->setEnabled(false);
+                    }
+
+                    qDebug() << "Token successfully placed on the hexagon.";
+                });
+            }
+        });
+    }
 }
