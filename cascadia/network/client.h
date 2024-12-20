@@ -11,7 +11,7 @@ public:
     Client(QString ipAddress, quint16 port, QString username, QObject* parent = nullptr);
     ~Client();
 
-    // void sendMessage(const QString& message); // TODO: slanje poruke serveru
+    void sendMessage(const QString& message);
     void setUsername(const QString& username);
 
     QTcpSocket* getSocket();
@@ -20,14 +20,13 @@ public:
 signals:
     void clientConnected();
     void clientDisconnected();
-    //void messageReceived(const QString& message); // TODO: signal da je poruka primljena
+    void messageReceived(const QString& username, const QString& message);
 
 public slots:
     void on_connectClient();
     void on_disconnectClient();
     void on_disconnectedFromServer();
     void on_readyRead();
-    // void on_readMessageFromServer(); // TODO: citanje pristigle poruke sa servera
 
 private:
     QTcpSocket* m_socket;

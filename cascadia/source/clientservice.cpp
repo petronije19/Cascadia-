@@ -11,13 +11,14 @@ void ClientService::connectToServer(const QString &hostAddress, quint16 port, co
 
         connect(client, &Client::clientConnected, this, &ClientService::on_connectedToServer);
         connect(client, &Client::clientDisconnected, this, &ClientService::on_disconnectedFromServer);
-        // connect(client, &Client::messageReceived, this, &ClientService::on_messageReceived);
+        connect(client, &Client::messageReceived, this, &ClientService::on_messageReceived);
     }
 }
 
-// void ClientService::sendMessageToServer(const QString &message) {
-
-// }
+void ClientService::sendMessageToServer(const QString &message) {
+    // TODO: testirati kada se omoguci multiplejer igra
+    // client->sendMessage(message);
+}
 
 void ClientService::on_connectedToServer() {
     emit connectedToServer();
@@ -33,6 +34,6 @@ void ClientService::on_clientDisconnected() {
     client = nullptr;
 }
 
-// void ClientService::on_messageReceived(const QString &message) {
-//     emit messageReceived(message);
-// }
+void ClientService::on_messageReceived(const QString& username, const QString &message) {
+    emit messageReceived(username, message);
+}

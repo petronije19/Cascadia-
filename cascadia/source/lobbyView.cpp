@@ -120,6 +120,10 @@ void LobbyView::renderStartGameView() {
         mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor, new Player(0, "David"));
         mainWindow->board->setIsMultiplayer(true);
         mainWindow->board->createBoard(6);
+
+        connect(mainWindow->board, &Board::messageEntered, this, &LobbyView::handleMessage);
+        connect(this, &LobbyView::displayMessage, mainWindow->board, &Board::on_messageReceived);
+
     } else {
         qWarning() << "Parent widget is not MainWindow!";
     }
@@ -129,7 +133,17 @@ void LobbyView::renderStartGameView() {
     // page->setLayout(VBLayout);
     // page->update();
 
-    // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);    
+    // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+}
+
+void LobbyView::handleMessage(const QString &message) {
+
+    qDebug() << "Message entered: " << message;
+    emit messageEntered(message);
+}
+
+void LobbyView::displayMessage(const QString& username, const QString &message) {
+    emit displayMessage(username, message);
 }
 
 void LobbyView::renderConnectToHostView() {
@@ -311,10 +325,6 @@ void LobbyView::removeClient() {
 
 void LobbyView::notifyHost() {
 
-}
-
-void LobbyView::displayMessageToClient(const QString &message) {
-    chatBox->addItem(message);
 }
 
 void LobbyView::returnToMainMenu() {

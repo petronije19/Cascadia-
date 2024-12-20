@@ -195,8 +195,6 @@ void Board::updateCurrentPlayerLabel() {
     }
 }
 
-
-
 QGraphicsView* Board::createTopView() {
     const int viewWidth = 1150;
     const int viewHeight = 60;
@@ -542,12 +540,30 @@ QGraphicsView* Board::createChatBox() {
         chatBox->setFixedSize(viewWidth, viewHeight - messageInput->height());
         chatBox->setStyleSheet("QListWidget { background-color: " + chatBoxColor.name() + "; color: black; }");
 
-        scene->addWidget(messageInput)->setPos(0, 0);
-        scene->addWidget(chatBox)->setPos(0, messageInput->height());
+        scene->addWidget(messageInput)->setPos(0, chatBox->height());
+        scene->addWidget(chatBox)->setPos(0, 0);
 
+        connect(messageInput, &QLineEdit::returnPressed, this, [this]() {
+            QString text = messageInput->text();
+            if (!text.isEmpty()) {
+                emit messageEntered(text);
+                messageInput->clear();
+                // TODO: dodati username
+                chatBox->addItem(text);
+            }
+        });
     }
 
     return view;
+}
+
+void Board::on_messageReceived(const QString &username, const QString &message)
+{
+    if (chatBox) {
+        chatBox->addItem(username + ": " + message);
+    } else {
+        qDebug() << "Error: chatBox is not initialized!";
+    }
 }
 
 void Board::showEnlargedImage(const QString &imagePath) {

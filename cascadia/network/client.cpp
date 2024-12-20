@@ -20,10 +20,20 @@ Client::~Client() {
     delete m_socket;
 }
 
-// void Client::sendMessage(const QString &message)
-// {
+void Client::sendMessage(const QString &message)
+{
+    if (!m_socket || !m_socket->isOpen()) {
+        qDebug() << "Socket is not open. Cannot send message.";
+        return;
+    }
 
-// }
+    QByteArray messageData = message.toUtf8();
+
+    m_socket->write(messageData);
+    m_socket->flush();
+
+    qDebug() << "Message sent to server: " << message;
+}
 
 void Client::setUsername(const QString &username) {
     m_username = username;
@@ -48,9 +58,16 @@ void Client::on_connectClient() {
 }
 void Client::on_readyRead() {
 
+    if (!m_socket) return;
+
     QByteArray data = m_socket->readAll();
+
     if (data == "disconnect") {
         on_disconnectedFromServer();
+    } else {
+        qDebug() << "Message received from server:" << data;
+        QString message = QString::fromUtf8(data);
+        emit messageReceived(m_username, message);
     }
 }
 

@@ -69,6 +69,9 @@ public:
     QVector<Token*> getCurrentTokens() const;
     void updateCurrentPlayerLabel();
 
+public slots:
+    void on_messageReceived(const QString& username, const QString& message);
+
 signals:
     void replaceDuplicateButtonClicked();
     void cancelButtonClicked();
@@ -80,6 +83,8 @@ signals:
     void rulesButtonClicked();
     void rightArrowButtonClicked();
     // Ukloni signal updateCurrentPlayerLabel jer je sada obična funkcija
+    void messageEntered(const QString &message);
+
 private:
     QWidget* parentWidget;
     QString backgroundColor;

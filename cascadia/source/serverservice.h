@@ -17,7 +17,6 @@ public:
 
 signals:
     void clientConnected(const QString &username);
-    void messageReceived(const QString &message);
     void clientDisconnected();
     void serverStopped();
 
