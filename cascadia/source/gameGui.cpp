@@ -55,6 +55,16 @@ void GameGui::setupUi() {
         QObject::connect(rightArrowButton, &QPushButton::clicked, m_game, &Game::onRightArrowButtonClicked);
     }
 
+    QPushButton* freeChoiceButton = m_game->board()->getFreeChoiceButton();
+    if (freeChoiceButton && m_game) {
+        QObject::connect(freeChoiceButton, &QPushButton::clicked, m_game, &Game::onFreeChoiceButtonClicked);
+    }
+
+    QPushButton* replaceTokensButton = m_game->board()->getReplaceTokensButton();
+    if (replaceTokensButton && m_game) {
+        QObject::connect(replaceTokensButton, &QPushButton::clicked, m_game, &Game::onReplaceTokensButtonClicked);
+    }
+
     QVector<Player*> playerOrder = m_game->playerOrder();
     for(int i = 0; i < playerOrder.size(); i++){
         QVector<QVector<Hexagon*>> hexagons = playerOrder[i]->hexagonGrid()->getBoardTiles();
@@ -76,6 +86,7 @@ void GameGui::setupUi() {
     for(int i = 0; i < currentTokens.size(); i++){
         QObject::connect(currentTokens[i], &Token::tokenClicked, m_game, &Game::onCurrentTokenClicked);
     }
+
 }
 
 void GameGui::drawTiles() {

@@ -118,6 +118,8 @@ public:
     std::vector<std::string> currentTokens() const;
 
     QVector<Player*> playerOrder() const;
+    //void onFreeChoiceButtonClicked();
+
 
 public slots:
     void onReplaceDuplicateButtonClicked();
@@ -133,6 +135,9 @@ public slots:
     void onHexagonClicked(Hexagon* hexagon);
     void onCurrentHexagonClicked(Hexagon* hexagon);
     void onCurrentTokenClicked(Token* token);
+    void onFreeChoiceButtonClicked();
+    void onReplaceTokensButtonClicked();
+
 
 private:
     Board* m_board;
