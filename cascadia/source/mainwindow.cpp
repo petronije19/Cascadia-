@@ -150,7 +150,8 @@ void MainWindow::singlePlayer() {
     // playerTiles[8][10]->setTileData(20, true, false, "elk", {"salmon"}, {"swamp"}, 0);
     // playerTiles[8][9]->setTileData(20, true, false, "elk", {"salmon"}, {"mountain"}, 0);
 
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+    // board->lock();
+    // board->unlock();
 
     board->getCurrentPlayer()->calculateScore();
 

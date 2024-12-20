@@ -31,6 +31,8 @@ public:
 
     void createBoard(int i);
     QGraphicsView* createChatBox();
+    void lock();
+    void unlock();
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int>> getCentralPositions() const;

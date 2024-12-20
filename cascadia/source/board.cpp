@@ -361,14 +361,16 @@ QGraphicsView* Board::createLeftSideView() {
 
     usePineconeButton = new QPushButton(pineconeWidget);
     usePineconeButton->setFixedSize(65, 65);
-    usePineconeButton->setIcon(QIcon(":/resources/images/pinecone.png"));
+    QIcon pineconeIcon;
+    pineconeIcon.addPixmap(QPixmap(":/resources/images/pinecone.png"), QIcon::Normal);
+    pineconeIcon.addPixmap(QPixmap(":/resources/images/pinecone.png"), QIcon::Disabled);
+    usePineconeButton->setIcon(pineconeIcon);
     usePineconeButton->setIconSize(QSize(60, 60));
     usePineconeButton->setStyleSheet(
         "QPushButton {"
         "  border: none;"
         "  border-radius: 30px;"
-        "  background-color: transparent;"
-        "}"
+        "  background-color: transparent; }"
         "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
         );
     hLayout->addWidget(usePineconeButton);
@@ -738,6 +740,30 @@ QGraphicsView* Board::createChatBox() {
     }
 
     return view;
+}
+
+void Board::lock()
+{
+    // Gasenjem plocica se "gase" i dugmici ispod mreze
+    // jer se oni ne pojavljuju dok se ne postavi plocica pa ne mogu ni biti kliknuti
+    for(auto& h : currentHexagons)
+        h->setEnabled(false);
+    for(auto& t : currentTokens)
+        t->setEnabled(false);
+    usePineconeButton->setEnabled(false);
+    undoButton->setEnabled(false);
+    replaceDuplicateButton->setEnabled(false);
+}
+
+void Board::unlock()
+{
+    for(auto& h : currentHexagons)
+        h->setEnabled(true);
+    for(auto& t : currentTokens)
+        t->setEnabled(true);
+    usePineconeButton->setEnabled(true);
+    undoButton->setEnabled(true);
+    replaceDuplicateButton->setEnabled(true);
 }
 
 void Board::showEnlargedImage(const QString &imagePath) {
