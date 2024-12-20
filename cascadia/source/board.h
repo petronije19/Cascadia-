@@ -60,6 +60,8 @@ public:
     void enableUndoButton() const;
     void enableTokenButton(int i) const;
     void enableReplaceDuplicateButton() const;
+    void enableFreeChoiceButton() const;
+    void enableReplaceTokensButton() const;
 
 
     void disableCancelButton() const;
@@ -69,6 +71,8 @@ public:
     void disableUndoButton() const;
     void disableTokenButton(int i) const;
     void disableReplaceDuplicateButton() const;
+    void disableFreeChoiceButton() const;
+    void disableReplaceTokensButton() const;
 
 
     void setIsMultiplayer(bool newIsMultiplayer);

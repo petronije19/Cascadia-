@@ -133,6 +133,14 @@ void Board::enableReplaceDuplicateButton() const{
     replaceDuplicateButton->setEnabled(true);
 }
 
+void Board::enableFreeChoiceButton() const{
+    freeChoiceButton->setEnabled(true);
+}
+
+void Board::enableReplaceTokensButton() const{
+    replaceTokensButton->setEnabled(true);
+}
+
 void Board::disableCancelButton() const {
     cancelButton->setEnabled(false);
     cancelButton->setVisible(false);
@@ -163,6 +171,14 @@ void Board::disableTokenButton(int i) const{
 
 void Board::disableReplaceDuplicateButton() const{
     replaceDuplicateButton->setEnabled(false);
+}
+
+void Board::disableFreeChoiceButton() const{
+    freeChoiceButton->setEnabled(false);
+}
+
+void Board::disableReplaceTokensButton() const{
+    replaceTokensButton->setEnabled(false);
 }
 
 void Board::setIsMultiplayer(bool newIsMultiplayer) {
