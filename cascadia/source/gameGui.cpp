@@ -86,13 +86,6 @@ void GameGui::setupUi() {
     for(int i = 0; i < currentTokens.size(); i++){
         QObject::connect(currentTokens[i], &Token::tokenClicked, m_game, &Game::onCurrentTokenClicked);
     }
-/*
-    QPushButton* option2Button = m_game->board()->getOption2Button();
-    if (option2Button && m_game) {
-        QObject::connect(option2Button, &QPushButton::clicked, m_game, &Game::onOption2ButtonClicked);
-    }
-*/
-
 
 }
 

@@ -46,7 +46,7 @@ public:
     QPushButton* getUndoButton() const;
     QPushButton* getRulesButton() const;
     QPushButton* getRightArrowButton() const;
-    //QPushButton* getOption2Button() const;
+
     bool getIsMultiplayer() const;
 
     QPushButton* getFreeChoiceButton() const;
@@ -60,8 +60,7 @@ public:
     void enableUndoButton() const;
     void enableTokenButton(int i) const;
     void enableReplaceDuplicateButton() const;
-    // void enableOption1Button() const;
-   // void enableOption2Button() const;
+
 
     void disableCancelButton() const;
     void disableConfirmButton() const;
@@ -70,8 +69,7 @@ public:
     void disableUndoButton() const;
     void disableTokenButton(int i) const;
     void disableReplaceDuplicateButton() const;
-    //void disableOption1Button() const;
-    //void disableOption2Button() const;
+
 
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);

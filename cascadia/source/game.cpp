@@ -378,17 +378,7 @@ void Game::onUsePineconeButtonClicked() {
     //click Use Pinecone
             // * -> check current player pinecone number > 0
             //* -> display 2 new buttons (Clear All Tokens, Choose Any Tokens)
-/*
-    if(m_currentPlayer->pineconeNumber() >0){
-        //m_board->enableOption1Button();
-        m_board->enableOption2Button();
-        //m_board->enableCancelOptionButton(); -OVO DUGME KAZE KIZA DA NI NE TREBA
-    }else{
-        //m_board->disableOption1Button();
-        m_board->disableOption2Button();
-        //m_board->enableCancelOptionButton(); -OVO DUGME KAZE KIZA DA NI NE TREBA
-    }
-*/
+
 }
 
 std::vector<std::string> Game::currentTokens() const {
@@ -564,40 +554,6 @@ void Game::onCurrentTokenClicked(Token* token){
     m_currentSelectedToken = QString::fromStdString(m_currentTokens[token->getIndex()]);
     m_currentSelectedTokenIndex = token->getIndex();
 }
-
-//void Game::onOption2ButtonClicked(){
-    /*
-    click Use Pinecone - OVA PROVERA JE URAADJENA U MEETODI on onUsePineconeButtonClicked
-    * -> check current player pinecone number > 0
-    * -> display 2 new buttons (Clear All Tokens, Choose Any Tokens)
-    *
-    * click Clear All Tokens
-    -> if currentPlayerUsedPineconeClearAllTokens == false
-    -> clearAllTokens()
-    -> currentPlayerUsedPineconeClearAllTokens = true
-    -> current player pinecone number - 1
-    -> display change
-     */
-
-    //int m_pineconeNumber;
-    //bool m_pineconeButtonActivated;
-    //bool m_currentPlayerUsedPineconeChooseAny;
-    //bool m_currentPlayerUsedPineconeClearAllTokens;
-
-    //qDebug()<<"click Clear All Tokens - option2 game metod";
-
-    //if(m_currentPlayerUsedPineconeClearAllTokens == false){
-        //bool trenutno_Aktiviran = !(m_currentPlayer->pineconeButtonActivated());
-        //int broj_pin = m_currentPlayer->pineconeNumber();
-        //clearAllTokens();
-        //m_currentPlayerUsedPineconeClearAllTokens = true;
-        //broj_pin --;
-        //m_currentPlayer->setPineconeNumber(broj_pin);
-        //m_currentPlayer->setPineconeButtonActivated(!trenutno_Aktiviran);
-   // }
-
-//}
-
 
 void Game::onFreeChoiceButtonClicked() {
     if ((m_currentPlayer->pineconeNumber() > 0 ) && (m_currentPlayerUsedPineconeChooseAny == false)) {

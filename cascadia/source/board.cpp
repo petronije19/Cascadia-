@@ -132,17 +132,7 @@ void Board::enableTokenButton(int i) const{
 void Board::enableReplaceDuplicateButton() const{
     replaceDuplicateButton->setEnabled(true);
 }
-/*
-void Board::enableOption1Button() const {
-    option1Button->setEnabled(true);
-}
-*/
 
-/*
-void Board::enableOption2Button() const {
-    option2Button->setEnabled(true);
-}
-*/
 void Board::disableCancelButton() const {
     cancelButton->setEnabled(false);
     cancelButton->setVisible(false);
@@ -166,16 +156,7 @@ void Board::disablegetRotateClockwiseButton() const {
 void Board::disableUndoButton() const {
     undoButton->setEnabled(false);
 }
-/*
-void Board::disableOption1Button() const {
-    option1Button->setEnabled(false);
-}
-*/
-/*
-void Board::disableOption2Button() const {
-    option2Button->setEnabled(false);
-}
-*/
+
 void Board::disableTokenButton(int i) const{
     currentTokens[i]->setEnabled(false);
 }
@@ -780,11 +761,7 @@ void Board::showEnlargedImage(const QString &imagePath) {
     imageDialog->exec();
 
 }
-/*
-QPushButton* Board::getOption2Button() const {
-    return option2Button;
-}
-*/
+
 QPushButton* Board::getLeftArrowButton() const {
     return leftArrowButton;
 }

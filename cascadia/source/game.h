@@ -137,7 +137,7 @@ public slots:
     void onCurrentTokenClicked(Token* token);
     void onFreeChoiceButtonClicked();
     void onReplaceTokensButtonClicked();
-    //void onOption2ButtonClicked();
+
 
 private:
     Board* m_board;
