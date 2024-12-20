@@ -402,12 +402,15 @@ QGraphicsView* Board::createLeftSideView() {
     QGraphicsWidget *pineconeGraphicsWidget = leftSideScene->addWidget(pineconeWidget);
     pineconeGraphicsWidget->setPos(0, 0);
 
+    freeChoiceButton = new QPushButton("freeChoiceButton");
+    replaceTokensButton = new QPushButton("replaceTokensButton");
+
     QObject::connect(usePineconeButton, &QPushButton::clicked, parentWidget, [this]() {
         QMessageBox msgBox(parentWidget);
         msgBox.setWindowTitle("Msg");
         msgBox.setText("Please choose how would you like to use the nature token.");
-        QPushButton *option1Button = msgBox.addButton("Free choice", QMessageBox::ActionRole);
-        QPushButton *option2Button = msgBox.addButton("Token exchange", QMessageBox::ActionRole);
+        freeChoiceButton = msgBox.addButton("Free choice", QMessageBox::ActionRole);
+        replaceTokensButton = msgBox.addButton("Token exchange", QMessageBox::ActionRole);
 
         msgBox.setStyleSheet(
             "QMessageBox {"
@@ -416,8 +419,8 @@ QGraphicsView* Board::createLeftSideView() {
             "QMessageBox QPushButton {"
             "   background-color: #af6726;"
             "   color: white;"
-            "   border-radius: 5px;"
-            "   padding: 10px 20px;"
+            "   border-radius: 15px;"
+            "   padding: 20px 20px;"
             "}"
             "QMessageBox QPushButton:hover {"
             "   background-color: #bf7c3f;"
@@ -430,10 +433,10 @@ QGraphicsView* Board::createLeftSideView() {
 
         msgBox.exec();
 
-        if (msgBox.clickedButton() == option1Button) {
+        if (msgBox.clickedButton() == freeChoiceButton) {
             qDebug() << "Free choice.";
-            onFreeChoiceClicked();
-        } else if (msgBox.clickedButton() == option2Button) {
+            //onFreeChoiceClicked();
+        } else if (msgBox.clickedButton() == replaceTokensButton) {
             qDebug() << "Token exchange";
         }
     });
@@ -800,10 +803,16 @@ QPushButton* Board::getRightArrowButton() const {
 
 
 QPushButton *Board::getFreeChoiceButton() const {
-    return usePineconeButton;
+    return freeChoiceButton;
 }
 
+QPushButton *Board::getReplaceTokensButton() const {
+    return replaceTokensButton;
+}
+
+
+/*
 void Board::onFreeChoiceClicked() {
     emit freeChoiceClicked();
 }
-
+*/

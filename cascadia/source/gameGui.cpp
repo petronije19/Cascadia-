@@ -60,6 +60,11 @@ void GameGui::setupUi() {
         QObject::connect(freeChoiceButton, &QPushButton::clicked, m_game, &Game::onFreeChoiceButtonClicked);
     }
 
+    QPushButton* replaceTokensButton = m_game->board()->getReplaceTokensButton();
+    if (replaceTokensButton && m_game) {
+        QObject::connect(replaceTokensButton, &QPushButton::clicked, m_game, &Game::onReplaceTokensButtonClicked);
+    }
+
     QVector<Player*> playerOrder = m_game->playerOrder();
     for(int i = 0; i < playerOrder.size(); i++){
         QVector<QVector<Hexagon*>> hexagons = playerOrder[i]->hexagonGrid()->getBoardTiles();

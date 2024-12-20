@@ -49,6 +49,10 @@ public:
     //QPushButton* getOption2Button() const;
     bool getIsMultiplayer() const;
 
+    QPushButton* getFreeChoiceButton() const;
+    QPushButton* getReplaceTokensButton() const;
+
+
     void enableCancelButton() const;
     void enableConfirmButton() const;
     void enableRotateCounterClockwiseButton() const;
@@ -78,8 +82,8 @@ public:
     void updateCurrentPlayerLabel();
 
     QLabel *getTurnsLeftLabel() const;
-    QPushButton* getFreeChoiceButton() const;
-    void onFreeChoiceClicked();
+    //QPushButton* getFreeChoiceButton() const;
+    //void onFreeChoiceClicked();
 
 signals:
     void replaceDuplicateButtonClicked();
@@ -91,7 +95,7 @@ signals:
     void undoButtonClicked();
     void rulesButtonClicked();
     void rightArrowButtonClicked();
-    void freeChoiceClicked();
+    //void freeChoiceClicked();
 
 
 
@@ -121,6 +125,9 @@ private:
     QPushButton* rightArrowButton;
     bool isMultiplayer;
     //QPushButton* option2Button;
+
+    QPushButton *freeChoiceButton;
+    QPushButton *replaceTokensButton;
 
     QGraphicsView* createTopView();
     QGraphicsView* createCentralView();
