@@ -361,7 +361,6 @@ QGraphicsView* Board::createBottomView() {
     return view;
 }
 
-
 QGraphicsView* Board::createLeftSideView() {
     const int viewWidth = 150;
     const int viewHeight = 750;
@@ -691,14 +690,11 @@ QGraphicsView* Board::createRightSideView() {
         Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
         hexagon->drawHexagonView(i, rightSideScene);
         currentHexagons.append(hexagon);
-        // NE BRISI -> MOZDA TREBA NA DRUGOM MESTU ISKORISTITI
-        //hexagon->setTransformOriginPoint(hexagon->boundingRect().center());
-        //hexagon->setRotation(30);
 
         Token *token = new Token(i);
 
-        float xOffset = rightSideScene->width() / 2 - 100;
-        float yOffset = rightSideScene->height() / 5.2 * i + rightSideScene->height() / 5;
+        float xOffset = rightSideScene->width() / 2 - 70;
+        float yOffset = rightSideScene->height() / 5.2 * i + rightSideScene->height() / 4;
 
         token->setPos(xOffset, yOffset);
         token->setEnabled(false);
