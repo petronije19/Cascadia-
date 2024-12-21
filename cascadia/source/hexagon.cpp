@@ -248,8 +248,6 @@ void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 
     emit hexagonClicked(this);
 
-    //qDebug() << getTileData()->getRow() << getTileData()->getCol();
-
     if(getTileData()->getIsValid()) {
 
         if (currentPixmap.isNull()) {

@@ -3,7 +3,6 @@
 #include <QDebug>
 #include <QDesktopServices>
 
-
 Game::Game(std::vector<Tile> currentTiles,
            std::vector<Tile> allTiles,
            std::vector<std::string> currentTokens,
@@ -260,6 +259,7 @@ void Game::drawNewTile() {
         m_currentTiles[m_currentSelectedTileIndex]=newTile;
     }
 
+    removeSelectedBorders();
     m_currentHexagons[m_currentSelectedTileIndex]->setTileData(newTile.tileNumber(), true, false, "", newTile.animals(), newTile.habitats(), newTile.rotation());
 }
 
@@ -387,6 +387,7 @@ std::vector<std::string> Game::currentTokens() const {
 
 void Game::onCancelButtonClicked() {
     // qDebug() << "Cancel button clicked.";
+    removeSelectedBorders();
     TileData* tileData = m_lastPlacedHexagon->getTileData();
     m_currentHexagons[m_currentSelectedTileIndex]->setTileData(tileData->getId(), true, false, "", tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
     m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
@@ -481,6 +482,7 @@ void Game::onUndoButtonClicked() {
     else{
         m_board->disableTokenButton(m_currentSelectedTileIndex);
     }
+    removeSelectedBorders();
     m_board->disableUndoButton();
 }
 
@@ -538,10 +540,11 @@ void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
     // qDebug() << "Current hexagon clicked at row:" << hexagon->getTileData()->getRow()
     // << "col:" << hexagon->getTileData()->getCol()
     // << hexagon->getTileData()->getId();
-    if(m_lastPlacedHexagon == nullptr && !m_confirmButtonClicked){
+    if(m_lastPlacedHexagon == nullptr && !m_confirmButtonClicked) {
         m_currentSelectedTile = hexagon->getTileData();
-        for(int i = 0; i < m_currentTiles.size(); i++){
-            if(m_currentTiles[i].tileNumber() == m_currentSelectedTile->getId()){
+        for(int i = 0; i < m_currentTiles.size(); i++) {
+            if(m_currentTiles[i].tileNumber() == m_currentSelectedTile->getId()) {
+                m_currentHexagons[i]->setPen(QPen(QColor(0, 206, 209), 5));
                 m_currentSelectedTileIndex = i;
                 qDebug() << i;
             }
@@ -590,5 +593,7 @@ std::vector<Tile> Game::currentTiles() const {
     return m_currentTiles;
 }
 
-
-
+void Game::removeSelectedBorders() {
+    for(auto& h : m_currentHexagons)
+        h->setPen(QPen(Qt::black));
+}

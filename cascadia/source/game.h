@@ -138,7 +138,6 @@ public slots:
     void onFreeChoiceButtonClicked();
     void onReplaceTokensButtonClicked();
 
-
 private:
     Board* m_board;
     int m_turnsLeft;
@@ -166,6 +165,8 @@ private:
     bool m_currentPlayerUsedPineconeClearAllTokens;
     QVector<TileData*> m_allPlacedTiles;
     QVector<QString> m_allPlacedTokens;
+
+    void removeSelectedBorders();
 };
 
 #endif // GAME_H
