@@ -16,7 +16,7 @@ public:
     void setPineconeNumber(int newPineconeNumber);
     bool pineconeButtonActivated() const;
     void setPineconeButtonActivated(bool newPineconeButtonActivated);
-    int animalPoints() const;
+    std::map<QString, int> animalPoints() const;
     std::map<QString, int> habitatScores() const;
     bool myTurn() const;
     void setMyTurn(bool newMyTurn);
@@ -24,13 +24,14 @@ public:
     void setHexagonGrid(HexagonGrid *newHexagonGrid);
     void calculateScore();
 
+
 private:
     int m_playerId;
     HexagonGrid* m_hexagonGrid;
     QString m_playerName;
     int m_pineconeNumber;
     bool m_pineconeButtonActivated;
-    int m_animalPoints;
+    std::map<QString, int> m_animalPoints;
     std::map<QString, int> m_habitatScores;
     bool m_myTurn;
 };

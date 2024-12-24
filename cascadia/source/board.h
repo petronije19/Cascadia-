@@ -31,6 +31,8 @@ public:
 
     void createBoard(int i);
     QGraphicsView* createChatBox();
+    void lock();
+    void unlock();
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int>> getCentralPositions() const;
@@ -46,7 +48,12 @@ public:
     QPushButton* getUndoButton() const;
     QPushButton* getRulesButton() const;
     QPushButton* getRightArrowButton() const;
+
     bool getIsMultiplayer() const;
+
+    QPushButton* getFreeChoiceButton() const;
+    QPushButton* getReplaceTokensButton() const;
+
 
     void enableCancelButton() const;
     void enableConfirmButton() const;
@@ -54,12 +61,21 @@ public:
     void enablegetRotateClockwiseButton() const;
     void enableUndoButton() const;
     void enableTokenButton(int i) const;
+    void enableReplaceDuplicateButton() const;
+    void enableFreeChoiceButton() const;
+    void enableReplaceTokensButton() const;
+
+
     void disableCancelButton() const;
     void disableConfirmButton() const;
     void disableRotateCounterClockwiseButton() const;
     void disablegetRotateClockwiseButton() const;
     void disableUndoButton() const;
     void disableTokenButton(int i) const;
+    void disableReplaceDuplicateButton() const;
+    void disableFreeChoiceButton() const;
+    void disableReplaceTokensButton() const;
+
 
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
@@ -68,6 +84,14 @@ public:
 
     QVector<Token*> getCurrentTokens() const;
     void updateCurrentPlayerLabel();
+
+    QLabel *getTurnsLeftLabel() const;
+    //QPushButton* getFreeChoiceButton() const;
+    //void onFreeChoiceClicked();
+
+    void setPineconeText(QLabel *newPineconeText);
+
+    QLabel *getPineconeText() const;
 
 signals:
     void replaceDuplicateButtonClicked();
@@ -79,7 +103,10 @@ signals:
     void undoButtonClicked();
     void rulesButtonClicked();
     void rightArrowButtonClicked();
-    // Ukloni signal updateCurrentPlayerLabel jer je sada obična funkcija
+    //void freeChoiceClicked();
+
+
+
 private:
     QWidget* parentWidget;
     QString backgroundColor;
@@ -105,6 +132,10 @@ private:
     QPushButton* rulesButton;
     QPushButton* rightArrowButton;
     bool isMultiplayer;
+    //QPushButton* option2Button;
+
+    QPushButton *freeChoiceButton;
+    QPushButton *replaceTokensButton;
 
     QGraphicsView* createTopView();
     QGraphicsView* createCentralView();

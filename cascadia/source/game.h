@@ -118,6 +118,8 @@ public:
     std::vector<std::string> currentTokens() const;
 
     QVector<Player*> playerOrder() const;
+    //void onFreeChoiceButtonClicked();
+
 
 public slots:
     void onReplaceDuplicateButtonClicked();
@@ -133,6 +135,8 @@ public slots:
     void onHexagonClicked(Hexagon* hexagon);
     void onCurrentHexagonClicked(Hexagon* hexagon);
     void onCurrentTokenClicked(Token* token);
+    void onFreeChoiceButtonClicked();
+    void onReplaceTokensButtonClicked();
 
 private:
     Board* m_board;
@@ -153,6 +157,7 @@ private:
     Hexagon* m_placedTokenTile;
     Hexagon* m_lastPlacedHexagon;
     std::string m_threeTokensSame;
+    bool m_singleplayer;
     bool m_confirmButtonClicked;
     bool m_threeTokensSameChanged;
     //bool m_allTokensSame;
@@ -160,6 +165,8 @@ private:
     bool m_currentPlayerUsedPineconeClearAllTokens;
     QVector<TileData*> m_allPlacedTiles;
     QVector<QString> m_allPlacedTokens;
+
+    void removeSelectedBorders();
 };
 
 #endif // GAME_H

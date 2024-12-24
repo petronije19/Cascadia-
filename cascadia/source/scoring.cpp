@@ -14,20 +14,27 @@ struct PairHash {
 
 Scoring::Scoring(Player player)
     : m_player(player) {
-    m_playerAnimalScore = calculatePlayerAnimalScore(player);
+    m_playerAnimalScores = calculatePlayerAnimalScore(player);
     m_playerHabitatScores = calculatePlayerHabitatsScore(player);
 }
 
-int Scoring::calculatePlayerAnimalScore(Player player) {
-    HexagonGrid* grid = player.hexagonGrid();
-    int sum = 0;
-    sum += calculateElkScore(grid);
-    sum += calculateBearScore(grid);
-    sum += calculateHawkScore(grid);
-    sum += calculateFoxScore(grid);
-    sum += calculateSalmonScore(grid);
+std::map<QString, int> Scoring::calculatePlayerAnimalScore(Player player) {
 
-    return sum;
+    std::map<QString, int> animalScores;
+    animalScores["elk"] = 0;
+    animalScores["bear"] = 0;
+    animalScores["hawk"] = 0;
+    animalScores["fox"] = 0;
+    animalScores["salmon"] = 0;
+
+    HexagonGrid* grid = player.hexagonGrid();
+    animalScores["elk"] = calculateElkScore(grid);
+    animalScores["bear"] = calculateBearScore(grid);
+    animalScores["hawk"] = calculateHawkScore(grid);
+    animalScores["fox"] = calculateFoxScore(grid);
+    animalScores["salmon"] = calculateSalmonScore(grid);
+
+    return animalScores;
 }
 
 QVector<std::pair<int, int>> Scoring::findNeighborsWithToken(HexagonGrid* grid,
@@ -343,8 +350,8 @@ std::vector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const
     return runTiles;
 }
 
-int Scoring::playerAnimalScore() const {
-    return m_playerAnimalScore;
+std::map<QString, int> Scoring::playerAnimalScore() const {
+    return m_playerAnimalScores;
 }
 
 std::map<QString, int> Scoring::playerHabitatScores() const {

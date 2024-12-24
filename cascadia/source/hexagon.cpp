@@ -98,15 +98,17 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
         QString fileName =habitats[0];
         if(habitats.size() == 2)
             fileName += "+" + habitats[1];
-        currentPixmap=generateImage(animals, habitats, rotation);
+        currentPixmap=generateImage(animals, habitats, rotation, placedToken);
     }
     else{
         currentPixmap = QPixmap();
         setBrush(QBrush(QColor(219, 224, 157)));
     }
+
+    update();
 }
 
-QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation)
+QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation, QString placedToken)
 {
     // Dimenzije za pločicu
     int tileSize = 100;  // skaliranje neko
@@ -114,6 +116,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     int height=100; //BITNO
     int xCoord=634/100; //JOS BITNIJE
     int yCoord=-95/100; //JOS BITNIJE
+    bool placed=false;
 
     QPixmap finalImage(tileSize, tileSize);
     finalImage.fill(Qt::transparent);  // Transparentna pozadina
@@ -142,32 +145,46 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     int animalSize = width / 3;
     QVector<QPointF> positions;
 
-    // 2. Dodaj slike životinja
+    //qDebug()<<"placedToke:: "<<placedToken;
+    if(placedToken==""){
+        // 2. Dodaj slike životinja
 
-    //ako su 3 zivotinje
-    if (animals.size()==3) {
-        positions = {
-            QPointF(width / 2 - animalSize / 2 + xCoord, height / 4.8),  // Gornja pozicija
-            QPointF(width / 3 - animalSize / 2 + xCoord, height / 2.2),  // Leva pozicija
-            QPointF(2 * width / 3 - animalSize / 2 + xCoord, height / 2.2)  // Desna pozicija
-        };
-    }
-    //ako su 2 zivotinje
-    else if (animals.size()==2) {
-        positions = {
-            QPointF(width /3  - animalSize / 3 , height/ 2 -animalSize/2),  // Leva pozicija
-            QPointF(2 * width / 3 - animalSize / 3 , height / 2 -animalSize/2)  // Desna pozicija
-        };
+        //ako su 3 zivotinje
+        if (animals.size()==3) {
+            positions = {
+                QPointF(width / 2 - animalSize / 2 + xCoord, height / 4.8),  // Gornja pozicija
+                QPointF(width / 3 - animalSize / 2 + xCoord, height / 2.2),  // Leva pozicija
+                QPointF(2 * width / 3 - animalSize / 2 + xCoord, height / 2.2)  // Desna pozicija
+            };
+        }
+        //ako su 2 zivotinje
+        else if (animals.size()==2) {
+            positions = {
+                QPointF(width /3  - animalSize / 3 , height/ 2 -animalSize/2),  // Leva pozicija
+                QPointF(2 * width / 3 - animalSize / 3 , height / 2 -animalSize/2)  // Desna pozicija
+            };
+        }
+
+        // ako je 1 zivotinja
+        if (animals.size()==1) {
+            positions = {
+                QPointF(width / 2 - animalSize / 3 , height / 2 - animalSize/2)  //  pozicija
+            };
+        }
+        drawAnimalImages(painter,positions,animals,animalSize, placed);
     }
 
-    // ako je 1 zivotinja
-    if (animals.size()==1) {
+    else{
+        placed=true;
         positions = {
-            QPointF(width / 2 - animalSize / 3 , height / 2 - animalSize/2)  //  pozicija
+            QPointF(width / 2.5 - animalSize / 3 , height / 2.5 - animalSize/2)  //  pozicija
         };
+        animalSize=width/2;
+        QVector<QString> token={placedToken};
+        drawAnimalImages(painter,positions,token,animalSize, placed);
     }
 
-    drawAnimalImages(painter,positions,animals,animalSize);
+
 
     painter.end();
 
@@ -190,9 +207,15 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     return croppedImage;;
 }
 
-void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize) {
+void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize, bool placed) {
     for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
-        QString animalPath = ":/resources/tokens/" + animals[i] + ".png";
+        QString animalPath;
+        if(placed){
+            animalPath = ":/resources/placedTokens/" + animals[i] + ".png";
+        }
+        else{
+            animalPath = ":/resources/tokens/" + animals[i] + ".png";
+        }
         QPixmap animalPixmap(animalPath);
 
         if (!animalPixmap.isNull()) {
@@ -224,8 +247,6 @@ void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsPolygonItem::mousePressEvent(event);
 
     emit hexagonClicked(this);
-
-    qDebug() << getTileData()->getRow() << getTileData()->getCol();
 
     if(getTileData()->getIsValid()) {
 
