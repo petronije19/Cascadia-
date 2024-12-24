@@ -448,17 +448,7 @@ void Game::onReplaceDuplicateButtonClicked() {
     m_board->disableReplaceDuplicateButton();
 }
 
-<<<<<<< HEAD
-void Game::onUsePineconeButtonClicked() {
-    //qDebug() << "Use Pinecone button clicked.";
-    //click Use Pinecone
-            // * -> check current player pinecone number > 0
-            //* -> display 2 new buttons (Clear All Tokens, Choose Any Tokens)
 
-}
-
-=======
->>>>>>> 2d0c306d5972f0b54b2e8ea10001df3e63fe5ab5
 std::vector<std::string> Game::currentTokens() const {
     return m_currentTokens;
 }
