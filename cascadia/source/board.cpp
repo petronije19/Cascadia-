@@ -1,9 +1,10 @@
 #include "board.h"
 #include "customgraphicsview.h"
 #include "mainwindow.h"
-#include "game.h"
 
 #include <QListWidget>
+
+// TODO: select za tokene
 
 Board::Board(QWidget *parent, const QString &col, Player *player)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false), currentPlayer(player) {
