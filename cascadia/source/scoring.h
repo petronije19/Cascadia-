@@ -16,7 +16,7 @@ public:
 
     Scoring(Player player);
 
-    int calculatePlayerAnimalScore(Player player);
+    std::map<QString, int> calculatePlayerAnimalScore(Player player);
     std::map<QString, int> calculatePlayerHabitatsScore(Player player);
     int calculateHabitat(QVector<QVector<Hexagon*>>& tiles, int row, int col, QString habitat, int score, QVector<QVector<bool>>& visited);
     QVector<std::tuple<int, int, QString>> getNeighbours(QVector<QVector<Hexagon*>>& tiles, int row, int col);
@@ -45,12 +45,12 @@ public:
                      std::vector<std::pair<int, int>>& elkLine,
                      std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
 
-    int playerAnimalScore() const;
+    std::map<QString, int> playerAnimalScore() const;
     std::map<QString, int> playerHabitatScores() const;
 
 private:
     Player m_player;
-    int m_playerAnimalScore;
+    std::map<QString, int> m_playerAnimalScores;
     std::map<QString, int> m_playerHabitatScores;
 };
 

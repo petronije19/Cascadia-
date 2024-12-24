@@ -41,7 +41,7 @@ void Player::setPineconeButtonActivated(bool newPineconeButtonActivated){
     m_pineconeButtonActivated = newPineconeButtonActivated;
 }
 
-int Player::animalPoints() const{
+std::map<QString, int> Player::animalPoints() const{
     return m_animalPoints;
 }
 
