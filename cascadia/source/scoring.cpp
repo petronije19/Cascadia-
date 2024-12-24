@@ -34,6 +34,8 @@ std::map<QString, int> Scoring::calculatePlayerAnimalScore(Player player) {
     animalScores["fox"] = calculateFoxScore(grid);
     animalScores["salmon"] = calculateSalmonScore(grid);
 
+    m_playerAnimalScores=animalScores;
+
     return animalScores;
 }
 
@@ -387,6 +389,8 @@ std::map<QString, int> Scoring::calculatePlayerHabitatsScore(Player player) {
                     habitatScores[habitats[1]] = std::max(habitatScores[habitats[1]], newScore);
                 }
             }
+
+    m_playerHabitatScores=habitatScores;
 
     return habitatScores;
 }

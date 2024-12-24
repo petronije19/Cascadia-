@@ -26,6 +26,7 @@ public:
     void enableReplaceDuplicate();
 
     void removeSoloTilesAndTokens();    //singleplayer
+    void showResults();
 
     /* Buttons
      * click one of currentTiles -> check if lastPlacedTile is None

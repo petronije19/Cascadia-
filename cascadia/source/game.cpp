@@ -1,5 +1,7 @@
 #include "game.h"
 #include "setupGame.h"
+#include"scoring.h"
+#include"resultsWindow.h"
 #include <QDebug>
 #include <QDesktopServices>
 
@@ -22,7 +24,7 @@ Game::Game(std::vector<Tile> currentTiles,
     m_lastPlacedHexagon = nullptr;
     m_currentSelectedToken = "";
     m_placedTokenTile = nullptr;
-    m_turnsLeft = 7;
+    m_turnsLeft = 3;
     m_currentPlayer = m_playerOrder[0];
     //m_currentPlayer->setPineconeNumber(5);
 
@@ -314,7 +316,7 @@ void Game::processTurnEnd() {
         m_turnsLeft--;
         m_board->getTurnsLeftLabel()->setText("Turns left:  " + QString::number(m_turnsLeft));
         if(m_turnsLeft == 0){
-            calculateScore();
+            showResults();
             return;
             //display player names and points in new window
             //end game
@@ -333,11 +335,78 @@ void Game::processTurnEnd() {
     processTurnStart();
 }
 
-void Game::calculateScore(){
-    for(auto& player : m_playerOrder){
-        player->calculateScore();
+void Game::showResults(){
+    // Pripremi podatke za prikazivanje u rezultatskoj tabeli
+    QVector<QPair<Player*, QVector<int>>> results;
+
+    // Prvo izračunajte rezultate za svakog igrača
+    calculateScore();
+
+    // Popunite rezultate sa stvarnim podacima
+    for (auto &player : m_playerOrder) {
+        QVector<int> playerScores;
+
+        // Pretpostavljamo da su rezultati već izračunati i dostupni putem metode scoring
+        Scoring scoring(*player);
+        auto animalScores = scoring.playerAnimalScore();
+        auto habitatScores = scoring.playerHabitatScores();
+
+        // Dodajte rezultate za životinje i habitati (možete ih prilagoditi prema potrebama)
+        for (const auto &animalScore : animalScores) {
+            playerScores.push_back(animalScore.second);
+        }
+        for (const auto &habitatScore : habitatScores) {
+            playerScores.push_back(habitatScore.second);
+        }
+
+        // Dodajte objekat igrača i njegove rezultate
+        results.append(qMakePair(player, playerScores));
     }
+
+    // Kreirajte prozor za rezultate
+    resultsWindow *window = new resultsWindow();
+
+    // Popunite tabelu sa rezultatima
+    window->populateResults(results);
+
+    // Pokažite prozor
+    window->show();
 }
+
+
+void Game::calculateScore() {
+
+        for (auto &player : m_playerOrder) {
+            Scoring scoring(*player);
+
+            scoring.calculatePlayerAnimalScore(*player);
+            scoring.calculatePlayerHabitatsScore(*player);
+
+            auto animalScores = scoring.playerAnimalScore();
+            auto habitatScores = scoring.playerHabitatScores();
+
+            for (const auto &animalScore : animalScores) {
+                // qDebug() << "Player:" << player->playerName()
+                // << "Animal:" << animalScore.first
+                // << "Score:" << animalScore.second;
+            }
+
+            for (const auto &habitatScore : habitatScores) {
+                // qDebug() << "Player:" << player->playerName()
+                // << "Habitat:" << habitatScore.first
+                // << "Score:" << habitatScore.second;
+            }
+        }
+
+
+}
+
+
+// void Game::calculateScore(){
+//     for(auto& player : m_playerOrder){
+//         player->calculateScore();
+//     }
+// }
 void Game::enableReplaceDuplicate() {
     //qDebug() << "Replace Duplicate enabled.";
 }
@@ -377,7 +446,7 @@ void Game::onReplaceDuplicateButtonClicked() {
 }
 
 void Game::onUsePineconeButtonClicked() {
-    qDebug() << "Use Pinecone button clicked.";
+    //qDebug() << "Use Pinecone button clicked.";
     //click Use Pinecone
             // * -> check current player pinecone number > 0
             //* -> display 2 new buttons (Clear All Tokens, Choose Any Tokens)
@@ -564,7 +633,7 @@ void Game::onCurrentTokenClicked(Token* token) {
 }
 
 void Game::onFreeChoiceButtonClicked() {
-    qDebug() << "Free choice clicked";
+    //qDebug() << "Free choice clicked";
     if ((m_currentPlayer->pineconeNumber() > 0 ) && (m_currentPlayerUsedPineconeChooseAny == false)) {
         m_currentPlayerUsedPineconeChooseAny = true;
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() - 1);
