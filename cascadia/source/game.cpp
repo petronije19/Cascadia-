@@ -303,6 +303,12 @@ void Game::processTurnEnd() {
     removeSelectedBorders();
     m_currentPlayer->hexagonGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
     m_lastPlacedHexagon = nullptr;
+
+    if(m_placedTokenTile->getTileData()->getHabitats().length() == 1){
+        m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() + 1);
+        m_board->getPineconeText()->setText(QString::number(m_currentPlayer->pineconeNumber()));
+    }
+
     if(m_playerOrder.last() == m_currentPlayer){
         m_currentPlayer = m_playerOrder[0];
         m_turnsLeft--;
@@ -558,9 +564,11 @@ void Game::onCurrentTokenClicked(Token* token) {
 }
 
 void Game::onFreeChoiceButtonClicked() {
+    qDebug() << "Free choice clicked";
     if ((m_currentPlayer->pineconeNumber() > 0 ) && (m_currentPlayerUsedPineconeChooseAny == false)) {
         m_currentPlayerUsedPineconeChooseAny = true;
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() - 1);
+        m_board->getPineconeText()->setText(QString::number(m_currentPlayer->pineconeNumber()));
         qDebug() << "Free choice activated. Pinecones left: " << m_currentPlayer->pineconeNumber();
     } else {
         qDebug() << "Free choice not allowed.";
@@ -572,6 +580,7 @@ void Game::onReplaceTokensButtonClicked() {
         m_currentPlayerUsedPineconeClearAllTokens = true;
         clearAllTokens();
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() - 1);
+        m_board->getPineconeText()->setText(QString::number(m_currentPlayer->pineconeNumber()));
         qDebug() << "Replace Tokens activated. Pinecones left: " << m_currentPlayer->pineconeNumber();
     } else {
         qDebug() << "Replace Tokens not allowed.";

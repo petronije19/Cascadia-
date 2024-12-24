@@ -1,6 +1,7 @@
 #include "gameGui.h"
 #include "game.h"
 #include "token.h"
+#include <QDebug>
 
 GameGui::GameGui(Game *game, QObject* parent)
     : QObject(parent), m_game(game) {

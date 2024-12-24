@@ -89,6 +89,10 @@ public:
     //QPushButton* getFreeChoiceButton() const;
     //void onFreeChoiceClicked();
 
+    void setPineconeText(QLabel *newPineconeText);
+
+    QLabel *getPineconeText() const;
+
 signals:
     void replaceDuplicateButtonClicked();
     void cancelButtonClicked();

@@ -224,7 +224,9 @@ QLabel *Board::getTurnsLeftLabel() const {
     return turnsLeftLabel;
 }
 
-
+QLabel *Board::getPineconeText() const {
+    return pineconeText;
+}
 
 QGraphicsView* Board::createTopView() {
     const int viewWidth = 1150;
@@ -400,43 +402,59 @@ QGraphicsView* Board::createLeftSideView() {
     QGraphicsWidget *pineconeGraphicsWidget = leftSideScene->addWidget(pineconeWidget);
     pineconeGraphicsWidget->setPos(0, 0);
 
-    freeChoiceButton = new QPushButton("freeChoiceButton");
-    replaceTokensButton = new QPushButton("replaceTokensButton");
+    freeChoiceButton = new QPushButton("Free Choice");
+    replaceTokensButton = new QPushButton("Token Exchange");
 
     QObject::connect(usePineconeButton, &QPushButton::clicked, parentWidget, [this]() {
-        QMessageBox msgBox(parentWidget);
-        msgBox.setWindowTitle("Msg");
-        msgBox.setText("Please choose how would you like to use the nature token.");
-        freeChoiceButton = msgBox.addButton("Free choice", QMessageBox::ActionRole);
-        replaceTokensButton = msgBox.addButton("Token exchange", QMessageBox::ActionRole);
+        QDialog* msgBox = new QDialog(parentWidget);
+        msgBox->setWindowTitle("Use Pinecone");
 
-        msgBox.setStyleSheet(
-            "QMessageBox {"
-            "   background-color: #f6d57c;"
-            "}"
-            "QMessageBox QPushButton {"
-            "   background-color: #af6726;"
-            "   color: white;"
-            "   border-radius: 15px;"
-            "   padding: 20px 20px;"
-            "}"
-            "QMessageBox QPushButton:hover {"
-            "   background-color: #bf7c3f;"
-            "}"
-            "QMessageBox QLabel {"
-            "   font-size: 16px;"
-            "   color: #333333;"
-            "}"
-            );
+        QVBoxLayout* layout = new QVBoxLayout(msgBox);
+        QLabel* label = new QLabel("Choose one option");
+        layout->addWidget(label);
 
-        msgBox.exec();
+        // freeChoiceButton = new QPushButton("Free Choice", msgBox);
+        // replaceDuplicateButton = new QPushButton("Token Exchange", msgBox);
 
-        if (msgBox.clickedButton() == freeChoiceButton) {
-            qDebug() << "Free choice.";
-            //onFreeChoiceClicked();
-        } else if (msgBox.clickedButton() == replaceTokensButton) {
-            qDebug() << "Token exchange";
-        }
+        layout->addWidget(freeChoiceButton);
+        layout->addWidget(replaceTokensButton);
+
+        msgBox->setLayout(layout);
+        msgBox->exec();
+
+        // QMessageBox msgBox(parentWidget);
+        // msgBox.setWindowTitle("Msg");
+        // msgBox.setText("Please choose how would you like to use the nature token.");
+        // freeChoiceButton = msgBox.addButton("Free choice", QMessageBox::ActionRole);
+        // replaceTokensButton = msgBox.addButton("Token exchange", QMessageBox::ActionRole);
+
+        // msgBox.setStyleSheet(
+        //     "QMessageBox {"
+        //     "   background-color: #f6d57c;"
+        //     "}"
+        //     "QMessageBox QPushButton {"
+        //     "   background-color: #af6726;"
+        //     "   color: white;"
+        //     "   border-radius: 15px;"
+        //     "   padding: 20px 20px;"
+        //     "}"
+        //     "QMessageBox QPushButton:hover {"
+        //     "   background-color: #bf7c3f;"
+        //     "}"
+        //     "QMessageBox QLabel {"
+        //     "   font-size: 16px;"
+        //     "   color: #333333;"
+        //     "}"
+        //     );
+
+        // msgBox.exec();
+
+        // if (msgBox.clickedButton() == freeChoiceButton) {
+        //     qDebug() << "Free choice.";
+        //     //onFreeChoiceClicked();
+        // } else if (msgBox.clickedButton() == replaceTokensButton) {
+        //     qDebug() << "Token exchange";
+        // }
     });
 
     const int buttonWidth = 101;
