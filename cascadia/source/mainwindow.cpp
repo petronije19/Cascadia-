@@ -24,6 +24,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     QColor buttonColor(backgroundColor);
     buttonColor = buttonColor.darker(120);
+    qDebug() << buttonColor.name();
     buttonStyle = QString("QPushButton {"
                           "   background-color: %1;"
                           "   border: 4px solid #333333;"

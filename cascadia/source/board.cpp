@@ -403,15 +403,42 @@ QGraphicsView* Board::createLeftSideView() {
     pineconeGraphicsWidget->setPos(0, 0);
 
     freeChoiceButton = new QPushButton("Free Choice");
+    freeChoiceButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
     replaceTokensButton = new QPushButton("Token Exchange");
+    replaceTokensButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
 
     QObject::connect(usePineconeButton, &QPushButton::clicked, parentWidget, [this]() {
         QDialog* msgBox = new QDialog(parentWidget);
         msgBox->setWindowTitle("Use Pinecone");
+        msgBox->setFixedSize(250, 170);
+        msgBox->setStyleSheet(
+                            "QDialog {"
+                            "   background-color: #f6d57c;"
+                            "   font-weight: bold;"
+                            "}"
+                            "QDialog QPushButton {"
+                            "   background-color: #af6726;"
+                            "   color: white;"
+                            "   border-radius: 5px;"
+                            "   padding: 10px 20px;"
+                            "}"
+                            "QDialog QPushButton:hover {"
+                            "   background-color: #bf7c3f;"
+                            "}"
+                            "QDialog QLabel {"
+                            "   font-size: 16px;"
+                            "   color: #333333;"
+                            "}"
+                            );
 
         QVBoxLayout* layout = new QVBoxLayout(msgBox);
-        QLabel* label = new QLabel("Choose one option");
-        layout->addWidget(label);
+        QLabel* label = new QLabel("Choose one option:");
+        label->setStyleSheet(
+            "QLabel {"
+            "   font-weight: bold;"
+            "}"
+            );
+        layout->addWidget(label, 0, Qt::AlignCenter);
 
         // freeChoiceButton = new QPushButton("Free Choice", msgBox);
         // replaceDuplicateButton = new QPushButton("Token Exchange", msgBox);
@@ -511,12 +538,16 @@ QGraphicsView* Board::createLeftSideView() {
         msgBox.setStyleSheet(
             "QMessageBox {"
             "   background-color: #f6d57c;"
+            "   font-weight: bold;"
             "}"
             "QMessageBox QPushButton {"
-            "   background-color: #af6726;"
+            "   background-color: #934e20;"
+            "   border: 2px solid #333333;"
             "   color: white;"
-            "   border-radius: 5px;"
-            "   padding: 10px 20px;"
+            "   font-size: 16px;"
+            "   font-weight: bold;"
+            "   min-width: 50px;"
+            "   min-height: 30px;"
             "}"
             "QMessageBox QPushButton:hover {"
             "   background-color: #bf7c3f;"
