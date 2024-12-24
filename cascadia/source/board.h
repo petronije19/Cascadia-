@@ -55,6 +55,7 @@ public:
     bool getIsMultiplayer() const;
     QPushButton* getFreeChoiceButton() const;
     QPushButton* getReplaceTokensButton() const;
+    QDialog *getPineconeDialog() const;
 
     void setIsMultiplayer(bool newIsMultiplayer);
     void setCurrentPlayer(Player *newCurrentPlayer);
@@ -112,6 +113,7 @@ private:
     QPushButton* rightArrowButton;
     QPushButton* freeChoiceButton;
     QPushButton* replaceTokensButton;
+    QDialog* pineconeDialog;
     bool isMultiplayer;
 
     QGraphicsView* createTopView();

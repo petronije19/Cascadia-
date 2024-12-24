@@ -2,7 +2,6 @@
 #ifndef GAME_H
 #define GAME_H
 
-#include "setupGame.h"
 #include "board.h"
 #include "player.h"
 #include "gameGui.h"
@@ -121,10 +120,8 @@ public:
     QVector<Player*> playerOrder() const;
     //void onFreeChoiceButtonClicked();
 
-
 public slots:
     void onReplaceDuplicateButtonClicked();
-    void onUsePineconeButtonClicked();
     void onCancelButtonClicked();
     void onConfirmButtonClicked();
     void onRotateCounterClockwiseButtonClicked();
