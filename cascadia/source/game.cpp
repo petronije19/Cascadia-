@@ -403,14 +403,7 @@ void Game::calculateScore() {
 }
 
 
-// void Game::calculateScore(){
-//     for(auto& player : m_playerOrder){
-//         player->calculateScore();
-//     }
-// }
-void Game::enableReplaceDuplicate() {
-    //qDebug() << "Replace Duplicate enabled.";
-}
+
 
 void Game::onReplaceDuplicateButtonClicked() {
     //qDebug() << "Replace Duplicate button clicked.";
