@@ -3,19 +3,22 @@
 
 ClientService::ClientService() : client{nullptr} {}
 
-void ClientService::connectToServer(const QString &hostAddress, int port, const QString &username) {
+void ClientService::connectToServer(const QString &hostAddress, quint16 port, const QString &username) {
+    qDebug() << "ClientService::connectToServer";
     if (client == nullptr) {
+        qDebug() << "client == nullptr";
         client = new Client(hostAddress, port, username);
 
         connect(client, &Client::clientConnected, this, &ClientService::on_connectedToServer);
         connect(client, &Client::clientDisconnected, this, &ClientService::on_disconnectedFromServer);
-        // connect(client, &Client::messageReceived, this, &ClientService::on_messageReceived);
+        connect(client, &Client::messageReceived, this, &ClientService::on_messageReceived);
     }
 }
 
-// void ClientService::sendMessageToServer(const QString &message) {
-
-// }
+void ClientService::sendMessageToServer(const QString &message) {
+    // TODO: testirati kada se omoguci multiplejer igra
+    // client->sendMessage(message);
+}
 
 void ClientService::on_connectedToServer() {
     emit connectedToServer();
@@ -23,12 +26,14 @@ void ClientService::on_connectedToServer() {
 
 void ClientService::on_disconnectedFromServer() {
     emit disconnectedFromServer();
+    client = nullptr;
 }
 
 void ClientService::on_clientDisconnected() {
     client->on_disconnectClient();
+    client = nullptr;
 }
 
-// void ClientService::on_messageReceived(const QString &message) {
-//     emit messageReceived(message);
-// }
+void ClientService::on_messageReceived(const QString& username, const QString &message) {
+    emit messageReceived(username, message);
+}

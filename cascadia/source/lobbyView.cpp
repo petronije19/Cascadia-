@@ -120,6 +120,10 @@ void LobbyView::renderStartGameView() {
         mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor, new Player(0, "David"));
         mainWindow->board->setIsMultiplayer(true);
         mainWindow->board->createBoard(6);
+
+        connect(mainWindow->board, &Board::messageEntered, this, &LobbyView::handleMessage);
+        connect(this, &LobbyView::displayMessage, mainWindow->board, &Board::on_messageReceived);
+
     } else {
         qWarning() << "Parent widget is not MainWindow!";
     }
@@ -129,7 +133,17 @@ void LobbyView::renderStartGameView() {
     // page->setLayout(VBLayout);
     // page->update();
 
-    // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);    
+    // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+}
+
+void LobbyView::handleMessage(const QString &message) {
+
+    qDebug() << "Message entered: " << message;
+    emit messageEntered(message);
+}
+
+void LobbyView::displayMessage(const QString& username, const QString &message) {
+    emit displayMessage(username, message);
 }
 
 void LobbyView::renderConnectToHostView() {
@@ -204,7 +218,10 @@ void LobbyView::renderConnectToHostView() {
     }
     page->setLayout(VBLayout);
 
-    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, usernameInput]() {
+    //ne azurira se port?
+    quint16 port = mainWindow->getCurrentPort();
+
+    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, port, usernameInput]() {
         QString serverIp = ipInput->text();
         QString username = usernameInput->text();
         if (serverIp.isEmpty()) {
@@ -216,8 +233,9 @@ void LobbyView::renderConnectToHostView() {
             return;
         }
         qDebug() << "Connect Join Game button to server";
-        // TODO: fix port
-        emit connectToServer(serverIp, 12345, username);
+        qDebug() << "Port: " << port;
+
+        emit connectToServer(serverIp, port, username);
     });
 
     QObject::connect(btns[1], &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
@@ -241,17 +259,18 @@ void LobbyView::renderClientWaitingView() {
     QWidget *page = currentWidget->widget(6);
     if (!page) return;
 
-    if (page->layout()) {
-        QLayout *oldLayout = page->layout();
-        QLayoutItem *item;
-        while ((item = oldLayout->takeAt(0)) != nullptr) {
-            if (item->widget()) {
-                item->widget()->setParent(nullptr);
-            }
-            delete item;
-        }
-        delete oldLayout;
-    }
+    // ne radi kada se brise ovako
+    // if (page->layout()) {
+    //     QLayout *oldLayout = page->layout();
+    //     QLayoutItem *item;
+    //     while ((item = oldLayout->takeAt(0)) != nullptr) {
+    //         if (item->widget()) {
+    //             item->widget()->setParent(nullptr);
+    //         }
+    //         delete item;
+    //     }
+    //     delete oldLayout;
+    // }
 
     QVBoxLayout *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(10);
@@ -308,11 +327,6 @@ void LobbyView::notifyHost() {
 
 }
 
-void LobbyView::displayMessageToClient(const QString &message) {
-    chatBox->addItem(message);
-}
-
-// prekid aplikacije kada dodje do ove metode
 void LobbyView::returnToMainMenu() {
     if (!parentWidget) return;
 
@@ -343,7 +357,7 @@ void LobbyView::returnToMainMenu() {
     VBLayout->setContentsMargins(20, 20, 20, 20);
     VBLayout->setAlignment(Qt::AlignCenter);
 
-    QLabel *label = new QLabel("Connection lost. Server is closed.");
+    QLabel *label = new QLabel("The server has been shut down by the host. You have been disconnected.");
     label->setAlignment(Qt::AlignCenter);
     label->setStyleSheet("font-size: 18px; color: white;");
     VBLayout->addWidget(label, 0, Qt::AlignCenter);

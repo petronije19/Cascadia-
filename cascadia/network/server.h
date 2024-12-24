@@ -11,11 +11,13 @@ class Server : public QObject {
     Q_OBJECT
 
 public:
-    Server(int port, QObject *parent = nullptr);
+    Server(quint16 startPort, quint16 endPort, QObject *parent = nullptr);
     ~Server();
     bool isStarted() const;
     void printServerAddress();
     void sendMessageToAllClients(const QString &message, QTcpSocket *senderSocket);
+
+    quint16 getCurrentPort() const;
 
 signals:
     void newClientConnected(const QString &username);
@@ -36,6 +38,7 @@ private:
     QVector<QTcpSocket*> clients;
     bool _isStarted;
     int numClients = 0;
+    quint16 currentPort = 0;
 };
 
 #endif // SERVER_H

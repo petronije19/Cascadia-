@@ -11,13 +11,12 @@ class ServerService : public QObject {
 
 public:
     ServerService();
-    void startServer();
+    quint16 startServer();
     // TODO: za validaciju, formatiranje poruke ili broadcast
     // void sendMessage(const QString &message);
 
 signals:
     void clientConnected(const QString &username);
-    void messageReceived(const QString &message);
     void clientDisconnected();
     void serverStopped();
 

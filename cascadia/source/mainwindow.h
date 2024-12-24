@@ -41,6 +41,8 @@ public:
     void joinLobby();
     Settings *getSettings() const;
 
+    quint16 getCurrentPort() const;
+
 public slots:
     void backToMainMenu();
 
@@ -57,8 +59,10 @@ private:
     Board *board;
 
     LobbyView *lobbyView;
+    //TODO: premestiti u Controller
     ServerService *serverService;
     ClientService *clientService;
+    quint16 currentPort = 12345;
 
     QString backgroundColor;
     QString buttonStyle;

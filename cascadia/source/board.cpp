@@ -89,10 +89,6 @@ QVector<std::pair<int, int> > Board::getCentralPositions() const {
     return centralPositions;
 }
 
-// HexagonGrid *Board::getHexagonGrid() const {
-//     return hexagonGrid;
-// }
-
 QVector<Hexagon *> Board::getCurrentHexagons() const {
     return currentHexagons;
 }
@@ -201,11 +197,6 @@ QVector<Token *> Board::getCurrentTokens() const {
     return currentTokens;
 }
 
-// void Board::setHexagonGrid(HexagonGrid *newHexagonGrid)
-// {
-//     hexagonGrid = newHexagonGrid;
-// }
-
 Player *Board::getCurrentPlayer() const {
     return currentPlayer;
 }
@@ -287,7 +278,6 @@ QGraphicsView* Board::createTopView() {
 
     return view;
 }
-
 
 QGraphicsView* Board::createCentralView() {
     centralScene = new QGraphicsScene();
@@ -791,16 +781,24 @@ QGraphicsView* Board::createChatBox() {
         chatBox->setFixedSize(viewWidth, viewHeight - messageInput->height());
         chatBox->setStyleSheet("QListWidget { background-color: " + chatBoxColor.name() + "; color: black; }");
 
-        scene->addWidget(messageInput)->setPos(0, 0);
-        scene->addWidget(chatBox)->setPos(0, messageInput->height());
+        scene->addWidget(messageInput)->setPos(0, chatBox->height());
+        scene->addWidget(chatBox)->setPos(0, 0);
 
+        connect(messageInput, &QLineEdit::returnPressed, this, [this]() {
+            QString text = messageInput->text();
+            if (!text.isEmpty()) {
+                emit messageEntered(text);
+                messageInput->clear();
+                // TODO: dodati username
+                chatBox->addItem(text);
+            }
+        });
     }
 
     return view;
 }
 
-void Board::lock()
-{
+void Board::lock() {
     // Gasenjem plocica se "gase" i dugmici ispod mreze
     // jer se oni ne pojavljuju dok se ne postavi plocica pa ne mogu ni biti kliknuti
     for(auto& h : currentHexagons)
@@ -812,8 +810,7 @@ void Board::lock()
     replaceDuplicateButton->setEnabled(false);
 }
 
-void Board::unlock()
-{
+void Board::unlock() {
     for(auto& h : currentHexagons)
         h->setEnabled(true);
     for(auto& t : currentTokens)
@@ -821,6 +818,14 @@ void Board::unlock()
     usePineconeButton->setEnabled(true);
     undoButton->setEnabled(true);
     replaceDuplicateButton->setEnabled(true);
+}
+
+void Board::on_messageReceived(const QString &username, const QString &message) {
+    if (chatBox) {
+        chatBox->addItem(username + ": " + message);
+    } else {
+        qDebug() << "Error: chatBox is not initialized!";
+    }
 }
 
 void Board::showEnlargedImage(const QString &imagePath) {
@@ -873,10 +878,3 @@ QPushButton *Board::getFreeChoiceButton() const {
 QPushButton *Board::getReplaceTokensButton() const {
     return replaceTokensButton;
 }
-
-
-/*
-void Board::onFreeChoiceClicked() {
-    emit freeChoiceClicked();
-}
-*/

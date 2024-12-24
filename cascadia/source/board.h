@@ -1,4 +1,3 @@
-// board.h
 #ifndef BOARD_H
 #define BOARD_H
 
@@ -33,6 +32,7 @@ public:
     QGraphicsView* createChatBox();
     void lock();
     void unlock();
+    void updateCurrentPlayerLabel();
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int>> getCentralPositions() const;
@@ -48,12 +48,17 @@ public:
     QPushButton* getUndoButton() const;
     QPushButton* getRulesButton() const;
     QPushButton* getRightArrowButton() const;
-
+    QLabel* getCurrentPlayerLabel() const;
+    QVector<Token*> getCurrentTokens() const;
+    QLabel *getTurnsLeftLabel() const;
+    QLabel *getPineconeText() const;
     bool getIsMultiplayer() const;
-
     QPushButton* getFreeChoiceButton() const;
     QPushButton* getReplaceTokensButton() const;
 
+    void setIsMultiplayer(bool newIsMultiplayer);
+    void setCurrentPlayer(Player *newCurrentPlayer);
+    void setPineconeText(QLabel *newPineconeText);
 
     void enableCancelButton() const;
     void enableConfirmButton() const;
@@ -65,7 +70,6 @@ public:
     void enableFreeChoiceButton() const;
     void enableReplaceTokensButton() const;
 
-
     void disableCancelButton() const;
     void disableConfirmButton() const;
     void disableRotateCounterClockwiseButton() const;
@@ -76,36 +80,11 @@ public:
     void disableFreeChoiceButton() const;
     void disableReplaceTokensButton() const;
 
-
-    void setIsMultiplayer(bool newIsMultiplayer);
-    void setCurrentPlayer(Player *newCurrentPlayer);
-
-    QLabel* getCurrentPlayerLabel() const;
-
-    QVector<Token*> getCurrentTokens() const;
-    void updateCurrentPlayerLabel();
-
-    QLabel *getTurnsLeftLabel() const;
-    //QPushButton* getFreeChoiceButton() const;
-    //void onFreeChoiceClicked();
-
-    void setPineconeText(QLabel *newPineconeText);
-
-    QLabel *getPineconeText() const;
+public slots:
+    void on_messageReceived(const QString& username, const QString& message);
 
 signals:
-    void replaceDuplicateButtonClicked();
-    void cancelButtonClicked();
-    void confirmButtonClicked();
-    void rotateCounterClockwiseButtonClicked();
-    void rotateClockwiseButtonClicked();
-    void leftArrowButtonClicked();
-    void undoButtonClicked();
-    void rulesButtonClicked();
-    void rightArrowButtonClicked();
-    //void freeChoiceClicked();
-
-
+    void messageEntered(const QString &message);
 
 private:
     QWidget* parentWidget;
@@ -131,11 +110,9 @@ private:
     QPushButton* undoButton;
     QPushButton* rulesButton;
     QPushButton* rightArrowButton;
+    QPushButton* freeChoiceButton;
+    QPushButton* replaceTokensButton;
     bool isMultiplayer;
-    //QPushButton* option2Button;
-
-    QPushButton *freeChoiceButton;
-    QPushButton *replaceTokensButton;
 
     QGraphicsView* createTopView();
     QGraphicsView* createCentralView();
@@ -144,7 +121,6 @@ private:
     QGraphicsView* createLeftSideView();
     void showEnlargedImage(const QString& imagePath);
     void showSettingsWindow();
-
 
 };
 

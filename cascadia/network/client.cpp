@@ -2,10 +2,11 @@
 #include <QHostAddress>
 #include <QDebug>
 
-Client::Client(QString ipAddress, int port, QString username, QObject* parent)
+Client::Client(QString ipAddress, quint16 port, QString username, QObject* parent)
     : QObject(parent), m_socket(new QTcpSocket(this)), m_username(username) {
 
     m_socket->connectToHost(QHostAddress(ipAddress), port);
+    qDebug() << "New client connected...";
 
     connect(m_socket, &QTcpSocket::connected, this, &Client::on_connectClient);
     connect(m_socket, &QTcpSocket::disconnected, this, &Client::on_disconnectedFromServer);
@@ -19,10 +20,20 @@ Client::~Client() {
     delete m_socket;
 }
 
-// void Client::sendMessage(const QString &message)
-// {
+void Client::sendMessage(const QString &message)
+{
+    if (!m_socket || !m_socket->isOpen()) {
+        qDebug() << "Socket is not open. Cannot send message.";
+        return;
+    }
 
-// }
+    QByteArray messageData = message.toUtf8();
+
+    m_socket->write(messageData);
+    m_socket->flush();
+
+    qDebug() << "Message sent to server: " << message;
+}
 
 void Client::setUsername(const QString &username) {
     m_username = username;
@@ -37,16 +48,26 @@ void Client::on_connectClient() {
         m_socket->write(usernameData);
         m_socket->flush();
 
+        qDebug() << "Username sent to server!";
+
         emit clientConnected();
+
     } else {
         qDebug() << "Connection failed: " << m_socket->errorString();
     }
 }
 void Client::on_readyRead() {
 
+    if (!m_socket) return;
+
     QByteArray data = m_socket->readAll();
+
     if (data == "disconnect") {
         on_disconnectedFromServer();
+    } else {
+        qDebug() << "Message received from server:" << data;
+        QString message = QString::fromUtf8(data);
+        emit messageReceived(m_username, message);
     }
 }
 

@@ -10,13 +10,13 @@ class ClientService : public QObject {
 
 public:
     ClientService();
-    void connectToServer(const QString &hostAddress, int port, const QString &username);
-    // void sendMessageToServer(const QString &message);
+    void connectToServer(const QString &hostAddress, quint16 port, const QString &username);
+    void sendMessageToServer(const QString &message);
 
 signals:
     void connectedToServer();
     void disconnectedFromServer();
-    void messageReceived(const QString &message);
+    void messageReceived(const QString& username, const QString &message);
 
 public slots:
     void on_disconnectedFromServer();
@@ -24,7 +24,7 @@ public slots:
 
 private slots:
     void on_connectedToServer();
-    // void on_messageReceived(const QString &message);
+    void on_messageReceived(const QString& username, const QString &message);
 
 private:
     Client *client;
