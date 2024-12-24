@@ -53,10 +53,6 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
         "QPushButton:hover {"
         "    background-color: #f1c232;"  // Svetlo zlatno dugme pri hoveru
         "}"
-        // "QTableWidget::item:nth-child(13) {"
-        // "    background-color: rgb(255, 0, 0);"  // Crvena boja za 13. kolonu
-        // "    color: white;"  // Bela boja teksta
-        "}"
 
     );
 
