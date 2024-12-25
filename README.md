@@ -1,7 +1,12 @@
 # Cascadia++
 
+<br>
+![CASCADIA](cascadia/source/resources/cascadia.jpg)
+<br>
+
+
 ## Opis igre:
-- Cascadia je strateška društvena igra koja istražuje bogate pejzaže Severne Amerike kroz kreiranje harmoničnih ekosistema. Igrači kombinuju pločice sa staništima i životinjama, stvarajući što skladnije ekosisteme prema specifičnim pravilima za svaki tip životinje.'
+- Cascadia je strateška društvena igra koja istražuje bogate pejzaže Severne Amerike kroz kreiranje harmoničnih ekosistema. Igrači kombinuju pločice sa staništima i životinjama, stvarajući što skladnije ekosisteme prema specifičnim pravilima za svaki tip životinje.
 
 ## Demo snimak projekta:
 - link: 
