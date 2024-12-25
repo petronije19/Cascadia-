@@ -1,14 +1,18 @@
 #include "resultsWindow.h"
 
+#include <QHeaderView>
+#include <QScrollBar>
 
 resultsWindow::resultsWindow(QWidget *parent)
     : QWidget(parent), m_table(new QTableWidget(this)), m_closeButton(new QPushButton("Close", this)) {
 
-    QVBoxLayout *layout = new QVBoxLayout(this);
-    m_table->setFixedSize(1190,300);
-    layout->addWidget(m_table);
-    layout->addWidget(m_closeButton);
+    this->setStyleSheet("QWidget { background-color: #b05e27; }");
+    this->setWindowTitle("Game Results");
 
+    QVBoxLayout *layout = new QVBoxLayout(this);
+    m_table->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    layout->addWidget(m_table);
+    layout->addWidget(m_closeButton, 0, Qt::AlignCenter);
     setLayout(layout);
 
     connect(m_closeButton, &QPushButton::clicked, this, &resultsWindow::close);
@@ -20,8 +24,8 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
     m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_table->setStyleSheet(
         "QTableWidget {"
-        "    background-color: #fff5e6;" // Svetlo braon pozadina
-        "    border: 1px solid #a67c52;"  // Tamniji okvir (braonasti)
+        "    background-color: #b05e27;"
+        "    border: 2px solid #a67c52;"  // Tamniji okvir (braonasti)
         "    font-family: 'Arial', sans-serif;"
         "    font-size: 14px;"
         "    color: #4e4b31;"  // Tamno žuta boja teksta
@@ -55,6 +59,19 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
         "}"
 
     );
+
+    m_closeButton->setStyleSheet("QPushButton {"
+                                 "   background-color: #934e20;"
+                                 "   border: 4px solid #333333;"
+                                 "   color: white;"
+                                 "   font-size: 16px;"
+                                 "   font-weight: bold;"
+                                 "   height: 30px;"
+                                 "   width: 70px;"
+                                 "}"
+                                 "QPushButton:hover {"
+                                 "   background-color: #bf7c3f;"
+                                 "}");
 
     QStringList headers;
     headers << "Player" << "bear" << "elk" << "fox" << "hawk" << "salmon" << "DESERT"
@@ -111,4 +128,14 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
     }
 
     m_table->resizeColumnsToContents();
+    m_table->resizeRowsToContents();
+
+    int tableWidth = m_table->horizontalHeader()->length() + m_table->verticalScrollBar()->sizeHint().width() + 20;
+    int tableHeight = m_table->verticalHeader()->length() + m_table->horizontalScrollBar()->sizeHint().height() + 40;
+
+    int extraHeight = m_closeButton->sizeHint().height() + layout()->spacing() * 2;
+    int totalHeight = tableHeight + extraHeight + layout()->contentsMargins().top() + layout()->contentsMargins().bottom();
+    int totalWidth = tableWidth + layout()->contentsMargins().left() + layout()->contentsMargins().right();
+
+    resize(totalWidth, totalHeight + 100);
 }

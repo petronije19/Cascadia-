@@ -402,9 +402,6 @@ void Game::calculateScore() {
 
 }
 
-
-
-
 void Game::onReplaceDuplicateButtonClicked() {
     //qDebug() << "Replace Duplicate button clicked.";
     if (m_threeTokensSame.empty()) {
