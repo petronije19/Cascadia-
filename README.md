@@ -1,10 +1,32 @@
 # Cascadia++
 
-Cascadia je strateška društvena igra koja istražuje bogate pejzaže Severne Amerike kroz kreiranje harmoničnih ekosistema. Igrači kombinuju pločice sa staništima i životinjama, stvarajući što skladnije ekosisteme prema specifičnim pravilima za svaki tip životinje.'
+##Opis igre:
+- Cascadia je strateška društvena igra koja istražuje bogate pejzaže Severne Amerike kroz kreiranje harmoničnih ekosistema. Igrači kombinuju pločice sa staništima i životinjama, stvarajući što skladnije ekosisteme prema specifičnim pravilima za svaki tip životinje.'
 
-## Demo snimak projekta
+## Demo snimak projekta:
+-link: 
 
-Članovi:
+## Okruženje:
+- [![qtCreator](https://img.shields.io/badge/IDE-Qt_Creator-olivia)](https://www.qt.io/download) <br>
+
+## Programski jezik:
+- [![c_plus_plus](https://img.shields.io/badge/Language-C%2B%2B-red)](https://www.cplusplus.com/) *C++20* <br>
+- [![qt6](https://img.shields.io/badge/Framework-Qt6-blue)](https://doc.qt.io/qt-6/) *Qt6* <br>
+
+
+## Instalacija:
+- Preuzeti i instalirati [*Qt* i *Qt Creator*](https://www.qt.io/download).
+- Qt 6.8.0
+- Ako je to potrebno, nadograditi verziju C++ na C++20 <br>
+- Ukoliko je potrebno instalirati Qt Multimedia biblioteku komandom $ *sudo apt install qtmultimedia5-dev*
+
+
+## Koriscene biblioteke:
+- Qt >= 4
+- Qt Multimedia
+
+
+## Članovi:
  - <a href="https://gitlab.com/jelena-mi">Jelena Milošević 69/2020</a>
  - <a href="https://gitlab.com/marijavu">Marija Vučetić 161/2020</a>
  - <a href="https://gitlab.com/lemajicm">Milica Lemajić 110/2020</a>
