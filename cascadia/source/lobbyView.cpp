@@ -136,6 +136,11 @@ void LobbyView::renderStartGameView() {
     // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
 }
 
+void LobbyView::setPort(quint16 port)
+{
+    this->port = port;
+}
+
 void LobbyView::handleMessage(const QString &message) {
 
     qDebug() << "Message entered: " << message;
@@ -218,9 +223,7 @@ void LobbyView::renderConnectToHostView() {
     }
     page->setLayout(VBLayout);
 
-    quint16 port = 12345; //TODO: da se setuje iz controllera
-
-    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, port, usernameInput]() {
+    QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, usernameInput]() {
         QString serverIp = ipInput->text();
         QString username = usernameInput->text();
         if (serverIp.isEmpty()) {

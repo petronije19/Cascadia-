@@ -12,6 +12,8 @@
 #include "serverservice.h"
 #include "clientservice.h"
 
+class MainWindow;
+
 class Controller : public QObject
 {
     Q_OBJECT

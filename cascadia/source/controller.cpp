@@ -10,8 +10,8 @@ Controller::Controller(QObject *parent)
     mainWindow->setController(this);
     mainWindow->show();
 
-    lobbyView = new LobbyView();
-    //setPort
+    lobbyView = new LobbyView(mainWindow);
+    lobbyView->setPort(currentPort);
 
     connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
     connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
