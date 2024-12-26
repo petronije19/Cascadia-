@@ -1,0 +1,35 @@
+#ifndef CONTROLLER_H
+#define CONTROLLER_H
+
+#include "mainwindow.h"
+#include "./ui_mainwindow.h"
+#include "setupGame.h"
+#include "game.h"
+#include "lobbyView.h"
+#include "gameGui.h"
+#include "setupPlayers.h"
+#include "board.h"
+#include "serverservice.h"
+#include "clientservice.h"
+
+class Controller : public QObject
+{
+    Q_OBJECT
+
+public:
+    Controller(QObject *parent = nullptr);
+    ~Controller();
+
+public slots:
+    void createLobby();
+    void joinLobby();
+
+private:
+    MainWindow *mainWindow = nullptr;
+    LobbyView *lobbyView = nullptr;
+    ServerService *serverService = nullptr;
+    ClientService *clientService = nullptr;
+    quint16 currentPort = 12345;
+};
+
+#endif // CONTROLLER_H

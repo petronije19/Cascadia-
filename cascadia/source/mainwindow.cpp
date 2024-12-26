@@ -40,23 +40,7 @@ MainWindow::MainWindow(QWidget *parent)
     setupMainMenu(ui->stackedWidget->widget(0), mainBtns);
     connectButtons(mainBtns);
 
-    serverService = new ServerService();
-    clientService = new ClientService();
-    lobbyView = new LobbyView(this);
 
-    connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
-    connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
-    connect(serverService, &ServerService::serverStopped, this, &MainWindow::backToMainMenu);
-
-    connect(lobbyView, &LobbyView::stopServer, serverService, &ServerService::on_stopServerRequested);
-    connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
-    connect(lobbyView, &LobbyView::cancelWaiting, clientService, &ClientService::on_clientDisconnected);
-    connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
-
-    connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::notifyHost);
-    connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::renderClientWaitingView);
-    connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
-    connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessage);
 }
 
 MainWindow::~MainWindow() {
@@ -191,22 +175,9 @@ void MainWindow::multiPlayer() {
     }
     ui->stackedWidget->widget(2)->setLayout(VBLayout);
 
-    QObject::connect(btns[0], &QPushButton::clicked, this, &MainWindow::createLobby);
-    QObject::connect(btns[1], &QPushButton::clicked, this, &MainWindow::joinLobby);
+    QObject::connect(btns[0], &QPushButton::clicked, controller, &Controller::createLobby);
+    QObject::connect(btns[1], &QPushButton::clicked, controller, &Controller::joinLobby);
     QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
-}
-
-void MainWindow::createLobby() {
-
-    lobbyView->renderHostView();
-    //TODO: premestiti u Controller
-    currentPort = serverService->startServer();
-    qDebug() << "New port: " << currentPort;
-}
-
-void MainWindow::joinLobby() {
-
-    lobbyView->renderConnectToHostView();
 }
 
 void MainWindow::displayRules() {
@@ -263,9 +234,9 @@ void MainWindow::exitGame() {
     close();
 }
 
-quint16 MainWindow::getCurrentPort() const
+void MainWindow::setController(Controller *controller)
 {
-    return currentPort;
+    this->controller = controller;
 }
 
 void MainWindow::backToMainMenu() {

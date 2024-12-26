@@ -218,8 +218,7 @@ void LobbyView::renderConnectToHostView() {
     }
     page->setLayout(VBLayout);
 
-    //ne azurira se port?
-    quint16 port = mainWindow->getCurrentPort();
+    quint16 port = 12345; //TODO: da se setuje iz controllera
 
     QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, port, usernameInput]() {
         QString serverIp = ipInput->text();

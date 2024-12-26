@@ -1,3 +1,4 @@
+#include "controller.h"
 #include "mainwindow.h"
 #include "setupGame.h"
 #include "setupPlayers.h"
@@ -66,8 +67,9 @@ int main(int argc, char *argv[]) {
     //     qDebug() << "Exception occurred:" << e.what();
     // }
 
-    MainWindow w;
-    w.show();
+    Controller controller;
+    // MainWindow w;
+    // w.show();
     return a.exec();
 
 }

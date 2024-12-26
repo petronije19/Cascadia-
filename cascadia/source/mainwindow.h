@@ -1,6 +1,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "controller.h"
 #include "board.h"
 #include "lobbyView.h"
 #include "serverservice.h"
@@ -18,6 +19,7 @@
 #include <QObject>
 #include <QFileInfo>
 #include <QVector>
+#include "controller.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -25,6 +27,7 @@ class CascadiaGame;
 }
 QT_END_NAMESPACE
 
+class Controller;
 class LobbyView;
 
 class MainWindow : public QMainWindow
@@ -37,11 +40,10 @@ public:
     QString getBackgroundColor() const;
     QString getButtonStyle() const;
     Ui::CascadiaGame* getUi() const;
-    void createLobby();
-    void joinLobby();
     Settings *getSettings() const;
 
-    quint16 getCurrentPort() const;
+    // quint16 getCurrentPort() const;
+    void setController(Controller *controller);
 
 public slots:
     void backToMainMenu();
@@ -57,12 +59,13 @@ private:
     Ui::CascadiaGame *ui;
     Settings *settings;
     Board *board;
+    Controller *controller;
 
-    LobbyView *lobbyView;
+    // LobbyView *lobbyView;
     //TODO: premestiti u Controller
-    ServerService *serverService;
-    ClientService *clientService;
-    quint16 currentPort = 12345;
+    // ServerService *serverService;
+    // ClientService *clientService;
+    // quint16 currentPort = 12345;
 
     QString backgroundColor;
     QString buttonStyle;
