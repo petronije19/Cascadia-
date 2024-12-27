@@ -59,8 +59,6 @@ QString Tile::type() const {
     );
 
     return QString("Tile %1: Habitats [%2], Animals [%3], Rotation: %4")
-            .arg(m_tileNumber)
-            .arg(habitatList)
-            .arg(animalList)
-            .arg(m_rotation);
+        .arg(m_tileNumber)
+        .arg(habitatList, animalList, QString::number(m_rotation));
 }
