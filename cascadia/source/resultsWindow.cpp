@@ -3,7 +3,7 @@
 #include <QScrollBar>
 
 resultsWindow::resultsWindow(QWidget *parent)
-    : QWidget(parent), m_table(new QTableWidget(this)), m_closeButton(new QPushButton("Close", this)) {
+    : QWidget(parent), m_table(new QTableWidget(this)), m_closeButton(new QPushButton("Close", this)), m_winnerLabel(new QLabel("WINNER :")) {
 
     this->setStyleSheet("QWidget { background-color: #b05e27; }");
     this->setWindowTitle("Game Results");
@@ -11,6 +11,7 @@ resultsWindow::resultsWindow(QWidget *parent)
     QVBoxLayout *layout = new QVBoxLayout(this);
     m_table->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     layout->addWidget(m_table);
+    layout->addWidget(m_winnerLabel, 0, Qt::AlignCenter);
     layout->addWidget(m_closeButton, 0, Qt::AlignCenter);
     setLayout(layout);
 
@@ -59,6 +60,15 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
 
     );
 
+    m_winnerLabel->setStyleSheet("QLabel {"
+                                 "  font-weight: bold;"
+                                 "  color: white; "
+                                 "  background-color: #d4af37;"
+                                 "  font-size: 16px;"
+                                 "  padding: 10px 20px;"
+                                 "  border-radius: 5px;"
+                                 "}");
+
     m_closeButton->setStyleSheet("QPushButton {"
                                  "   background-color: #934e20;"
                                  "   border: 4px solid #333333;"
@@ -77,6 +87,7 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
             << "Forest"<<"Lake"<<"Mountain"<<"Swamp"<<"Strongest Habitat"<<"Pinecones"<<"TOTAL SCORE";
 
     m_table->setHorizontalHeaderLabels(headers);
+    int maxPoints=0;
 
     for (int i = 0; i < results.size(); ++i) {
         QTableWidgetItem *nameItem = new QTableWidgetItem(results[i].first->playerName());
@@ -91,9 +102,8 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
 
         for (int j = 0; j < results[i].second.size(); ++j) {
             int animalScore = results[i].second[j];
-            if(j<5){
                 totalScore+=animalScore;
-            }
+
 
             QTableWidgetItem *scoreItem = new QTableWidgetItem(QString::number(results[i].second[j]));
             m_table->setItem(i, j + 1, scoreItem);
@@ -105,9 +115,14 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
                     strongestHabitat = headers[j + 1];
                 }
             }
+
         }
-        totalScore+=maxHabitatScore;
         totalScore+=pinecones;
+
+        if(totalScore>maxPoints){
+            maxPoints=totalScore;
+            m_winnerLabel->setText("WINNER: " + results[i].first->playerName());
+        }
 
         strongestHabitatWithScore = strongestHabitat + " - " + QString::number(maxHabitatScore);
 

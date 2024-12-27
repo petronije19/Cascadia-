@@ -134,8 +134,8 @@ void MainWindow::singlePlayer() {
     playerNames.push_back("Petar");
     playerNames2.push_back("Petar");
     Player *player2 = new Player(1, "David");
-    // playerNames.push_back("David");
-    // playerNames2.push_back("David");
+    playerNames.push_back("David");
+    playerNames2.push_back("David");
     int numOfPlayers = playerNames.length();
     SetupGame *sg = new SetupGame(numOfPlayers, playerNames2);
     SetupPlayers *sp = new SetupPlayers(playerNames);

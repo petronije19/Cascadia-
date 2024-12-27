@@ -5,7 +5,8 @@
 #include <QTableWidget>
 #include <QVBoxLayout>
 #include <QPushButton>
-#include"player.h"
+#include <QLabel>
+#include "player.h"
 
 class resultsWindow : public QWidget {
     Q_OBJECT
@@ -17,6 +18,7 @@ public:
 private:
     QTableWidget *m_table;
     QPushButton *m_closeButton;
+    QLabel *m_winnerLabel;
 };
 
 #endif // RESULTSWINDOW_H
