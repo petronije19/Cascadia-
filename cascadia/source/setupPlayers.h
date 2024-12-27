@@ -3,8 +3,6 @@
 
 #include "player.h"
 #include "tile.h"
-#include "tileStorage.h"
-#include "hexagongrid.h"
 #include <QString>
 #include <QVector>
 #include <map>

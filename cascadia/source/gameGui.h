@@ -1,7 +1,6 @@
 #ifndef GAMEGUI_H
 #define GAMEGUI_H
 
-#include "tile.h"
 #include <QObject>
 #include <QPushButton>
 

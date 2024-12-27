@@ -1,5 +1,4 @@
 #include "resultsWindow.h"
-
 #include <QHeaderView>
 #include <QScrollBar>
 
@@ -25,37 +24,37 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
     m_table->setStyleSheet(
         "QTableWidget {"
         "    background-color: #b05e27;"
-        "    border: 2px solid #a67c52;"  // Tamniji okvir (braonasti)
+        "    border: 2px solid #a67c52;"
         "    font-family: 'Arial', sans-serif;"
         "    font-size: 14px;"
-        "    color: #4e4b31;"  // Tamno žuta boja teksta
+        "    color: #4e4b31;"
         "}"
         "QTableWidget::item {"
-        "    border: 1px solid #c8a865;"  // Svetlo zlatni okvir za stavke
+        "    border: 1px solid #c8a865;"
         "    padding: 5px;"
         "    text-align: center;"
-        "    background-color: #ffecb3;"  // Svetlo žuta pozadina stavki
+        "    background-color: #ffecb3;"
         "}"
         "QTableWidget::item:selected {"
-        "    background-color: #d4af37;"  // Zlatna pozadina za selektovane stavke
-        "    color: white;"  // Tekst bela boja kada je selektovano
+        "    background-color: #d4af37;"
+        "    color: white;"
         "}"
         "QHeaderView::section {"
-        "    background-color: #a67c52;"  // Braonasta pozadina za zaglavlja
-        "    color: white;"  // Bela boja teksta u zaglavljima
+        "    background-color: #a67c52;"
+        "    color: white;"
         "    font-weight: bold;"
         "    padding: 10px;"
         "    text-align: center;"
         "}"
         "QPushButton {"
-        "    background-color: #d4af37;"  // Zlatna boja dugmadi
+        "    background-color: #d4af37;"
         "    color: white;"
         "    font-size: 16px;"
         "    padding: 10px 20px;"
         "    border-radius: 5px;"
         "}"
         "QPushButton:hover {"
-        "    background-color: #f1c232;"  // Svetlo zlatno dugme pri hoveru
+        "    background-color: #f1c232;"
         "}"
 
     );
@@ -74,8 +73,8 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
                                  "}");
 
     QStringList headers;
-    headers << "Player" << "bear" << "elk" << "fox" << "hawk" << "salmon" << "DESERT"
-            << "FOREST"<<"LAKE"<<"MOUNTAIN"<<"SWAMP"<<"Strongest Habitat"<<"Pinecones"<<"TOTAL SCORE";
+    headers << "Player" << "Bear" << "Elk" << "Fox" << "Hawk" << "Salmon" << "Desert"
+            << "Forest"<<"Lake"<<"Mountain"<<"Swamp"<<"Strongest Habitat"<<"Pinecones"<<"TOTAL SCORE";
 
     m_table->setHorizontalHeaderLabels(headers);
 
@@ -103,28 +102,23 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
                 if (animalScore > maxHabitatScore) {
                     maxHabitatScore = animalScore;
 
-                    strongestHabitat = headers[j + 1]; // Ime okruženja u zaglavlju
+                    strongestHabitat = headers[j + 1];
                 }
             }
-
         }
         totalScore+=maxHabitatScore;
         totalScore+=pinecones;
 
-        // Dodajte naziv najjačeg habitata i njegov rezultat
         strongestHabitatWithScore = strongestHabitat + " - " + QString::number(maxHabitatScore);
 
-        // Upisivanje najjačeg okruženja i ukupnog rezultata u poslednje dve kolone
         QTableWidgetItem *strongestEnvItem = new QTableWidgetItem(strongestHabitatWithScore);
         m_table->setItem(i, results[i].second.size() + 1, strongestEnvItem);
 
-        // Dodajte broj pineconova
-        QTableWidgetItem *pineconeItem = new QTableWidgetItem(QString::number(pinecones));  // Ovde treba postaviti stvarni broj pineconova
+        QTableWidgetItem *pineconeItem = new QTableWidgetItem(QString::number(pinecones));
         m_table->setItem(i, results[i].second.size() + 2, pineconeItem);
 
         QTableWidgetItem *totalScoreItem = new QTableWidgetItem(QString::number(totalScore));
         m_table->setItem(i, results[i].second.size() + 3, totalScoreItem);
-
     }
 
     m_table->resizeColumnsToContents();

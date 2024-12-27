@@ -82,19 +82,9 @@ std::vector<Tile> SetupGame::setupTiles(int numOfPlayers) {
         std::vector<Tile> selectedTiles(tiles.begin(), tiles.begin() + tilesToDraw);
         return selectedTiles;
 }
-/*
- * uzmes info iz TileStorage::allTiles
- * pozoves shuffle
- * u zavisnosti od broja igraca izvuces plocice
- * za 1/2: 43, 3: 63, 4: 83
- * postavis u allTiles
-*/
+
 std::vector<std::string> SetupGame::setupTokens() {
-/*
- * uzmes info iz tokenNumbers
- * popunis m_allTokens
- * pozoves shuffleTokens
-*/
+
     std::vector<std::string> allTokens;
     std::map<std::string, int> tokens = tokenNumbers();
     std::map<std::string, int>::iterator it = tokens.begin();
@@ -120,20 +110,9 @@ void SetupGame::shuffleTiles(std::vector<Tile>& data) {
         std::swap(data[n], data[randomIndex]);
     }
 }
-/*
-    n = data.length
-    n number of times generate random number between 0 and data.length-1
-    replace in data(using temp)
-    n=n-1
-*/
 
 void SetupGame::shuffleTokens(std::vector<std::string>& allTokens) {
-/*
-    n = data.length
-    n number of times generate random number between 0 and data.length-1
-    replace in data(using temp)
-    n=n-1
-*/
+
     int n=allTokens.size();
     std::srand(std::time(0));
 
@@ -145,25 +124,14 @@ void SetupGame::shuffleTokens(std::vector<std::string>& allTokens) {
 }
 
 std::vector<Tile> SetupGame::setupCurrentTiles(std::vector<Tile>& allTiles) {
-/*
- * izvuces 4 plocice iz allTiles
- * postavis u currentTiles
-*/
 
     std::vector<Tile>tmpTiles(allTiles.begin(), allTiles.begin()+4);
-
     allTiles.erase(allTiles.begin(), allTiles.begin()+4);
 
     return tmpTiles;
 }
 
 std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>& allTokens) {
-    /*
- * izvuces 4 tokena iz allTokens
- * sa checkDuplicateTokens proveris da li su sva 4 ista
- * ako jesu izvuces nove a stare vratis u allTokens
- * ako nisu postavis u currentTokens
-*/
 
     std::vector<std::string>tmpTokens(allTokens.begin(), allTokens.begin()+4);
     while(checkIfAllTokensAreSame(tmpTokens)){
@@ -191,5 +159,4 @@ bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const 
     }
 
     return true;
-
 }

@@ -25,7 +25,6 @@ MainWindow::MainWindow(QWidget *parent)
 
     QColor buttonColor(backgroundColor);
     buttonColor = buttonColor.darker(120);
-    qDebug() << buttonColor.name();
     buttonStyle = QString("QPushButton {"
                           "   background-color: %1;"
                           "   border: 4px solid #333333;"
@@ -33,7 +32,7 @@ MainWindow::MainWindow(QWidget *parent)
                           "   font-size: 16px;"
                           "   font-weight: bold;"
                           "}"
-                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }" // TODO: ostaviti?
+                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
                           ).arg(buttonColor.name());
 
     QVector<QPushButton*> mainBtns;
@@ -135,8 +134,8 @@ void MainWindow::singlePlayer() {
     playerNames.push_back("Petar");
     playerNames2.push_back("Petar");
     Player *player2 = new Player(1, "David");
-    playerNames.push_back("David");
-    playerNames2.push_back("David");
+    // playerNames.push_back("David");
+    // playerNames2.push_back("David");
     int numOfPlayers = playerNames.length();
     SetupGame *sg = new SetupGame(numOfPlayers, playerNames2);
     SetupPlayers *sp = new SetupPlayers(playerNames);

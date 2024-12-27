@@ -80,7 +80,6 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
 
             if(!tile->getPlacedTile()){
                 tile->setIsValid(true);
-                // qDebug()<<"sused: "<<newRow<<", "<<newCol;
                 hex->setBrush(QBrush(QColor(219, 224, 157)));
 
             }

@@ -1,5 +1,6 @@
 #ifndef SCORING_H
 #define SCORING_H
+
 #include "player.h"
 #include "hexagongrid.h"
 #include<unordered_set>

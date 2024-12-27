@@ -4,7 +4,6 @@
 
 #include <QListWidget>
 
-// TODO: select za tokene
 
 Board::Board(QWidget *parent, const QString &col, Player *player)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false), currentPlayer(player) {
@@ -130,6 +129,10 @@ void Board::enableReplaceDuplicateButton() const{
     replaceDuplicateButton->setEnabled(true);
 }
 
+void Board::enablePineconeButton() const{
+    usePineconeButton->setEnabled(true);
+}
+
 void Board::enableFreeChoiceButton() const{
     freeChoiceButton->setEnabled(true);
 }
@@ -168,6 +171,10 @@ void Board::disableTokenButton(int i) const{
 
 void Board::disableReplaceDuplicateButton() const{
     replaceDuplicateButton->setEnabled(false);
+}
+
+void Board::disablePineconeButton() const{
+    usePineconeButton->setEnabled(false);
 }
 
 void Board::disableFreeChoiceButton() const{
@@ -373,6 +380,7 @@ QGraphicsView* Board::createLeftSideView() {
     QIcon pineconeIcon;
     pineconeIcon.addPixmap(QPixmap(":/resources/images/pinecone.png"), QIcon::Normal);
     pineconeIcon.addPixmap(QPixmap(":/resources/images/pinecone.png"), QIcon::Disabled);
+    usePineconeButton->setEnabled(false);
     usePineconeButton->setIcon(pineconeIcon);
     usePineconeButton->setIconSize(QSize(60, 60));
     usePineconeButton->setStyleSheet(
@@ -471,7 +479,6 @@ QGraphicsView* Board::createLeftSideView() {
         buttonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2, startY + (i + 1) * (buttonHeight / 2 + 70) - 50);
 
         QObject::connect(button, &QPushButton::clicked, parentWidget, [this, i, animalIcons2]() {
-            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
             showEnlargedImage(animalIcons2[i]);
         });
     }
@@ -536,142 +543,6 @@ QGraphicsView* Board::createLeftSideView() {
 
     return leftSideView;
 }
-
-/*QGraphicsView* Board::createLeftSideView() {
-
-    const int viewWidth = 150;
-    const int viewHeight = 750;
-
-    QGraphicsScene *leftSideScene = new QGraphicsScene();
-    leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
-
-    QWidget *pineconeWidget = new QWidget();
-    pineconeWidget->setFixedSize(viewWidth, 80);
-    pineconeWidget->setStyleSheet("QWidget { background-color: " + backgroundColor + "; }");
-
-    QHBoxLayout *hLayout = new QHBoxLayout(pineconeWidget);
-    hLayout->setSpacing(10);
-
-    usePineconeButton = new QPushButton(pineconeWidget);
-    usePineconeButton->setFixedSize(65, 65);
-    usePineconeButton->setIcon(QIcon(":/resources/images/pinecone.png"));
-    usePineconeButton->setIconSize(QSize(60, 60));
-    usePineconeButton->setStyleSheet(
-        "QPushButton {"
-        "  border: none;"
-        "  border-radius: 30px;"
-        "  background-color: transparent;"
-        "}"
-        "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
-        );
-    hLayout->addWidget(usePineconeButton);
-
-    pineconeText = new QLabel("0");
-    pineconeText->setFixedSize(30, 60);
-    pineconeText->setAlignment(Qt::AlignCenter);
-    pineconeText->setStyleSheet("QLabel { color: white; font-size: 24px; }");
-    hLayout->addWidget(pineconeText);
-
-    QGraphicsWidget *pineconeGraphicsWidget = leftSideScene->addWidget(pineconeWidget);
-    pineconeGraphicsWidget->setPos(0, 0);
-
-    const int buttonWidth = 101;
-    const int buttonHeight = 104;
-    const int numButtons = 5;
-    const int totalButtonHeight = numButtons * buttonHeight + (numButtons + 1) * 20 + 80;
-    const int startY = (viewHeight - totalButtonHeight) / 2;
-
-    QStringList animalIcons1 = {
-        ":/resources/images/bear-mobile-end-scoring.jpg",
-        ":/resources/images/elk-mobile-end-scoring.jpg",
-        ":/resources/images/fox-mobile-end-scoring.jpg",
-        ":/resources/images/hawk-mobile-end-scoring.jpg",
-        ":/resources/images/salmon-mobile-end-scoring.jpg"
-    };
-
-    QStringList animalIcons2 = {
-        ":/resources/images/Bear.jpg",
-        ":/resources/images/Elk.jpg",
-        ":/resources/images/Fox.jpg",
-        ":/resources/images/Hawk.jpg",
-        ":/resources/images/Salmon.jpg"
-    };
-
-    for (int i = 0; i < numButtons; ++i) {
-        QPushButton *button = new QPushButton();
-        button->setFixedSize(buttonWidth, buttonHeight);
-        button->setIcon(QIcon(animalIcons1[i]));
-        button->setIconSize(QSize(buttonWidth, buttonHeight));
-
-        QGraphicsWidget *buttonGraphicsWidget = leftSideScene->addWidget(button);
-        buttonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2, startY + (i + 1) * (buttonHeight / 2 + 70) - 50);
-
-        QObject::connect(button, &QPushButton::clicked, parentWidget, [this, i, animalIcons2]() {
-            qDebug() << "Kliknuto dugme sa ikonom:" << animalIcons2[i];
-            showEnlargedImage(animalIcons2[i]);
-        });
-    }
-
-    QPushButton *backButton = new QPushButton();
-    backButton->setFixedSize(101, 40);
-    backButton->setText("Back");
-    backButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
-
-    QGraphicsWidget *backButtonGraphicsWidget = leftSideScene->addWidget(backButton);
-    backButtonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2, startY + 6 * (buttonHeight / 2 + 70) - 50);
-
-    QObject::connect(backButton, &QPushButton::clicked, parentWidget, [this]() {
-        QMessageBox msgBox(parentWidget);
-        msgBox.setWindowTitle("Confirmation");
-        msgBox.setText("Are you sure you want to go back?");
-        msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
-
-        msgBox.setStyleSheet(
-            "QMessageBox {"
-            "   background-color: #f6d57c;"
-            "}"
-            "QMessageBox QPushButton {"
-            "   background-color: #af6726;"
-            "   color: white;"
-            "   border-radius: 5px;"
-            "   padding: 10px 20px;"
-            "}"
-            "QMessageBox QPushButton:hover {"
-            "   background-color: #bf7c3f;"
-            "}"
-            "QMessageBox QLabel {"
-            "   font-size: 16px;"
-            "   color: #333333;"
-            "}"
-            );
-
-        msgBox.button(QMessageBox::Yes)->setText("Yes");
-        msgBox.button(QMessageBox::No)->setText("No");
-
-        if (msgBox.exec() == QMessageBox::Yes) {
-            QStackedWidget* stackedWidget = parentWidget->findChild<QStackedWidget*>();
-            if (stackedWidget) {
-                stackedWidget->setCurrentIndex(0);
-                QMainWindow *mainWindow = dynamic_cast<QMainWindow*>(parentWidget);
-                if (mainWindow) {
-                    mainWindow->setFixedSize(800, 600);
-                }
-            } else {
-                qDebug() << "QStackedWidget not found!";
-            }
-        }
-    });
-
-    QGraphicsView *leftSideView = new QGraphicsView(parentWidget);
-    leftSideView->setScene(leftSideScene);
-    leftSideView->setFixedSize(viewWidth, viewHeight);
-    leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    leftSideView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    leftSideView->setObjectName("leftSideView");
-    leftSideView->setStyleSheet("QGraphicsView { background-color: " + backgroundColor + "; border: none; }");
-
-    return leftSideView;
-}*/
 
 QGraphicsView* Board::createRightSideView() {
     QGraphicsScene *rightSideScene = new QGraphicsScene();
@@ -763,8 +634,6 @@ QGraphicsView* Board::createChatBox() {
 }
 
 void Board::lock() {
-    // Gasenjem plocica se "gase" i dugmici ispod mreze
-    // jer se oni ne pojavljuju dok se ne postavi plocica pa ne mogu ni biti kliknuti
     for(auto& h : currentHexagons)
         h->setEnabled(false);
     for(auto& t : currentTokens)

@@ -10,23 +10,6 @@
 #include <QPolygonF>
 #include <QTransform>
 
-const QStringList Hexagon::imagePaths = {
-    ":/resources/tiles/desert.png",
-    ":/resources/tiles/desert+lake.png",
-    ":/resources/tiles/desert+swamp.png",
-    ":/resources/tiles/forest.png",
-    ":/resources/tiles/forest+desert.png",
-    ":/resources/tiles/forest+lake.png",
-    ":/resources/tiles/forest+swamp.png",
-    ":/resources/tiles/lake.png",
-    ":/resources/tiles/lake+mountain.png",
-    ":/resources/tiles/mountain.png",
-    ":/resources/tiles/mountain+desert.png",
-    ":/resources/tiles/mountain+forest.png",
-    ":/resources/tiles/mountain+swamp.png",
-    ":/resources/tiles/swamp.png",
-    ":/resources/tiles/swamp+lake.png"
-};
 
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
@@ -41,13 +24,11 @@ Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     }
 
     setPolygon(QPolygonF(hexagonVertices));
-
 }
 
 Hexagon::~Hexagon() {
     delete tileData;
 }
-
 
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     float yOffset = row * 1.5 * hexagonSize;
@@ -110,23 +91,20 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
 
 QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation, QString placedToken)
 {
-    // Dimenzije za pločicu
-    int tileSize = 100;  // skaliranje neko
+    int tileSize = 100;
     int width=88; //BITNO
     int height=100; //BITNO
-    int xCoord=634/100; //JOS BITNIJE
-    int yCoord=-95/100; //JOS BITNIJE
+    int xCoord=6; //JOS BITNIJE
+    int yCoord=0; //JOS BITNIJE
+
     bool placed=false;
 
     QPixmap finalImage(tileSize, tileSize);
-    finalImage.fill(Qt::transparent);  // Transparentna pozadina
+    finalImage.fill(Qt::transparent);
 
     QPainter painter(&finalImage);
     painter.setRenderHint(QPainter::Antialiasing, true);
 
-
-
-    // 1. Učitaj i nacrtaj osnovni habitat
     QString habitatPath = ":/resources/tiles/";
     habitatPath += habitats[0];
     if (habitats.size() > 1) {
@@ -145,11 +123,8 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     int animalSize = width / 3;
     QVector<QPointF> positions;
 
-    //qDebug()<<"placedToke:: "<<placedToken;
     if(placedToken==""){
-        // 2. Dodaj slike životinja
 
-        //ako su 3 zivotinje
         if (animals.size()==3) {
             positions = {
                 QPointF(width / 2 - animalSize / 2 + xCoord, height / 4.8),  // Gornja pozicija
@@ -157,7 +132,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
                 QPointF(2 * width / 3 - animalSize / 2 + xCoord, height / 2.2)  // Desna pozicija
             };
         }
-        //ako su 2 zivotinje
+
         else if (animals.size()==2) {
             positions = {
                 QPointF(width /3  - animalSize / 3 , height/ 2 -animalSize/2),  // Leva pozicija
@@ -165,7 +140,6 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
             };
         }
 
-        // ako je 1 zivotinja
         if (animals.size()==1) {
             positions = {
                 QPointF(width / 2 - animalSize / 3 , height / 2 - animalSize/2)  //  pozicija
@@ -177,19 +151,17 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     else{
         placed=true;
         positions = {
-            QPointF(width / 2.5 - animalSize / 3 , height / 2.5 - animalSize/2)  //  pozicija
+            QPointF(width / 2.5 - animalSize / 3 , height / 2.5 - animalSize/2)
         };
         animalSize=width/2;
         QVector<QString> token={placedToken};
         drawAnimalImages(painter,positions,token,animalSize, placed);
     }
 
-
-
     painter.end();
 
     // Rotiraj oko definisane tačke
-    QPointF rotationPoint = getPolygonCenter(); // Centar poligona
+    QPointF rotationPoint = getPolygonCenter();
 
     QTransform transform;
     transform.translate(rotationPoint.x(), rotationPoint.y()); // Premeštanje tačke u (0,0)
@@ -245,16 +217,13 @@ QPointF Hexagon::getPolygonCenter() const {
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     QGraphicsPolygonItem::mousePressEvent(event);
-
     emit hexagonClicked(this);
 
     if(getTileData()->getIsValid()) {
 
         if (currentPixmap.isNull()) {
-            qDebug() << "Failed to load pixmap!";
             return;
         }
-
         update();
     }
 }
@@ -275,9 +244,6 @@ void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
             Qt::KeepAspectRatioByExpanding,
             Qt::SmoothTransformation
             );
-
-
-
 
         painter->drawPixmap(boundingBox.topLeft(), scaledPixmap);
     }

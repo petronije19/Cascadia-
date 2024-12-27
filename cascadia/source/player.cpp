@@ -67,11 +67,5 @@ void Player::calculateScore()
     Scoring score(*this);
     m_animalPoints = score.playerAnimalScore();
     m_habitatScores = score.playerHabitatScores();
-
-    // TODO: Remove
-    qDebug() << "\n*****HABITAT SCORE*****";
-    for(auto& h : m_habitatScores)
-        qDebug() << h.first.toUtf8().constData() << "-" << h.second;
-    qDebug() << "\n";
 }
 

@@ -4,6 +4,7 @@
 
 #include "board.h"
 #include "player.h"
+#include "tile.h"
 #include "gameGui.h"
 
 class Game : public QObject{
@@ -97,27 +98,16 @@ public:
      *                         -> disable Replace Duplicate button
     */
 
-    // void updateAllPlacedTiles(Tile);
-    // void updateAllPlacedTokens(std::string);
-
-    // void updateCurrentTiles(Tile);
-    // void updateCurrentTokens(std::string);
-
     void drawNewTile();
     void drawNewToken();
 
     void processTurnEnd();
     void calculateScore();
-    //Player getWinner();
 
     std::vector<Tile> currentTiles() const;
-
     Board *board() const;
-
     std::vector<std::string> currentTokens() const;
-
     QVector<Player*> playerOrder() const;
-    //void onFreeChoiceButtonClicked();
 
 public slots:
     void onReplaceDuplicateButtonClicked();
@@ -157,7 +147,6 @@ private:
     bool m_singleplayer;
     bool m_confirmButtonClicked;
     bool m_threeTokensSameChanged;
-    //bool m_allTokensSame;
     bool m_currentPlayerUsedPineconeChooseAny;
     bool m_currentPlayerUsedPineconeClearAllTokens;
     QVector<TileData*> m_allPlacedTiles;

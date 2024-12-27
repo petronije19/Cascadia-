@@ -40,7 +40,6 @@ private:
     float hexagonSize;
     QVector<QPointF> hexagonVertices;
     TileData *tileData;
-    static const QStringList imagePaths;
     QPixmap currentPixmap;
 };
 

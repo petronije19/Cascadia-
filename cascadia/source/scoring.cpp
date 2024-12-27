@@ -1,5 +1,4 @@
 #include "scoring.h"
-
 #include <unordered_set>
 #include <vector>
 #include <utility>
@@ -268,7 +267,6 @@ int Scoring::calculateFoxScore(HexagonGrid* grid) {
         for (auto* hex : vecHex) {
             TileData* tile = hex->getTileData();
             if (tile->getPlacedToken() == "fox") {
-                //auto tokenPos = std::make_pair(tile->getRow(), tile->getCol());
 
                 // Pronadji sve jedinstvene susede
                 auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());

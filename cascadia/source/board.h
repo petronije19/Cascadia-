@@ -68,6 +68,7 @@ public:
     void enableUndoButton() const;
     void enableTokenButton(int i) const;
     void enableReplaceDuplicateButton() const;
+    void enablePineconeButton() const;
     void enableFreeChoiceButton() const;
     void enableReplaceTokensButton() const;
 
@@ -78,6 +79,7 @@ public:
     void disableUndoButton() const;
     void disableTokenButton(int i) const;
     void disableReplaceDuplicateButton() const;
+    void disablePineconeButton() const;
     void disableFreeChoiceButton() const;
     void disableReplaceTokensButton() const;
 

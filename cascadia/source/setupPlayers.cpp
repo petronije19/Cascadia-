@@ -1,4 +1,5 @@
 #include "setupPlayers.h"
+#include "tileStorage.h"
 #include <vector>
 #include <random>
 
@@ -55,11 +56,7 @@ std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles() {
 
     return selectedStartingTiles;
 }
-/*
- * procitas info iz StorageTiles::startingTiles
- * u zavisnosti od broja igraca izvuces toliko setova
- * prosledis funkciji generateBoardData
-*/
+
 void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles) {
 
     QVector<QVector<Hexagon *>> playerTiles = player->hexagonGrid()->getBoardTiles();

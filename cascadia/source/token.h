@@ -25,10 +25,7 @@ protected:
 private:
     int index;
     float radius;
-    QPixmap currentImage; // Holds the current image
-    QStringList images = { ":/resources/tokens/bear.png", ":/resources/tokens/elk.png",
-                          ":/resources/tokens/fox.png", ":/resources/tokens/hawk.png",
-                          ":/resources/tokens/salmon.png" };
+    QPixmap currentImage;
     QGraphicsPixmapItem *pixmapItem;
     void initPixmap();
 };
