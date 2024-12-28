@@ -254,7 +254,7 @@ QGraphicsView* Board::createTopView() {
     currentPlayerLabel = new QLabel(getCurrentPlayer()->playerName());
     currentPlayerLabel->setFixedSize(200, 30);
     currentPlayerLabel->setAlignment(Qt::AlignCenter);
-    currentPlayerLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
+    currentPlayerLabel->setStyleSheet("QLabel { font: 18px; font-weight: bold; color: white; }");
 
     rulesButton = new QPushButton("Rules");
     rightArrowButton = new QPushButton("\u2192");
@@ -335,7 +335,7 @@ QGraphicsView* Board::createBottomView() {
     turnsLeftLabel = new QLabel("Turns left:  19");
     turnsLeftLabel->setFixedSize(150, 50);
     turnsLeftLabel->move((view->width() - turnsLeftLabel->width()) / 2 - 50, 0);
-    turnsLeftLabel->setStyleSheet("QLabel { font-weight: bold; color: white; background-color: #b05e27; }");
+    turnsLeftLabel->setStyleSheet("QLabel { font: 18px; font-weight: bold; color: white; background-color: #b05e27; }");
     scene->addWidget(turnsLeftLabel);
 
     rotateCounterClockwiseButton = new QPushButton("Rotate counter - clockwise");
@@ -484,7 +484,7 @@ QGraphicsView* Board::createLeftSideView() {
 
     QPushButton *backButton = new QPushButton();
     backButton->setFixedSize(101, 40);
-    backButton->setText("Back");
+    backButton->setText("Exit");
     backButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
 
     QGraphicsWidget *backButtonGraphicsWidget = leftSideScene->addWidget(backButton);

@@ -170,6 +170,12 @@ void MainWindow::singlePlayer() {
 
 void MainWindow::multiPlayer() {
     ui->stackedWidget->setCurrentIndex(2);
+
+    if (board) {
+        delete board;
+        board = nullptr;
+    }
+
     if (ui->stackedWidget->widget(2)->layout())
         delete ui->stackedWidget->widget(2)->layout();
 
