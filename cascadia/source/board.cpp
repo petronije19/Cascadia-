@@ -316,7 +316,7 @@ QGraphicsView* Board::createBottomView() {
     view->setScene(scene);
     view->setFixedSize(viewWidth, viewHeight);
 
-    cancelButton = new QPushButton("Cancel", view);
+    cancelButton = new QPushButton("Cancel");
     cancelButton->setFixedSize(150, 50);
     cancelButton->move((view->width() - 7.5*cancelButton->width())/2 ,0);
     cancelButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
@@ -324,7 +324,7 @@ QGraphicsView* Board::createBottomView() {
     cancelButton->setVisible(false);
     scene->addWidget(cancelButton);
 
-    confirmButton = new QPushButton("Confirm", view);
+    confirmButton = new QPushButton("Confirm");
     confirmButton->setFixedSize(150, 50);
     confirmButton->move((view->width() - 5*confirmButton->width())/2 ,0);
     confirmButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
@@ -332,13 +332,13 @@ QGraphicsView* Board::createBottomView() {
     confirmButton->setVisible(false);
     scene->addWidget(confirmButton);
 
-    turnsLeftLabel = new QLabel("Turns left:  19", view);
+    turnsLeftLabel = new QLabel("Turns left:  19");
     turnsLeftLabel->setFixedSize(150, 50);
     turnsLeftLabel->move((view->width() - turnsLeftLabel->width()) / 2 - 50, 0);
-    turnsLeftLabel->setStyleSheet("QLabel { font-weight: bold; color: white; }");
+    turnsLeftLabel->setStyleSheet("QLabel { font-weight: bold; color: white; background-color: #b05e27; }");
     scene->addWidget(turnsLeftLabel);
 
-    rotateCounterClockwiseButton = new QPushButton("Rotate counter - clockwise", view);
+    rotateCounterClockwiseButton = new QPushButton("Rotate counter - clockwise");
     rotateCounterClockwiseButton->setFixedSize(250, 50);
     rotateCounterClockwiseButton->move((view->width() - rotateCounterClockwiseButton->width())/2 +200 ,0);
     rotateCounterClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
@@ -346,7 +346,7 @@ QGraphicsView* Board::createBottomView() {
     rotateCounterClockwiseButton->setVisible(false);
     scene->addWidget(rotateCounterClockwiseButton);
 
-    rotateClockwiseButton = new QPushButton("Rotate clockwise", view);
+    rotateClockwiseButton = new QPushButton("Rotate clockwise");
     rotateClockwiseButton->setFixedSize(200, 50);
     rotateClockwiseButton->move((view->width() - rotateClockwiseButton->width())/2+450 ,0);
     rotateClockwiseButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
@@ -357,7 +357,6 @@ QGraphicsView* Board::createBottomView() {
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none; }");
-
     return view;
 }
 
@@ -553,7 +552,7 @@ QGraphicsView* Board::createRightSideView() {
     rightSideView->setFixedSize(230, 560);
     rightSideView->setObjectName("rightSideView");
 
-    replaceDuplicateButton = new QPushButton("Replace Duplicate", rightSideView);
+    replaceDuplicateButton = new QPushButton("Replace Duplicate");
     replaceDuplicateButton->setFixedSize(170, 50);
     replaceDuplicateButton->move((rightSideView->width() - replaceDuplicateButton->width()) / 2, 15);
     replaceDuplicateButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
