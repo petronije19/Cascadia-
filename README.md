@@ -6,7 +6,7 @@
 
 
 ## Opis igre:
-- Cascadia je strateška društvena igra koja istražuje bogate pejzaže Severne Amerike kroz kreiranje harmoničnih ekosistema. Igrači kombinuju pločice sa staništima i životinjama, stvarajući što skladnije ekosisteme prema specifičnim pravilima za svaki tip životinje.
+- Cascadia je strateška društvena igra koja istražuje bogate pejzaže Severne Amerike kroz kreiranje harmoničnih ekosistema. Igrači kombinuju pločice sa staništima i životinjama, stvarajući što skladnije ekosisteme prema specifičnim pravilima za svaki tip životinje. :puzzle_piece:
 
 ## Pravila:
 - U igri Cascadia, vaš zadatak je da kreirate harmoničan ekosistem u kojem se staništa (šume, reke, planine, prerije i močvare) i životinje (losovi, medvedi, lisice, lososi i orlovi) savršeno uklapaju. U svakom potezu birate jednu pločicu staništa i jedan token životinje, pa ih dodajete u svoj ekosistem. Pločice treba da povežete u što veće oblasti istog tipa, dok životinje treba strateški rasporediti prateći specifične obrasce koji donose poene – na primer, orlovi vole da budu usamljeni, lososi u nizu, a medvedi u malim grupama.
