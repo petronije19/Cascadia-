@@ -24,7 +24,7 @@ Game::Game(std::vector<Tile> currentTiles,
     m_lastPlacedHexagon = nullptr;
     m_currentSelectedToken = "";
     m_placedTokenTile = nullptr;
-    m_turnsLeft = 1;
+    m_turnsLeft = 1; // TODO: put 19
     m_currentPlayer = m_playerOrder[0];
 
     m_board->setCurrentPlayer(m_currentPlayer);
