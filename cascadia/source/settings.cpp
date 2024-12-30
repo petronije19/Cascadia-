@@ -9,7 +9,8 @@ Settings::Settings(QWidget *parent)
     m_mediaPlayer->setAudioOutput(m_audioOutput);
     m_audioOutput->setVolume(0); // TODO: turn on
 
-    m_mediaPlayer->setSource(QUrl("qrc:/resources/icons and sound/sound.mp3"));
+    QUrl mediaUrl("qrc:/resources/icons and sound/sound.mp3");
+    m_mediaPlayer->setSource(mediaUrl);
     m_mediaPlayer->play();
 
     toggleButton = new QPushButton();

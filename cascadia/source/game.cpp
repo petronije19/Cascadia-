@@ -229,6 +229,7 @@ void Game::processTurnEnd() {
     m_board->enableFreeChoiceButton();
     m_board->enableReplaceTokensButton();
     m_currentPlayer->hexagonGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
+    Hexagon* lastPlacedHexagon=m_lastPlacedHexagon;
     m_lastPlacedHexagon = nullptr;
 
     if(m_placedTokenTile->getTileData()->getHabitats().length() == 1){
@@ -242,6 +243,7 @@ void Game::processTurnEnd() {
         m_turnsLeft--;
         m_board->getTurnsLeftLabel()->setText("Turns left:  " + QString::number(m_turnsLeft));
         if(m_turnsLeft == 0){
+            m_currentPlayer->hexagonGrid()->setValidNeighbours(lastPlacedHexagon->getTileData()->getRow(), lastPlacedHexagon->getTileData()->getCol());
             showResults();
             return;
             //end game
