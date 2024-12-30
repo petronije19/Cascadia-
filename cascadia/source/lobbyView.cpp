@@ -46,7 +46,26 @@ void LobbyView::renderHostView() {
 
     clientListWidget = new QListWidget();
     clientListWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Expanding);
-    VBLayout->addWidget(clientListWidget);
+    clientListWidget->setFixedSize(300, 250);
+
+    QColor color(QString("#b05e27"));
+    // color = color.darker(120);
+    QString style = QString("QListWidget {"
+                          "   background-color: %1;"
+                          "   border: 4px solid #333333;"
+                          "   color: white;"
+                          "   font-size: 16px;"
+                          "   font-weight: bold;"
+                          "}"
+                          ).arg(color.name());
+    clientListWidget->setStyleSheet(style);
+
+    QHBoxLayout *HBLayout = new QHBoxLayout();
+    HBLayout->addSpacerItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
+    HBLayout->addWidget(clientListWidget);
+    HBLayout->addSpacerItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
+
+    VBLayout->addItem(HBLayout);
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Start Game", "Back"};
