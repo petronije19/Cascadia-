@@ -25,6 +25,7 @@ public:
 public slots:
     void createLobby();
     void joinLobby();
+    void startGame();
 
 private:
     MainWindow *mainWindow = nullptr;
