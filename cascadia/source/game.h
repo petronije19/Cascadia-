@@ -115,6 +115,7 @@ public slots:
     void onConfirmButtonClicked();
     void onRotateCounterClockwiseButtonClicked();
     void onRotateClockwiseButtonClicked();
+    void onScoreButtonClicked();
     void onLeftArrowButtonClicked();
     void onUndoButtonClicked();
     void onRulesButtonClicked();

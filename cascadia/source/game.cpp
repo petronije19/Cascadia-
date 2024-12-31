@@ -1,7 +1,8 @@
 #include "game.h"
 #include "setupGame.h"
-#include"scoring.h"
-#include"resultsWindow.h"
+#include "scoring.h"
+#include "resultsWindow.h"
+#include "board.h"
 #include <QDebug>
 #include <QDesktopServices>
 
@@ -245,6 +246,7 @@ void Game::processTurnEnd() {
         if(m_turnsLeft == 0){
             m_currentPlayer->hexagonGrid()->setValidNeighbours(lastPlacedHexagon->getTileData()->getRow(), lastPlacedHexagon->getTileData()->getCol());
             showResults();
+            m_board->enableScoreButton();
             return;
             //end game
         }
@@ -382,11 +384,8 @@ void Game::onRotateCounterClockwiseButtonClicked() {
     if (m_lastPlacedHexagon != nullptr && m_lastPlacedTile != nullptr) {
         TileData * info = m_lastPlacedHexagon->getTileData();
         int rot = info->getRotation();
-        rot -= 60;
+        rot -= 60 % 360;
 
-        if (rot < 0) {
-            rot += 360;
-        }
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
     }
 }
@@ -396,13 +395,14 @@ void Game::onRotateClockwiseButtonClicked() {
     if (m_lastPlacedHexagon != nullptr && m_lastPlacedTile != nullptr) {
         TileData * info = m_lastPlacedHexagon->getTileData();
         int rot = info->getRotation();
-        rot += 60;
+        rot += 60 % 360;
 
-        if (rot >= 360) {
-            rot -= 360;
-        }
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
     }
+}
+
+void Game::onScoreButtonClicked(){
+    showResults();
 }
 
 void Game::onLeftArrowButtonClicked() {

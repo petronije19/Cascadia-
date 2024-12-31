@@ -44,6 +44,7 @@ public:
     QPushButton* getConfirmButton() const;
     QPushButton* getRotateCounterClockwiseButton() const;
     QPushButton* getRotateClockwiseButton() const;
+    QPushButton *getScoreButton() const;
     QPushButton* getLeftArrowButton() const;
     QPushButton* getUndoButton() const;
     QPushButton* getRulesButton() const;
@@ -69,6 +70,7 @@ public:
     void enableTokenButton(int i) const;
     void enableReplaceDuplicateButton() const;
     void enablePineconeButton() const;
+    void enableScoreButton() const;
     void enableFreeChoiceButton() const;
     void enableReplaceTokensButton() const;
 

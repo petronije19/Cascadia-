@@ -133,6 +133,13 @@ void Board::enablePineconeButton() const{
     usePineconeButton->setEnabled(true);
 }
 
+void Board::enableScoreButton() const {
+    QString buttonStyle = dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle();
+    scoreButton->setStyleSheet(buttonStyle);
+
+    scoreButton->setEnabled(true);
+}
+
 void Board::enableFreeChoiceButton() const{
     freeChoiceButton->setEnabled(true);
 }
@@ -263,6 +270,7 @@ QGraphicsView* Board::createTopView() {
     forceEndTurn = new QPushButton("Force End Turn");
 
     QString buttonStyle = dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle();
+    scoreButton->setStyleSheet(buttonStyle);
     leftArrowButton->setStyleSheet(buttonStyle);
     undoButton->setStyleSheet(buttonStyle);
     rulesButton->setStyleSheet(buttonStyle);
@@ -270,8 +278,10 @@ QGraphicsView* Board::createTopView() {
     forceEndTurn->setStyleSheet(buttonStyle);
 
     QSize elementSize(90, 50);
-    scoreButton->setStyleSheet(buttonStyle);
+
     scoreButton->setFixedSize(elementSize);
+    scoreButton->setEnabled(false);
+    scoreButton->setStyleSheet("border: none; background-color: transparent; color: transparent;");
     leftArrowButton->setFixedSize(elementSize);
     undoButton->setFixedSize(elementSize);
     rulesButton->setFixedSize(elementSize);
@@ -280,7 +290,7 @@ QGraphicsView* Board::createTopView() {
 
     undoButton->setEnabled(false);
 
-    QSpacerItem *smallSpacer = new QSpacerItem(78, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+    QSpacerItem *smallSpacer = new QSpacerItem(78, 50, QSizePolicy::Fixed, QSizePolicy::Minimum);
 
     layout->addWidget(scoreButton);
     layout->addItem(smallSpacer);
@@ -668,6 +678,11 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
     } else {
         qDebug() << "Error: chatBox is not initialized!";
     }
+}
+
+QPushButton *Board::getScoreButton() const
+{
+    return scoreButton;
 }
 
 QDialog *Board::getPineconeDialog() const {

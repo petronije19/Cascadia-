@@ -32,6 +32,10 @@ void GameGui::setupUi() {
     if(rotateClockwiseButton && m_game)
         QObject::connect(rotateClockwiseButton, &QPushButton::clicked, m_game, &Game::onRotateClockwiseButtonClicked);
 
+    QPushButton* scoreButton = m_game->board()->getScoreButton();
+    if(scoreButton && m_game)
+        QObject::connect(scoreButton, &QPushButton::clicked, m_game, &Game::onScoreButtonClicked);
+
     QPushButton* leftArrowButton = m_game->board()->getLeftArrowButton();
     if (leftArrowButton && m_game)
         QObject::connect(leftArrowButton, &QPushButton::clicked, m_game, &Game::onLeftArrowButtonClicked);
