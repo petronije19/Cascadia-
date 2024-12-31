@@ -45,6 +45,9 @@ void Game::processTurnStart() {
     m_currentPlayerUsedPineconeChooseAny = false;
     m_currentPlayerUsedPineconeClearAllTokens = false;
     m_threeTokensSameChanged = false;
+    if(m_currentPlayer->pineconeNumber()){
+        m_board->enablePineconeButton();
+    }
     checkDuplicateTokens();
 }
 
@@ -264,6 +267,7 @@ void Game::processTurnEnd() {
     if(m_singleplayer){
         removeSoloTilesAndTokens();
     }
+
     processTurnStart();
 }
 
