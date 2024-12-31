@@ -114,6 +114,7 @@ private:
     QPushButton* undoButton;
     QPushButton* rulesButton;
     QPushButton* rightArrowButton;
+    QPushButton* forceEndTurn;
     QPushButton* freeChoiceButton;
     QPushButton* replaceTokensButton;
     QDialog* pineconeDialog;

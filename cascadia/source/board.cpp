@@ -260,12 +260,14 @@ QGraphicsView* Board::createTopView() {
 
     rulesButton = new QPushButton("Rules");
     rightArrowButton = new QPushButton("\u2192");
+    forceEndTurn = new QPushButton("Force End Turn");
 
     QString buttonStyle = dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle();
     leftArrowButton->setStyleSheet(buttonStyle);
     undoButton->setStyleSheet(buttonStyle);
     rulesButton->setStyleSheet(buttonStyle);
     rightArrowButton->setStyleSheet(buttonStyle);
+    forceEndTurn->setStyleSheet(buttonStyle);
 
     QSize elementSize(90, 50);
     scoreButton->setStyleSheet(buttonStyle);
@@ -274,10 +276,11 @@ QGraphicsView* Board::createTopView() {
     undoButton->setFixedSize(elementSize);
     rulesButton->setFixedSize(elementSize);
     rightArrowButton->setFixedSize(elementSize);
+    forceEndTurn->setFixedSize(200, 50);
 
     undoButton->setEnabled(false);
 
-    QSpacerItem *smallSpacer = new QSpacerItem(135, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+    QSpacerItem *smallSpacer = new QSpacerItem(78, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
 
     layout->addWidget(scoreButton);
     layout->addItem(smallSpacer);
@@ -286,7 +289,7 @@ QGraphicsView* Board::createTopView() {
     layout->addWidget(currentPlayerLabel);
     layout->addWidget(rulesButton);
     layout->addWidget(rightArrowButton);
-    layout->addStretch();
+    layout->addWidget(forceEndTurn);
 
     container->setLayout(layout);
     container->setGeometry(0, 0, viewWidth, viewHeight);
