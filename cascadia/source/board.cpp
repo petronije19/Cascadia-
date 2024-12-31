@@ -513,7 +513,7 @@ QGraphicsView* Board::createLeftSideView() {
 
     QPushButton *backButton = new QPushButton();
     backButton->setFixedSize(101, 40);
-    backButton->setText("Exit");
+    backButton->setText("Back");
     backButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
 
     QGraphicsWidget *backButtonGraphicsWidget = leftSideScene->addWidget(backButton);
@@ -689,10 +689,10 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
     }
 }
 
-
 QPushButton *Board::getScoreButton() const{
     return scoreButton;
 }
+
 QPushButton *Board::getForceEndTurn() const {
     return forceEndTurn;
 }
