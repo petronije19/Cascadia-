@@ -241,6 +241,7 @@ void Game::processTurnEnd() {
         m_board->enablePineconeButton();
         m_board->getPineconeText()->setText(QString::number(m_currentPlayer->pineconeNumber()));
     }
+
     if(m_playerOrder.last() == m_currentPlayer){
         m_currentPlayer = m_playerOrder[0];
         m_turnsLeft--;
@@ -270,7 +271,6 @@ void Game::showResults(){
     QVector<QPair<Player*, QVector<int>>> results;
 
     calculateScore();
-
     for (auto &player : m_playerOrder) {
         QVector<int> playerScores;
         Scoring scoring(*player);
@@ -285,7 +285,6 @@ void Game::showResults(){
         }
         results.append(qMakePair(player, playerScores));
     }
-
     resultsWindow *window = new resultsWindow();
     window->populateResults(results);
 
@@ -297,7 +296,6 @@ void Game::calculateScore() {
 
     for (auto &player : m_playerOrder) {
         Scoring scoring(*player);
-
         scoring.calculatePlayerAnimalScore(*player);
         scoring.calculatePlayerHabitatsScore(*player);
 
@@ -386,7 +384,10 @@ void Game::onRotateCounterClockwiseButtonClicked() {
     if (m_lastPlacedHexagon != nullptr && m_lastPlacedTile != nullptr) {
         TileData * info = m_lastPlacedHexagon->getTileData();
         int rot = info->getRotation();
-        rot -= 60 % 360;
+        rot -= 60;
+        if (rot < 0) {
+            rot += 360;
+        }
 
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
     }
@@ -397,7 +398,10 @@ void Game::onRotateClockwiseButtonClicked() {
     if (m_lastPlacedHexagon != nullptr && m_lastPlacedTile != nullptr) {
         TileData * info = m_lastPlacedHexagon->getTileData();
         int rot = info->getRotation();
-        rot += 60 % 360;
+        rot += 60;
+        if (rot >= 360) {
+            rot -= 360;
+        }
 
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
     }

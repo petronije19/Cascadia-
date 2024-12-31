@@ -371,7 +371,6 @@ std::map<QString, int> Scoring::calculatePlayerHabitatsScore(Player player) {
     QVector<QVector<Hexagon*>> tiles = grid->getBoardTiles();
     int rows = grid->getRows();
     int cols = grid->getCols();
-
     for(int row = 0; row < rows; row++)
         for(int col = 0; col < cols; col++)
             if(tiles[row][col]->getTileData()->getPlacedTile()) {
@@ -387,7 +386,6 @@ std::map<QString, int> Scoring::calculatePlayerHabitatsScore(Player player) {
                     habitatScores[habitats[1]] = std::max(habitatScores[habitats[1]], newScore);
                 }
             }
-
     m_playerHabitatScores=habitatScores;
 
     return habitatScores;
