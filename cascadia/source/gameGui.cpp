@@ -52,6 +52,10 @@ void GameGui::setupUi() {
     if (rightArrowButton && m_game)
         QObject::connect(rightArrowButton, &QPushButton::clicked, m_game, &Game::onRightArrowButtonClicked);
 
+    QPushButton* forceEndTurn = m_game->board()->getForceEndTurn();
+    if(forceEndTurn && m_game)
+        QObject::connect(forceEndTurn, &QPushButton::clicked, m_game, &Game::onForceEndTurnButtonClicked);
+
     QPushButton* freeChoiceButton = m_game->board()->getFreeChoiceButton();
     if (freeChoiceButton && m_game)
         QObject::connect(freeChoiceButton, &QPushButton::clicked, m_game, &Game::onFreeChoiceButtonClicked);

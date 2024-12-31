@@ -25,7 +25,7 @@ Game::Game(std::vector<Tile> currentTiles,
     m_lastPlacedHexagon = nullptr;
     m_currentSelectedToken = "";
     m_placedTokenTile = nullptr;
-    m_turnsLeft = 1; // TODO: put 19
+    m_turnsLeft = 3; // TODO: put 19
     m_currentPlayer = m_playerOrder[0];
 
     m_board->setCurrentPlayer(m_currentPlayer);
@@ -227,18 +227,20 @@ void Game::processTurnEnd() {
  * processTurnStart()
 */
     removeSelectedBorders();
+    m_lastPlacedTile = nullptr;
+    m_currentSelectedToken = nullptr;
     m_board->enableFreeChoiceButton();
     m_board->enableReplaceTokensButton();
+    m_board->disableForceEndTurn();
     m_currentPlayer->hexagonGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
     Hexagon* lastPlacedHexagon=m_lastPlacedHexagon;
     m_lastPlacedHexagon = nullptr;
 
-    if(m_placedTokenTile->getTileData()->getHabitats().length() == 1){
+    if(m_placedTokenTile != nullptr && m_placedTokenTile->getTileData()->getHabitats().length() == 1){
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() + 1);
         m_board->enablePineconeButton();
         m_board->getPineconeText()->setText(QString::number(m_currentPlayer->pineconeNumber()));
     }
-
     if(m_playerOrder.last() == m_currentPlayer){
         m_currentPlayer = m_playerOrder[0];
         m_turnsLeft--;
@@ -413,6 +415,7 @@ void Game::onUndoButtonClicked() {
     removeSelectedBorders();
     m_board->getUsePineconeButton()->setEnabled(true);
     m_board->enableFreeChoiceButton();
+    m_board->disableForceEndTurn();
     m_confirmButtonClicked = false;
     TileData* tileData = m_lastPlacedHexagon->getTileData();
     m_currentHexagons[m_currentSelectedTileIndex]->setTileData(tileData->getId(), true, false, "", tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
@@ -444,6 +447,20 @@ void Game::onRightArrowButtonClicked() {
     qDebug() << "Right Arrow button clicked.";
 }
 
+void Game::onForceEndTurnButtonClicked() {
+    m_placedTokenTile = nullptr;
+    m_board->disableUndoButton();
+    if(m_currentPlayerUsedPineconeChooseAny){
+        for(int i = 0; i < m_board->getCurrentTokens().size(); i++){
+            m_board->disableTokenButton(i);
+        }
+    }
+    else{
+        m_board->disableTokenButton(m_currentSelectedTileIndex);
+    }
+    processTurnEnd();
+}
+
 void Game::onHexagonClicked(Hexagon* hexagon) {
     TileData* tileData = hexagon->getTileData();
 
@@ -472,8 +489,6 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
         m_placedTokenTile = hexagon;
         m_board->disableUndoButton();
         m_board->disableTokenButton(m_currentSelectedTokenIndex);
-        m_lastPlacedTile = nullptr;
-        m_currentSelectedToken = nullptr;
         processTurnEnd();
     }
 }
@@ -495,13 +510,13 @@ void Game::onCurrentTokenClicked(Token* token) {
     removeSelectedBorders();
     m_currentSelectedToken = QString::fromStdString(m_currentTokens[token->getIndex()]);
     m_currentSelectedTokenIndex = token->getIndex();
+    m_board->enableForceEndTurn();
     m_currentHexagonTokens[m_currentSelectedTokenIndex]->setPen(QPen(QColor(0, 206, 209), 5));
 }
 
 void Game::onFreeChoiceButtonClicked() {
 
     m_board->getPineconeDialog()->close();
-
     if ((m_currentPlayer->pineconeNumber() > 0 ) && (m_currentPlayerUsedPineconeChooseAny == false)) {
         m_currentPlayerUsedPineconeChooseAny = true;
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() - 1);

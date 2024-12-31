@@ -120,6 +120,7 @@ public slots:
     void onUndoButtonClicked();
     void onRulesButtonClicked();
     void onRightArrowButtonClicked();
+    void onForceEndTurnButtonClicked();
     void onHexagonClicked(Hexagon* hexagon);
     void onCurrentHexagonClicked(Hexagon* hexagon);
     void onCurrentTokenClicked(Token* token);
