@@ -123,8 +123,8 @@ void LobbyView::renderStartGameView() {
 
         connect(mainWindow->board, &Board::messageEntered, this, &LobbyView::handleMessage);
         connect(this, &LobbyView::displayMessage, mainWindow->board, &Board::on_messageReceived);
-
-    } else {
+    }
+    else {
         qWarning() << "Parent widget is not MainWindow!";
     }
 
@@ -137,7 +137,6 @@ void LobbyView::renderStartGameView() {
 }
 
 void LobbyView::handleMessage(const QString &message) {
-
     qDebug() << "Message entered: " << message;
     emit messageEntered(message);
 }
@@ -328,6 +327,7 @@ void LobbyView::notifyHost() {
 }
 
 void LobbyView::returnToMainMenu() {
+
     if (!parentWidget) return;
 
     QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(

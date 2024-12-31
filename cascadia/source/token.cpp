@@ -19,6 +19,7 @@ void Token::initPixmap() {
 }
 
 void Token::drawToken(QGraphicsScene *scene) {
+
     float xOffset = scene->width() / 2 + scene->width() / 5 - 100;
     float yOffset = scene->height() / 6 * index + scene->height() / 4;
 
@@ -27,6 +28,7 @@ void Token::drawToken(QGraphicsScene *scene) {
 }
 
 void Token::displayTokenImage(const QString &animal) {
+
     QString fileName = animal + ".png";
     currentImage = QPixmap(":/resources/tokens/" + fileName);
     pixmapItem->setPixmap(currentImage.scaled(2 * radius, 2 * radius));
@@ -35,6 +37,7 @@ void Token::displayTokenImage(const QString &animal) {
 }
 
 void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
+
     QGraphicsEllipseItem::mousePressEvent(event);
     emit tokenClicked(this);
 }

@@ -7,6 +7,7 @@ HexagonGrid::HexagonGrid(int rows, int cols, float hexSize)
 }
 
 HexagonGrid::~HexagonGrid() {
+
     for (int row = 0; row < rows; ++row) {
         for (int col = 0; col < cols; ++col) {
             delete boardTiles[row][col];
@@ -15,6 +16,7 @@ HexagonGrid::~HexagonGrid() {
 }
 
 void HexagonGrid::initializeHexagons() {
+
     boardTiles.resize(rows);
     for (int row = 0; row < rows; ++row) {
         boardTiles[row].resize(cols);
@@ -27,14 +29,14 @@ void HexagonGrid::initializeHexagons() {
     }
 }
 
-void HexagonGrid::drawSelectableTiles(){
+void HexagonGrid::drawSelectableTiles() {
+
     for(int row=0; row< rows; ++row){
         for(int col=0; col<cols; ++col){
             Hexagon* hex=boardTiles[row][col];
             TileData* tileData=hex->getTileData();
 
             tileData->setIsValid(false);
-
         }
     }
 
@@ -50,15 +52,18 @@ void HexagonGrid::drawSelectableTiles(){
 }
 
 void HexagonGrid::drawGrid(QGraphicsScene *scene) {
+
     for (int row = 0; row < rows; ++row) {
         for (int col = 0; col < cols; ++col) {
             boardTiles[row][col]->drawHexagon(row, col, scene);
         }
     }
+
     drawSelectableTiles();
 }
 
 void HexagonGrid::setValidNeighbours(int row, int col) {
+
     QVector<std::pair<int, int>> neighbours;
 
     int colOffsetEvenRow[] = {-1, -1, 0, 1, -1, 0};
@@ -81,13 +86,13 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
             if(!tile->getPlacedTile()){
                 tile->setIsValid(true);
                 hex->setBrush(QBrush(QColor(219, 224, 157)));
-
             }
         }
     }
 }
 
 QVector<std::pair<int, int> > HexagonGrid::getNeighbours(int row, int col) {
+
     QVector<std::pair<int, int>> neighbours;
 
     int colOffsetEvenRow[] = {-1, -1, 0, 1, -1, 0};
@@ -113,12 +118,10 @@ QVector<QVector<Hexagon *>> &HexagonGrid::getBoardTiles() {
     return boardTiles;
 }
 
-int HexagonGrid::getRows() const
-{
+int HexagonGrid::getRows() const {
     return rows;
 }
 
-int HexagonGrid::getCols() const
-{
+int HexagonGrid::getCols() const {
     return cols;
 }

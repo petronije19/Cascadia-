@@ -11,6 +11,7 @@ SetupPlayers::SetupPlayers(QVector<QString> &playerNames)
 }
 
 void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
+
     std::vector<int> numbers;
     for(int i = 0; i < m_numOfPlayers; i++){
         numbers.push_back(i);
@@ -35,6 +36,7 @@ void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
 }
 
 std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles() {
+
     TileStorage tileStorage("://resources/storage.json", "startingTiles");
     std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
     std::map<int, std::vector<Tile>> selectedStartingTiles;
@@ -70,7 +72,6 @@ void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles
 
     playerTiles[centralPositions[2].first][centralPositions[2].second]->setTileData(startingTiles[2].tileNumber(),
         true, false, "", startingTiles[2].animals(), startingTiles[2].habitats(), startingTiles[2].rotation());
-
 }
 
 QVector<Player*> SetupPlayers::playerOrder() const {

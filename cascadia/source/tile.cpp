@@ -12,6 +12,7 @@ int Tile::tileNumber() const {
 }
 
 QVector<QString> Tile::habitats() const {
+
     QVector<QString> tmp;
     for(auto& str : m_habitats){
         tmp.append(QString::fromStdString(str));
@@ -20,6 +21,7 @@ QVector<QString> Tile::habitats() const {
 }
 
 QVector<QString> Tile::animals() const {
+
     QVector<QString> tmp;
     for(const auto& str : m_animals){
         tmp.append(QString::fromStdString(str));
@@ -44,6 +46,7 @@ void Tile::rotateCounterClockwise() {
 }
 
 QString Tile::type() const {
+
     QString habitatList = QString::fromStdString(
         std::accumulate(m_habitats.begin(), m_habitats.end(), std::string(),
                         [](const std::string& a, const std::string& b) {
@@ -59,6 +62,6 @@ QString Tile::type() const {
     );
 
     return QString("Tile %1: Habitats [%2], Animals [%3], Rotation: %4")
-        .arg(m_tileNumber)
-        .arg(habitatList, animalList, QString::number(m_rotation));
+    .arg(m_tileNumber)
+    .arg(habitatList, animalList, QString::number(m_rotation));
 }

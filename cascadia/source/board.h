@@ -49,6 +49,7 @@ public:
     QPushButton* getUndoButton() const;
     QPushButton* getRulesButton() const;
     QPushButton* getRightArrowButton() const;
+    QPushButton *getForceEndTurn() const;
     QLabel* getCurrentPlayerLabel() const;
     QVector<Token*> getCurrentTokens() const;
     QLabel *getTurnsLeftLabel() const;
@@ -87,7 +88,7 @@ public:
     void disableReplaceTokensButton() const;
     void disableForceEndTurn() const;
 
-    QPushButton *getForceEndTurn() const;
+
 
 public slots:
     void on_messageReceived(const QString& username, const QString& message);

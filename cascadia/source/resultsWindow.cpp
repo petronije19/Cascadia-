@@ -19,6 +19,7 @@ resultsWindow::resultsWindow(QWidget *parent)
 }
 
 void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> &results) {
+
     m_table->setRowCount(results.size());
     m_table->setColumnCount(results[0].second.size() + 4);
     m_table->setEditTriggers(QAbstractItemView::NoEditTriggers);
@@ -57,7 +58,6 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
         "QPushButton:hover {"
         "    background-color: #f1c232;"
         "}"
-
     );
 
     m_winnerLabel->setStyleSheet("QLabel {"
@@ -104,7 +104,6 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
             int animalScore = results[i].second[j];
                 totalScore+=animalScore;
 
-
             QTableWidgetItem *scoreItem = new QTableWidgetItem(QString::number(results[i].second[j]));
             m_table->setItem(i, j + 1, scoreItem);
 
@@ -115,7 +114,6 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
                     strongestHabitat = headers[j + 1];
                 }
             }
-
         }
         totalScore+=pinecones;
 

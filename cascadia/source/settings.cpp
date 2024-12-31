@@ -32,11 +32,13 @@ Settings::Settings(QWidget *parent)
 }
 
 Settings::~Settings() {
+
     delete m_mediaPlayer;
     delete m_audioOutput;
 }
 
 void Settings::toggleMusic() {
+
     if (isMusicPlaying) {
         m_mediaPlayer->stop();
     } else {
@@ -51,6 +53,7 @@ QLabel *Settings::getVolumeLabel() const {
 }
 
 void Settings::increaseVolume() {
+
     int currentVolume = static_cast<int>(m_audioOutput->volume() * 100);
     if (currentVolume < 100) {
         currentVolume += 10;
@@ -60,6 +63,7 @@ void Settings::increaseVolume() {
 }
 
 void Settings::decreaseVolume() {
+
     int currentVolume = static_cast<int>(m_audioOutput->volume() * 100);
     if (currentVolume > 0) {
         currentVolume -= 10;
@@ -85,6 +89,7 @@ QPushButton *Settings::getBackButton() const {
 }
 
 void Settings::updateToggleIcon() {
+
     if (isMusicPlaying)
         toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
     else

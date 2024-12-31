@@ -1,9 +1,7 @@
 #include "board.h"
 #include "customgraphicsview.h"
 #include "mainwindow.h"
-
 #include <QListWidget>
-
 
 Board::Board(QWidget *parent, const QString &col, Player *player)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false), currentPlayer(player) {
@@ -11,11 +9,13 @@ Board::Board(QWidget *parent, const QString &col, Player *player)
 }
 
 Board::~Board() {
+
     for(auto v : views)
         delete v;
 }
 
 void Board::createBoard(int i) {
+
     if (!parentWidget) return;
 
     QWidget *currentWidget = dynamic_cast<QMainWindow *>(parentWidget)
@@ -84,7 +84,6 @@ QPushButton *Board::getRotateClockwiseButton() const {
     return rotateClockwiseButton;
 }
 
-
 QVector<std::pair<int, int> > Board::getCentralPositions() const {
     return centralPositions;
 }
@@ -98,21 +97,25 @@ bool Board::getIsMultiplayer() const {
 }
 
 void Board::enableCancelButton() const {
+
     cancelButton->setEnabled(true);
     cancelButton->setVisible(true);
 }
 
 void Board::enableConfirmButton() const {
+
     confirmButton->setEnabled(true);
     confirmButton->setVisible(true);
 }
 
 void Board::enableRotateCounterClockwiseButton() const {
+
     rotateCounterClockwiseButton->setEnabled(true);
     rotateCounterClockwiseButton->setVisible(true);
 }
 
 void Board::enablegetRotateClockwiseButton() const {
+
     rotateClockwiseButton->setEnabled(true);
     rotateClockwiseButton->setVisible(true);
 }
@@ -121,30 +124,31 @@ void Board::enableUndoButton() const {
     undoButton->setEnabled(true);
 }
 
-void Board::enableTokenButton(int i) const{
+void Board::enableTokenButton(int i) const {
     currentTokens[i]->setEnabled(true);
 }
 
-void Board::enableReplaceDuplicateButton() const{
+void Board::enableReplaceDuplicateButton() const {
     replaceDuplicateButton->setEnabled(true);
 }
 
-void Board::enablePineconeButton() const{
+void Board::enablePineconeButton() const {
     usePineconeButton->setEnabled(true);
 }
 
 void Board::enableScoreButton() const {
+
     QString buttonStyle = dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle();
     scoreButton->setStyleSheet(buttonStyle);
 
     scoreButton->setEnabled(true);
 }
 
-void Board::enableFreeChoiceButton() const{
+void Board::enableFreeChoiceButton() const {
     freeChoiceButton->setEnabled(true);
 }
 
-void Board::enableReplaceTokensButton() const{
+void Board::enableReplaceTokensButton() const {
     replaceTokensButton->setEnabled(true);
 }
 
@@ -153,21 +157,25 @@ void Board::enableForceEndTurn() const {
 }
 
 void Board::disableCancelButton() const {
+
     cancelButton->setEnabled(false);
     cancelButton->setVisible(false);
 }
 
 void Board::disableConfirmButton() const {
+
     confirmButton->setEnabled(false);
     confirmButton->setVisible(false);
 }
 
 void Board::disableRotateCounterClockwiseButton() const {
+
     rotateCounterClockwiseButton->setEnabled(false);
     rotateCounterClockwiseButton->setVisible(false);
 }
 
 void Board::disablegetRotateClockwiseButton() const {
+
     rotateClockwiseButton->setEnabled(false);
     rotateClockwiseButton->setVisible(false);
 }
@@ -180,19 +188,19 @@ void Board::disableTokenButton(int i) const{
     currentTokens[i]->setEnabled(false);
 }
 
-void Board::disableReplaceDuplicateButton() const{
+void Board::disableReplaceDuplicateButton() const {
     replaceDuplicateButton->setEnabled(false);
 }
 
-void Board::disablePineconeButton() const{
+void Board::disablePineconeButton() const {
     usePineconeButton->setEnabled(false);
 }
 
-void Board::disableFreeChoiceButton() const{
+void Board::disableFreeChoiceButton() const {
     freeChoiceButton->setEnabled(false);
 }
 
-void Board::disableReplaceTokensButton() const{
+void Board::disableReplaceTokensButton() const {
     replaceTokensButton->setEnabled(false);
 }
 
@@ -229,6 +237,7 @@ QGraphicsScene *Board::getCentralScene() const {
 }
 
 void Board::updateCurrentPlayerLabel() {
+
     if (currentPlayerLabel && currentPlayer) {
         currentPlayerLabel->setText(currentPlayer->playerName());
     }
@@ -243,6 +252,7 @@ QLabel *Board::getPineconeText() const {
 }
 
 QGraphicsView* Board::createTopView() {
+
     const int viewWidth = 1150;
     const int viewHeight = 60;
 
@@ -317,6 +327,7 @@ QGraphicsView* Board::createTopView() {
 }
 
 QGraphicsView* Board::createCentralView() {
+
     centralScene = new QGraphicsScene();
     centralScene->setSceneRect(0, 0, 2000, 2000);
 
@@ -335,6 +346,7 @@ QGraphicsView* Board::createCentralView() {
 }
 
 QGraphicsView* Board::createBottomView() {
+
     const int viewWidth = 1150;
     const int viewHeight = 60;
 
@@ -390,6 +402,7 @@ QGraphicsView* Board::createBottomView() {
 }
 
 QGraphicsView* Board::createLeftSideView() {
+
     const int viewWidth = 150;
     const int viewHeight = 750;
 
@@ -465,6 +478,7 @@ QGraphicsView* Board::createLeftSideView() {
             "   font-weight: bold;"
             "}"
             );
+
         layout->addWidget(label, 0, Qt::AlignCenter);
 
         layout->addWidget(freeChoiceButton);
@@ -472,7 +486,6 @@ QGraphicsView* Board::createLeftSideView() {
 
         pineconeDialog->setLayout(layout);
         pineconeDialog->exec();
-
     });
 
     const int buttonWidth = 101;
@@ -573,6 +586,7 @@ QGraphicsView* Board::createLeftSideView() {
 }
 
 QGraphicsView* Board::createRightSideView() {
+
     QGraphicsScene *rightSideScene = new QGraphicsScene();
     rightSideScene->setSceneRect(0, 0, 230, 560);
 
@@ -662,6 +676,7 @@ QGraphicsView* Board::createChatBox() {
 }
 
 void Board::lock() {
+
     for(auto& h : currentHexagons)
         h->setEnabled(false);
     for(auto& t : currentTokens)
@@ -672,6 +687,7 @@ void Board::lock() {
 }
 
 void Board::unlock() {
+
     for(auto& h : currentHexagons)
         h->setEnabled(true);
     for(auto& t : currentTokens)
@@ -682,14 +698,17 @@ void Board::unlock() {
 }
 
 void Board::on_messageReceived(const QString &username, const QString &message) {
+
     if (chatBox) {
         chatBox->addItem(username + ": " + message);
-    } else {
+    }
+
+    else {
         qDebug() << "Error: chatBox is not initialized!";
     }
 }
 
-QPushButton *Board::getScoreButton() const{
+QPushButton *Board::getScoreButton() const {
     return scoreButton;
 }
 
@@ -702,6 +721,7 @@ QDialog *Board::getPineconeDialog() const {
 }
 
 void Board::showEnlargedImage(const QString &imagePath) {
+
     QPixmap pixmap(imagePath);
     if (pixmap.isNull()) {
         qDebug() << "Greška pri učitavanju slike:" << imagePath;
@@ -724,7 +744,6 @@ void Board::showEnlargedImage(const QString &imagePath) {
     imageDialog->setLayout(layout);
 
     imageDialog->exec();
-
 }
 
 QPushButton* Board::getLeftArrowButton() const {

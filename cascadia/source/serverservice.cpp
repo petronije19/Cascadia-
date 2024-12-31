@@ -23,7 +23,6 @@ void ServerService::on_btnStartGame_clicked() {
 }
 
 void ServerService::on_newClientConnected(const QString &username) {
-
     emit clientConnected(username);
 }
 
@@ -31,18 +30,16 @@ void ServerService::on_clientDisconnected() {
     emit clientDisconnected();
 }
 
-void ServerService::on_messageReceived(const QString &message)
-{
+void ServerService::on_messageReceived(const QString &message) {
     qDebug() << "Message received from client:" << message;
 }
 
-void ServerService::on_stopServerRequested()
-{
+void ServerService::on_stopServerRequested() {
     server->on_stopServer();
 }
 
-void ServerService::on_stopServer()
-{
+void ServerService::on_stopServer() {
+
     server = nullptr;
     qDebug() << "Server is nullptr again";
     emit serverStopped();

@@ -22,6 +22,7 @@ std::vector<std::string> SetupGame::playerNames() {
 }
 
 std::map<std::string, int> SetupGame::tokenNumbers() {
+
     std::map<std::string, int> mapToken;
 
     //change numbers to customize game
@@ -45,42 +46,44 @@ std::vector<std::string> SetupGame::allTokens() const {
 std::vector<Tile> SetupGame::currentTiles() const {
     return m_currentTiles;
 }
+
 std::vector<std::string> SetupGame::currentTokens() const {
     return m_currentTokens;
 }
 
 std::vector<Tile> SetupGame::setupTiles(int numOfPlayers) {
-        TileStorage tileStorage("://resources/storage.json", "allTiles");
 
-        std::vector<Tile> tiles = tileStorage.allTiles();
+    TileStorage tileStorage("://resources/storage.json", "allTiles");
 
-        if (tiles.empty()) {
-            throw std::runtime_error("Error: No tiles loaded from storage!");
-        }
-        shuffleTiles(tiles);
+    std::vector<Tile> tiles = tileStorage.allTiles();
 
-        int tilesToDraw = 0;
-        switch (numOfPlayers) {
-        case 1:
-        case 2:
-            tilesToDraw = 43;
-            break;
-        case 3:
-            tilesToDraw = 63;
-            break;
-        case 4:
-            tilesToDraw = 83;
-            break;
-        default:
-            throw std::invalid_argument("Invalid number of players!");
-        }
+    if (tiles.empty()) {
+        throw std::runtime_error("Error: No tiles loaded from storage!");
+    }
+    shuffleTiles(tiles);
 
-        if (tilesToDraw > static_cast<int>(tiles.size())) {
-            throw std::runtime_error("Error: Not enough tiles available!");
-        }
+    int tilesToDraw = 0;
+    switch (numOfPlayers) {
+    case 1:
+    case 2:
+        tilesToDraw = 43;
+        break;
+    case 3:
+        tilesToDraw = 63;
+        break;
+    case 4:
+        tilesToDraw = 83;
+        break;
+    default:
+        throw std::invalid_argument("Invalid number of players!");
+    }
 
-        std::vector<Tile> selectedTiles(tiles.begin(), tiles.begin() + tilesToDraw);
-        return selectedTiles;
+    if (tilesToDraw > static_cast<int>(tiles.size())) {
+        throw std::runtime_error("Error: Not enough tiles available!");
+    }
+
+    std::vector<Tile> selectedTiles(tiles.begin(), tiles.begin() + tilesToDraw);
+    return selectedTiles;
 }
 
 std::vector<std::string> SetupGame::setupTokens() {
@@ -102,6 +105,7 @@ std::vector<std::string> SetupGame::setupTokens() {
 }
 
 void SetupGame::shuffleTiles(std::vector<Tile>& data) {
+
     int n = data.size();
     std::srand(std::time(0));
     while (n > 1) {

@@ -8,6 +8,7 @@
 #include <QStringList>
 
 TileStorage::TileStorage(const QString& jsonFilePath, const QString& parseType) {
+
     if(parseType == "allTiles"){
         parseAllTilesFromJson(jsonFilePath);
     }
@@ -17,6 +18,7 @@ TileStorage::TileStorage(const QString& jsonFilePath, const QString& parseType) 
 }
 
 void TileStorage::parseAllTilesFromJson(const QString& jsonFilePath) {
+
     QFile file(jsonFilePath);
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -57,6 +59,7 @@ void TileStorage::parseAllTilesFromJson(const QString& jsonFilePath) {
 }
 
 void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath) {
+
     QFile file(jsonFilePath);
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {

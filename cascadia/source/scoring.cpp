@@ -4,13 +4,6 @@
 #include <utility>
 #include <algorithm>
 
-struct PairHash {
-    template <typename T1, typename T2>
-    std::size_t operator()(const std::pair<T1, T2>& pair) const {
-        return std::hash<T1>()(pair.first) ^ std::hash<T2>()(pair.second);
-    }
-};
-
 Scoring::Scoring(Player player)
     : m_player(player) {
     m_playerAnimalScores = calculatePlayerAnimalScore(player);
@@ -41,6 +34,7 @@ std::map<QString, int> Scoring::calculatePlayerAnimalScore(Player player) {
 QVector<std::pair<int, int>> Scoring::findNeighborsWithToken(HexagonGrid* grid,
                                                                  const std::pair<int, int>& startTile,
                                                                  const QString& token) {
+
     QVector<std::pair<int, int>> neighborsWithToken;
     auto neighbours = grid->getNeighbours(startTile.first, startTile.second);
     QVector<QVector<Hexagon *>> playerTiles = grid->getBoardTiles();
@@ -101,6 +95,7 @@ void Scoring::generateAllElkLines(HexagonGrid* grid,
                                   std::vector<std::pair<int, int>>& allElkTokens,
                                   std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
                                   std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs) {
+
     for (const auto& startToken : allElkTokens) {
         if (usedElkTokenIDs.find(startToken) == usedElkTokenIDs.end()) {
             std::vector<std::pair<int, int>> elkLine;
@@ -115,6 +110,7 @@ void Scoring::generateAllElkLines(HexagonGrid* grid,
 void Scoring::processStandaloneElkLine(std::vector<std::pair<int, int>>& elkLine,
                                        std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
                                        std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs) {
+
     if (elkLine.size() <= 4) {
         confirmedElkLines.push_back(elkLine);
         usedElkTokenIDs.insert(elkLine.begin(), elkLine.end());
@@ -131,6 +127,7 @@ void Scoring::findElkLine(HexagonGrid* grid,
                           const std::pair<int, int>& startToken,
                           std::vector<std::pair<int, int>>& elkLine,
                           std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs) {
+
     std::vector<std::pair<int, int>> stack = {startToken};
 
     while (!stack.empty()) {
@@ -154,6 +151,7 @@ void Scoring::findElkLine(HexagonGrid* grid,
 }
 
 int Scoring::calculateBearScore(HexagonGrid* grid) {
+
     static const std::unordered_map<int, int> bearScoringValues = {
         {1, 4}, {2, 11}, {3, 19}, {4, 27}
     };
@@ -218,6 +216,7 @@ int Scoring::calculateBearScore(HexagonGrid* grid) {
 
 
 int Scoring::calculateHawkScore(HexagonGrid* grid) {
+
     static const std::unordered_map<int, int> hawkScoringValues = {
         {0, 0}, {1, 2}, {2, 5}, {3, 8}, {4, 11}, {5, 14}, {6, 18}, {7, 22}, {8, 26}
     };
@@ -256,6 +255,7 @@ int Scoring::calculateHawkScore(HexagonGrid* grid) {
 }
 
 int Scoring::calculateFoxScore(HexagonGrid* grid) {
+
     static const std::unordered_map<int, int> foxScoringValues = {
         {1, 1}, {2, 2}, {3, 3}, {4, 4}, {5, 5}
     };
@@ -293,6 +293,7 @@ int Scoring::calculateFoxScore(HexagonGrid* grid) {
 }
 
 int Scoring::calculateSalmonScore(HexagonGrid* grid) {
+
     static const std::unordered_map<int, int> salmonScoringValues = {
         {1, 2}, {2, 4}, {3, 7}, {4, 11}, {5, 15}, {6, 20}, {7, 26}
     };
@@ -324,6 +325,7 @@ int Scoring::calculateSalmonScore(HexagonGrid* grid) {
 }
 
 std::vector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const std::pair<int, int>& startTile) {
+
     std::vector<std::pair<int, int>> runTiles;
     std::unordered_set<std::pair<int, int>, PairHash> visited;
     std::vector<std::pair<int, int>> stack = {startTile};
@@ -456,6 +458,7 @@ std::map<QString, QString> Scoring::habitatSides(QVector<QVector<Hexagon*>>& til
 }
 
 QString Scoring::getAdjacentSide(QString side) {
+
     if (side == "Top-Right")
         return "Bottom-Left";
     else if (side == "Top-Left")

@@ -10,7 +10,6 @@
 #include <QPolygonF>
 #include <QTransform>
 
-
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
     tileData = new TileData(row, col);
@@ -31,6 +30,7 @@ Hexagon::~Hexagon() {
 }
 
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
+
     float yOffset = row * 1.5 * hexagonSize;
     float xOffset = col * sqrt(3) * hexagonSize;
 
@@ -53,6 +53,7 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
 }
 
 void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
+
     float xOffset = scene->width() / 2;
     float yOffset = scene->height() / 6 * col + col * 15;
 
@@ -67,6 +68,7 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
 }
 
 void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation) {
+
     tileData->setId(id);
     tileData->setPlacedTile(placedTile);
     tileData->setIsValid(isValid);
@@ -89,8 +91,8 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
     update();
 }
 
-QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation, QString placedToken)
-{
+QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation, QString placedToken) {
+
     int tileSize = 100;
     int width=88; //BITNO
     int height=100; //BITNO
@@ -180,6 +182,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
 }
 
 void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize, bool placed) {
+
     for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
         QString animalPath;
         if(placed){
@@ -201,6 +204,7 @@ void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positi
 }
 
 QPointF Hexagon::getPolygonCenter() const {
+
     QPolygonF poly = polygon();
     qreal centerX = 0, centerY = 0;
 
@@ -216,6 +220,7 @@ QPointF Hexagon::getPolygonCenter() const {
 }
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
+
     QGraphicsPolygonItem::mousePressEvent(event);
     emit hexagonClicked(this);
 
@@ -229,6 +234,7 @@ void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 }
 
 void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
+
     painter->setPen(pen());
     painter->setBrush(brush());
     painter->drawPolygon(polygon());
@@ -250,6 +256,7 @@ void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
 }
 
 void Hexagon::setCurrentPixmap(const QPixmap &newCurrentPixmap) {
+
     currentPixmap = newCurrentPixmap;
     update();
 }

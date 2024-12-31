@@ -73,6 +73,7 @@ Ui::CascadiaGame *MainWindow::getUi() const {
 }
 
 void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons) {
+
     if (currentWidget) {
 
         if (board) {
@@ -99,6 +100,7 @@ void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& bu
 }
 
 void MainWindow::connectButtons(QVector<QPushButton*>& buttons) {
+
     connect(buttons[0], &QPushButton::clicked, this, &MainWindow::singlePlayer);
     connect(buttons[1], &QPushButton::clicked, this, &MainWindow::multiPlayer);
     connect(buttons[2], &QPushButton::clicked, this, &MainWindow::displayRules);
@@ -107,6 +109,7 @@ void MainWindow::connectButtons(QVector<QPushButton*>& buttons) {
 }
 
 void MainWindow::singlePlayer() {
+
     ui->stackedWidget->setCurrentIndex(1);
 
     if (board) {
@@ -165,10 +168,10 @@ void MainWindow::singlePlayer() {
     playerTiles[13][10]->setTileData(20, true, false, "elk", {"salmon"}, {"mountain"}, 0);
     playerTiles[8][10]->setTileData(20, true, false, "elk", {"salmon"}, {"swamp"}, 0);
     playerTiles[8][9]->setTileData(20, true, false, "elk", {"salmon"}, {"mountain"}, 0);
-
 }
 
 void MainWindow::multiPlayer() {
+
     ui->stackedWidget->setCurrentIndex(2);
 
     if (board) {
@@ -208,11 +211,11 @@ void MainWindow::createLobby() {
 }
 
 void MainWindow::joinLobby() {
-
     lobbyView->renderConnectToHostView();
 }
 
 void MainWindow::displayRules() {
+
     QUrl url("https://drive.google.com/file/d/1fY8-__M2f0QSxvBi0P2oycG6F0l1yJiI/view");
 
     if (!QDesktopServices::openUrl(url)) {
@@ -229,6 +232,7 @@ QString MainWindow::getButtonStyle() const {
 }
 
 void MainWindow::settingsWindow() {
+
     ui->stackedWidget->setCurrentIndex(5);
     if (ui->stackedWidget->widget(5)->layout())
         delete ui->stackedWidget->widget(5)->layout();
@@ -266,12 +270,12 @@ void MainWindow::exitGame() {
     close();
 }
 
-quint16 MainWindow::getCurrentPort() const
-{
+quint16 MainWindow::getCurrentPort() const {
     return currentPort;
 }
 
 void MainWindow::backToMainMenu() {
+
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
 }

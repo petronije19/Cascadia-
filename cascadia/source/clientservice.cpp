@@ -4,6 +4,7 @@
 ClientService::ClientService() : client{nullptr} {}
 
 void ClientService::connectToServer(const QString &hostAddress, quint16 port, const QString &username) {
+
     qDebug() << "ClientService::connectToServer";
     if (client == nullptr) {
         qDebug() << "client == nullptr";
@@ -16,6 +17,7 @@ void ClientService::connectToServer(const QString &hostAddress, quint16 port, co
 }
 
 void ClientService::sendMessageToServer(const QString &message) {
+
     // TODO: testirati kada se omoguci multiplejer igra
     // client->sendMessage(message);
 }
@@ -25,11 +27,13 @@ void ClientService::on_connectedToServer() {
 }
 
 void ClientService::on_disconnectedFromServer() {
+
     emit disconnectedFromServer();
     client = nullptr;
 }
 
 void ClientService::on_clientDisconnected() {
+
     client->on_disconnectClient();
     client = nullptr;
 }

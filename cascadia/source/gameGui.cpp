@@ -79,7 +79,6 @@ void GameGui::setupUi() {
     QVector<Token*> currentTokens = m_game->board()->getCurrentTokens();
     for(int i = 0; i < currentTokens.size(); i++)
         QObject::connect(currentTokens[i], &Token::tokenClicked, m_game, &Game::onCurrentTokenClicked);
-
 }
 
 void GameGui::drawTiles() {
@@ -88,7 +87,6 @@ void GameGui::drawTiles() {
     QVector<Hexagon*> hexagons = m_game->board()->getCurrentHexagons();
     for(int i = 0; i < tiles.size(); i++)
         hexagons[i]->setTileData(tiles[i].tileNumber(), true, false, "", tiles[i].animals(), tiles[i].habitats(), tiles[i].rotation());
-
 }
 
 void GameGui::drawTokens() {
@@ -99,5 +97,4 @@ void GameGui::drawTokens() {
         QString animal = QString::fromStdString(animals[i]);
         tokens[i]->displayTokenImage(animal);
     }
-
 }
