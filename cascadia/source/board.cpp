@@ -277,11 +277,11 @@ QGraphicsView* Board::createTopView() {
     undoButton->setFixedSize(elementSize);
     rulesButton->setFixedSize(elementSize);
     rightArrowButton->setFixedSize(elementSize);
-    forceEndTurn->setFixedSize(220, 50);
+    forceEndTurn->setFixedSize(200, 50);
 
     undoButton->setEnabled(false);
 
-    QSpacerItem *smallSpacer = new QSpacerItem(135, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+    QSpacerItem *smallSpacer = new QSpacerItem(78, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
 
     layout->addWidget(scoreButton);
     layout->addItem(smallSpacer);
@@ -291,7 +291,6 @@ QGraphicsView* Board::createTopView() {
     layout->addWidget(rulesButton);
     layout->addWidget(rightArrowButton);
     layout->addWidget(forceEndTurn);
-    //layout->addStretch();
 
     container->setLayout(layout);
     container->setGeometry(0, 0, viewWidth, viewHeight);
