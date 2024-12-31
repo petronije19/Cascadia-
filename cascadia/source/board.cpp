@@ -250,7 +250,6 @@ QGraphicsView* Board::createTopView() {
 
     scoreButton=new QPushButton("Results");
 
-
     leftArrowButton = new QPushButton("\u2190");
     undoButton = new QPushButton("Undo");
 
