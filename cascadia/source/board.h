@@ -94,6 +94,7 @@ private:
     QString backgroundColor;
     QPushButton* replaceDuplicateButton;
     QPushButton* usePineconeButton;
+    QPushButton* scoreButton;
     QVector<QGraphicsView*> views;
     QVector<std::pair<int, int>> centralPositions;
     QVector<Hexagon*> currentHexagons;

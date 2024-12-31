@@ -248,6 +248,9 @@ QGraphicsView* Board::createTopView() {
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(15);
 
+    scoreButton=new QPushButton("Results");
+
+
     leftArrowButton = new QPushButton("\u2190");
     undoButton = new QPushButton("Undo");
 
@@ -266,6 +269,8 @@ QGraphicsView* Board::createTopView() {
     rightArrowButton->setStyleSheet(buttonStyle);
 
     QSize elementSize(90, 50);
+    scoreButton->setStyleSheet(buttonStyle);
+    scoreButton->setFixedSize(elementSize);
     leftArrowButton->setFixedSize(elementSize);
     undoButton->setFixedSize(elementSize);
     rulesButton->setFixedSize(elementSize);
@@ -273,7 +278,10 @@ QGraphicsView* Board::createTopView() {
 
     undoButton->setEnabled(false);
 
-    layout->addStretch();
+    QSpacerItem *smallSpacer = new QSpacerItem(135, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
+
+    layout->addWidget(scoreButton);
+    layout->addItem(smallSpacer);
     layout->addWidget(leftArrowButton);
     layout->addWidget(undoButton);
     layout->addWidget(currentPlayerLabel);
