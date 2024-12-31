@@ -141,6 +141,10 @@ void Board::enableReplaceTokensButton() const{
     replaceTokensButton->setEnabled(true);
 }
 
+void Board::enableForceEndTurn() const {
+    forceEndTurn->setEnabled(true);
+}
+
 void Board::disableCancelButton() const {
     cancelButton->setEnabled(false);
     cancelButton->setVisible(false);
@@ -183,6 +187,10 @@ void Board::disableFreeChoiceButton() const{
 
 void Board::disableReplaceTokensButton() const{
     replaceTokensButton->setEnabled(false);
+}
+
+void Board::disableForceEndTurn() const {
+    forceEndTurn->setEnabled(false);
 }
 
 void Board::setIsMultiplayer(bool newIsMultiplayer) {
@@ -280,6 +288,7 @@ QGraphicsView* Board::createTopView() {
     forceEndTurn->setFixedSize(200, 50);
 
     undoButton->setEnabled(false);
+    forceEndTurn->setEnabled(false);
 
     QSpacerItem *smallSpacer = new QSpacerItem(78, 0, QSizePolicy::Fixed, QSizePolicy::Minimum);
 
@@ -669,6 +678,10 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
     } else {
         qDebug() << "Error: chatBox is not initialized!";
     }
+}
+
+QPushButton *Board::getForceEndTurn() const {
+    return forceEndTurn;
 }
 
 QDialog *Board::getPineconeDialog() const {

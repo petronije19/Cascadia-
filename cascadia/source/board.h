@@ -71,6 +71,7 @@ public:
     void enablePineconeButton() const;
     void enableFreeChoiceButton() const;
     void enableReplaceTokensButton() const;
+    void enableForceEndTurn() const;
 
     void disableCancelButton() const;
     void disableConfirmButton() const;
@@ -82,6 +83,9 @@ public:
     void disablePineconeButton() const;
     void disableFreeChoiceButton() const;
     void disableReplaceTokensButton() const;
+    void disableForceEndTurn() const;
+
+    QPushButton *getForceEndTurn() const;
 
 public slots:
     void on_messageReceived(const QString& username, const QString& message);
