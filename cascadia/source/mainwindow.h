@@ -45,6 +45,8 @@ public:
     // quint16 getCurrentPort() const;
     void setController(Controller *controller);
 
+    Board *getBoard() const;
+
 public slots:
     void backToMainMenu();
 
