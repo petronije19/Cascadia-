@@ -25,6 +25,8 @@ public:
     void renderConnectToHostView();
     void renderStartGameView();
 
+    void setPort(quint16 port);
+
 signals:
     void stopServer();
     void connectToServer(const QString &hostAddress, quint16 port, const QString &username);
@@ -44,6 +46,7 @@ public slots:
 private:
     QWidget *parentWidget;
     QListWidget *clientListWidget;
+    quint16 port;
 
     //TODO: premestiti u drugu klasu
     QListWidget *chatBox;
