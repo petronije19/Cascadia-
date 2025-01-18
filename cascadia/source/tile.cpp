@@ -1,10 +1,9 @@
 #include "tile.h"
 #include <numeric>
-#include <string>
 
 Tile::Tile() : m_tileNumber(0), m_rotation(0) {}
 
-Tile::Tile(int tileNumber, const std::vector<std::string>& habitats, const std::vector<std::string>& animals, int rotation)
+Tile::Tile(int tileNumber, const QVector<QString>& habitats, const QVector<QString>& animals, int rotation)
     : m_tileNumber(tileNumber), m_habitats(habitats), m_animals(animals), m_rotation(rotation) {}
 
 int Tile::tileNumber() const {
@@ -15,7 +14,7 @@ QVector<QString> Tile::habitats() const {
 
     QVector<QString> tmp;
     for(auto& str : m_habitats){
-        tmp.append(QString::fromStdString(str));
+        tmp.append(str);
     }
     return tmp;
 }
@@ -24,7 +23,7 @@ QVector<QString> Tile::animals() const {
 
     QVector<QString> tmp;
     for(const auto& str : m_animals){
-        tmp.append(QString::fromStdString(str));
+        tmp.append(str);
     }
     return tmp;
 }
@@ -47,19 +46,17 @@ void Tile::rotateCounterClockwise() {
 
 QString Tile::type() const {
 
-    QString habitatList = QString::fromStdString(
-        std::accumulate(m_habitats.begin(), m_habitats.end(), std::string(),
-                        [](const std::string& a, const std::string& b) {
-                            return a.empty() ? b : a + ", " + b;
-                        })
-    );
+    QString habitatList = std::accumulate(
+        m_habitats.begin(), m_habitats.end(), QString(),
+        [](const QString& a, const QString& b) {
+            return a.isEmpty() ? b : a + ", " + b;
+        });
 
-    QString animalList = QString::fromStdString(
-        std::accumulate(m_animals.begin(), m_animals.end(), std::string(),
-                        [](const std::string& a, const std::string& b) {
-                            return a.empty() ? b : a + ", " + b;
-                        })
-    );
+    QString animalList = std::accumulate(
+        m_animals.begin(), m_animals.end(), QString(),
+        [](const QString& a, const QString& b) {
+            return a.isEmpty() ? b : a + ", " + b;
+        });
 
     return QString("Tile %1: Habitats [%2], Animals [%3], Rotation: %4")
     .arg(m_tileNumber)

@@ -75,13 +75,12 @@ void Controller::startSinglePlayerGame() {
     players.push_back(player);
 
     Board *board = mainWindow->getBoard();
-    QString backgroundColor = mainWindow->getBackgroundColor();
-    board = new Board(mainWindow, backgroundColor, player);
+    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->createBoard(1);
 
-    std::vector<std::string> playerNames2;
-    playerNames2.push_back("Petar");
-    SetupGame *sg = new SetupGame(1, playerNames2);
+    QVector<QString> playerNames;
+    playerNames.push_back("Petar");
+    SetupGame *sg = new SetupGame(1, playerNames);
     SetupPlayers *sp = new SetupPlayers(players);
 
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());

@@ -1,36 +1,33 @@
 #include "setupPlayers.h"
 #include "tileStorage.h"
-#include <vector>
 #include <random>
 
 SetupPlayers::SetupPlayers(QVector<Player*> &players)
     : m_playerOrder(players) {
 
     m_numOfPlayers = m_playerOrder.size();
-    setupPlayerOrder(players);
+    setupPlayerOrder();
 }
 
-void SetupPlayers::setupPlayerOrder(QVector<Player*> &players) {
+void SetupPlayers::setupPlayerOrder() {
 
     std::random_device rd;
     std::mt19937 rng(rd());
-    std::shuffle(players.begin(), players.end(), rng);
+    std::shuffle(m_playerOrder.begin(), m_playerOrder.end(), rng);
 
-    std::map<int, std::vector<Tile>> allStartingTiles = setupStartingTiles();
+    std::map<int, QVector<Tile>> allStartingTiles = setupStartingTiles();
 
     for(int i = 0; i < m_numOfPlayers; i++) {
-        std::vector tmp = allStartingTiles[i];
-        QVector<Tile> startingTiles(tmp.begin(), tmp.end());
-        generateTileData(players[i], startingTiles);
-        players[i]->setPlayerId(i);
+        generateTileData(m_playerOrder[i], allStartingTiles[i]);
+        m_playerOrder[i]->setPlayerId(i);
     }
 }
 
-std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles() {
+std::map<int, QVector<Tile>> SetupPlayers::setupStartingTiles() {
 
     TileStorage tileStorage("://resources/storage.json", "startingTiles");
-    std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
-    std::map<int, std::vector<Tile>> selectedStartingTiles;
+    QVector<QVector<Tile>> startingTiles = tileStorage.startingTiles();
+    std::map<int, QVector<Tile>> selectedStartingTiles;
 
     QVector<int> numbers;
     int numberOfStartingSets = 5;

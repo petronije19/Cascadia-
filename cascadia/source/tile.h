@@ -7,7 +7,7 @@
 class Tile {
 public:
     Tile();
-    Tile(int tileNumber, const std::vector<std::string>& habitats, const std::vector<std::string>& animals, int rotation);
+    Tile(int tileNumber, const QVector<QString>& habitats, const QVector<QString>& animals, int rotation);
 
     int tileNumber() const;
     QVector<QString> habitats() const;
@@ -22,9 +22,9 @@ public:
     QString type() const;
 
 private:
-    int m_tileNumber;                  
-    std::vector<std::string> m_habitats;
-    std::vector<std::string> m_animals;
+    int m_tileNumber;
+    QVector<QString> m_habitats;
+    QVector<QString> m_animals;
     int m_rotation;                     
 };
 

@@ -2,40 +2,38 @@
 #define SETUPGAME_H
 
 #include "tile.h"
-#include <vector>
-#include <string>
 #include <map>
 
 class SetupGame {
 public:
-    SetupGame(int numOfPlayers, std::vector<std::string>& playerNames);
+    SetupGame(int numOfPlayers, QVector<QString>& playerNames);
 
     int numOfPlayers();
-    std::vector<std::string> playerNames();
-    std::map<std::string, int> tokenNumbers();
-    std::vector<Tile> allTiles() const;
-    std::vector<std::string> allTokens() const;
-    std::vector<Tile> currentTiles() const;
-    std::vector<std::string> currentTokens() const;
+    QVector<QString> playerNames();
+    std::map<QString, int> tokenNumbers();
+    QVector<Tile> allTiles() const;
+    QVector<QString> allTokens() const;
+    QVector<Tile> currentTiles() const;
+    QVector<QString> currentTokens() const;
 
-    std::vector<Tile> setupTiles(int numOfPlayers);
-    std::vector<std::string> setupTokens();
+    QVector<Tile> setupTiles(int numOfPlayers);
+    QVector<QString> setupTokens();
 
-    void shuffleTiles(std::vector<Tile>& data);
-    static void shuffleTokens(std::vector<std::string>& allTokens);
+    void shuffleTiles(QVector<Tile>& data);
+    static void shuffleTokens(QVector<QString>& allTokens);
 
-    std::vector<Tile> setupCurrentTiles(std::vector<Tile>& allTiles);
-    std::vector<std::string> setupCurrentTokens(std::vector<std::string>& allTokens);
+    QVector<Tile> setupCurrentTiles(QVector<Tile>& allTiles);
+    QVector<QString> setupCurrentTokens(QVector<QString>& allTokens);
 
-    bool checkIfAllTokensAreSame(std::vector<std::string>& tokens) const;
+    bool checkIfAllTokensAreSame(QVector<QString>& tokens) const;
 
 private:
     int m_numOfPlayers;
-    std::vector<std::string> m_playerNames;
-    std::vector<Tile> m_allTiles;
-    std::vector<std::string> m_allTokens;
-    std::vector<Tile> m_currentTiles;
-    std::vector<std::string> m_currentTokens;
+    QVector<QString> m_playerNames;
+    QVector<Tile> m_allTiles;
+    QVector<QString> m_allTokens;
+    QVector<Tile> m_currentTiles;
+    QVector<QString> m_currentTokens;
 };
 
 #endif // SETUPGAME_H

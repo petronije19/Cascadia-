@@ -40,15 +40,15 @@ void TileStorage::parseAllTilesFromJson(const QString& jsonFilePath) {
         int tileNumber = tileObj.value("tileNum").toString().toInt();
 
         QStringList habitatsList = tileObj.value("habitats").toVariant().toStringList();
-        std::vector<std::string> habitats;
+        QVector<QString> habitats;
         for (const QString& habitat : habitatsList) {
-            habitats.push_back(habitat.toStdString());
+            habitats.push_back(habitat);
         }
 
         QStringList wildlifeList = tileObj.value("wildlife").toVariant().toStringList();
-        std::vector<std::string> wildlife;
+        QVector<QString> wildlife;
         for (const QString& animal : wildlifeList) {
-            wildlife.push_back(animal.toStdString());
+            wildlife.push_back(animal);
         }
 
         int rotation = tileObj.value("rotation").toInt();
@@ -77,22 +77,22 @@ void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath) {
 
     QJsonArray startingTilesArray = root.value("startingTiles").toArray();
     for (const QJsonValue& rowValue : startingTilesArray) {
-        std::vector<Tile> row;
+        QVector<Tile> row;
         QJsonArray rowArray = rowValue.toArray();
         for (const QJsonValue& tileValue : rowArray) {
             QJsonObject tileObj = tileValue.toObject();
             int tileNumber = tileObj.value("tileNum").toString().toInt();
 
             QStringList habitatsList = tileObj.value("habitats").toVariant().toStringList();
-            std::vector<std::string> habitats;
+            QVector<QString> habitats;
             for (const QString& habitat : habitatsList) {
-                habitats.push_back(habitat.toStdString());
+                habitats.push_back(habitat);
             }
 
             QStringList wildlifeList = tileObj.value("wildlife").toVariant().toStringList();
-            std::vector<std::string> wildlife;
+            QVector<QString> wildlife;
             for (const QString& animal : wildlifeList) {
-                wildlife.push_back(animal.toStdString());
+                wildlife.push_back(animal);
             }
 
             int rotation = tileObj.value("rotation").toInt();
@@ -104,10 +104,10 @@ void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath) {
     }
 }
 
-const std::vector<Tile>& TileStorage::allTiles() const {
+const QVector<Tile>& TileStorage::allTiles() const {
     return m_allTiles;
 }
 
-const std::vector<std::vector<Tile>>& TileStorage::startingTiles() const {
+const QVector<QVector<Tile>>& TileStorage::startingTiles() const {
     return m_startingTiles;
 }

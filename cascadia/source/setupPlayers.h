@@ -11,9 +11,9 @@ class SetupPlayers{
 public:
     SetupPlayers(QVector<Player*>& players);
 
-    void setupPlayerOrder(QVector<Player*>& players);
+    void setupPlayerOrder();
 
-    std::map<int, std::vector<Tile>> setupStartingTiles();
+    std::map<int, QVector<Tile>> setupStartingTiles();
     void generateTileData(Player* player, QVector<Tile>& startingTiles);
 
     QVector<Player*> playerOrder() const;
