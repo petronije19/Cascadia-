@@ -533,17 +533,14 @@ QGraphicsView* Board::createLeftSideView() {
     backButtonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2, startY + 6 * (buttonHeight / 2 + 70) - 50);
 
     QObject::connect(backButton, &QPushButton::clicked, parentWidget, [this]() {
-        // probano i sa new QMessageBox(..) - opet ne radi, mozda u dijalog da se prebaci
         QMessageBox msgBox(parentWidget);
         msgBox.setWindowTitle("Confirmation");
         msgBox.setText("Are you sure you want to exit the game?");
         msgBox.setStandardButtons(QMessageBox::Yes | QMessageBox::No);
-        msgBox.setMinimumSize(400, 200); // ovo ko da ne radi
         msgBox.setStyleSheet(
             "QMessageBox {"
             "   background-color: #f6d57c;"
             "   font-weight: bold;"
-            //"   min-width: 250px;" // i ovo ko da ne radi
             "}"
             "QMessageBox QPushButton {"
             "   background-color: #934e20;"
@@ -551,8 +548,8 @@ QGraphicsView* Board::createLeftSideView() {
             "   color: white;"
             "   font-size: 16px;"
             "   font-weight: bold;"
-            "   min-width: 350px;"
-            "   min-height: 80px;"
+            "   min-width: 50px;"
+            "   min-height: 30px;"
             "}"
             "QMessageBox QPushButton:hover {"
             "   background-color: #bf7c3f;"
