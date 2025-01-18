@@ -8,7 +8,7 @@
 class Player {
 public:
     Player();
-    Player(int playerID, QString playerName);
+    Player(QString playerName);
 
     int playerId() const;
     HexagonGrid* hexagonGrid() const;
@@ -25,6 +25,8 @@ public:
     void setHexagonGrid(HexagonGrid *newHexagonGrid);
     void calculateScore();
 
+
+    void setPlayerId(int newPlayerId);
 
 private:
     int m_playerId;

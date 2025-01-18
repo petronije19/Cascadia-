@@ -136,7 +136,7 @@ void LobbyView::renderStartGameView() {
         if (mainWindow->board) {
             mainWindow->board = nullptr;
         }
-        mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor, new Player(0, "David"));
+        mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor, new Player("David"));
         mainWindow->board->setIsMultiplayer(true);
         mainWindow->board->createBoard(6);
 

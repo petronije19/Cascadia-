@@ -9,9 +9,9 @@
 
 class SetupPlayers{
 public:
-    SetupPlayers(QVector<QString>& playerNames);
+    SetupPlayers(QVector<Player*>& players);
 
-    void setupPlayerOrder(QVector<QString>& playerNames);
+    void setupPlayerOrder(QVector<Player*>& players);
 
     std::map<int, std::vector<Tile>> setupStartingTiles();
     void generateTileData(Player* player, QVector<Tile>& startingTiles);
@@ -20,7 +20,6 @@ public:
 
 private:
     int m_numOfPlayers;
-    QVector<QString> m_playerNames;
     QVector<Player*> m_playerOrder;
 };
 

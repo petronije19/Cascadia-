@@ -69,22 +69,20 @@ void Controller::joinLobby() {
 
 void Controller::startSinglePlayerGame() {
 
-    Player *player = new Player(0, "Petar");
+
+    QVector<Player*> players;
+    Player *player = new Player("Petar");
+    players.push_back(player);
 
     Board *board = mainWindow->getBoard();
     QString backgroundColor = mainWindow->getBackgroundColor();
-
     board = new Board(mainWindow, backgroundColor, player);
     board->createBoard(1);
 
-    QVector<QString> playerNames;
     std::vector<std::string> playerNames2;
-    playerNames.push_back("Petar");
     playerNames2.push_back("Petar");
-
-    int numOfPlayers = playerNames.length();
-    SetupGame *sg = new SetupGame(numOfPlayers, playerNames2);
-    SetupPlayers *sp = new SetupPlayers(playerNames);
+    SetupGame *sg = new SetupGame(1, playerNames2);
+    SetupPlayers *sp = new SetupPlayers(players);
 
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);

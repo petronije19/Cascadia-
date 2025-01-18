@@ -3,35 +3,26 @@
 #include <vector>
 #include <random>
 
-SetupPlayers::SetupPlayers(QVector<QString> &playerNames)
-    : m_playerNames(playerNames) {
+SetupPlayers::SetupPlayers(QVector<Player*> &players)
+    : m_playerOrder(players) {
 
-    m_numOfPlayers = m_playerNames.size();
-    setupPlayerOrder(playerNames);
+    m_numOfPlayers = m_playerOrder.size();
+    setupPlayerOrder(players);
 }
 
-void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
-
-    std::vector<int> numbers;
-    for(int i = 0; i < m_numOfPlayers; i++){
-        numbers.push_back(i);
-    }
+void SetupPlayers::setupPlayerOrder(QVector<Player*> &players) {
 
     std::random_device rd;
     std::mt19937 rng(rd());
-    std::shuffle(numbers.begin(), numbers.end(), rng);
+    std::shuffle(players.begin(), players.end(), rng);
 
-    QVector<int> indexOrder(numbers.begin(), numbers.end());
     std::map<int, std::vector<Tile>> allStartingTiles = setupStartingTiles();
 
-    for(int i = 0; i < m_numOfPlayers; i++){
-        int index = indexOrder[i];
-        Player* player = new Player(i+1, playerNames[index]);
-        //popravi kasnije kad se zamene svi std::vector sa QVector
+    for(int i = 0; i < m_numOfPlayers; i++) {
         std::vector tmp = allStartingTiles[i];
         QVector<Tile> startingTiles(tmp.begin(), tmp.end());
-        generateTileData(player, startingTiles);
-        m_playerOrder.push_back(player);
+        generateTileData(players[i], startingTiles);
+        players[i]->setPlayerId(i);
     }
 }
 

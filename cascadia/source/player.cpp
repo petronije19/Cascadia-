@@ -4,9 +4,8 @@
 
 Player::Player(){}
 
-Player::Player(int playerID, QString playerName)
-    : m_playerId(playerID), m_playerName(playerName)
-{
+Player::Player(QString playerName)
+    : m_playerName(playerName) {
     m_hexagonGrid = new HexagonGrid(30, 30, 60);
     m_pineconeNumber = 0;
     m_pineconeButtonActivated = false;
@@ -66,5 +65,9 @@ void Player::calculateScore() {
     Scoring score(*this);
     m_animalPoints = score.playerAnimalScore();
     m_habitatScores = score.playerHabitatScores();
+}
+
+void Player::setPlayerId(int newPlayerId) {
+    m_playerId = newPlayerId;
 }
 
