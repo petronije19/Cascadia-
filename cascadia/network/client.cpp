@@ -5,12 +5,13 @@
 Client::Client(QString ipAddress, quint16 port, QString username, QObject* parent)
     : QObject(parent), m_socket(new QTcpSocket(this)), m_username(username) {
 
-    m_socket->connectToHost(QHostAddress(ipAddress), port);
-    qDebug() << "New client connected...";
-
     connect(m_socket, &QTcpSocket::connected, this, &Client::on_connectClient);
     connect(m_socket, &QTcpSocket::disconnected, this, &Client::on_disconnectedFromServer);
     connect(m_socket, &QTcpSocket::readyRead, this, &Client::on_readyRead);
+
+    m_socket->connectToHost(QHostAddress(ipAddress), port);
+    qDebug() << "New client connected...";
+
 }
 
 Client::~Client() {

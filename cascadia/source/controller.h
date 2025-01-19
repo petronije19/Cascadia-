@@ -28,6 +28,7 @@ public:
 public slots:
     void createLobby();
     void joinLobby();
+    void on_usernameChanged(const QString &username);
 
 private:
     MainWindow *mainWindow = nullptr;
@@ -35,6 +36,7 @@ private:
     ServerService *serverService = nullptr;
     ClientService *clientService = nullptr;
     quint16 currentPort = 12345;
+    QString m_username;
 };
 
 #endif // CONTROLLER_H

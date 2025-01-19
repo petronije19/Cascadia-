@@ -244,6 +244,7 @@ void LobbyView::renderConnectToHostView() {
     QObject::connect(btns[0], &QPushButton::clicked, this, [this, ipInput, usernameInput]() {
         QString serverIp = ipInput->text();
         QString username = usernameInput->text();
+        emit usernameChanged(username);
         if (serverIp.isEmpty()) {
             qDebug() << "Server IP is empty!";
             return;

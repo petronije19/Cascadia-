@@ -50,6 +50,7 @@ void Controller::createLobby() {
     connect(lobbyView, &LobbyView::stopServer, serverService, &ServerService::on_stopServerRequested);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
+
 }
 
 void Controller::joinLobby() {
@@ -57,6 +58,7 @@ void Controller::joinLobby() {
     clientService = new ClientService();
     lobbyView->renderConnectToHostView();
 
+    connect(lobbyView, &LobbyView::usernameChanged, this, &Controller::on_usernameChanged);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::cancelWaiting, clientService, &ClientService::on_clientDisconnected);
     connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
@@ -65,10 +67,14 @@ void Controller::joinLobby() {
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::renderClientWaitingView);
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
     connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessage);
+
+}
+
+void Controller::on_usernameChanged(const QString &username) {
+    m_username = username;
 }
 
 void Controller::startSinglePlayerGame() {
-
 
     QVector<Player*> players;
     Player *player = new Player("Petar");

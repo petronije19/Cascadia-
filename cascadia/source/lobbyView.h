@@ -32,6 +32,7 @@ signals:
     void connectToServer(const QString &hostAddress, quint16 port, const QString &username);
     void cancelWaiting();
     void messageEntered(const QString &message);
+    void usernameChanged(const QString &username);
 
 public slots:
     void addClientToList(const QString &username);
