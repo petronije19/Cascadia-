@@ -33,6 +33,7 @@ signals:
     void cancelWaiting();
     void messageEntered(const QString &message);
     void usernameChanged(const QString &username);
+    void startMultiplayerGame();
 
 public slots:
     void addClientToList(const QString &username);

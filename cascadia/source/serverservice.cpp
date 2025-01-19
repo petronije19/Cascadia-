@@ -31,6 +31,11 @@ void ServerService::on_clientDisconnected() {
 }
 
 void ServerService::on_messageReceived(const QString &message) {
+
+    //TODO: dodati serijalizaciju poruka koje treba da se posalju klijentima
+    // i deserijalizaciju poruka koje salje kontroler
+    // emitovati posebno signal za board a posebno za poruku
+
     qDebug() << "Message received from client:" << message;
 }
 

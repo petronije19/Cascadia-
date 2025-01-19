@@ -39,5 +39,9 @@ void ClientService::on_clientDisconnected() {
 }
 
 void ClientService::on_messageReceived(const QString& username, const QString &message) {
+
+    //TODO: dodati serijalizaciju prosledjene poruke
+    // emitovati posebno signal za board a posebno za poruku
+
     emit messageReceived(username, message);
 }

@@ -84,8 +84,9 @@ void LobbyView::renderHostView() {
     }
     page->setLayout(VBLayout);
 
-    // TODO: QObject::connect(btns[0], &QPushButton::clicked, lobby, &Lobby::startGame);
-    QObject::connect(btns[0], &QPushButton::clicked, this, &LobbyView::renderStartGameView);
+    QObject::connect(btns[0], &QPushButton::clicked, this, [this](){
+        emit startMultiplayerGame();
+    });
     QObject::connect(btns[1], &QPushButton::clicked, this, &LobbyView::stopServerRequested);
 }
 

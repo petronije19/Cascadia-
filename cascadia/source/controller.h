@@ -23,7 +23,7 @@ public:
     ~Controller();
 
     void startSinglePlayerGame();
-    void startMultiPlayerGame();
+    void startMultiplayerGame();
 
 public slots:
     void createLobby();
