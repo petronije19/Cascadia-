@@ -14,6 +14,9 @@ public:
     QVariant toVariant() const override;
     void fromVariant(const QVariant &variant) override;
 
+    //testiranje
+    void print();
+
 private:
     TileData placedTileData;
     TileData placedTokenTileData;

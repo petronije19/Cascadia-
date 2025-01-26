@@ -10,16 +10,32 @@ Turn::Turn(const TileData &tileData, const TileData &placedTokenTileData,
 QVariant Turn::toVariant() const {
 
     QVariantMap map;
-    // TODO: napraviti serijalizaciju svih potrebih klasa
-    // map["placedTileData"] = placedTileData.toVariant();
+    map.insert("placedTileData", placedTileData.toVariant());
+    map.insert("placedTokenTileData", placedTokenTileData.toVariant());
+    map.insert("placedToken", placedToken);
+    map.insert("playerId", playerId);
+    map.insert("newTile", newTile.toVariant());
+    map.insert("newToken", newToken);
+
     return map;
 }
 
 void Turn::fromVariant(const QVariant &variant) {
 
-    //TODO: obrati paznju na brisanje i curenje memorije
-
     QVariantMap map = variant.toMap();
-    // TODO: napraviti serijalizaciju svih potrebih klasa
-    // placedTileData.fromVariant(map["placedTileData"]);
+    placedTileData.fromVariant(map.value("placedTileData"));
+    placedTokenTileData.fromVariant(map.value("placedTokenTileData"));
+    placedToken = map.value("placedToken").toString();
+    playerId = map.value("playerId").toInt();
+    newTile.fromVariant(map.value("newTile"));
+    newToken = map.value("newToken").toString();
+}
+
+void Turn::print()
+{
+    qDebug() << "Turn::print: ";
+    qDebug() << placedTileData.getAnimals();
+    qDebug() << placedTokenTileData.getHabitats();
+    qDebug() << placedToken;
+    qDebug() << newToken;
 }

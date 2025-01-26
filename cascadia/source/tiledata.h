@@ -3,8 +3,9 @@
 
 #include <QString>
 #include <QVector>
+#include "serializable.h"
 
-class TileData {
+class TileData : public Serializable {
 public:
     TileData(int row, int col);
 
@@ -30,6 +31,9 @@ public:
 
     int getId() const;
     void setId(int newId);
+
+    QVariant toVariant() const override;
+    void fromVariant(const QVariant &variant) override;
 
 private:
     int id;

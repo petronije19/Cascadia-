@@ -241,7 +241,7 @@ void Game::processTurnEnd() {
     // poslati novoizvucenu plocicu i token
 
     // info za Turn:
-    TileData* tileData = m_lastPlacedTile;
+    TileData* tileData = m_lastPlacedHexagon->getTileData();
     TileData* placedTokenTileData = m_placedTokenTile->getTileData();
     int playerId = m_currentPlayer->playerId();
 
@@ -294,6 +294,15 @@ void Game::processTurnEnd() {
     QString newToken = m_currentTokens[m_currentSelectedTokenIndex];
 
     Turn *turn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
+
+    // testiranje
+    // BUG: nije poslao poslednji potez
+    // BUG: na Force End Turn crash-uje
+    turn->print();
+    QVariant serialized = turn->toVariant();
+    Turn* reconstructedTurn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
+    reconstructedTurn->fromVariant(serialized);
+    reconstructedTurn->print();
 
     processTurnStart();
 }

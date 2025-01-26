@@ -70,3 +70,75 @@ int TileData::getId() const {
 void TileData::setId(int newId) {
     id = newId;
 }
+
+QVariant TileData::toVariant() const {
+
+    QVariantMap map; //za prosta polja
+
+    map.insert("id", id); //id se pretvori u QVariant koji cuva int
+    map.insert("row", row);
+    map.insert("col", col);
+    map.insert("placedTile", placedTile);
+    map.insert("isValid", isValid);
+    map.insert("placedToken", placedToken);
+    map.insert("rotation", rotation);
+
+    QVariantList listAnimals; //za slozene podatke
+    for (const auto &animal : animals) {
+
+        // za obican string:
+        listAnimals.append(animal);
+
+        // za korisnicki definisane tipove:
+        // listAnimals.append(animal.toVariant());
+    }
+    map.insert("animals", listAnimals);
+
+    QVariantList listHabitats;
+    for (const auto &habitat : habitats) {
+        listHabitats.append(habitat);
+    }
+    map.insert("habitats", listHabitats);
+
+    return map;
+}
+
+void TileData::fromVariant(const QVariant &variant) {
+
+    QVariantMap map = variant.toMap();
+
+    id = map.value("id").toInt();
+    row = map.value("row").toInt();
+    col = map.value("col").toInt();
+    placedTile = map.value("placedTile").toBool();
+    isValid = map.value("isValid").toBool();
+    placedToken = map.value("placedToken").toString();
+    rotation = map.value("rotation").toInt();
+
+    // za korisnicki definisane tipove, ali ovde je QString
+    // qDeleteAll(animals);
+
+    animals.clear();
+
+    const auto listAnimals = map.value("animals").toList();
+    for(const auto& animal : listAnimals) {
+
+        // da je korisnicki definisan:
+        // auto animalString = new QString();
+        // animalString->fromVariant(animal);
+        // animals.push_back(animalString);
+
+        // ali posto je string onda moze ovako
+        QString* newAnimal = new QString(animal.toString());
+        animals.push_back(*newAnimal);
+    }
+
+    habitats.clear();
+
+    const auto listHabitats = map.value("habitats").toList();
+    for(const auto& habitat : listHabitats) {
+
+        QString* newHabitat = new QString(habitat.toString());
+        habitats.push_back(*newHabitat);
+    }
+}
