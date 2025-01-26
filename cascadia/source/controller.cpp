@@ -103,7 +103,7 @@ void Controller::startMultiplayerGame() {
     // username u clientService je vec podesen prilikom povezivanja na server
 
     // TODO: tek kad host napravi board, mozda srediti ovo signalom?
-    //          board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+             // board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
     // imacemo metodu initializeBoard koja prima serijalizovani board i svaki klijent ga iscrta za sebe
     // connect(clientService, &ClientService::boardReceived, this, &Controller::initializeBoard);
 

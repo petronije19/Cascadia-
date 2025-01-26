@@ -5,6 +5,7 @@
 #include "board.h"
 #include <QDebug>
 #include <QDesktopServices>
+#include "turn.h"
 
 Game::Game(QVector<Tile> currentTiles,
            QVector<Tile> allTiles,
@@ -235,6 +236,15 @@ void Game::processTurnEnd() {
  * display changes
  * processTurnStart()
 */
+
+    // poslati potez igraca
+    // poslati novoizvucenu plocicu i token
+
+    // info za Turn:
+    TileData* tileData = m_lastPlacedTile;
+    TileData* placedTokenTileData = m_placedTokenTile->getTileData();
+    int playerId = m_currentPlayer->playerId();
+
     removeSelectedBorders();
     m_lastPlacedTile = nullptr;
     m_currentSelectedToken = nullptr;
@@ -246,6 +256,7 @@ void Game::processTurnEnd() {
     m_lastPlacedHexagon = nullptr;
 
     if(m_placedTokenTile != nullptr && m_placedTokenTile->getTileData()->getHabitats().length() == 1){
+
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() + 1);
         m_board->enablePineconeButton();
         m_board->getPineconeText()->setText(QString::number(m_currentPlayer->pineconeNumber()));
@@ -270,10 +281,19 @@ void Game::processTurnEnd() {
     }
     //if placedTokenTile has only one habitat -> player pinecone number++
     drawNewTile();
+
+    QString placedToken = m_currentTokens[m_currentSelectedTokenIndex];
+
     drawNewToken();
+
     if(m_singleplayer){
         removeSoloTilesAndTokens();
     }
+
+    TileData *newTile = m_currentHexagons[m_currentSelectedTileIndex]->getTileData();
+    QString newToken = m_currentTokens[m_currentSelectedTokenIndex];
+
+    Turn *turn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
 
     processTurnStart();
 }
