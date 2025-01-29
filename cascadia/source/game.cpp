@@ -240,10 +240,12 @@ void Game::processTurnEnd() {
     // poslati potez igraca
     // poslati novoizvucenu plocicu i token
 
-    // info za Turn:
-    TileData* tileData = m_lastPlacedHexagon->getTileData();
-    TileData* placedTokenTileData = m_placedTokenTile->getTileData();
-    int playerId = m_currentPlayer->playerId();
+    // TileData* tileData = m_lastPlacedHexagon->getTileData();
+    // m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
+    // TileData* placedTokenTileData = m_placedTokenTile->getTileData();
+    // m_turn->setPlacedTokenTileData(m_lastPlacedHexagon->getTileData());
+    // int playerId = m_currentPlayer->playerId();
+    // m_turn->setPlayerId(m_currentPlayer->playerId());
 
     removeSelectedBorders();
     m_lastPlacedTile = nullptr;
@@ -282,7 +284,8 @@ void Game::processTurnEnd() {
     //if placedTokenTile has only one habitat -> player pinecone number++
     drawNewTile();
 
-    QString placedToken = m_currentTokens[m_currentSelectedTokenIndex];
+    // QString placedToken = m_currentTokens[m_currentSelectedTokenIndex];
+    // m_turn->setPlacedToken(m_currentTokens[m_currentSelectedTokenIndex]);
 
     drawNewToken();
 
@@ -290,19 +293,21 @@ void Game::processTurnEnd() {
         removeSoloTilesAndTokens();
     }
 
-    TileData *newTile = m_currentHexagons[m_currentSelectedTileIndex]->getTileData();
-    QString newToken = m_currentTokens[m_currentSelectedTokenIndex];
+    // TileData *newTile = m_currentHexagons[m_currentSelectedTileIndex]->getTileData();
+    // m_turn->setNewTile(*(m_currentHexagons[m_currentSelectedTileIndex]->getTileData()));
+    // QString newToken = m_currentTokens[m_currentSelectedTokenIndex];
+    // m_turn->setNewToken(m_currentTokens[m_currentSelectedTokenIndex]);
 
-    Turn *turn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
+    // Turn *turn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
 
     // testiranje
     // BUG: nije poslao poslednji potez
     // BUG: na Force End Turn crash-uje
-    turn->print();
-    QVariant serialized = turn->toVariant();
-    Turn* reconstructedTurn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
-    reconstructedTurn->fromVariant(serialized);
-    reconstructedTurn->print();
+    // turn->print();
+    // QVariant serialized = turn->toVariant();
+    // Turn* reconstructedTurn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
+    // reconstructedTurn->fromVariant(serialized);
+    // reconstructedTurn->print();
 
     processTurnStart();
 }

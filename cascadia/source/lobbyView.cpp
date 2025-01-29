@@ -85,7 +85,7 @@ void LobbyView::renderHostView() {
     page->setLayout(VBLayout);
 
     QObject::connect(btns[0], &QPushButton::clicked, this, [this](){
-        emit startMultiplayerGame();
+        renderStartGameView();
     });
     QObject::connect(btns[1], &QPushButton::clicked, this, &LobbyView::stopServerRequested);
 }
@@ -100,18 +100,12 @@ void LobbyView::stopServerRequested() {
 
 void LobbyView::renderStartGameView() {
 
-    //server zna ko je sve igrac iz liste igraca
-    //server ce proslediti signal game-u da inicijalizuje igru za svakog igraca
-    //server ce proslediti signal da se renderuje board svakom igracu (trenutno se renderuje na klik)
-    //ko ce da renderuje board?
-
     if (!parentWidget) return;
 
     QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
         dynamic_cast<QMainWindow *>(parentWidget)
             ->findChild<QStackedWidget *>("stackedWidget")
         );
-
 
     currentWidget->setCurrentIndex(6);
     QWidget *page = currentWidget->widget(6);
@@ -137,23 +131,20 @@ void LobbyView::renderStartGameView() {
         if (mainWindow->board) {
             mainWindow->board = nullptr;
         }
-        mainWindow->board = new Board(mainWindow, mainWindow->backgroundColor, new Player("David"));
-        mainWindow->board->setIsMultiplayer(true);
-        mainWindow->board->createBoard(6);
-
-        connect(mainWindow->board, &Board::messageEntered, this, &LobbyView::handleMessage);
-        connect(this, &LobbyView::displayMessage, mainWindow->board, &Board::on_messageReceived);
-    }
-    else {
-        qWarning() << "Parent widget is not MainWindow!";
     }
 
-    // MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    // TODO: premestiti u Controller
+    //     connect(mainWindow->board, &Board::messageEntered, this, &LobbyView::handleMessage);
+    //     connect(this, &LobbyView::displayMessage, mainWindow->board, &Board::on_messageReceived);
 
     // page->setLayout(VBLayout);
     // page->update();
 
     // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
+
+
+    //poslati signal controlleru da zapocne igru
+    emit startMultiplayerGame();
 }
 
 void LobbyView::setPort(quint16 port)

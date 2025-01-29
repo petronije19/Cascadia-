@@ -37,7 +37,7 @@ private slots:
 private:
     QTcpServer *server;
     QVector<QTcpSocket*> clients;
-    QVector<QString> usernames;
+    QVector<QString> usernames; //TODO:azurirati
     bool _isStarted;
     int numClients = 0;
     quint16 currentPort = 0;

@@ -6,6 +6,7 @@
 #include "player.h"
 #include "tile.h"
 #include "gameGui.h"
+#include "turn.h"
 
 class Game : public QObject{
     Q_OBJECT
@@ -127,6 +128,9 @@ public slots:
     void onFreeChoiceButtonClicked();
     void onReplaceTokensButtonClicked();
 
+signals:
+    void nextTurn(const Turn& turn);
+
 private:
     Board* m_board;
     int m_turnsLeft;
@@ -153,6 +157,7 @@ private:
     bool m_currentPlayerUsedPineconeClearAllTokens;
     QVector<TileData*> m_allPlacedTiles;
     QVector<QString> m_allPlacedTokens;
+    Turn* m_turn;
 
     void removeSelectedBorders();
 };

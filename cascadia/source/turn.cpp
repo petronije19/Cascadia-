@@ -39,3 +39,37 @@ void Turn::print()
     qDebug() << placedToken;
     qDebug() << newToken;
 }
+
+void Turn::setPlacedTileData(const TileData* newPlacedTileData) {
+    if (newPlacedTileData) {
+        placedTileData = *newPlacedTileData;
+    }
+    else {
+        qDebug() << "Tried to setPlacedTileData with nullptr!";
+    }
+}
+
+void Turn::setPlacedTokenTileData(const TileData* newPlacedTokenTileData) {
+    if (newPlacedTokenTileData) {
+        placedTokenTileData = *newPlacedTokenTileData;
+    }
+    else {
+        qDebug() << "Tried to setPlacedTokenTileData with nullptr!";
+    }
+}
+
+void Turn::setPlacedToken(const QString* newPlacedToken) {
+    placedToken = *newPlacedToken;
+}
+
+void Turn::setPlayerId(int newPlayerId) {
+    playerId = newPlayerId;
+}
+
+void Turn::setNewTile(const TileData* newNewTile) {
+    newTile = *newNewTile;
+}
+
+void Turn::setNewToken(const QString* newNewToken) {
+    newToken = *newNewToken;
+}

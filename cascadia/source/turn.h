@@ -17,6 +17,13 @@ public:
     //testiranje
     void print();
 
+    void setPlacedTileData(const TileData* newPlacedTileData);
+    void setPlacedTokenTileData(const TileData* newPlacedTokenTileData);
+    void setPlacedToken(const QString* newPlacedToken);
+    void setPlayerId(int newPlayerId);
+    void setNewTile(const TileData* newNewTile);
+    void setNewToken(const QString* newNewToken);
+
 private:
     TileData placedTileData;
     TileData placedTokenTileData;

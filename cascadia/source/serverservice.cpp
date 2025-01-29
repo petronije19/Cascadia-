@@ -22,8 +22,20 @@ QVector<QString> ServerService::getUsernames() {
     return server->getUsernames();
 }
 
+void ServerService::broadcastBoard(QVector<Hexagon *> &currentHexagons, QVector<Token *> &currentTokens) {
+
+}
+
+void ServerService::broadcastInitializedGame(QVector<Tile> &allTiles, QVector<QString> &allTokens, QVector<Player *> &playerOrder) {
+
+}
+
+void ServerService::broadcastMove(const Turn &turn) {
+
+}
+
 void ServerService::on_btnStartGame_clicked() {
-    //ovde ili u lobiju
+
 }
 
 void ServerService::on_newClientConnected(const QString &username) {

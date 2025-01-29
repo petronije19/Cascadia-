@@ -18,6 +18,11 @@ signals:
     void connectedToServer();
     void disconnectedFromServer();
     void messageReceived(const QString& username, const QString &message);
+    void addNewPlayer();
+
+    void gameInitialized();
+    void boardReceived();
+    void moveReceived();
 
 public slots:
     void on_disconnectedFromServer();

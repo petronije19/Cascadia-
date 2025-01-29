@@ -32,6 +32,17 @@ public slots:
     void on_usernameChanged(const QString &username);
     void on_startMultiplayerGame();
 
+    void on_gameInitialized();
+    void on_boardReceived();
+    void on_moveReceived();
+    void on_addNewPlayer();
+
+signals:
+    void gameInitialized();
+    void boardReceived();
+    void moveReceived();
+    void addNewPlayer();
+
 private:
     MainWindow *mainWindow = nullptr;
     LobbyView *lobbyView = nullptr;

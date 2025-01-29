@@ -5,6 +5,11 @@
 #include <QObject>
 #include "../network/server.h"
 #include "lobbyView.h"
+#include "tile.h"
+#include "player.h"
+#include "hexagon.h"
+#include "token.h"
+#include "turn.h"
 
 class ServerService : public QObject {
     Q_OBJECT
@@ -15,6 +20,13 @@ public:
     // TODO: za validaciju, formatiranje poruke ili broadcast
     // void sendMessage(const QString &message);
     QVector<QString> getUsernames();
+
+    void broadcastBoard(QVector<Hexagon*> &currentHexagons,
+                        QVector<Token*> &currentTokens);
+    void broadcastInitializedGame(QVector<Tile> &allTiles,
+                                  QVector<QString> &allTokens,
+                                  QVector<Player*> &playerOrder);
+    void broadcastMove(const Turn &turn);
 
 signals:
     void clientConnected(const QString &username);

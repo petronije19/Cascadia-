@@ -78,7 +78,7 @@ void Controller::on_usernameChanged(const QString &username) {
 void Controller::startSinglePlayerGame() {
 
     QVector<Player*> players;
-    Player *player = new Player("Petar"); //TODO: dodati u GUI da se kuca username
+    Player *player = new Player("Petar"); //TODO: dodati u GUI MessageBox za username
     players.push_back(player);
 
     Board *board = mainWindow->getBoard();
@@ -103,48 +103,79 @@ void Controller::on_startMultiplayerGame() {
         startHostGame();
     }
     else {
+        connect(clientService, &ClientService::addNewPlayer, this, &Controller::on_addNewPlayer);
         startClientGame();
     }
 }
 
 void Controller::startHostGame() {
 
-    Player *player = new Player("prvi");
+    Player *player = new Player(m_username);
+    //TODO: serverService->addHostPlayer(player);
 
-    // TODO: dodati usernames za sve igrace u Server
     QVector<QString> playerNames = serverService->getUsernames();
     SetupGame *sg = new SetupGame(1, playerNames);
 
     QVector<Player*> players; // = serverService->getPlayers();
+    players.append(player); // dok ne napisemo ovo iznad
     SetupPlayers *sp = new SetupPlayers(players);
 
     Board *board = mainWindow->getBoard();
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player); // salje se svima isto ime...
-    board->createBoard(1);
+    board->setIsMultiplayer(true);
+    board->createBoard(6);
 
-    // TODO: server salje klijentima board, a onda klijenti za sebe crtaju
-    // board mora da se serijalizuje
-
-    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder()); qDebug()<<"prosao game";
+    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
-    // kontroler mora da posalje serveru serijalizovan potez
-    // connect(game, &Game::nextTurn, this, &Controller::processEndTurn);  //serijalizuje se
-    // connect(this, &Controller::sendMoveToServer, serverService, &ServerService::broadcastMove);
+    // moze se dodati &hexagons ako se izmeni geter da vraca QVector<Hexagon*>& umesto QVector<Hexagon*>
+    QVector<Hexagon*> hexagons = board->getCurrentHexagons();
+    QVector<Token*> tokens = board->getCurrentTokens();
+
+    QVector<Tile> allTiles = sg->allTiles();
+    QVector<QString> allTokens = sg->allTokens();
+    QVector<Player*> playerOrder = sp->playerOrder();
+
+    serverService->broadcastBoard(hexagons, tokens);
+    serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
+
+    connect(game, &Game::nextTurn, serverService, &ServerService::broadcastMove);
+
+    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
 void Controller::startClientGame() {
 
     Player *player = new Player(m_username);
-    // username u clientService je vec podesen prilikom povezivanja na server
 
-    // TODO: tek kad host napravi board, mozda srediti ovo signalom?
-    // board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
-    // imacemo metodu initializeBoard koja prima serijalizovani board i svaki klijent ga iscrta za sebe
-    // connect(clientService, &ClientService::boardReceived, this, &Controller::initializeBoard);
+    // emit addNewPlayer(player); //signal koji hvata serverService
 
-    // kada klijent primi od servera potez, controller ga deserijalizuje i azurira stanje game-a
-    // connect(clientService, &ClientService::moveReceived, this, &Controller::processReceivedMove);
+    //lokalni kontroler pravi lokalni game na osnovu toga sto je poslao server
+    connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
+
+    connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
+
+    // lokalni kontroler menja stanje
+    connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
 }
 
+void Controller::on_gameInitialized(){
+
+
+}
+
+void Controller::on_boardReceived(){
+
+    // board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+}
+
+void Controller::on_moveReceived(){
+
+
+}
+
+void Controller::on_addNewPlayer(){
+
+
+}
