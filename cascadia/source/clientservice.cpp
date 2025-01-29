@@ -22,6 +22,10 @@ void ClientService::sendMessageToServer(const QString &message) {
     // client->sendMessage(message);
 }
 
+QString ClientService::getUsername() {
+    return client->getUsername();
+}
+
 void ClientService::on_connectedToServer() {
     emit connectedToServer();
 }

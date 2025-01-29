@@ -18,6 +18,7 @@ public:
     void sendMessageToAllClients(const QString &message, QTcpSocket *senderSocket);
 
     quint16 getCurrentPort() const;
+    QVector<QString> getUsernames() const;
 
 signals:
     void newClientConnected(const QString &username);
@@ -36,6 +37,7 @@ private slots:
 private:
     QTcpServer *server;
     QVector<QTcpSocket*> clients;
+    QVector<QString> usernames;
     bool _isStarted;
     int numClients = 0;
     quint16 currentPort = 0;

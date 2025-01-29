@@ -107,7 +107,10 @@ QTcpSocket* Client::getSocket() {
     return m_socket;
 }
 
-bool Client::isConnected() const
-{
+QString Client::getUsername() const {
+    return m_username;
+}
+
+bool Client::isConnected() const {
     return m_connected;
 }

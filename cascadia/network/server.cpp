@@ -103,6 +103,10 @@ void Server::on_readyRead()
     sendMessageToAllClients(message, clientSocket);
 }
 
+QVector<QString> Server::getUsernames() const {
+    return usernames;
+}
+
 quint16 Server::getCurrentPort() const
 {
     return currentPort;

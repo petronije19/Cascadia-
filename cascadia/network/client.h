@@ -13,8 +13,8 @@ public:
 
     void sendMessage(const QString& message);
     void setUsername(const QString& username);
-
     QTcpSocket* getSocket();
+    QString getUsername() const;
     bool isConnected() const;
 
 signals:

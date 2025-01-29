@@ -12,6 +12,7 @@ public:
     ClientService();
     void connectToServer(const QString &hostAddress, quint16 port, const QString &username);
     void sendMessageToServer(const QString &message);
+    QString getUsername();
 
 signals:
     void connectedToServer();

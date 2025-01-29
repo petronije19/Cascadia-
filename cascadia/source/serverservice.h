@@ -14,6 +14,7 @@ public:
     quint16 startServer();
     // TODO: za validaciju, formatiranje poruke ili broadcast
     // void sendMessage(const QString &message);
+    QVector<QString> getUsernames();
 
 signals:
     void clientConnected(const QString &username);

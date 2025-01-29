@@ -112,7 +112,7 @@ void Controller::startHostGame() {
     Player *player = new Player("prvi");
 
     // TODO: dodati usernames za sve igrace u Server
-    QVector<QString> playerNames; // = serverService->getUsernames();
+    QVector<QString> playerNames = serverService->getUsernames();
     SetupGame *sg = new SetupGame(1, playerNames);
 
     QVector<Player*> players; // = serverService->getPlayers();

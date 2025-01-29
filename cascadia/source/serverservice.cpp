@@ -18,6 +18,10 @@ quint16 ServerService::startServer() {
     return server->getCurrentPort();
 }
 
+QVector<QString> ServerService::getUsernames() {
+    return server->getUsernames();
+}
+
 void ServerService::on_btnStartGame_clicked() {
     //ovde ili u lobiju
 }
