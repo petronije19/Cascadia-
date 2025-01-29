@@ -23,12 +23,14 @@ public:
     ~Controller();
 
     void startSinglePlayerGame();
-    void startMultiplayerGame();
+    void startHostGame();
+    void startClientGame();
 
 public slots:
     void createLobby();
     void joinLobby();
     void on_usernameChanged(const QString &username);
+    void on_startMultiplayerGame();
 
 private:
     MainWindow *mainWindow = nullptr;
