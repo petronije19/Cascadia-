@@ -49,6 +49,8 @@ public:
 
 public slots:
     void backToMainMenu();
+    void onCreateLobbyClicked();
+
 
 private slots:
     void singlePlayer();

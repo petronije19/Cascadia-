@@ -10,6 +10,8 @@
 #include <QLineEdit>
 #include <QDesktopServices>
 #include <QDebug>
+#include <QInputDialog>
+
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -142,7 +144,8 @@ void MainWindow::multiPlayer() {
     }
     ui->stackedWidget->widget(2)->setLayout(VBLayout);
 
-    QObject::connect(btns[0], &QPushButton::clicked, controller, &Controller::createLobby);
+    //QObject::connect(btns[0], &QPushButton::clicked, controller, &Controller::createLobby);
+    QObject::connect(btns[0], &QPushButton::clicked, this, &MainWindow::onCreateLobbyClicked);
     QObject::connect(btns[1], &QPushButton::clicked, controller, &Controller::joinLobby);
     QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
 }
@@ -215,4 +218,15 @@ void MainWindow::backToMainMenu() {
 
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
+}
+
+//izmena 30.01.2025.
+void MainWindow::onCreateLobbyClicked() {
+    bool ok;
+    QString username = QInputDialog::getText(this, tr("Enter Username"),
+                                             tr("Username:"), QLineEdit::Normal,
+                                             "", &ok);
+    if (ok && !username.isEmpty()) {
+        controller->createLobby(username);
+    }
 }

@@ -27,7 +27,9 @@ public:
     void startClientGame();
 
 public slots:
-    void createLobby();
+    //void createLobby();
+    //izmena 30.01.2025.
+    void createLobby(const QString &username);
     void joinLobby();
     void on_usernameChanged(const QString &username);
     void on_startMultiplayerGame();

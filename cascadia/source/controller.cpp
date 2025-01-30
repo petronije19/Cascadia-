@@ -31,7 +31,7 @@ Controller::~Controller() {
 //      pravi gameGui
 //      crta grid
 
-void Controller::createLobby() {
+/*void Controller::createLobby() {
     serverService = new ServerService();
 
     connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
@@ -52,7 +52,30 @@ void Controller::createLobby() {
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
 
+}*/
+
+//izmena 30.01.2025.
+void Controller::createLobby(const QString &username) {
+    serverService = new ServerService();
+
+    connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
+    connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
+    connect(serverService, &ServerService::serverStopped, mainWindow, &MainWindow::backToMainMenu);
+    connect(lobbyView, &LobbyView::stopServer, serverService, &ServerService::on_stopServerRequested);
+
+    lobbyView->renderHostView();
+    currentPort = serverService->startServer();
+    qDebug() << "New port: " << currentPort;
+
+    clientService = new ClientService();
+    clientService->connectToServer("192.168.185.1", currentPort, username);
+
+    connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
+    connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessage);
+    connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
+    connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
 }
+
 
 void Controller::joinLobby() {
 
