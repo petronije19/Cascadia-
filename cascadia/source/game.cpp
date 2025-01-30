@@ -28,6 +28,7 @@ Game::Game(QVector<Tile> currentTiles,
     m_placedTokenTile = nullptr;
     m_turnsLeft = 3; // TODO: put 19
     m_currentPlayer = m_playerOrder[0];
+    m_turn = new Turn();
 
     m_board->setCurrentPlayer(m_currentPlayer);
     m_board->updateCurrentPlayerLabel();
@@ -240,12 +241,16 @@ void Game::processTurnEnd() {
     // poslati potez igraca
     // poslati novoizvucenu plocicu i token
 
+    qDebug() << "0";
     // TileData* tileData = m_lastPlacedHexagon->getTileData();
-    // m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
+    m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
+    qDebug() << "1";
     // TileData* placedTokenTileData = m_placedTokenTile->getTileData();
-    // m_turn->setPlacedTokenTileData(m_lastPlacedHexagon->getTileData());
+    m_turn->setPlacedTokenTileData(m_placedTokenTile->getTileData());
+    qDebug() << "2";
     // int playerId = m_currentPlayer->playerId();
-    // m_turn->setPlayerId(m_currentPlayer->playerId());
+    m_turn->setPlayerId(m_currentPlayer->playerId());
+    qDebug() << "3";
 
     removeSelectedBorders();
     m_lastPlacedTile = nullptr;
@@ -294,9 +299,9 @@ void Game::processTurnEnd() {
     }
 
     // TileData *newTile = m_currentHexagons[m_currentSelectedTileIndex]->getTileData();
-    // m_turn->setNewTile(*(m_currentHexagons[m_currentSelectedTileIndex]->getTileData()));
+    m_turn->setNewTile(m_currentHexagons[m_currentSelectedTileIndex]->getTileData());
     // QString newToken = m_currentTokens[m_currentSelectedTokenIndex];
-    // m_turn->setNewToken(m_currentTokens[m_currentSelectedTokenIndex]);
+    m_turn->setNewToken(&m_currentTokens[m_currentSelectedTokenIndex]);
 
     // Turn *turn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
 

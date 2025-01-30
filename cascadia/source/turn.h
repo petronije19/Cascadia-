@@ -7,9 +7,10 @@
 class Turn : public Serializable {
 
 public:
-    Turn(const TileData &tileData, const TileData &placedTokenTileData,
-        const QString &placedToken, int playerId, const TileData &newTile,
-        const QString &newToken);
+    Turn();
+    Turn(TileData *tileData, TileData *placedTokenTileData,
+        QString &placedToken, int playerId, TileData *newTile,
+        QString &newToken);
 
     QVariant toVariant() const override;
     void fromVariant(const QVariant &variant) override;
@@ -17,19 +18,19 @@ public:
     //testiranje
     void print();
 
-    void setPlacedTileData(const TileData* newPlacedTileData);
-    void setPlacedTokenTileData(const TileData* newPlacedTokenTileData);
+    void setPlacedTileData(TileData* newPlacedTileData);
+    void setPlacedTokenTileData(TileData* newPlacedTokenTileData);
     void setPlacedToken(const QString* newPlacedToken);
     void setPlayerId(int newPlayerId);
-    void setNewTile(const TileData* newNewTile);
+    void setNewTile(TileData* newNewTile);
     void setNewToken(const QString* newNewToken);
 
 private:
-    TileData placedTileData;
-    TileData placedTokenTileData;
+    TileData *placedTileData;
+    TileData *placedTokenTileData;
     QString placedToken;
     int playerId;
-    TileData newTile;
+    TileData *newTile;
     QString newToken;
 };
 
