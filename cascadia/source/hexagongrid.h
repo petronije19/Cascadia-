@@ -7,20 +7,24 @@
 #include <QVector>
 #include <QPointF>
 #include "hexagon.h"
+#include "serializable.h"
 
-class HexagonGrid {
+class HexagonGrid : public Serializable {
+
 public:
     HexagonGrid(int rows, int cols, float hexagonSize);
+    HexagonGrid();
     ~HexagonGrid();
+
+    QVariant toVariant() const override;
+    void fromVariant(const QVariant &variant) override;
+
     void drawGrid(QGraphicsScene *scene);
     void setValidNeighbours(int row, int col);
     QVector<std::pair<int, int>> getNeighbours(int row, int col);
     QVector<QVector<Hexagon *> > &getBoardTiles();
-
     void drawSelectableTiles();
-
     int getRows() const;
-
     int getCols() const;
 
 private:

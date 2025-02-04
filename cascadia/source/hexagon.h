@@ -14,6 +14,7 @@ class Hexagon : public QObject, public QGraphicsPolygonItem, public Serializable
     Q_OBJECT
 public:
     Hexagon(bool isOnLeft, float hexagonSize, int row, int col);
+    Hexagon();
     Hexagon(const Hexagon& other);
     ~Hexagon();
 

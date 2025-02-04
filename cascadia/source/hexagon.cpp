@@ -26,6 +26,8 @@ Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     setPolygon(QPolygonF(hexagonVertices));
 }
 
+Hexagon::Hexagon(){}
+
 Hexagon::Hexagon(const Hexagon &other)
     : QGraphicsPolygonItem(),
     hexagonSize(other.hexagonSize),

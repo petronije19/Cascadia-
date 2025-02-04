@@ -265,6 +265,12 @@ void Game::processTurnEnd() {
     // lastPlacedHexagon->print();
     // reconstructedHexagon.print();
 
+    // QVariant serialized = m_currentPlayer->hexagonGrid()->toVariant();
+    // HexagonGrid* reconstructed = new HexagonGrid();
+    // reconstructed->fromVariant(serialized);
+    // m_currentPlayer->hexagonGrid()->print();
+    // reconstructed->print();
+
     if(m_placedTokenTile != nullptr && m_placedTokenTile->getTileData()->getHabitats().length() == 1){
 
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() + 1);
