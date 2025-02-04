@@ -31,30 +31,6 @@ Controller::~Controller() {
 //      pravi gameGui
 //      crta grid
 
-/*void Controller::createLobby() {
-    serverService = new ServerService();
-
-    connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
-    connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
-    connect(serverService, &ServerService::serverStopped, mainWindow, &MainWindow::backToMainMenu);
-    connect(lobbyView, &LobbyView::stopServer, serverService, &ServerService::on_stopServerRequested);
-
-    lobbyView->renderHostView();
-    currentPort = serverService->startServer();
-    qDebug() << "New port: " << currentPort;
-
-    //TODO: nakaci odmah klijenta za igraca koji je napravio server
-    clientService = new ClientService();
-    clientService->connectToServer("192.168.185.1", currentPort, "host");
-
-    connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
-    connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessage);
-    connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
-    connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
-
-}*/
-
-//izmena 30.01.2025.
 void Controller::createLobby(const QString &username) {
     serverService = new ServerService();
 
@@ -75,7 +51,6 @@ void Controller::createLobby(const QString &username) {
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
 }
-
 
 void Controller::joinLobby() {
 
@@ -163,7 +138,7 @@ void Controller::startHostGame() {
     serverService->broadcastBoard(hexagons, tokens);
     serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
 
-    connect(game, &Game::nextTurn, serverService, &ServerService::broadcastMove);
+    // connect(game, &Game::nextTurn, serverService, &ServerService::broadcastMove);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
@@ -185,7 +160,7 @@ void Controller::startClientGame() {
 
 void Controller::on_gameInitialized(){
 
-
+    // connect(game, &Game::nextTurn, clientService, &ClientService::sendMoveToServer);
 }
 
 void Controller::on_boardReceived(){

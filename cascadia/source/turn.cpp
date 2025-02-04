@@ -9,6 +9,10 @@ Turn::Turn(TileData *tileData, TileData *placedTokenTileData,
     : placedTileData(tileData), placedTokenTileData(placedTokenTileData),
     placedToken(placedToken), playerId(playerId), newTile(newTile), newToken(newToken){}
 
+Turn::Turn(const Turn& other)
+    : placedTileData(other.placedTileData), placedTokenTileData(other.placedTokenTileData),
+    placedToken(other.placedToken), playerId(other.playerId), newTile(other.newTile), newToken(other.newToken){}
+
 QVariant Turn::toVariant() const {
 
     QVariantMap map;

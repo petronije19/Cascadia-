@@ -304,11 +304,13 @@ void Game::processTurnEnd() {
     // testiranje
     // BUG: nije poslao poslednji potez
     // BUG: na Force End Turn crash-uje
-    // turn->print();
-    // QVariant serialized = turn->toVariant();
-    // Turn* reconstructedTurn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
-    // reconstructedTurn->fromVariant(serialized);
-    // reconstructedTurn->print();
+    // m_turn->print();
+    // QVariant serialized = m_turn->toVariant();
+    // Turn reconstructedTurn = Turn(*m_turn);
+    // reconstructedTurn.fromVariant(serialized);
+    // reconstructedTurn.print();
+
+    emit nextTurn(*m_turn);
 
     processTurnStart();
 }

@@ -60,7 +60,14 @@ void Server::printServerAddress() {
     }
 }
 
-void Server::sendMessageToAllClients(const QString &message, QTcpSocket *senderSocket)
+void Server::sendMessageToAllClients(const QString &message) {
+
+    for (QTcpSocket *client : clients) {
+        client->write(message.toUtf8());
+    }
+}
+
+void Server::sendMessageToAllClientsExcept(const QString &message, QTcpSocket *senderSocket)
 {
     for(QTcpSocket *client : clients) {
         if(client != senderSocket) {
@@ -100,7 +107,6 @@ void Server::on_readyRead()
     QTcpSocket *clientSocket = qobject_cast<QTcpSocket *>(sender());
     QString message = QString(clientSocket->readAll());
     emit newMessage(message);
-    sendMessageToAllClients(message, clientSocket);
 }
 
 QVector<QString> Server::getUsernames() const {

@@ -11,6 +11,7 @@ public:
     Turn(TileData *tileData, TileData *placedTokenTileData,
         const QString &placedToken, int playerId, TileData *newTile,
         const QString &newToken);
+    Turn(const Turn& other);
 
     QVariant toVariant() const override;
     void fromVariant(const QVariant &variant) override;

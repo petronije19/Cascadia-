@@ -15,7 +15,8 @@ public:
     ~Server();
     bool isStarted() const;
     void printServerAddress();
-    void sendMessageToAllClients(const QString &message, QTcpSocket *senderSocket);
+    void sendMessageToAllClients(const QString &message);
+    void sendMessageToAllClientsExcept(const QString &message, QTcpSocket *senderSocket);
 
     quint16 getCurrentPort() const;
     QVector<QString> getUsernames() const;

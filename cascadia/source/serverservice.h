@@ -26,7 +26,7 @@ public:
     void broadcastInitializedGame(QVector<Tile> &allTiles,
                                   QVector<QString> &allTokens,
                                   QVector<Player*> &playerOrder);
-    void broadcastMove(const Turn &turn);
+    void broadcastMessage(const QString &message);
 
 signals:
     void clientConnected(const QString &username);

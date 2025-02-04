@@ -1,7 +1,10 @@
 #include "serverservice.h"
 #include <QDebug>
+#include <QJsonDocument>
 
 ServerService::ServerService() : server{nullptr} {}
+
+//generisanje JSON poruka za broadcast klijentima
 
 quint16 ServerService::startServer() {
 
@@ -24,14 +27,56 @@ QVector<QString> ServerService::getUsernames() {
 
 void ServerService::broadcastBoard(QVector<Hexagon *> &currentHexagons, QVector<Token *> &currentTokens) {
 
+    QVariantMap map;
+    map.insert("type", "board");
+
+    QVariantList hexagonList;
+    for (Hexagon *hex : currentHexagons) {
+        // hexagonList.append(hex->toVariant());
+    }
+
+    QVariantList tokenList;
+    for (Token *token : currentTokens) {
+        // tokenList.append(token->toVariant());
+    }
+
+    map.insert("hexagons", hexagonList);
+    map.insert("tokens", tokenList);
+
+    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
+
+    server->sendMessageToAllClients(jsonString);
 }
 
 void ServerService::broadcastInitializedGame(QVector<Tile> &allTiles, QVector<QString> &allTokens, QVector<Player *> &playerOrder) {
 
+    QVariantMap map;
+    map.insert("type", "initializedGame");
+
+    QVariantList tileList;
+    for (const Tile &tile : allTiles) {
+        // tileList.append(tile.toVariant());
+    }
+    map.insert("tiles", tileList);
+    map.insert("tokens", QVariant::fromValue(allTokens));
+
+    QVariantList playerList;
+    for (const Player *player : playerOrder) {
+        // playerList.append(player->toVariant());
+    }
+    map.insert("players", playerList);
+
+    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
+
+    server->sendMessageToAllClients(jsonString);
 }
 
-void ServerService::broadcastMove(const Turn &turn) {
+//TODO: dodati QTcpSocket *senderSocket
+void ServerService::broadcastMessage(const QString &message) {
 
+    // server->sendMessageToAllClientsExcept(jsonString);
 }
 
 void ServerService::on_btnStartGame_clicked() {
@@ -47,10 +92,6 @@ void ServerService::on_clientDisconnected() {
 }
 
 void ServerService::on_messageReceived(const QString &message) {
-
-    //TODO: dodati serijalizaciju poruka koje treba da se posalju klijentima
-    // i deserijalizaciju poruka koje salje kontroler
-    // emitovati posebno signal za board a posebno za poruku
 
     qDebug() << "Message received from client:" << message;
 }
