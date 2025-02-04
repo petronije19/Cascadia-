@@ -23,8 +23,8 @@ public:
     ~Controller();
 
     void startSinglePlayerGame();
-    void startHostGame();
-    void startClientGame();
+    void startHostGame(Player *player);
+    void startClientGame(Player *player);
 
 public slots:
     //void createLobby();
@@ -43,7 +43,7 @@ signals:
     void gameInitialized();
     void boardReceived();
     void moveReceived();
-    void addNewPlayer();
+    void addNewPlayer(Player* player);
 
 private:
     MainWindow *mainWindow = nullptr;

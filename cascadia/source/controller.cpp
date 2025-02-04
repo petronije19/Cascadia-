@@ -96,19 +96,24 @@ void Controller::startSinglePlayerGame() {
 
 void Controller::on_startMultiplayerGame() {
 
+    Player *player = new Player(m_username);
+
+    connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
+    connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
+    connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
+    connect(clientService, &ClientService::addNewPlayer, this, &Controller::on_addNewPlayer);
+
     if(serverService) {
 
-        startHostGame();
+        startHostGame(player);
     }
     else {
-        connect(clientService, &ClientService::addNewPlayer, this, &Controller::on_addNewPlayer);
-        startClientGame();
+        startClientGame(player);
     }
 }
 
-void Controller::startHostGame() {
+void Controller::startHostGame(Player *player) {
 
-    Player *player = new Player(m_username);
     //TODO: serverService->addHostPlayer(player);
 
     QVector<QString> playerNames = serverService->getUsernames();
@@ -138,24 +143,12 @@ void Controller::startHostGame() {
     serverService->broadcastBoard(hexagons, tokens);
     serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
 
-    // connect(game, &Game::nextTurn, serverService, &ServerService::broadcastMove);
-
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
-void Controller::startClientGame() {
-
-    Player *player = new Player(m_username);
+void Controller::startClientGame(Player *player) {
 
     // emit addNewPlayer(player); //signal koji hvata serverService
-
-    //lokalni kontroler pravi lokalni game na osnovu toga sto je poslao server
-    connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
-
-    connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
-
-    // lokalni kontroler menja stanje
-    connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
 }
 
 void Controller::on_gameInitialized(){
