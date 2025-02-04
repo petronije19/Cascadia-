@@ -8,12 +8,18 @@
 #include "tiledata.h"
 #include <QStringList>
 #include <QPixmap>
+#include "serializable.h"
 
-class Hexagon : public QObject, public QGraphicsPolygonItem {
+class Hexagon : public QObject, public QGraphicsPolygonItem, public Serializable {
     Q_OBJECT
 public:
     Hexagon(bool isOnLeft, float hexagonSize, int row, int col);
+    Hexagon(const Hexagon& other);
     ~Hexagon();
+
+    QVariant toVariant() const override;
+    void fromVariant(const QVariant &variant) override;
+    void print();
 
     void drawHexagon(int row, int col, QGraphicsScene *scene);
     void drawHexagonView(int col, QGraphicsScene *scene);

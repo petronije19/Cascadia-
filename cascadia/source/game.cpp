@@ -258,6 +258,13 @@ void Game::processTurnEnd() {
     Hexagon* lastPlacedHexagon=m_lastPlacedHexagon;
     m_lastPlacedHexagon = nullptr;
 
+    //Testiranje serijalizacije:
+    // QVariant serializedHexagon = lastPlacedHexagon->toVariant();
+    // Hexagon reconstructedHexagon = Hexagon(*lastPlacedHexagon);
+    // reconstructedHexagon.fromVariant(serializedHexagon);
+    // lastPlacedHexagon->print();
+    // reconstructedHexagon.print();
+
     if(m_placedTokenTile != nullptr && m_placedTokenTile->getTileData()->getHabitats().length() == 1){
 
         m_currentPlayer->setPineconeNumber(m_currentPlayer->pineconeNumber() + 1);

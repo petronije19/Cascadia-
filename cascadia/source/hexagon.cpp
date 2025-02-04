@@ -9,6 +9,7 @@
 #include <QPainter>
 #include <QPolygonF>
 #include <QTransform>
+#include <QBuffer>
 
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
@@ -25,8 +26,72 @@ Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     setPolygon(QPolygonF(hexagonVertices));
 }
 
+Hexagon::Hexagon(const Hexagon &other)
+    : QGraphicsPolygonItem(),
+    hexagonSize(other.hexagonSize),
+    hexagonVertices(other.hexagonVertices),
+    currentPixmap(other.currentPixmap) {
+
+    if (other.tileData) {
+        tileData = new TileData(*other.tileData); // Pretpostavljamo da TileData ima copy constructor
+    } else {
+        tileData = nullptr;
+    }
+
+    setPolygon(QPolygonF(hexagonVertices));
+}
+
 Hexagon::~Hexagon() {
     delete tileData;
+}
+
+QVariant Hexagon::toVariant() const {
+
+    QVariantMap map;
+    map.insert("hexagonSize", hexagonSize);
+
+    // QVector<QPointF> hexagonVertices;
+    QVariantList vertices;
+    for (const auto &vertix : hexagonVertices) {
+        vertices.append(QVariant::fromValue(vertix)); // QPointF se moze staviti u QVariant
+    }
+    map.insert("vertices", vertices);
+
+    map.insert("tileData", tileData->toVariant());
+
+    // Serijalizacija QPixmap u QByteArray
+    QByteArray pixmapData;
+    QBuffer buffer(&pixmapData);
+    buffer.open(QIODevice::WriteOnly);
+    currentPixmap.save(&buffer, "PNG");
+    map.insert("currentPixmap", pixmapData);
+
+    return map;
+}
+
+void Hexagon::fromVariant(const QVariant &variant) {
+
+    QVariantMap map = variant.toMap();
+
+    hexagonSize = map.value("hexagonSize").toFloat();
+
+    tileData->fromVariant(map.value("tileData"));
+
+    QByteArray pixmapData = map.value("currentPixmap").toByteArray();
+    currentPixmap.loadFromData(pixmapData, "PNG");
+
+    hexagonVertices.clear();
+    QVariantList vertices = map.value("vertices").toList();
+    for (const QVariant &vertix : vertices) {
+        hexagonVertices.push_back(vertix.toPointF());
+    }
+}
+
+//Testiranje
+void Hexagon::print() {
+    qDebug() << "*****Hexagon print: ";
+    qDebug() << hexagonSize;
+    qDebug() << tileData->getHabitats();
 }
 
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
