@@ -282,19 +282,33 @@ void MainWindow::onCreateLobbyClicked() {
     return username;
 }*/
 
+
 QString MainWindow::getUsernameFromUser() {
-    QMessageBox msgBox;
-    msgBox.setWindowTitle("Dobrodošli");
-    msgBox.setText("Dobrodošli u igru! Kliknite OK da unesete korisničko ime.");
-    msgBox.setIcon(QMessageBox::Information);
-    msgBox.setStandardButtons(QMessageBox::Ok);
+    QDialog dialog(this);
+    dialog.setWindowTitle("Dobrodošli");
 
-    msgBox.setStyleSheet(
-        "QMessageBox {"
+    QVBoxLayout *layout = new QVBoxLayout(&dialog);
+    QLabel *label = new QLabel("Dobrodošli u igru! Unesite korisničko ime:", &dialog);
+    layout->addWidget(label);
+
+    QLineEdit *lineEdit = new QLineEdit(&dialog);
+    lineEdit->setPlaceholderText("Unesite ime...");
+    layout->addWidget(lineEdit);
+
+    QPushButton *okButton = new QPushButton("OK", &dialog);
+    QPushButton *cancelButton = new QPushButton("Cancel", &dialog);
+
+    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    buttonLayout->addWidget(okButton);
+    buttonLayout->addWidget(cancelButton);
+    layout->addLayout(buttonLayout);
+
+    dialog.setStyleSheet(
+        "QDialog {"
         "   background-color: #f6d57c;"
         "   font-weight: bold;"
         "}"
-        "QMessageBox QPushButton {"
+        "QPushButton {"
         "   background-color: #934e20;"
         "   border: 2px solid #333333;"
         "   color: white;"
@@ -303,44 +317,10 @@ QString MainWindow::getUsernameFromUser() {
         "   min-width: 50px;"
         "   min-height: 30px;"
         "}"
-        "QMessageBox QPushButton:hover {"
+        "QPushButton:hover {"
         "   background-color: #bf7c3f;"
         "}"
-        "QMessageBox QLabel {"
-        "   font-size: 16px;"
-        "   color: #333333;"
-        "}"
-        );
-
-    msgBox.exec();
-
-    QInputDialog inputDialog;
-    inputDialog.setWindowTitle("Unos imena");
-    inputDialog.setLabelText("Unesite vaše ime:");
-    inputDialog.setTextValue("Igrac");
-
-    inputDialog.setStyleSheet(
-        "QInputDialog {"
-        "   background-color: #f6d57c;"
-        "   font-weight: bold;"
-        "}"
-        "QInputDialog QPushButton {"
-        "   background-color: #934e20;"
-        "   border: 2px solid #333333;"
-        "   color: white;"
-        "   font-size: 16px;"
-        "   font-weight: bold;"
-        "   min-width: 50px;"
-        "   min-height: 30px;"
-        "}"
-        "QInputDialog QPushButton:hover {"
-        "   background-color: #bf7c3f;"
-        "}"
-        "QInputDialog QLabel {"
-        "   font-size: 16px;"
-        "   color: #333333;"
-        "}"
-        "QInputDialog QLineEdit {"
+        "QLineEdit {"
         "   font-size: 16px;"
         "   border: 2px solid #333333;"
         "   padding: 5px;"
@@ -349,10 +329,22 @@ QString MainWindow::getUsernameFromUser() {
         "}"
         );
 
-    if (inputDialog.exec() == QDialog::Accepted) {
-        QString username = inputDialog.textValue();
-        return username.isEmpty() ? QString() : username;
+    QObject::connect(okButton, &QPushButton::clicked, &dialog, [lineEdit, &dialog]() {
+        if (!lineEdit->text().isEmpty()) {
+            dialog.accept();
+        }
+    });
+
+    QObject::connect(cancelButton, &QPushButton::clicked, &dialog, &QDialog::reject);
+
+    int result = dialog.exec();
+
+    if (result == QDialog::Accepted && !lineEdit->text().isEmpty()) {
+        return lineEdit->text();
     }
 
+    backToMainMenu();
     return QString();
 }
+
+
