@@ -4,11 +4,15 @@
 #include "hexagongrid.h"
 #include <map>
 #include <QString>
+#include "serializable.h"
 
-class Player {
+class Player : public Serializable{
 public:
     Player();
     Player(QString playerName);
+
+    QVariant toVariant() const override;
+    void fromVariant(const QVariant &variant) override;
 
     int playerId() const;
     HexagonGrid* hexagonGrid() const;
@@ -24,7 +28,6 @@ public:
 
     void setHexagonGrid(HexagonGrid *newHexagonGrid);
     void calculateScore();
-
 
     void setPlayerId(int newPlayerId);
 

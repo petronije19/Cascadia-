@@ -12,6 +12,64 @@ Player::Player(QString playerName)
     m_myTurn = false;
 }
 
+QVariant Player::toVariant() const {
+
+    QVariantMap map;
+    map.insert("m_playerId", m_playerId);
+    map.insert("m_hexagonGrid", m_hexagonGrid->toVariant());
+    map.insert("m_playerName", m_playerName);
+    map.insert("m_pineconeNumber", m_pineconeNumber);
+    map.insert("m_pineconeButtonActivated", m_pineconeButtonActivated);
+
+    QVariantMap mapPoints;
+    for(const auto& [key, value] : m_animalPoints) {
+        mapPoints.insert(key, value);
+    }
+    map.insert("m_animalPoints", mapPoints);
+
+    QVariantMap mapScores;
+    for(const auto& [key, value] : m_habitatScores) {
+        mapScores.insert(key, value);
+    }
+    map.insert("m_habitatScores", mapScores);
+
+    map.insert("m_myTurn", m_myTurn);
+
+    return map;
+}
+
+void Player::fromVariant(const QVariant &variant) {
+
+    QVariantMap map = variant.toMap();
+
+    m_playerId = map.value("m_playerId", -1).toInt();
+
+    m_hexagonGrid->fromVariant(map.value("m_hexagonGrid"));
+    // ne moze HexagonGrid* m_hexagonGrid = map.value("m_hexagonGrid").fromVariant();
+    // jer fromVariant() nije definisan tako da alocira novi objekat
+
+    m_playerName = map.value("m_playerName").toString();
+    m_pineconeNumber = map.value("m_pineconeNumber", 0).toInt();
+    m_pineconeButtonActivated = map.value("m_pineconeButtonActivated", false).toBool();
+
+    // QMap ne podrzava destrukturiranje auto& [key, value].
+    // vec samo std::map<QString, QVariant>
+
+    m_animalPoints.clear();
+    QVariantMap mapPoints = map.value("m_animalPoints").toMap();
+    for (auto it = mapPoints.begin(); it != mapPoints.end(); ++it) {
+        m_animalPoints.insert(std::make_pair(it.key(), it.value().toInt()));
+    }
+
+    m_habitatScores.clear();
+    QVariantMap mapScores = map.value("m_habitatScores").toMap();
+    for (auto it = mapScores.begin(); it != mapPoints.end(); ++it) {
+        m_habitatScores.insert(std::make_pair(it.key(), it.value().toInt()));
+    }
+
+    m_myTurn = map.value("m_playerId").toInt();
+}
+
 int Player::playerId() const {
     return m_playerId;
 }
