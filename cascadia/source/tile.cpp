@@ -62,3 +62,46 @@ QString Tile::type() const {
     .arg(m_tileNumber)
     .arg(habitatList, animalList, QString::number(m_rotation));
 }
+
+QVariant Tile::toVariant() const {
+
+    QVariantMap map;
+    map.insert("m_tileNumber", m_tileNumber);
+
+    QVariantList listHabitats;
+    for (const auto &habitat : m_habitats) {
+        listHabitats.append(habitat);
+    }
+    map.insert("m_habitats", listHabitats);
+
+    QVariantList listAnimals;
+    for (const auto &animal : m_animals) {
+        listAnimals.append(animal);
+    }
+    map.insert("m_animals", listAnimals);
+
+    map.insert("m_rotation", m_rotation);
+
+    return map;
+}
+
+void Tile::fromVariant(const QVariant &variant) {
+
+    QVariantMap map = variant.toMap();
+
+    m_tileNumber = map.value("m_tileNumber").toInt();
+
+    m_habitats.clear();
+    const auto listHabitats = map.value("m_habitats").toList();
+    for(const QVariant& variant : listHabitats) {
+        QString* newHabitat = new QString(variant.toString());
+        m_habitats.push_back(*newHabitat);
+    }
+
+    m_animals.clear();
+    const auto listAnimals = map.value("m_animals").toList();
+    for(const QVariant& variant : listAnimals) {
+        QString* newAnimal = new QString(variant.toString());
+        m_animals.push_back(*newAnimal);
+    }
+}

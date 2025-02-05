@@ -3,8 +3,9 @@
 
 #include <QString>
 #include <QVector>
+#include "serializable.h"
 
-class Tile {
+class Tile : public Serializable {
 public:
     Tile();
     Tile(int tileNumber, const QVector<QString>& habitats, const QVector<QString>& animals, int rotation);
@@ -20,6 +21,9 @@ public:
     void rotateCounterClockwise();
 
     QString type() const;
+
+    QVariant toVariant() const override;
+    void fromVariant(const QVariant &variant) override;
 
 private:
     int m_tileNumber;

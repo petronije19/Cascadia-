@@ -36,7 +36,7 @@ void ServerService::broadcastBoard(QVector<Hexagon *> &currentHexagons, QVector<
 
     QVariantList hexagonList;
     for (Hexagon *hex : currentHexagons) {
-        // hexagonList.append(hex->toVariant());
+        hexagonList.append(hex->toVariant());
     }
 
     QVariantList tokenList;
@@ -60,7 +60,7 @@ void ServerService::broadcastInitializedGame(QVector<Tile> &allTiles, QVector<QS
 
     QVariantList tileList;
     for (const Tile &tile : allTiles) {
-        // tileList.append(tile.toVariant());
+        tileList.append(tile.toVariant());
     }
     map.insert("tiles", tileList);
     map.insert("tokens", QVariant::fromValue(allTokens));
