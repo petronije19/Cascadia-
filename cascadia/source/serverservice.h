@@ -20,13 +20,15 @@ public:
     // TODO: za validaciju, formatiranje poruke ili broadcast
     // void sendMessage(const QString &message);
     QVector<QString> getUsernames();
+    QVector<Player*> getPlayers();
 
     void broadcastBoard(QVector<Hexagon*> &currentHexagons,
                         QVector<Token*> &currentTokens);
     void broadcastInitializedGame(QVector<Tile> &allTiles,
                                   QVector<QString> &allTokens,
                                   QVector<Player*> &playerOrder);
-    void broadcastMessage(const QString &message);
+    void broadcastMessage(const QString &message, QTcpSocket *senderSocket);
+    void addNewPlayer(Player* player);
 
 signals:
     void clientConnected(const QString &username);

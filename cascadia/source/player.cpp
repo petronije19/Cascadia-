@@ -146,3 +146,7 @@ void Player::setPlayerId(int newPlayerId) {
     m_playerId = newPlayerId;
 }
 
+int Player::getPlayerId() {
+    return m_playerId;
+}
+

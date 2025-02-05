@@ -73,28 +73,6 @@ void Controller::on_usernameChanged(const QString &username) {
     m_username = username;
 }
 
-/*void Controller::startSinglePlayerGame() {
-
-    QVector<Player*> players;
-    Player *player = new Player("Petar"); //TODO: dodati u GUI MessageBox za username
-    players.push_back(player);
-
-    Board *board = mainWindow->getBoard();
-    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
-    board->createBoard(1);
-
-    QVector<QString> playerNames;
-    playerNames.push_back("Petar");
-    SetupGame *sg = new SetupGame(1, playerNames);
-    SetupPlayers *sp = new SetupPlayers(players);
-
-    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
-    GameGui *gameGui = new GameGui(game);
-    gameGui->setupUi();
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
-}*/
-
-//izmena 05.02.2025.
 void Controller::startSinglePlayerGame() {
     QString username = mainWindow->getUsernameFromUser();
     if (username.isEmpty()) {
@@ -131,6 +109,7 @@ void Controller::startSinglePlayerGame() {
 void Controller::on_startMultiplayerGame() {
 
     Player *player = new Player(m_username);
+    qDebug() << player->getPlayerId();
 
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
     connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
@@ -148,13 +127,15 @@ void Controller::on_startMultiplayerGame() {
 
 void Controller::startHostGame(Player *player) {
 
-    //TODO: serverService->addHostPlayer(player);
+    serverService->addNewPlayer(player);
 
     QVector<QString> playerNames = serverService->getUsernames();
+    qDebug() << playerNames.first();
     SetupGame *sg = new SetupGame(1, playerNames);
 
-    QVector<Player*> players; // = serverService->getPlayers();
-    players.append(player); // dok ne napisemo ovo iznad
+    QVector<Player*> players = serverService->getPlayers();
+    qDebug() << players.first()->getPlayerId();
+
     SetupPlayers *sp = new SetupPlayers(players);
 
     Board *board = mainWindow->getBoard();

@@ -25,6 +25,10 @@ QVector<QString> ServerService::getUsernames() {
     return server->getUsernames();
 }
 
+QVector<Player*> ServerService::getPlayers() {
+    return server->getPlayers();
+}
+
 void ServerService::broadcastBoard(QVector<Hexagon *> &currentHexagons, QVector<Token *> &currentTokens) {
 
     QVariantMap map;
@@ -63,7 +67,7 @@ void ServerService::broadcastInitializedGame(QVector<Tile> &allTiles, QVector<QS
 
     QVariantList playerList;
     for (const Player *player : playerOrder) {
-        // playerList.append(player->toVariant());
+        playerList.append(player->toVariant());
     }
     map.insert("players", playerList);
 
@@ -73,10 +77,12 @@ void ServerService::broadcastInitializedGame(QVector<Tile> &allTiles, QVector<QS
     server->sendMessageToAllClients(jsonString);
 }
 
-//TODO: dodati QTcpSocket *senderSocket
-void ServerService::broadcastMessage(const QString &message) {
+void ServerService::broadcastMessage(const QString &message, QTcpSocket *senderSocket) {
+    server->sendMessageToAllClientsExcept(message, senderSocket);
+}
 
-    // server->sendMessageToAllClientsExcept(jsonString);
+void ServerService::addNewPlayer(Player *player) {
+    server->addNewPlayer(player);
 }
 
 void ServerService::on_btnStartGame_clicked() {

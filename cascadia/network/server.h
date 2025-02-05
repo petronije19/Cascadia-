@@ -6,6 +6,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 #include <QNetworkInterface>
+#include  "../source/player.h"
 
 class Server : public QObject {
     Q_OBJECT
@@ -17,9 +18,11 @@ public:
     void printServerAddress();
     void sendMessageToAllClients(const QString &message);
     void sendMessageToAllClientsExcept(const QString &message, QTcpSocket *senderSocket);
+    void addNewPlayer(Player* player);
 
     quint16 getCurrentPort() const;
     QVector<QString> getUsernames() const;
+    QVector<Player*> getPlayers() const;
 
 signals:
     void newClientConnected(const QString &username);
@@ -39,6 +42,7 @@ private:
     QTcpServer *server;
     QVector<QTcpSocket*> clients;
     QVector<QString> usernames; //TODO:azurirati
+    QVector<Player*> players;
     bool _isStarted;
     int numClients = 0;
     quint16 currentPort = 0;

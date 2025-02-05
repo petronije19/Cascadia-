@@ -76,6 +76,11 @@ void Server::sendMessageToAllClientsExcept(const QString &message, QTcpSocket *s
     }
 }
 
+void Server::addNewPlayer(Player *player) {
+    players.append(player);
+    qDebug() << "A player added to server: " << players.back()->getPlayerId();
+}
+
 bool Server::isStarted() const
 {
     return this->_isStarted;
@@ -91,6 +96,7 @@ void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSock
     connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_readyRead);
 
     clients.append(clientSocket);
+    usernames.append(username);
 
     emit newClientConnected(username);
 }
@@ -107,6 +113,10 @@ void Server::on_readyRead()
     QTcpSocket *clientSocket = qobject_cast<QTcpSocket *>(sender());
     QString message = QString(clientSocket->readAll());
     emit newMessage(message);
+}
+
+QVector<Player*> Server::getPlayers() const {
+    return players;
 }
 
 QVector<QString> Server::getUsernames() const {

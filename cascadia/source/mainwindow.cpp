@@ -220,8 +220,6 @@ void MainWindow::backToMainMenu() {
     setFixedSize(800, 600);
 }
 
-//novo
-
 void MainWindow::onCreateLobbyClicked() {
     bool ok;
 
@@ -267,21 +265,6 @@ void MainWindow::onCreateLobbyClicked() {
         }
     }
 }
-
-
-//izmena 05.02.2025.
-/*QString MainWindow::getUsernameFromUser() {
-    QMessageBox::information(this, "Dobrodošli", "Dobrodošli u igru! Kliknite OK da unesete korisničko ime.");
-
-    bool ok;
-    QString username = QInputDialog::getText(this, "Unos imena", "Unesite vaše ime:",
-                                             QLineEdit::Normal, "Igrac", &ok);
-    if (!ok || username.isEmpty()) {
-        return QString(); // Ako korisnik pritisne "Cancel", vrati prazan string
-    }
-    return username;
-}*/
-
 
 QString MainWindow::getUsernameFromUser() {
     QDialog dialog(this);

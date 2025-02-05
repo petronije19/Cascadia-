@@ -32,6 +32,7 @@ public:
     void calculateScore();
 
     void setPlayerId(int newPlayerId);
+    int getPlayerId();
 
 private:
     int m_playerId;
