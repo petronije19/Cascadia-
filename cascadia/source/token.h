@@ -6,11 +6,16 @@
 #include <QStringList>
 #include <QObject>
 #include <QGraphicsSceneMouseEvent>
+#include "serializable.h"
 
-class Token : public QObject, public QGraphicsEllipseItem {
+class Token : public QObject, public QGraphicsEllipseItem, public Serializable {
     Q_OBJECT
 public:
     Token(int i);
+
+    QVariant toVariant() const override;
+    void fromVariant(const QVariant &variant) override;
+
     void drawToken(QGraphicsScene *scene);
     void displayTokenImage(const QString &animal);
 
@@ -27,6 +32,7 @@ private:
     float radius;
     QPixmap currentImage;
     QGraphicsPixmapItem *pixmapItem;
+
     void initPixmap();
 };
 

@@ -41,7 +41,7 @@ void ServerService::broadcastBoard(QVector<Hexagon *> &currentHexagons, QVector<
 
     QVariantList tokenList;
     for (Token *token : currentTokens) {
-        // tokenList.append(token->toVariant());
+        tokenList.append(token->toVariant());
     }
 
     map.insert("hexagons", hexagonList);

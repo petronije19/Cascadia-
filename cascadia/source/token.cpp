@@ -2,6 +2,7 @@
 #include <QGraphicsScene>
 #include <QGraphicsSceneMouseEvent>
 #include <QDebug>
+#include <QBuffer>
 
 Token::Token(int i)
     : index(i) {
@@ -12,6 +13,54 @@ Token::Token(int i)
     setPen(QPen(Qt::black));
 
     initPixmap();
+}
+
+QVariant Token::toVariant() const {
+
+    QVariantMap map;
+
+    map.insert("index", index);
+    map.insert("radius", radius);
+
+    // Serijalizacija QPixmap u QByteArray
+    QByteArray pixmapData;
+    QBuffer buffer(&pixmapData);
+    buffer.open(QIODevice::WriteOnly);
+    currentImage.save(&buffer, "PNG");
+    map.insert("currentImage", pixmapData);
+
+    // Serijalizacija QGraphicsPixmapItem *pixmapItem
+    // (uzima se QPixmap iz njega)
+    if (pixmapItem) {
+        QByteArray pixmapItemData;
+        QBuffer bufferItem(&pixmapItemData);
+        bufferItem.open(QIODevice::WriteOnly);
+        pixmapItem->pixmap().save(&bufferItem, "PNG");
+        map.insert("pixmapItem", pixmapItemData);
+    }
+
+    return map;
+}
+
+void Token::fromVariant(const QVariant &variant) {
+
+    QVariantMap map = variant.toMap();
+
+    index = map.value("index").toInt();
+    radius = map.value("radius").toDouble();
+
+    QByteArray pixmapData = map.value("currentPixmap").toByteArray();
+    currentImage.loadFromData(pixmapData, "PNG");
+
+    if (map.contains("pixmapItem")) {
+        QByteArray pixmapItemData = map.value("pixmapItem").toByteArray();
+        QPixmap pixmap;
+        pixmap.loadFromData(pixmapItemData, "PNG");
+
+        if (!pixmap.isNull()) {
+            pixmapItem = new QGraphicsPixmapItem(pixmap);
+        }
+    }
 }
 
 void Token::initPixmap() {

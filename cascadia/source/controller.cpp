@@ -47,9 +47,7 @@ void Controller::createLobby(const QString &username) {
     clientService->connectToServer("192.168.185.1", currentPort, username);
 
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
-    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
-    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 }
 
 void Controller::joinLobby() {
@@ -61,12 +59,9 @@ void Controller::joinLobby() {
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::cancelWaiting, clientService, &ClientService::on_clientDisconnected);
 
-    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
-
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::notifyHost);
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::renderClientWaitingView);
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
-    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
 }
 
 void Controller::on_usernameChanged(const QString &username) {
@@ -105,7 +100,6 @@ void Controller::startSinglePlayerGame() {
     // reconstructedPlayer.print();
 }
 
-
 void Controller::on_startMultiplayerGame() {
 
     Player *player = new Player(m_username);
@@ -117,7 +111,6 @@ void Controller::on_startMultiplayerGame() {
     connect(clientService, &ClientService::addNewPlayer, this, &Controller::on_addNewPlayer);
 
     if(serverService) {
-
         startHostGame(player);
     }
     else {
@@ -142,6 +135,10 @@ void Controller::startHostGame(Player *player) {
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player); // salje se svima isto ime...
     board->setIsMultiplayer(true);
     board->createBoard(6);
+    // mainWindow->setBoard();
+
+    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
+    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
@@ -171,8 +168,13 @@ void Controller::on_gameInitialized(){
     // connect(game, &Game::nextTurn, clientService, &ClientService::sendMoveToServer);
 }
 
+// parametri za board? Player?
 void Controller::on_boardReceived(){
 
+    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
+    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
+
+    // board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     // board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
