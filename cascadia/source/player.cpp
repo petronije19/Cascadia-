@@ -12,6 +12,13 @@ Player::Player(QString playerName)
     m_myTurn = false;
 }
 
+Player::Player(const Player& other)
+    : m_playerName(other.m_playerName),
+    m_hexagonGrid(other.m_hexagonGrid),
+    m_pineconeNumber(other.m_pineconeNumber),
+    m_pineconeButtonActivated(other.m_pineconeButtonActivated),
+    m_myTurn(other.m_myTurn) {}
+
 QVariant Player::toVariant() const {
 
     QVariantMap map;
@@ -41,16 +48,20 @@ QVariant Player::toVariant() const {
 void Player::fromVariant(const QVariant &variant) {
 
     QVariantMap map = variant.toMap();
+    qDebug() << "1";
 
     m_playerId = map.value("m_playerId", -1).toInt();
+    qDebug() << "2";
 
     m_hexagonGrid->fromVariant(map.value("m_hexagonGrid"));
+    qDebug() << "3";
     // ne moze HexagonGrid* m_hexagonGrid = map.value("m_hexagonGrid").fromVariant();
     // jer fromVariant() nije definisan tako da alocira novi objekat
 
     m_playerName = map.value("m_playerName").toString();
     m_pineconeNumber = map.value("m_pineconeNumber", 0).toInt();
     m_pineconeButtonActivated = map.value("m_pineconeButtonActivated", false).toBool();
+    qDebug() << "4";
 
     // QMap ne podrzava destrukturiranje auto& [key, value].
     // vec samo std::map<QString, QVariant>
@@ -59,15 +70,21 @@ void Player::fromVariant(const QVariant &variant) {
     QVariantMap mapPoints = map.value("m_animalPoints").toMap();
     for (auto it = mapPoints.begin(); it != mapPoints.end(); ++it) {
         m_animalPoints.insert(std::make_pair(it.key(), it.value().toInt()));
-    }
+    }qDebug() << "5";
 
     m_habitatScores.clear();
     QVariantMap mapScores = map.value("m_habitatScores").toMap();
-    for (auto it = mapScores.begin(); it != mapPoints.end(); ++it) {
+    for (auto it = mapScores.begin(); it != mapScores.end(); ++it) {
         m_habitatScores.insert(std::make_pair(it.key(), it.value().toInt()));
-    }
+    }qDebug() << "6";
 
     m_myTurn = map.value("m_playerId").toInt();
+}
+
+void Player::print() {
+    qDebug() << "Player::print: ";
+    qDebug() << m_playerId;
+    qDebug() << m_playerName;
 }
 
 int Player::playerId() const {

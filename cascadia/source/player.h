@@ -9,10 +9,12 @@
 class Player : public Serializable{
 public:
     Player();
+    Player(const Player& other);
     Player(QString playerName);
 
     QVariant toVariant() const override;
     void fromVariant(const QVariant &variant) override;
+    void print();
 
     int playerId() const;
     HexagonGrid* hexagonGrid() const;

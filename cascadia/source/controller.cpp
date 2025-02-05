@@ -118,6 +118,13 @@ void Controller::startSinglePlayerGame() {
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+
+    //Testiranje serijalizacije:
+    // player->print();
+    // QVariant serializedPlayer = player->toVariant();
+    // Player reconstructedPlayer = Player(*player);
+    // reconstructedPlayer.fromVariant(serializedPlayer);
+    // reconstructedPlayer.print();
 }
 
 
