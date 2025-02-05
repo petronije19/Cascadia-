@@ -41,6 +41,8 @@ public:
     QString getButtonStyle() const;
     Ui::CascadiaGame* getUi() const;
     Settings *getSettings() const;
+    QString getUsernameFromUser();
+
 
     // quint16 getCurrentPort() const;
     void setController(Controller *controller);

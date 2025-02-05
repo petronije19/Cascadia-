@@ -73,7 +73,7 @@ void Controller::on_usernameChanged(const QString &username) {
     m_username = username;
 }
 
-void Controller::startSinglePlayerGame() {
+/*void Controller::startSinglePlayerGame() {
 
     QVector<Player*> players;
     Player *player = new Player("Petar"); //TODO: dodati u GUI MessageBox za username
@@ -92,7 +92,34 @@ void Controller::startSinglePlayerGame() {
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+}*/
+
+//izmena 05.02.2025.
+void Controller::startSinglePlayerGame() {
+    QString username = mainWindow->getUsernameFromUser();
+    if (username.isEmpty()) {
+        return; // Ako korisnik nije uneo ime, ne pokreći igru
+    }
+
+    QVector<Player*> players;
+    Player *player = new Player(username);
+    players.push_back(player);
+
+    Board *board = mainWindow->getBoard();
+    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
+    board->createBoard(1);
+
+    QVector<QString> playerNames;
+    playerNames.push_back(username);
+    SetupGame *sg = new SetupGame(1, playerNames);
+    SetupPlayers *sp = new SetupPlayers(players);
+
+    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
+    GameGui *gameGui = new GameGui(game);
+    gameGui->setupUi();
+    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
+
 
 void Controller::on_startMultiplayerGame() {
 

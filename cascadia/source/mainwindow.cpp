@@ -220,13 +220,139 @@ void MainWindow::backToMainMenu() {
     setFixedSize(800, 600);
 }
 
-//izmena 30.01.2025.
+//novo
+
 void MainWindow::onCreateLobbyClicked() {
     bool ok;
-    QString username = QInputDialog::getText(this, tr("Enter Username"),
-                                             tr("Username:"), QLineEdit::Normal,
-                                             "", &ok);
-    if (ok && !username.isEmpty()) {
-        controller->createLobby(username);
+
+    QInputDialog inputDialog;
+    inputDialog.setWindowTitle(tr("Enter Username"));
+    inputDialog.setLabelText(tr("Username:"));
+    inputDialog.setTextValue("");
+
+    inputDialog.setStyleSheet(
+        "QInputDialog {"
+        "   background-color: #f6d57c;"
+        "   font-weight: bold;"
+        "}"
+        "QInputDialog QPushButton {"
+        "   background-color: #934e20;"
+        "   border: 2px solid #333333;"
+        "   color: white;"
+        "   font-size: 16px;"
+        "   font-weight: bold;"
+        "   min-width: 50px;"
+        "   min-height: 30px;"
+        "}"
+        "QInputDialog QPushButton:hover {"
+        "   background-color: #bf7c3f;"
+        "}"
+        "QInputDialog QLabel {"
+        "   font-size: 16px;"
+        "   color: #333333;"
+        "}"
+        "QInputDialog QLineEdit {"
+        "   font-size: 16px;"
+        "   border: 2px solid #333333;"
+        "   padding: 5px;"
+        "   background-color: white;"
+        "   color: black;"
+        "}"
+        );
+
+    if (inputDialog.exec() == QDialog::Accepted) {
+        QString username = inputDialog.textValue();
+        if (!username.isEmpty()) {
+            controller->createLobby(username);
+        }
     }
+}
+
+
+//izmena 05.02.2025.
+/*QString MainWindow::getUsernameFromUser() {
+    QMessageBox::information(this, "Dobrodošli", "Dobrodošli u igru! Kliknite OK da unesete korisničko ime.");
+
+    bool ok;
+    QString username = QInputDialog::getText(this, "Unos imena", "Unesite vaše ime:",
+                                             QLineEdit::Normal, "Igrac", &ok);
+    if (!ok || username.isEmpty()) {
+        return QString(); // Ako korisnik pritisne "Cancel", vrati prazan string
+    }
+    return username;
+}*/
+
+QString MainWindow::getUsernameFromUser() {
+    QMessageBox msgBox;
+    msgBox.setWindowTitle("Dobrodošli");
+    msgBox.setText("Dobrodošli u igru! Kliknite OK da unesete korisničko ime.");
+    msgBox.setIcon(QMessageBox::Information);
+    msgBox.setStandardButtons(QMessageBox::Ok);
+
+    msgBox.setStyleSheet(
+        "QMessageBox {"
+        "   background-color: #f6d57c;"
+        "   font-weight: bold;"
+        "}"
+        "QMessageBox QPushButton {"
+        "   background-color: #934e20;"
+        "   border: 2px solid #333333;"
+        "   color: white;"
+        "   font-size: 16px;"
+        "   font-weight: bold;"
+        "   min-width: 50px;"
+        "   min-height: 30px;"
+        "}"
+        "QMessageBox QPushButton:hover {"
+        "   background-color: #bf7c3f;"
+        "}"
+        "QMessageBox QLabel {"
+        "   font-size: 16px;"
+        "   color: #333333;"
+        "}"
+        );
+
+    msgBox.exec();
+
+    QInputDialog inputDialog;
+    inputDialog.setWindowTitle("Unos imena");
+    inputDialog.setLabelText("Unesite vaše ime:");
+    inputDialog.setTextValue("Igrac");
+
+    inputDialog.setStyleSheet(
+        "QInputDialog {"
+        "   background-color: #f6d57c;"
+        "   font-weight: bold;"
+        "}"
+        "QInputDialog QPushButton {"
+        "   background-color: #934e20;"
+        "   border: 2px solid #333333;"
+        "   color: white;"
+        "   font-size: 16px;"
+        "   font-weight: bold;"
+        "   min-width: 50px;"
+        "   min-height: 30px;"
+        "}"
+        "QInputDialog QPushButton:hover {"
+        "   background-color: #bf7c3f;"
+        "}"
+        "QInputDialog QLabel {"
+        "   font-size: 16px;"
+        "   color: #333333;"
+        "}"
+        "QInputDialog QLineEdit {"
+        "   font-size: 16px;"
+        "   border: 2px solid #333333;"
+        "   padding: 5px;"
+        "   background-color: white;"
+        "   color: black;"
+        "}"
+        );
+
+    if (inputDialog.exec() == QDialog::Accepted) {
+        QString username = inputDialog.textValue();
+        return username.isEmpty() ? QString() : username;
+    }
+
+    return QString();
 }
