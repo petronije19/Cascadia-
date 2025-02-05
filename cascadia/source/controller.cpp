@@ -47,9 +47,9 @@ void Controller::createLobby(const QString &username) {
     clientService->connectToServer("192.168.185.1", currentPort, username);
 
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
-    connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessage);
+    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
-    connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
+    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 }
 
 void Controller::joinLobby() {
@@ -60,13 +60,13 @@ void Controller::joinLobby() {
     connect(lobbyView, &LobbyView::usernameChanged, this, &Controller::on_usernameChanged);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::cancelWaiting, clientService, &ClientService::on_clientDisconnected);
-    connect(lobbyView, &LobbyView::messageEntered, clientService, &ClientService::sendMessageToServer);
+
+    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::notifyHost);
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::renderClientWaitingView);
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
-    connect(clientService, &ClientService::messageReceived, lobbyView, &LobbyView::displayMessage);
-
+    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
 }
 
 void Controller::on_usernameChanged(const QString &username) {

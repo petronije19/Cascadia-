@@ -40,8 +40,6 @@ public slots:
     void removeClient();
     void notifyHost();
     void renderClientWaitingView();
-    void handleMessage(const QString &message);
-    void displayMessage(const QString& username, const QString &message);
     void returnToMainMenu();
     void stopServerRequested();
 

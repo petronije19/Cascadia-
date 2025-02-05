@@ -133,10 +133,6 @@ void LobbyView::renderStartGameView() {
         }
     }
 
-    // TODO: premestiti u Controller
-    //     connect(mainWindow->board, &Board::messageEntered, this, &LobbyView::handleMessage);
-    //     connect(this, &LobbyView::displayMessage, mainWindow->board, &Board::on_messageReceived);
-
     // page->setLayout(VBLayout);
     // page->update();
 
@@ -150,15 +146,6 @@ void LobbyView::renderStartGameView() {
 void LobbyView::setPort(quint16 port)
 {
     this->port = port;
-}
-
-void LobbyView::handleMessage(const QString &message) {
-    qDebug() << "Message entered: " << message;
-    emit messageEntered(message);
-}
-
-void LobbyView::displayMessage(const QString& username, const QString &message) {
-    emit displayMessage(username, message);
 }
 
 void LobbyView::renderConnectToHostView() {
