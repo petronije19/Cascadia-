@@ -78,9 +78,9 @@ void Controller::startSinglePlayerGame() {
     Player *player = new Player(username);
     players.push_back(player);
 
-    Board *board = mainWindow->getBoard();
-    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
+    Board* board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->createBoard(1);
+    mainWindow->setBoard(board);
 
     QVector<QString> playerNames;
     playerNames.push_back(username);
@@ -131,14 +131,13 @@ void Controller::startHostGame(Player *player) {
 
     SetupPlayers *sp = new SetupPlayers(players);
 
-    Board *board = mainWindow->getBoard();
-    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player); // salje se svima isto ime...
+    Board* board = new Board(mainWindow, mainWindow->getBackgroundColor(), player); // salje se svima isto ime...
     board->setIsMultiplayer(true);
     board->createBoard(6);
-    // mainWindow->setBoard();
+    mainWindow->setBoard(board);
 
-    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
-    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
+    connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
+    connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);

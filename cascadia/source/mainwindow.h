@@ -48,6 +48,7 @@ public:
     void setController(Controller *controller);
 
     Board *getBoard() const;
+    void setBoard(Board*);
 
 public slots:
     void backToMainMenu();

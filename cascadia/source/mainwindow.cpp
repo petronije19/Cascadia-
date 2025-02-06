@@ -210,6 +210,10 @@ Board *MainWindow::getBoard() const {
     return board;
 }
 
+void MainWindow::setBoard(Board *board) {
+    this->board = board;
+}
+
 void MainWindow::setController(Controller *controller) {
     this->controller = controller;
 }

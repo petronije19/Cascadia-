@@ -700,7 +700,8 @@ void Board::unlock() {
 void Board::on_messageReceived(const QString &username, const QString &message) {
 
     if (chatBox) {
-        chatBox->addItem(username + ": " + message);
+        // TODO: ispisati samo ako je obicna poruka
+        // chatBox->addItem(username + ": " + message);
     }
 
     else {
