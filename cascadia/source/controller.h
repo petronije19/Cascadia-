@@ -32,16 +32,20 @@ public slots:
     void on_usernameChanged(const QString &username);
     void on_startMultiplayerGame();
 
-    void on_gameInitialized();
-    void on_boardReceived();
-    void on_moveReceived();
-    void on_addNewPlayer();
+    void on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens);
+    void on_gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
+                            QVector<Player*>& playerOrder);
+    void on_moveReceived(TileData *placedTileData,
+                         TileData *placedTokenTileData,
+                         QString placedToken,
+                         int playerId,
+                         TileData *newTile,
+                         QString newToken);
 
 signals:
     void gameInitialized();
     void boardReceived();
     void moveReceived();
-    void addNewPlayer(Player* player);
 
 private:
     MainWindow *mainWindow = nullptr;
@@ -50,6 +54,9 @@ private:
     ClientService *clientService = nullptr;
     quint16 currentPort = 12345;
     QString m_username;
+    Player *player;
+    Game *game;
+    Board* board;
 };
 
 #endif // CONTROLLER_H

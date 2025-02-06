@@ -78,3 +78,27 @@ void Turn::setNewTile(TileData* newNewTile) {
 void Turn::setNewToken(QString newNewToken) {
     newToken = newNewToken;
 }
+
+TileData *Turn::getPlacedTileData() const {
+    return placedTileData;
+}
+
+TileData *Turn::getPlacedTokenTileData() const {
+    return placedTokenTileData;
+}
+
+QString Turn::getPlacedToken() const {
+    return placedToken;
+}
+
+int Turn::getPlayerId() const {
+    return playerId;
+}
+
+TileData *Turn::getNewTile() const {
+    return newTile;
+}
+
+QString Turn::getNewToken() const {
+    return newToken;
+}

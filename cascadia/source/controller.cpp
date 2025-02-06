@@ -102,13 +102,12 @@ void Controller::startSinglePlayerGame() {
 
 void Controller::on_startMultiplayerGame() {
 
-    Player *player = new Player(m_username);
+    player = new Player(m_username);
     qDebug() << player->getPlayerId();
 
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
     connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
     connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
-    connect(clientService, &ClientService::addNewPlayer, this, &Controller::on_addNewPlayer);
 
     if(serverService) {
         startHostGame(player);
@@ -124,14 +123,16 @@ void Controller::startHostGame(Player *player) {
 
     QVector<QString> playerNames = serverService->getUsernames();
     qDebug() << playerNames.first();
+    qDebug() << playerNames.last();
     SetupGame *sg = new SetupGame(1, playerNames);
 
     QVector<Player*> players = serverService->getPlayers();
     qDebug() << players.first()->getPlayerId();
+    qDebug() << players.last()->getPlayerId();
 
     SetupPlayers *sp = new SetupPlayers(players);
 
-    Board* board = new Board(mainWindow, mainWindow->getBackgroundColor(), player); // salje se svima isto ime...
+    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
     mainWindow->setBoard(board);
@@ -139,11 +140,10 @@ void Controller::startHostGame(Player *player) {
     connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
     connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
-    Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
+    game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
-    // moze se dodati &hexagons ako se izmeni geter da vraca QVector<Hexagon*>& umesto QVector<Hexagon*>
     QVector<Hexagon*> hexagons = board->getCurrentHexagons();
     QVector<Token*> tokens = board->getCurrentTokens();
 
@@ -151,38 +151,50 @@ void Controller::startHostGame(Player *player) {
     QVector<QString> allTokens = sg->allTokens();
     QVector<Player*> playerOrder = sp->playerOrder();
 
-    serverService->broadcastBoard(hexagons, tokens);
     serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
+    serverService->broadcastBoard(hexagons, tokens);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
 void Controller::startClientGame(Player *player) {
 
-    // emit addNewPlayer(player); //signal koji hvata serverService
+    //TODO: clientService->sendPlayer(player);
 }
 
-void Controller::on_gameInitialized(){
+void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens){
 
-    // connect(game, &Game::nextTurn, clientService, &ClientService::sendMoveToServer);
+    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
+    board->setIsMultiplayer(true);
+    board->createBoard(6);
+    mainWindow->setBoard(board);
+
+    connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
+    connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
+
+    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
-// parametri za board? Player?
-void Controller::on_boardReceived(){
+void Controller::on_gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
+                                    QVector<Player*>& playerOrder){
+    // odakle dobija ove info bese?
+    // game = new Game(sg->currentTiles(), allTiles,
+    //                 sg->currentTokens(), allTokens,
+    //                 board, playerOrder);
+    game = new Game(allTiles, allTiles,
+                    allTokens, allTokens,
+                    board, playerOrder);
+    GameGui *gameGui = new GameGui(game);
+    gameGui->setupUi();
 
-    connect(clientService, &ClientService::messageReceived, mainWindow->getBoard(), &Board::on_messageReceived);
-    connect(mainWindow->getBoard(), &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
-
-    // board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
-    // board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+    // connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
 }
 
-void Controller::on_moveReceived(){
-
-
-}
-
-void Controller::on_addNewPlayer(){
-
+void Controller::on_moveReceived(TileData *placedTileData,
+                                 TileData *placedTokenTileData,
+                                 QString placedToken,
+                                 int playerId,
+                                 TileData *newTile,
+                                 QString newToken){
 
 }

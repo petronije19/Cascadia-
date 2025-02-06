@@ -26,6 +26,13 @@ public:
     void setNewTile(TileData* newNewTile);
     void setNewToken(QString newNewToken);
 
+    TileData *getPlacedTileData() const;
+    TileData *getPlacedTokenTileData() const;
+    QString getPlacedToken() const;
+    int getPlayerId() const;
+    TileData *getNewTile() const;
+    QString getNewToken() const;
+
 private:
     TileData *placedTileData;
     TileData *placedTokenTileData;

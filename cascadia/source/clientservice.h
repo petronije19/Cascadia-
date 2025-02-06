@@ -4,6 +4,11 @@
 
 #include <QObject>
 #include "../network/client.h"
+#include "hexagon.h"
+#include "token.h"
+#include "tile.h"
+#include "player.h"
+#include "turn.h"
 
 class ClientService : public QObject {
     Q_OBJECT
@@ -17,12 +22,17 @@ public:
 signals:
     void connectedToServer();
     void disconnectedFromServer();
-    void messageReceived(const QString& username, const QString &message);
-    void addNewPlayer();
 
-    void gameInitialized();
-    void boardReceived();
-    void moveReceived();
+    void messageReceived(const QString& username, const QString &message);
+    void boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens);
+    void gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
+                         QVector<Player*>& playerOrder);
+    void moveReceived(TileData *placedTileData,
+                      TileData *placedTokenTileData,
+                      QString placedToken,
+                      int playerId,
+                      TileData *newTile,
+                      QString newToken);
 
 public slots:
     void on_disconnectedFromServer();
@@ -30,7 +40,7 @@ public slots:
 
 private slots:
     void on_connectedToServer();
-    void on_messageReceived(const QString& username, const QString &message);
+    void on_messageReceived(const QString &jsonMessage);
 
 private:
     Client *client;
