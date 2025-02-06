@@ -65,7 +65,8 @@ void Client::on_readyRead() {
 
     if (data == "disconnect") {
         on_disconnectedFromServer();
-    } else {
+    }
+    else {
         // qDebug() << "Message received from server:" << data;
         QString message = QString::fromUtf8(data);
         emit messageReceived(m_username, message);

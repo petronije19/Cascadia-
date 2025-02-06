@@ -18,6 +18,7 @@ public:
     void connectToServer(const QString &hostAddress, quint16 port, const QString &username);
     void sendMessageToServer(const QString &message);
     QString getUsername();
+    void sendPlayer(Player* player);
 
 signals:
     void connectedToServer();
@@ -37,6 +38,7 @@ signals:
 public slots:
     void on_disconnectedFromServer();
     void on_clientDisconnected();
+    void sendMove(const Turn &turn);
 
 private slots:
     void on_connectedToServer();

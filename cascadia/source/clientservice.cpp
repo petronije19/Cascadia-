@@ -19,11 +19,38 @@ void ClientService::connectToServer(const QString &hostAddress, quint16 port, co
 
 void ClientService::sendMessageToServer(const QString &message) {
 
+    QVariantMap messageData;
+    messageData["type"] = "message";
+    messageData["username"] = client->getUsername();
+    messageData["content"] = message;
+
+    // Konvertujemo QVariantMap u JSON
+    QJsonDocument doc = QJsonDocument::fromVariant(messageData);
+    QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+
+    // Saljemo JSON string serveru
     client->sendMessage(message);
 }
 
 QString ClientService::getUsername() {
     return client->getUsername();
+}
+
+void ClientService::sendPlayer(Player *player) {
+
+    // Konvertujemo Player objekat u QVariantMap koristeci njegov toVariant metod
+    QVariantMap playerData = player->toVariant().toMap();
+
+    // Pravimo JSON objekt koji sadrzi podatke o igracu
+    QJsonObject json;
+    json["type"] = "player";
+    json["data"] = QJsonObject::fromVariantMap(playerData);
+
+    // Pretvaramo JSON objekt u string i saljemo ga serveru
+    QJsonDocument doc(json);
+    QString jsonString = doc.toJson(QJsonDocument::Compact);
+
+    client->sendMessage(jsonString);
 }
 
 void ClientService::on_connectedToServer() {
@@ -40,6 +67,26 @@ void ClientService::on_clientDisconnected() {
 
     client->on_disconnectClient();
     client = nullptr;
+}
+
+void ClientService::sendMove(const Turn &turn) {
+
+    // Konvertovanje podataka iz Turn u QVariantMap
+    QVariantMap moveData;
+    moveData["type"] = "move";
+    moveData["placedTileData"] = QVariant::fromValue(turn.getPlacedTileData());
+    moveData["placedTokenTileData"] = QVariant::fromValue(turn.getPlacedTokenTileData());
+    moveData["placedToken"] = turn.getPlacedToken();
+    moveData["playerId"] = turn.getPlayerId();
+    moveData["newTile"] = QVariant::fromValue(turn.getNewTile());
+    moveData["newToken"] = turn.getNewToken();
+
+    // Konverzija u JSON format
+    QJsonDocument doc = QJsonDocument::fromVariant(moveData);
+    QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+
+    // Slanje JSON stringa serveru
+    client->sendMessage(jsonString);
 }
 
 void ClientService::on_messageReceived(const QString &jsonMessage) {

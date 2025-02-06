@@ -71,7 +71,7 @@ void Controller::on_usernameChanged(const QString &username) {
 void Controller::startSinglePlayerGame() {
     QString username = mainWindow->getUsernameFromUser();
     if (username.isEmpty()) {
-        return; // Ako korisnik nije uneo ime, ne pokreći igru
+        return;
     }
 
     QVector<Player*> players;
@@ -159,7 +159,7 @@ void Controller::startHostGame(Player *player) {
 
 void Controller::startClientGame(Player *player) {
 
-    //TODO: clientService->sendPlayer(player);
+    clientService->sendPlayer(player);
 }
 
 void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens){
@@ -187,7 +187,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles, QVector<QString>& a
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
-    // connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
+    connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
 }
 
 void Controller::on_moveReceived(TileData *placedTileData,

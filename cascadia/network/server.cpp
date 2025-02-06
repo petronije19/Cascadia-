@@ -64,14 +64,16 @@ void Server::sendMessageToAllClients(const QString &message) {
 
     for (QTcpSocket *client : clients) {
         client->write(message.toUtf8());
+        client->flush();
+
     }
 }
 
-void Server::sendMessageToAllClientsExcept(const QString &message, QTcpSocket *senderSocket)
-{
+void Server::sendMessageToAllClientsExcept(const QString &message, QTcpSocket *senderSocket) {
     for(QTcpSocket *client : clients) {
         if(client != senderSocket) {
             client->write(message.toUtf8());
+            client->flush();
         }
     }
 }
