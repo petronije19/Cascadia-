@@ -93,20 +93,10 @@ void ServerService::on_clientDisconnected() {
     emit clientDisconnected();
 }
 
-void ServerService::on_messageReceived(const QString &message) {
-
-    QJsonDocument jsonDoc = QJsonDocument::fromJson(message.toUtf8());
-    QVariantMap data = jsonDoc.toVariant().toMap();
-
-    if (!data.contains("type") || !data.contains("content")) {
-        qDebug() << "ServerService: Invalid message JSON received:" << message;
-        return;
-    }
-
-    QString type = data["type"].toString();
-    QString content = data["content"].toString();
+void ServerService::on_messageReceived(const QString& type, const QString& content) {
 
     if (type == "message") {
+        // TODO: dodati username iz jsonString
         qDebug() << "ServerService: Chat message received:" << content;
     }
     else if (type == "newClient") {

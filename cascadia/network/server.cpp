@@ -31,21 +31,24 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
 
             QVariantMap json = doc.toVariant().toMap();
 
-            if (!json.contains("type") || json["type"].toString() != "newClient") {
-                qWarning() << "Server: Unexpected message type received:" << rawData;
-                return;
+
+            if (json.contains("type") && json["type"].toString() == "newClient") {
+
+                if (!json.contains("content") || json["content"].type() != QVariant::String) {
+                    qWarning() << "Server: Invalid username format in message:" << rawData;
+                    return;
+                }
+
+                QString username = json["content"].toString();
+                qDebug() << "Server: New client connected with username:" << username;
+                on_clientConnecting(username, clientSocket);
             }
-
-            if (!json.contains("content") || json["content"].type() != QVariant::String) {
-                qWarning() << "Server: Invalid username format in message:" << rawData;
-                return;
+            else {
+                QString type = json["type"].toString();
+                QString content = json["content"].toString();
+                // prosledi ServerService-u za dalju obradu
+                emit newMessage(type, content);
             }
-
-            QString username = json["content"].toString();
-
-            qDebug() << "Server: New client connected with username:" << username;
-
-            on_clientConnecting(username, clientSocket);
         });
     });
 
@@ -116,7 +119,6 @@ void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSock
     qDebug() << "Server: A client connected to server: " << username;
 
     connect(clientSocket, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
-    connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_readyRead);
 
     clients.append(clientSocket);
     usernames.append(username);
@@ -129,13 +131,6 @@ void Server::on_clientDisconnected()
     numClients--;
     qDebug() << "Server: Client diconnected from this server.";
     emit clientDisconnect();
-}
-
-void Server::on_readyRead()
-{
-    QTcpSocket *clientSocket = qobject_cast<QTcpSocket *>(sender());
-    QString message = QString(clientSocket->readAll());
-    emit newMessage(message);
 }
 
 QVector<Player*> Server::getPlayers() const {

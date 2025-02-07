@@ -30,7 +30,7 @@ void ClientService::sendMessageToServer(const QString &message) {
     QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
     // Saljemo JSON string serveru
-    client->sendMessage(message);
+    client->sendMessage(jsonString);
 }
 
 QString ClientService::getUsername() {
@@ -45,7 +45,7 @@ void ClientService::sendPlayer(Player *player) {
     // Pravimo JSON objekt koji sadrzi podatke o igracu
     QJsonObject json;
     json["type"] = "player";
-    json["data"] = QJsonObject::fromVariantMap(playerData);
+    json["content"] = QJsonObject::fromVariantMap(playerData);
 
     // Pretvaramo JSON objekt u string i saljemo ga serveru
     QJsonDocument doc(json);

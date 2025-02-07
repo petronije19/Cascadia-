@@ -39,7 +39,7 @@ public slots:
 private slots:
     void on_newClientConnected(const QString &username);
     void on_clientDisconnected();
-    void on_messageReceived(const QString &message);
+    void on_messageReceived(const QString& type, const QString& content);
 
 private:
     Server *server;
