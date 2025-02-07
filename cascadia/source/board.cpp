@@ -278,6 +278,8 @@ QGraphicsView* Board::createTopView() {
     leftArrowButton = new QPushButton("\u2190");
     undoButton = new QPushButton("Undo");
 
+    qDebug() << (this->getCurrentPlayer() ? "Player: " + this->getCurrentPlayer()->playerName() : "Player is nullptr");
+
     currentPlayerLabel = new QLabel(getCurrentPlayer()->playerName());
     currentPlayerLabel->setFixedSize(200, 30);
     currentPlayerLabel->setAlignment(Qt::AlignCenter);
@@ -666,13 +668,25 @@ QGraphicsView* Board::createChatBox() {
             if (!text.isEmpty()) {
                 emit messageEntered(text);
                 messageInput->clear();
-                // TODO: dodati username
-                chatBox->addItem(text);
+                // chatBox->addItem(this->currentPlayerLabel->text() + ": " + text);
+                chatBox->addItem(this->currentPlayer->playerName() + ": " + text);
             }
         });
     }
 
     return view;
+}
+
+void Board::on_messageReceived(const QString &username, const QString &message) {
+
+    if (chatBox) {
+        // ispisati samo ako je poruka tipa "message"
+        chatBox->addItem(username + ": " + message);
+    }
+
+    else {
+        qDebug() << "Error: chatBox is not initialized!";
+    }
 }
 
 void Board::lock() {
@@ -695,18 +709,6 @@ void Board::unlock() {
     usePineconeButton->setEnabled(true);
     undoButton->setEnabled(true);
     replaceDuplicateButton->setEnabled(true);
-}
-
-void Board::on_messageReceived(const QString &username, const QString &message) {
-
-    if (chatBox) {
-        // TODO: ispisati samo ako je obicna poruka
-        // chatBox->addItem(username + ": " + message);
-    }
-
-    else {
-        qDebug() << "Error: chatBox is not initialized!";
-    }
 }
 
 QPushButton *Board::getScoreButton() const {

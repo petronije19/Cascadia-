@@ -270,7 +270,7 @@ void MainWindow::onCreateLobbyClicked() {
     }
 }
 
-QString MainWindow::getUsernameFromUser() {
+QString MainWindow::showDialogForUsername() {
     QDialog dialog(this);
     dialog.setWindowTitle("Dobrodošli");
 
@@ -329,9 +329,10 @@ QString MainWindow::getUsernameFromUser() {
     if (result == QDialog::Accepted && !lineEdit->text().isEmpty()) {
         return lineEdit->text();
     }
-
-    backToMainMenu();
-    return QString();
+    else {
+        backToMainMenu();
+        return QString();
+    }
 }
 
 

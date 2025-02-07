@@ -32,6 +32,9 @@ Controller::~Controller() {
 //      crta grid
 
 void Controller::createLobby(const QString &username) {
+
+    m_username = username;
+
     serverService = new ServerService();
 
     connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
@@ -69,13 +72,14 @@ void Controller::on_usernameChanged(const QString &username) {
 }
 
 void Controller::startSinglePlayerGame() {
-    QString username = mainWindow->getUsernameFromUser();
-    if (username.isEmpty()) {
+
+    m_username = mainWindow->showDialogForUsername();
+    if (m_username.isEmpty()) {
         return;
     }
 
     QVector<Player*> players;
-    Player *player = new Player(username);
+    Player *player = new Player(m_username);
     players.push_back(player);
 
     Board* board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
@@ -83,7 +87,7 @@ void Controller::startSinglePlayerGame() {
     mainWindow->setBoard(board);
 
     QVector<QString> playerNames;
-    playerNames.push_back(username);
+    playerNames.push_back(m_username);
     SetupGame *sg = new SetupGame(1, playerNames);
     SetupPlayers *sp = new SetupPlayers(players);
 
@@ -122,14 +126,15 @@ void Controller::startHostGame(Player *player) {
     serverService->addNewPlayer(player);
 
     QVector<QString> playerNames = serverService->getUsernames();
-    qDebug() << playerNames.first();
-    qDebug() << playerNames.last();
+    qDebug() << "First player: " + playerNames.first();
+    qDebug() << "Last player: " + playerNames.last();
     SetupGame *sg = new SetupGame(1, playerNames);
 
     QVector<Player*> players = serverService->getPlayers();
-    qDebug() << players.first()->getPlayerId();
+    qDebug() << "First player ID: ";
+    qDebug() <<  players.first()->getPlayerId();
+    qDebug() << "Last player ID: ";
     qDebug() << players.last()->getPlayerId();
-
     SetupPlayers *sp = new SetupPlayers(players);
 
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
