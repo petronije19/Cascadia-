@@ -42,7 +42,7 @@ public slots:
 
 private slots:
     void on_connectedToServer();
-    void on_messageReceived(const QString &jsonMessage);
+    void on_messageReceived(const QByteArray &data);
 
 private:
     Client *client;

@@ -7,7 +7,8 @@ ClientService::ClientService() : client{nullptr} {}
 
 void ClientService::connectToServer(const QString &hostAddress, quint16 port, const QString &username) {
 
-    qDebug() << "ClientService::connectToServer";
+    qDebug() << "ClientService: Connect to server user " << username;
+
     if (client == nullptr) {
         client = new Client(hostAddress, port, username);
 
@@ -89,17 +90,29 @@ void ClientService::sendMove(const Turn &turn) {
     client->sendMessage(jsonString);
 }
 
-void ClientService::on_messageReceived(const QString &jsonMessage) {
+void ClientService::on_messageReceived(const QByteArray &data) {
 
     // Parsiranje JSON poruke u QVariant
-    QJsonDocument doc = QJsonDocument::fromJson(jsonMessage.toUtf8());
+    QJsonDocument doc = QJsonDocument::fromJson(data);
     if (!doc.isObject()) {
-        qWarning() << "Invalid JSON received:" << jsonMessage;
+        // Ne valja JSON format???
+        qWarning() << "ClientService: Invalid JSON received";
         return;
     }
 
     QVariantMap json = doc.toVariant().toMap();
+
+    if (!json.contains("type") || !json.contains("content")) {
+        qWarning() << "ClientService: Malformed JSON message:" << data;
+        return;
+    }
+
     QString type = json["type"].toString();
+    QString content = json["content"].toString();
+
+    qDebug() << "ClientService: Message received: ";
+    qDebug() << "---->[type]: " << type;
+    qDebug() << "---->[content]: " << content;
 
     if (type == "message") {
         QString username = json["username"].toString();
@@ -170,6 +183,6 @@ void ClientService::on_messageReceived(const QString &jsonMessage) {
     }
 
     else {
-        qWarning() << "Unknown message type received:" << type;
+        qWarning() << "ClientService: Unknown message type received:" << type;
     }
 }

@@ -17,7 +17,7 @@ quint16 ServerService::startServer() {
         connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
     }
 
-    qDebug() << "Server port: " << server->getCurrentPort();
+    qDebug() << "ServerService: Server port: " << server->getCurrentPort();
     return server->getCurrentPort();
 }
 
@@ -82,6 +82,10 @@ void ServerService::addNewPlayer(Player *player) {
 }
 
 void ServerService::on_newClientConnected(const QString &username) {
+
+    // Deserijalizacija username-a je zavrsena u Server
+    qDebug() << "ServerService: New client connected with username:" << username;
+
     emit clientConnected(username);
 }
 
@@ -101,6 +105,6 @@ void ServerService::on_stopServerRequested() {
 void ServerService::on_stopServer() {
 
     server = nullptr;
-    qDebug() << "Server is nullptr again";
+    qDebug() << "ServerService: Server is nullptr again";
     emit serverStopped();
 }

@@ -20,7 +20,7 @@ public:
 signals:
     void clientConnected();
     void clientDisconnected();
-    void messageReceived(const QString& username, const QString& message);
+    void messageReceived(QByteArray data);
 
 public slots:
     void on_connectClient();

@@ -1,15 +1,16 @@
 #include "server.h"
 #include <QDebug>
+#include <QJsonDocument>
 
 Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
     : QObject{parent}
 {
     if (startPort <= 0) {
-        qDebug() << "Invalid start port value:" << startPort;
+        qDebug() << "Server: Invalid start port value:" << startPort;
         return;
     }
     if (endPort <= 0) {
-        qDebug() << "Invalid end port value:" << endPort;
+        qDebug() << "Server: Invalid end port value:" << endPort;
         return;
     }
 
@@ -19,10 +20,30 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
         QTcpSocket* clientSocket = server->nextPendingConnection();
 
         connect(clientSocket, &QTcpSocket::readyRead, this, [this, clientSocket]() {
-            QByteArray usernameData = clientSocket->readAll();
-            QString username = QString::fromUtf8(usernameData);
 
-            qDebug() << "New client connected with username:" << username;
+            QByteArray rawData = clientSocket->readAll();
+            QJsonDocument doc = QJsonDocument::fromJson(rawData);
+
+            if (!doc.isObject()) {
+                qWarning() << "Server: Invalid JSON received:" << rawData;
+                return;
+            }
+
+            QVariantMap json = doc.toVariant().toMap();
+
+            if (!json.contains("type") || json["type"].toString() != "newClient") {
+                qWarning() << "Server: Unexpected message type received:" << rawData;
+                return;
+            }
+
+            if (!json.contains("content") || json["content"].type() != QVariant::String) {
+                qWarning() << "Server: Invalid username format in message:" << rawData;
+                return;
+            }
+
+            QString username = json["content"].toString();
+
+            qDebug() << "Server: New client connected with username:" << username;
 
             on_clientConnecting(username, clientSocket);
         });
@@ -32,13 +53,13 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
     // sto znaci da port nece jos uvek biti dostupan za novu vezu
     for (quint16 port = startPort; port <= endPort; ++port) {
         if (server->listen(QHostAddress::Any, port)) {
-            qDebug() << "Server started successfully on port:" << port;
+            qDebug() << "Server: Started successfully on port:" << port;
             currentPort = port;
             _isStarted = true;
             printServerAddress();
             break;
         } else {
-            qDebug() << "Failed to start server on port:" << port << "-" << server->errorString();
+            qDebug() << "Server: Failed to start server on port:" << port << "-" << server->errorString();
         }
     }
 }
@@ -48,14 +69,14 @@ Server::~Server()
     if (_isStarted) {
         stopServer();
     }
-    qDebug() << "Server destructor called. Resources have been cleaned up.";
+    qDebug() << "Server: Server destructor called. Resources have been cleaned up.";
 }
 
 void Server::printServerAddress() {
     const auto addresses = QNetworkInterface::allAddresses();
     for (const QHostAddress &address : addresses) {
         if (address.protocol() == QAbstractSocket::IPv4Protocol && !address.isLoopback()) {
-            qDebug() << "Server is running on IP:" << address.toString();
+            qDebug() << "Server: Server is running on IP:" << address.toString();
         }
     }
 }
@@ -80,7 +101,7 @@ void Server::sendMessageToAllClientsExcept(const QString &message, QTcpSocket *s
 
 void Server::addNewPlayer(Player *player) {
     players.append(player);
-    qDebug() << "A player added to server: " << players.back()->getPlayerId();
+    qDebug() << "Server: A player added to server: " << players.back()->getPlayerId();
 }
 
 bool Server::isStarted() const
@@ -92,7 +113,7 @@ void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSock
 {
     numClients++;
 
-    qDebug() << "A client connected to server: " << username;
+    qDebug() << "Server: A client connected to server: " << username;
 
     connect(clientSocket, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
     connect(clientSocket, &QTcpSocket::readyRead, this, &Server::on_readyRead);
@@ -106,7 +127,7 @@ void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSock
 void Server::on_clientDisconnected()
 {
     numClients--;
-    qDebug() << "Client diconnected from this server.";
+    qDebug() << "Server: Client diconnected from this server.";
     emit clientDisconnect();
 }
 
@@ -134,6 +155,7 @@ void Server::on_stopServer() {
 
     for (QTcpSocket *client : clients) {
 
+        // TODO: popraviti ovo
         client->write("disconnect");
         client->flush();
     }
