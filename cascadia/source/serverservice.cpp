@@ -117,6 +117,14 @@ void ServerService::on_messageReceived(const QString& type, const QString& conte
     }
 }
 
+QTcpSocket *ServerService::getHostSocket() const {
+    return hostSocket;
+}
+
+void ServerService::setHostSocket(QTcpSocket *newHostSocket) {
+    hostSocket = newHostSocket;
+}
+
 void ServerService::on_stopServerRequested() {
     server->on_stopServer();
 }

@@ -27,6 +27,10 @@ public:
                                   QVector<Player*> &playerOrder);
     void addNewPlayer(Player* player);
 
+    void setHostSocket(QTcpSocket *newHostSocket);
+
+    QTcpSocket *getHostSocket() const;
+
 signals:
     void clientConnected(const QString &username);
     void clientDisconnected();
@@ -43,6 +47,7 @@ private slots:
 
 private:
     Server *server;
+    QTcpSocket* hostSocket;
 };
 
 #endif // SERVERSERVICE_H

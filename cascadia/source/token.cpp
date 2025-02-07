@@ -22,22 +22,8 @@ QVariant Token::toVariant() const {
     map.insert("index", index);
     map.insert("radius", radius);
 
-    // Serijalizacija QPixmap u QByteArray
-    QByteArray pixmapData;
-    QBuffer buffer(&pixmapData);
-    buffer.open(QIODevice::WriteOnly);
-    currentImage.save(&buffer, "PNG");
-    map.insert("currentImage", pixmapData);
-
-    // Serijalizacija QGraphicsPixmapItem *pixmapItem
-    // (uzima se QPixmap iz njega)
-    if (pixmapItem) {
-        QByteArray pixmapItemData;
-        QBuffer bufferItem(&pixmapItemData);
-        bufferItem.open(QIODevice::WriteOnly);
-        pixmapItem->pixmap().save(&bufferItem, "PNG");
-        map.insert("pixmapItem", pixmapItemData);
-    }
+    // TODO:
+    // map.insert("animal", placedToken);
 
     return map;
 }
@@ -49,18 +35,10 @@ void Token::fromVariant(const QVariant &variant) {
     index = map.value("index").toInt();
     radius = map.value("radius").toDouble();
 
-    QByteArray pixmapData = map.value("currentPixmap").toByteArray();
-    currentImage.loadFromData(pixmapData, "PNG");
-
-    if (map.contains("pixmapItem")) {
-        QByteArray pixmapItemData = map.value("pixmapItem").toByteArray();
-        QPixmap pixmap;
-        pixmap.loadFromData(pixmapItemData, "PNG");
-
-        if (!pixmap.isNull()) {
-            pixmapItem = new QGraphicsPixmapItem(pixmap);
-        }
-    }
+    // TODO:
+    // QString animal = map.value("animal").toString();
+    // displayTokenImage(animal);
+    displayTokenImage("bear");
 }
 
 void Token::initPixmap() {

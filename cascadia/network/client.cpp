@@ -13,7 +13,6 @@ Client::Client(QString ipAddress, quint16 port, QString username, QObject* paren
 
     m_socket->connectToHost(QHostAddress(ipAddress), port);
     qDebug() << "Client: New client connected...";
-
 }
 
 Client::~Client() {

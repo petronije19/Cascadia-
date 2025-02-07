@@ -37,6 +37,10 @@ QString ClientService::getUsername() {
     return client->getUsername();
 }
 
+Client *ClientService::getClient() const {
+    return client;
+}
+
 void ClientService::sendPlayer(Player *player) {
 
     // Konvertujemo Player objekat u QVariantMap koristeci njegov toVariant metod
@@ -93,24 +97,21 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     // Parsiranje JSON poruke u QVariant
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (!doc.isObject()) {
-        // Ne valja JSON format???
         qWarning() << "ClientService: Invalid JSON received" << data;
         return;
     }
 
     QVariantMap json = doc.toVariant().toMap();
 
-    if (!json.contains("type") || !json.contains("content")) {
+    if (!json.contains("type")) {
         qWarning() << "ClientService: Malformed JSON message:" << data;
         return;
     }
 
     QString type = json["type"].toString();
-    QString content = json["content"].toString();
 
     qDebug() << "ClientService: Message received: ";
     qDebug() << "---->[type]: " << type;
-    qDebug() << "---->[content]: " << content;
 
     if (type == "disconnect") {
         client->on_disconnectedFromServer();

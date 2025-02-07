@@ -61,13 +61,6 @@ QVariant Hexagon::toVariant() const {
 
     map.insert("tileData", tileData->toVariant());
 
-    // Serijalizacija QPixmap u QByteArray
-    QByteArray pixmapData;
-    QBuffer buffer(&pixmapData);
-    buffer.open(QIODevice::WriteOnly);
-    currentPixmap.save(&buffer, "PNG");
-    map.insert("currentPixmap", pixmapData);
-
     return map;
 }
 
@@ -79,8 +72,9 @@ void Hexagon::fromVariant(const QVariant &variant) {
 
     tileData->fromVariant(map.value("tileData"));
 
-    QByteArray pixmapData = map.value("currentPixmap").toByteArray();
-    currentPixmap.loadFromData(pixmapData, "PNG");
+    // Rekonstruisanje slike na osnovu tileData
+    generateImage(tileData->getAnimals(), tileData->getHabitats(),
+                  tileData->getRotation(), tileData->getPlacedToken());
 
     hexagonVertices.clear();
     QVariantList vertices = map.value("vertices").toList();

@@ -86,11 +86,9 @@ void Server::printServerAddress() {
 }
 
 void Server::sendMessageToAllClients(const QString &message) {
-
     for (QTcpSocket *client : clients) {
         client->write(message.toUtf8());
         client->flush();
-
     }
 }
 

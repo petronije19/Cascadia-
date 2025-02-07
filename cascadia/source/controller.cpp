@@ -48,6 +48,7 @@ void Controller::createLobby(const QString &username) {
 
     clientService = new ClientService();
     clientService->connectToServer("192.168.185.1", currentPort, username);
+    serverService->setHostSocket(clientService->getClient()->getSocket());
 
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
@@ -169,6 +170,10 @@ void Controller::startClientGame(Player *player) {
 
 void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens){
 
+    if(serverService) {
+        return;
+    }
+
     qDebug() << "Controller: board info received!";
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->setIsMultiplayer(true);
@@ -185,6 +190,10 @@ void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& 
 
 void Controller::on_gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
                                     QVector<Player*>& playerOrder){
+    if(serverService) {
+        return;
+    }
+
     // odakle dobija ove info bese?
     // game = new Game(sg->currentTiles(), allTiles,
     //                 sg->currentTokens(), allTokens,

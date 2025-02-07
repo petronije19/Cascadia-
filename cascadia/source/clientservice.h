@@ -18,6 +18,7 @@ public:
     void connectToServer(const QString &hostAddress, quint16 port, const QString &username);
     void sendMessageToServer(const QString &message);
     QString getUsername();
+    Client *getClient() const;
     void sendPlayer(Player* player);
 
 signals:
