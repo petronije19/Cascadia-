@@ -95,7 +95,26 @@ void ServerService::on_clientDisconnected() {
 
 void ServerService::on_messageReceived(const QString &message) {
 
-    qDebug() << "Message received from client:" << message;
+    QJsonDocument jsonDoc = QJsonDocument::fromJson(message.toUtf8());
+    QVariantMap data = jsonDoc.toVariant().toMap();
+
+    if (!data.contains("type") || !data.contains("content")) {
+        qDebug() << "ServerService: Invalid message JSON received:" << message;
+        return;
+    }
+
+    QString type = data["type"].toString();
+    QString content = data["content"].toString();
+
+    if (type == "message") {
+        qDebug() << "ServerService: Chat message received:" << content;
+    }
+    else if (type == "newClient") {
+        qDebug() << "ServerService: New client connected:" << content;
+    }
+    else {
+        qDebug() << "ServerService: Unknown message type received:" << type;
+    }
 }
 
 void ServerService::on_stopServerRequested() {

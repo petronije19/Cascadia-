@@ -114,10 +114,24 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     qDebug() << "---->[type]: " << type;
     qDebug() << "---->[content]: " << content;
 
-    if (type == "message") {
+    if (type == "disconnect") {
+        client->on_disconnectedFromServer();
+    }
+
+    else if (type == "message") {
         QString username = json["username"].toString();
         QString content = json["content"].toString();
         emit messageReceived(username, content);
+    }
+
+    else if (type == "newClient") {
+        if (!json.contains("content") || json["content"].type() != QVariant::String) {
+            qWarning() << "Invalid newClient message format:" << data;
+            return;
+        }
+        QString username = json["content"].toString();
+        qDebug() << "New client connected:" << username;
+        // emit clientConnected(username);
     }
 
     else if (type == "board") {
