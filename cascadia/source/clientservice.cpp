@@ -45,7 +45,11 @@ void ClientService::sendPlayer(Player *player) {
     // Pravimo JSON objekt koji sadrzi podatke o igracu
     QJsonObject json;
     json["type"] = "player";
-    json["content"] = QJsonObject::fromVariantMap(playerData);
+
+    // Dodajemo sve kljuceve iz playerData direktno u json objekt
+    for (auto it = playerData.begin(); it != playerData.end(); ++it) {
+        json[it.key()] = QJsonValue::fromVariant(it.value());
+    }
 
     // Pretvaramo JSON objekt u string i saljemo ga serveru
     QJsonDocument doc(json);
@@ -72,15 +76,9 @@ void ClientService::on_clientDisconnected() {
 
 void ClientService::sendMove(const Turn &turn) {
 
-    // Konvertovanje podataka iz Turn u QVariantMap
-    QVariantMap moveData;
-    moveData["type"] = "move";
-    moveData["placedTileData"] = QVariant::fromValue(turn.getPlacedTileData());
-    moveData["placedTokenTileData"] = QVariant::fromValue(turn.getPlacedTokenTileData());
-    moveData["placedToken"] = turn.getPlacedToken();
-    moveData["playerId"] = turn.getPlayerId();
-    moveData["newTile"] = QVariant::fromValue(turn.getNewTile());
-    moveData["newToken"] = turn.getNewToken();
+    // Konvertujemo Turn u QVariantMap koristeći toVariant()
+    QVariantMap moveData = turn.toVariant().toMap();
+    moveData["type"] = "move";  // Dodajemo kljuc koji nije u toVariant()
 
     // Konverzija u JSON format
     QJsonDocument doc = QJsonDocument::fromVariant(moveData);
@@ -96,7 +94,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (!doc.isObject()) {
         // Ne valja JSON format???
-        qWarning() << "ClientService: Invalid JSON received";
+        qWarning() << "ClientService: Invalid JSON received" << data;
         return;
     }
 
@@ -126,11 +124,11 @@ void ClientService::on_messageReceived(const QByteArray &data) {
 
     else if (type == "newClient") {
         if (!json.contains("content") || json["content"].type() != QVariant::String) {
-            qWarning() << "Invalid newClient message format:" << data;
+            qWarning() << "ClientService: Invalid newClient message format:" << data;
             return;
         }
         QString username = json["content"].toString();
-        qDebug() << "New client connected:" << username;
+        qDebug() << "ClientService: New client connected:" << username;
         // emit clientConnected(username);
     }
 
@@ -144,7 +142,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
             if (hexagon) {
                 hexagonList.append(hexagon);
             } else {
-                qWarning() << "Failed to convert QVariant to Hexagon*";
+                qWarning() << "ClientService: Failed to convert QVariant to Hexagon*";
             }
         }
         QList<Token*> tokenList;
@@ -153,7 +151,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
             if (token) {
                 tokenList.append(token);
             } else {
-                qWarning() << "Failed to convert QVariant to Token*";
+                qWarning() << "ClientService: Failed to convert QVariant to Token*";
             }
         }
         emit boardReceived(hexagonList, tokenList);
@@ -179,21 +177,19 @@ void ClientService::on_messageReceived(const QByteArray &data) {
             if (player) {
                 playerList.append(player);
             } else {
-                qWarning() << "Failed to convert QVariant to Player*";
+                qWarning() << "ClientService: Failed to convert QVariant to Player*";
             }
         }
         emit gameInitialized(tileList, tokenList, playerList);
     }
 
     else if (type == "move") {
-        TileData *placedTileData = qvariant_cast<TileData*>(json["placedTileData"]);
-        TileData *placedTokenTileData = qvariant_cast<TileData*>(json["placedTokenTileData"]);
-        QString placedToken = json["placedToken"].toString();
-        int playerId = json["playerId"].toInt();
-        TileData *newTile = qvariant_cast<TileData*>(json["newTile"]);
-        QString newToken = json["newToken"].toString();
+        Turn turn;
+        turn.fromVariant(json);
 
-        emit moveReceived(placedTileData, placedTokenTileData, placedToken, playerId, newTile, newToken);
+        emit moveReceived(turn.getPlacedTileData(), turn.getPlacedTokenTileData(),
+                          turn.getPlacedToken(), turn.getPlayerId(),
+                          turn.getNewTile(), turn.getNewToken());
     }
 
     else {

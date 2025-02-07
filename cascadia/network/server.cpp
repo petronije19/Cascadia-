@@ -45,9 +45,10 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
             }
             else {
                 QString type = json["type"].toString();
+                QString username = json["username"].toString();
                 QString content = json["content"].toString();
                 // prosledi ServerService-u za dalju obradu
-                emit newMessage(type, content);
+                emit newMessage(type, content, username, clientSocket);
             }
         });
     });

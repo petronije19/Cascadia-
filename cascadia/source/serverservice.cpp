@@ -93,14 +93,24 @@ void ServerService::on_clientDisconnected() {
     emit clientDisconnected();
 }
 
-void ServerService::on_messageReceived(const QString& type, const QString& content) {
+void ServerService::on_messageReceived(const QString& type, const QString& content, const QString& username, QTcpSocket* sender) {
 
     if (type == "message") {
-        // TODO: dodati username iz jsonString
         qDebug() << "ServerService: Chat message received:" << content;
+        QVariantMap messageData;
+        messageData["type"] = "message";
+        messageData["username"] = username;
+        messageData["content"] = content;
+        QJsonDocument doc = QJsonDocument::fromVariant(messageData);
+        QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+        server->sendMessageToAllClientsExcept(jsonString, sender);
     }
     else if (type == "newClient") {
         qDebug() << "ServerService: New client connected:" << content;
+    }
+    else if (type == "move" || type == "board" || type == "game") {
+        qDebug() << "ServerService: Broadcasting message of type:" << type;
+        server->sendMessageToAllClientsExcept(content, sender);
     }
     else {
         qDebug() << "ServerService: Unknown message type received:" << type;

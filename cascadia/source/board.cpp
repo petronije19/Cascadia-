@@ -689,6 +689,14 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
     }
 }
 
+void Board::setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons) {
+    currentHexagons = newCurrentHexagons;
+}
+
+void Board::setCurrentTokens(const QVector<Token *> &newCurrentTokens) {
+    currentTokens = newCurrentTokens;
+}
+
 void Board::lock() {
 
     for(auto& h : currentHexagons)

@@ -88,7 +88,9 @@ public:
     void disableReplaceTokensButton() const;
     void disableForceEndTurn() const;
 
+    void setCurrentTokens(const QVector<Token *> &newCurrentTokens);
 
+    void setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons);
 
 public slots:
     void on_messageReceived(const QString& username, const QString& message);

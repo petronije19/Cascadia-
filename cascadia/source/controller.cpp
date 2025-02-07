@@ -156,7 +156,7 @@ void Controller::startHostGame(Player *player) {
     QVector<QString> allTokens = sg->allTokens();
     QVector<Player*> playerOrder = sp->playerOrder();
 
-    serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
+    // serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
     serverService->broadcastBoard(hexagons, tokens);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
@@ -169,9 +169,12 @@ void Controller::startClientGame(Player *player) {
 
 void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens){
 
+    qDebug() << "Controller: board info received!";
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
+    board->setCurrentHexagons(hexagons);
+    board->setCurrentTokens(tokens);
     mainWindow->setBoard(board);
 
     connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
