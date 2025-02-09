@@ -170,6 +170,7 @@ void Controller::startClientGame(Player *player) {
 
 void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens){
 
+    // za sada se poruka salje ali ne menjamo board, popraviti ako moze da se uopste ne salje poruka
     if(serverService) {
         return;
     }

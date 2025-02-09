@@ -4,6 +4,8 @@
 #include <QDebug>
 #include <QBuffer>
 
+Token::Token(){}
+
 Token::Token(int i)
     : index(i) {
 
@@ -38,7 +40,7 @@ void Token::fromVariant(const QVariant &variant) {
     // TODO:
     // QString animal = map.value("animal").toString();
     // displayTokenImage(animal);
-    displayTokenImage("bear");
+    // displayTokenImage("bear");
 }
 
 void Token::initPixmap() {

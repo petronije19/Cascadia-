@@ -70,6 +70,7 @@ void Hexagon::fromVariant(const QVariant &variant) {
 
     hexagonSize = map.value("hexagonSize").toFloat();
 
+    tileData = new TileData();
     tileData->fromVariant(map.value("tileData"));
 
     // Rekonstruisanje slike na osnovu tileData
@@ -225,6 +226,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
 
     // Rotiraj oko definisane tačke
     QPointF rotationPoint = getPolygonCenter();
+    qDebug() << rotationPoint;
 
     QTransform transform;
     transform.translate(rotationPoint.x(), rotationPoint.y()); // Premeštanje tačke u (0,0)
@@ -267,6 +269,11 @@ void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positi
 QPointF Hexagon::getPolygonCenter() const {
 
     QPolygonF poly = polygon();
+    // TODO: proveriti zasto
+    if (poly.isEmpty()) {
+        qWarning() << "Polygon is empty!";
+        return QPointF(0, 0);
+    }
     qreal centerX = 0, centerY = 0;
 
     for (const QPointF &point : poly) {

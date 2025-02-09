@@ -11,6 +11,7 @@
 class Token : public QObject, public QGraphicsEllipseItem, public Serializable {
     Q_OBJECT
 public:
+    Token();
     Token(int i);
 
     QVariant toVariant() const override;

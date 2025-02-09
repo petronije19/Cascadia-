@@ -1,5 +1,7 @@
 #include "tiledata.h"
 
+TileData::TileData(){}
+
 TileData::TileData(int row, int col)
     : row(row), col(col) {
     placedTile = false;
@@ -106,6 +108,7 @@ QVariant TileData::toVariant() const {
 void TileData::fromVariant(const QVariant &variant) {
 
     QVariantMap map = variant.toMap();
+    qDebug() << "TileData QVariantMap content: " << map;
 
     id = map.value("id").toInt();
     row = map.value("row").toInt();
@@ -129,16 +132,15 @@ void TileData::fromVariant(const QVariant &variant) {
         // animals.push_back(animalString);
 
         // ali posto je string onda moze ovako
-        QString* newAnimal = new QString(animal.toString());
-        animals.push_back(*newAnimal);
+        qDebug() << "animals: " << animal;
+        animals.push_back(animal.toString());
     }
 
     habitats.clear();
 
     const auto listHabitats = map.value("habitats").toList();
     for(const auto& habitat : listHabitats) {
-
-        QString* newHabitat = new QString(habitat.toString());
-        habitats.push_back(*newHabitat);
+        qDebug() << "habitats :" << habitat;
+        habitats.push_back(habitat.toString());
     }
 }

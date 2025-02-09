@@ -111,7 +111,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     QString type = json["type"].toString();
 
     qDebug() << "ClientService: Message received: ";
-    qDebug() << "---->[type]: " << type;
+    qDebug() << "[type]: " << type;
 
     if (type == "disconnect") {
         client->on_disconnectedFromServer();
@@ -139,21 +139,23 @@ void ClientService::on_messageReceived(const QByteArray &data) {
 
         QList<Hexagon*> hexagonList;
         for (const QVariant &var : hexagonVarList) {
-            Hexagon* hexagon = qvariant_cast<Hexagon*>(var);
-            if (hexagon) {
-                hexagonList.append(hexagon);
-            } else {
-                qWarning() << "ClientService: Failed to convert QVariant to Hexagon*";
+            if (!var.isValid() || !var.canConvert(QMetaType::QVariantMap)) {
+                qWarning() << "ClientService: Invalid Hexagon QVariant";
+                continue;
             }
+            Hexagon* hexagon = new Hexagon();
+            hexagon->fromVariant(var);
+            hexagonList.append(hexagon);
         }
         QList<Token*> tokenList;
         for (const QVariant &var : tokenVarList) {
-            Token* token = qvariant_cast<Token*>(var);
-            if (token) {
-                tokenList.append(token);
-            } else {
-                qWarning() << "ClientService: Failed to convert QVariant to Token*";
+            if (!var.isValid() || !var.canConvert(QMetaType::QVariantMap)) {
+                qWarning() << "ClientService: Invalid Token QVariant";
+                continue;
             }
+            Token* token = new Token();
+            token->fromVariant(var);
+            tokenList.append(token);
         }
         emit boardReceived(hexagonList, tokenList);
     }

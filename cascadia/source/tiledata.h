@@ -7,6 +7,7 @@
 
 class TileData : public Serializable {
 public:
+    TileData();
     TileData(int row, int col);
 
     int getRow() const;
