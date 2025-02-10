@@ -53,17 +53,27 @@ void ServerService::broadcastBoard(QVector<Hexagon *> &currentHexagons, QVector<
     server->sendMessageToAllClients(jsonString);
 }
 
-void ServerService::broadcastInitializedGame(QVector<Tile> &allTiles, QVector<QString> &allTokens, QVector<Player*> &playerOrder) {
+void ServerService::broadcastInitializedGame(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
+                                             QVector<QString>& currentTokens, QVector<QString>& allTokens,
+                                             QVector<Player*>& playerOrder) {
 
     QVariantMap map;
     map.insert("type", "initializedGame");
 
-    QVariantList tileList;
-    for (const Tile &tile : allTiles) {
-        tileList.append(tile.toVariant());
+    QVariantList currentTilesList;
+    for (const Tile &tile : currentTiles) {
+        currentTilesList.append(tile.toVariant());
     }
-    map.insert("tiles", tileList);
-    map.insert("tokens", QVariant::fromValue(allTokens));
+    map.insert("currentTiles", currentTilesList);
+
+    QVariantList allTilesList;
+    for (const Tile &tile : allTiles) {
+        allTilesList.append(tile.toVariant());
+    }
+    map.insert("allTiles", allTilesList);
+
+    map.insert("currentTokens", QVariant::fromValue(currentTokens));
+    map.insert("allTokens", QVariant::fromValue(allTokens));
 
     QVariantList playerList;
     for (const Player *player : playerOrder) {

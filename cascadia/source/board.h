@@ -89,7 +89,6 @@ public:
     void disableForceEndTurn() const;
 
     void setCurrentTokens(const QVector<Token *> &newCurrentTokens);
-
     void setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons);
 
 public slots:

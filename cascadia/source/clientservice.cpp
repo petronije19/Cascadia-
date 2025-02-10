@@ -161,29 +161,41 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     }
 
     else if (type == "initializedGame") {
-        QVariantList tileVarList = json["tiles"].toList();
-        QVariantList tokenVarList = json["tokens"].toList();
-        QVariantList playerVarList = json["players"].toList();
+        QVariantList currentTiles = json["currentTiles"].toList();
+        QVariantList allTiles = json["allTiles"].toList();
+        QVariantList currentTokens = json["currentTokens"].toList();
+        QVariantList allTokens = json["allTokens"].toList();
+        QVariantList players = json["players"].toList();
 
-        QList<Tile> tileList;
-        for (const QVariant &var : tileVarList) {
-            Tile tile = var.value<Tile>();
-            tileList.append(tile);
+        QList<Tile> currentTilesList;
+        for (const QVariant &var : currentTiles) {
+            QVariantMap tileMap = var.toMap();
+            Tile tile;
+            tile.fromVariant(tileMap);
+            currentTilesList.append(tile);
         }
-        QList<QString> tokenList;
-        for (const QVariant &var : tokenVarList) {
-            tokenList.append(var.toString());
+        QList<Tile> allTilesList;
+        for (const QVariant &var : allTiles) {
+            QVariantMap tileMap = var.toMap();
+            Tile tile;
+            tile.fromVariant(tileMap);
+            allTilesList.append(tile);
         }
-        QList<Player *> playerList;
-        for (const QVariant &var : playerVarList) {
-            Player *player = qvariant_cast<Player *>(var);
-            if (player) {
-                playerList.append(player);
-            } else {
-                qWarning() << "ClientService: Failed to convert QVariant to Player*";
-            }
+        QList<QString> currentTokensList;
+        for (const QVariant &var : currentTokens) {
+            currentTokensList.append(var.toString());
         }
-        emit gameInitialized(tileList, tokenList, playerList);
+        QList<QString> allTokensList;
+        for (const QVariant &var : allTokens) {
+            allTokensList.append(var.toString());
+        }
+        QList<Player*> playerList;
+        for (const QVariant &var : players) {
+            Player* player = new Player();
+            player->fromVariant(var);
+            playerList.append(player);
+        }
+        emit gameInitialized(currentTilesList, allTilesList, currentTokensList, allTokensList, playerList);
     }
 
     else if (type == "move") {

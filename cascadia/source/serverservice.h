@@ -22,9 +22,9 @@ public:
 
     void broadcastBoard(QVector<Hexagon*> &currentHexagons,
                         QVector<Token*> &currentTokens);
-    void broadcastInitializedGame(QVector<Tile> &allTiles,
-                                  QVector<QString> &allTokens,
-                                  QVector<Player*> &playerOrder);
+    void broadcastInitializedGame(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
+                                  QVector<QString>& currentTokens, QVector<QString>& allTokens,
+                                  QVector<Player*>& playerOrder);
     void addNewPlayer(Player* player);
 
     void setHostSocket(QTcpSocket *newHostSocket);

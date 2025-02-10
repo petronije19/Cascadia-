@@ -33,7 +33,8 @@ public slots:
     void on_startMultiplayerGame();
 
     void on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens);
-    void on_gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
+    void on_gameInitialized(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
+                            QVector<QString>& currentTokens, QVector<QString>& allTokens,
                             QVector<Player*>& playerOrder);
     void on_moveReceived(TileData *placedTileData,
                          TileData *placedTokenTileData,

@@ -154,10 +154,14 @@ void Controller::startHostGame(Player *player) {
     QVector<Token*> tokens = board->getCurrentTokens();
 
     QVector<Tile> allTiles = sg->allTiles();
+    QVector<Tile> currentTiles = sg->currentTiles();
     QVector<QString> allTokens = sg->allTokens();
+    QVector<QString> currentTokens = sg->currentTokens();
     QVector<Player*> playerOrder = sp->playerOrder();
 
-    // serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
+    serverService->broadcastInitializedGame(currentTiles, allTiles,
+                                            currentTokens, allTokens,
+                                            playerOrder);
     serverService->broadcastBoard(hexagons, tokens);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
@@ -189,18 +193,15 @@ void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
-void Controller::on_gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
+void Controller::on_gameInitialized(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
+                                    QVector<QString>& currentTokens, QVector<QString>& allTokens,
                                     QVector<Player*>& playerOrder){
     if(serverService) {
         return;
     }
 
-    // odakle dobija ove info bese?
-    // game = new Game(sg->currentTiles(), allTiles,
-    //                 sg->currentTokens(), allTokens,
-    //                 board, playerOrder);
-    game = new Game(allTiles, allTiles,
-                    allTokens, allTokens,
+    game = new Game(currentTiles, allTiles,
+                    currentTokens, allTokens,
                     board, playerOrder);
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();

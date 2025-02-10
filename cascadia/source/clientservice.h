@@ -27,7 +27,8 @@ signals:
 
     void messageReceived(const QString& username, const QString &message);
     void boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens);
-    void gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
+    void gameInitialized(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
+                         QVector<QString>& currentTokens, QVector<QString>& allTokens,
                          QVector<Player*>& playerOrder);
     void moveReceived(TileData *placedTileData,
                       TileData *placedTokenTileData,
