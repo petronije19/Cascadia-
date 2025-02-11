@@ -133,57 +133,52 @@ void ClientService::on_messageReceived(const QByteArray &data) {
         // emit clientConnected(username);
     }
 
+    // QVector<Tile>& currentTiles,
+    // QVector<QString>& currentTokensNames,
+    // QVector<Token*> &currentTokens
     else if (type == "board") {
-        QVariantList hexagonVarList = json["hexagons"].toList();
-        QVariantList tokenVarList = json["tokens"].toList();
+        QVariantList currentTiles = json["currentTiles"].toList();
+        QVariantList currentTokensNames = json["currentTokensNames"].toList();
+        QVariantList currentTokens = json["currentTokens"].toList();
 
-        QList<Hexagon*> hexagonList;
-        for (const QVariant &var : hexagonVarList) {
+        QList<Tile> currentTilesList;
+        for (const QVariant &var : currentTiles) {
             if (!var.isValid() || !var.canConvert(QMetaType::QVariantMap)) {
                 qWarning() << "ClientService: Invalid Hexagon QVariant";
                 continue;
             }
-            Hexagon* hexagon = new Hexagon();
-            hexagon->fromVariant(var);
-            hexagonList.append(hexagon);
+            Tile tile;
+            tile.fromVariant(var);
+            currentTilesList.append(tile);
         }
-        QList<Token*> tokenList;
-        for (const QVariant &var : tokenVarList) {
+        QList<QString> currentTokensNamesList;
+        for (const QVariant &var : currentTokensNames) {
+            currentTokensNamesList.append(var.toString());
+        }
+        QList<Token*> currentTokensList;
+        for (const QVariant &var : currentTokens) {
             if (!var.isValid() || !var.canConvert(QMetaType::QVariantMap)) {
                 qWarning() << "ClientService: Invalid Token QVariant";
                 continue;
             }
             Token* token = new Token();
             token->fromVariant(var);
-            tokenList.append(token);
+            currentTokensList.append(token);
         }
-        emit boardReceived(hexagonList, tokenList);
+        emit boardReceived(currentTilesList, currentTokensNamesList, currentTokensList);
     }
 
     else if (type == "initializedGame") {
-        QVariantList currentTiles = json["currentTiles"].toList();
         QVariantList allTiles = json["allTiles"].toList();
-        QVariantList currentTokens = json["currentTokens"].toList();
         QVariantList allTokens = json["allTokens"].toList();
         QVariantList players = json["players"].toList();
 
-        QList<Tile> currentTilesList;
-        for (const QVariant &var : currentTiles) {
-            QVariantMap tileMap = var.toMap();
-            Tile tile;
-            tile.fromVariant(tileMap);
-            currentTilesList.append(tile);
-        }
         QList<Tile> allTilesList;
         for (const QVariant &var : allTiles) {
             QVariantMap tileMap = var.toMap();
             Tile tile;
             tile.fromVariant(tileMap);
             allTilesList.append(tile);
-        }
-        QList<QString> currentTokensList;
-        for (const QVariant &var : currentTokens) {
-            currentTokensList.append(var.toString());
         }
         QList<QString> allTokensList;
         for (const QVariant &var : allTokens) {
@@ -195,7 +190,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
             player->fromVariant(var);
             playerList.append(player);
         }
-        emit gameInitialized(currentTilesList, allTilesList, currentTokensList, allTokensList, playerList);
+        emit gameInitialized(allTilesList, allTokensList, playerList);
     }
 
     else if (type == "move") {

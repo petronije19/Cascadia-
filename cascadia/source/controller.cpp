@@ -150,19 +150,15 @@ void Controller::startHostGame(Player *player) {
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
-    QVector<Hexagon*> hexagons = board->getCurrentHexagons();
-    QVector<Token*> tokens = board->getCurrentTokens();
-
+    QVector<Token*> currentTokens = board->getCurrentTokens();
     QVector<Tile> allTiles = sg->allTiles();
     QVector<Tile> currentTiles = sg->currentTiles();
     QVector<QString> allTokens = sg->allTokens();
-    QVector<QString> currentTokens = sg->currentTokens();
+    QVector<QString> currentTokensNames = sg->currentTokens();
     QVector<Player*> playerOrder = sp->playerOrder();
 
-    serverService->broadcastInitializedGame(currentTiles, allTiles,
-                                            currentTokens, allTokens,
-                                            playerOrder);
-    serverService->broadcastBoard(hexagons, tokens);
+    serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
+    // serverService->broadcastBoard(currentTiles, currentTokensNames, currentTokens);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
@@ -172,7 +168,9 @@ void Controller::startClientGame(Player *player) {
     clientService->sendPlayer(player);
 }
 
-void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens){
+void Controller::on_boardReceived(QVector<Tile>& currentTiles,
+                                  QVector<QString>& currentTokensNames,
+                                  QVector<Token*> &currentTokens){
 
     // za sada se poruka salje ali ne menjamo board, popraviti ako moze da se uopste ne salje poruka
     if(serverService) {
@@ -183,9 +181,10 @@ void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& 
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
-    board->setCurrentHexagons(hexagons);
-    board->setCurrentTokens(tokens);
     mainWindow->setBoard(board);
+
+    // m_currentTiles.set(currentTiles);
+    // m_currentTokens.set(currentTokensNames);
 
     connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
     connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
@@ -193,15 +192,15 @@ void Controller::on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
-void Controller::on_gameInitialized(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
-                                    QVector<QString>& currentTokens, QVector<QString>& allTokens,
+void Controller::on_gameInitialized(QVector<Tile>& allTiles,
+                                    QVector<QString>& allTokens,
                                     QVector<Player*>& playerOrder){
     if(serverService) {
         return;
     }
 
-    game = new Game(currentTiles, allTiles,
-                    currentTokens, allTokens,
+    game = new Game(m_currentTiles, allTiles,
+                    m_currentTokens, allTokens,
                     board, playerOrder);
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();

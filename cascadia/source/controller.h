@@ -32,9 +32,11 @@ public slots:
     void on_usernameChanged(const QString &username);
     void on_startMultiplayerGame();
 
-    void on_boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens);
-    void on_gameInitialized(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
-                            QVector<QString>& currentTokens, QVector<QString>& allTokens,
+    void on_boardReceived(QVector<Tile>& currentTiles,
+                          QVector<QString>& currentTokensNames,
+                          QVector<Token*> &currentTokens);
+    void on_gameInitialized(QVector<Tile>& allTiles,
+                            QVector<QString>& allTokens,
                             QVector<Player*>& playerOrder);
     void on_moveReceived(TileData *placedTileData,
                          TileData *placedTokenTileData,
@@ -58,6 +60,10 @@ private:
     Player *player;
     Game *game;
     Board* board;
+
+    QVector<Tile> m_currentTiles;
+    QVector<QString> m_currentTokens;
+
 };
 
 #endif // CONTROLLER_H

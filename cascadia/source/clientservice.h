@@ -26,9 +26,11 @@ signals:
     void disconnectedFromServer();
 
     void messageReceived(const QString& username, const QString &message);
-    void boardReceived(QVector<Hexagon*>& hexagons, QVector<Token*>& tokens);
-    void gameInitialized(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
-                         QVector<QString>& currentTokens, QVector<QString>& allTokens,
+    void boardReceived(QVector<Tile>& currentTiles,
+                       QVector<QString>& currentTokensNames,
+                       QVector<Token*> &currentTokens);
+    void gameInitialized(QVector<Tile>& allTiles,
+                         QVector<QString>& allTokens,
                          QVector<Player*>& playerOrder);
     void moveReceived(TileData *placedTileData,
                       TileData *placedTokenTileData,

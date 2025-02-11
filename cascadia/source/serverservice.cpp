@@ -29,36 +29,12 @@ QVector<Player*> ServerService::getPlayers() {
     return server->getPlayers();
 }
 
-void ServerService::broadcastBoard(QVector<Hexagon *> &currentHexagons, QVector<Token *> &currentTokens) {
+void ServerService::broadcastBoard(QVector<Tile>& currentTiles,
+                                   QVector<QString>& currentTokensNames,
+                                   QVector<Token*> &currentTokens) {
 
     QVariantMap map;
     map.insert("type", "board");
-
-    QVariantList hexagonList;
-    for (Hexagon *hex : currentHexagons) {
-        hexagonList.append(hex->toVariant());
-    }
-
-    QVariantList tokenList;
-    for (Token *token : currentTokens) {
-        tokenList.append(token->toVariant());
-    }
-
-    map.insert("hexagons", hexagonList);
-    map.insert("tokens", tokenList);
-
-    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
-    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
-
-    server->sendMessageToAllClients(jsonString);
-}
-
-void ServerService::broadcastInitializedGame(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
-                                             QVector<QString>& currentTokens, QVector<QString>& allTokens,
-                                             QVector<Player*>& playerOrder) {
-
-    QVariantMap map;
-    map.insert("type", "initializedGame");
 
     QVariantList currentTilesList;
     for (const Tile &tile : currentTiles) {
@@ -66,13 +42,32 @@ void ServerService::broadcastInitializedGame(QVector<Tile>& currentTiles, QVecto
     }
     map.insert("currentTiles", currentTilesList);
 
+    map.insert("currentTokensNames", QVariant::fromValue(currentTokensNames));
+
+    QVariantList tokenList;
+    for (Token *token : currentTokens) {
+        tokenList.append(token->toVariant());
+    }
+    map.insert("currentTokens", tokenList);
+
+    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
+
+    server->sendMessageToAllClients(jsonString);
+}
+
+void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
+                                             QVector<QString>& allTokens,
+                                             QVector<Player*>& playerOrder) {
+
+    QVariantMap map;
+    map.insert("type", "initializedGame");
+
     QVariantList allTilesList;
     for (const Tile &tile : allTiles) {
         allTilesList.append(tile.toVariant());
     }
     map.insert("allTiles", allTilesList);
-
-    map.insert("currentTokens", QVariant::fromValue(currentTokens));
     map.insert("allTokens", QVariant::fromValue(allTokens));
 
     QVariantList playerList;
@@ -82,8 +77,8 @@ void ServerService::broadcastInitializedGame(QVector<Tile>& currentTiles, QVecto
     map.insert("players", playerList);
 
     QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
-    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
 
+    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
     server->sendMessageToAllClients(jsonString);
 }
 

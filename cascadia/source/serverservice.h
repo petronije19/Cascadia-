@@ -19,11 +19,11 @@ public:
     quint16 startServer();
     QVector<QString> getUsernames();
     QVector<Player*> getPlayers();
-
-    void broadcastBoard(QVector<Hexagon*> &currentHexagons,
+    void broadcastBoard(QVector<Tile>& currentTiles,
+                        QVector<QString>& currentTokensNames,
                         QVector<Token*> &currentTokens);
-    void broadcastInitializedGame(QVector<Tile>& currentTiles, QVector<Tile>& allTiles,
-                                  QVector<QString>& currentTokens, QVector<QString>& allTokens,
+    void broadcastInitializedGame(QVector<Tile>& allTiles,
+                                  QVector<QString>& allTokens,
                                   QVector<Player*>& playerOrder);
     void addNewPlayer(Player* player);
 
