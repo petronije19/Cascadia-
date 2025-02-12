@@ -87,7 +87,7 @@ void Server::printServerAddress() {
 
 void Server::sendMessageToAllClients(const QString &message) {
     for (QTcpSocket *client : clients) {
-        client->write(message.toUtf8());
+        client->write(message.toUtf8() + "\n");
         client->flush();
     }
 }
@@ -95,7 +95,7 @@ void Server::sendMessageToAllClients(const QString &message) {
 void Server::sendMessageToAllClientsExcept(const QString &message, QTcpSocket *senderSocket) {
     for(QTcpSocket *client : clients) {
         if(client != senderSocket) {
-            client->write(message.toUtf8());
+            client->write(message.toUtf8() + "\n");
             client->flush();
         }
     }

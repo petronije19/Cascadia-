@@ -24,9 +24,6 @@ QVariant Token::toVariant() const {
     map.insert("index", index);
     map.insert("radius", radius);
 
-    // TODO:
-    // map.insert("animal", placedToken);
-
     return map;
 }
 
@@ -36,11 +33,6 @@ void Token::fromVariant(const QVariant &variant) {
 
     index = map.value("index").toInt();
     radius = map.value("radius").toDouble();
-
-    // TODO:
-    // QString animal = map.value("animal").toString();
-    // displayTokenImage(animal);
-    // displayTokenImage("bear");
 }
 
 void Token::initPixmap() {

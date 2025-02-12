@@ -158,7 +158,7 @@ void Controller::startHostGame(Player *player) {
     QVector<Player*> playerOrder = sp->playerOrder();
 
     serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
-    // serverService->broadcastBoard(currentTiles, currentTokensNames, currentTokens);
+    serverService->broadcastBoard(currentTiles, currentTokensNames, currentTokens);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }

@@ -65,11 +65,16 @@ void Client::on_readyRead() {
 
     if (!m_socket) return;
 
-    QByteArray data = m_socket->readAll();
+    static QByteArray buffer;
+    buffer.append(m_socket->readAll());
 
-    qDebug() << "Client: Sent QByteArray to ClientService";
-
-    emit messageReceived(data);
+    while (buffer.contains("\n")) {
+        int index = buffer.indexOf("\n");
+        QByteArray messageData = buffer.left(index);
+        buffer.remove(0, index + 1);
+        qDebug() << "Client: Sent QByteArray to ClientService";
+        emit messageReceived(messageData);
+    }
 }
 
 //kada klijent prekine vezu (iz GUI)

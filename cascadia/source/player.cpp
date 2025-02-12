@@ -51,6 +51,7 @@ void Player::fromVariant(const QVariant &variant) {
 
     m_playerId = map.value("m_playerId", -1).toInt();
 
+    m_hexagonGrid = new HexagonGrid();
     m_hexagonGrid->fromVariant(map.value("m_hexagonGrid"));
     // ne moze HexagonGrid* m_hexagonGrid = map.value("m_hexagonGrid").fromVariant();
     // jer fromVariant() nije definisan tako da alocira novi objekat

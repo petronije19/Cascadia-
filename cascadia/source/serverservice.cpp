@@ -76,10 +76,22 @@ void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
     }
     map.insert("players", playerList);
 
-    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
 
-    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
-    server->sendMessageToAllClients(jsonString);
+    // Kompresujemo samo JSON podatke
+    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
+    QByteArray compressedData = qCompress(jsonDoc.toJson(QJsonDocument::Compact));
+
+    // Pravimo novi JSON koji sadrži "type" i kompresovane podatke
+    QVariantMap compressedMap;
+    compressedMap.insert("type", "initializedGame");
+    compressedMap.insert("compressed", true);
+    compressedMap.insert("data", QString::fromUtf8(compressedData.toBase64()));
+
+    // Finalni JSON koji server salje
+    QJsonDocument finalDoc = QJsonDocument::fromVariant(compressedMap);
+    QString finalJsonString = QString::fromUtf8(finalDoc.toJson(QJsonDocument::Compact));
+
+    server->sendMessageToAllClients(finalJsonString);
 }
 
 void ServerService::addNewPlayer(Player *player) {

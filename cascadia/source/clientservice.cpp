@@ -113,6 +113,24 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     qDebug() << "ClientService: Message received: ";
     qDebug() << "[type]: " << type;
 
+
+    // Ako postoje kompresovani podaci, dekompresujemo ih
+    if (json.contains("compressed") && json["compressed"].toBool()) {
+
+        QByteArray compressedData = QByteArray::fromBase64(json["data"].toString().toUtf8());
+        QByteArray decompressedData = qUncompress(compressedData);
+
+        if (decompressedData.isEmpty()) {
+            qWarning() << "ClientService: Failed to decompress data! Invalid format?";
+            return;
+        }
+
+        // Pretvaramo dekompresovane podatke nazad u JSON
+        QJsonDocument decompressedDoc = QJsonDocument::fromJson(decompressedData);
+        json = decompressedDoc.toVariant().toMap();
+    }
+
+
     if (type == "disconnect") {
         client->on_disconnectedFromServer();
     }
@@ -133,9 +151,6 @@ void ClientService::on_messageReceived(const QByteArray &data) {
         // emit clientConnected(username);
     }
 
-    // QVector<Tile>& currentTiles,
-    // QVector<QString>& currentTokensNames,
-    // QVector<Token*> &currentTokens
     else if (type == "board") {
         QVariantList currentTiles = json["currentTiles"].toList();
         QVariantList currentTokensNames = json["currentTokensNames"].toList();
