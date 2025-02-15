@@ -214,6 +214,8 @@ void Board::setIsMultiplayer(bool newIsMultiplayer) {
 
 void Board::setCurrentPlayer(Player *newCurrentPlayer) {
     currentPlayer = newCurrentPlayer;
+    currentPlayerLabel->setText(newCurrentPlayer->playerName());
+    qDebug() << currentPlayerLabel->text();
 }
 
 QLabel *Board::getCurrentPlayerLabel() const {
@@ -338,8 +340,8 @@ QGraphicsView* Board::createCentralView() {
     view->setStyleSheet(QString("CustomGraphicsView {border: 4px solid #333333;}"));
     view->setFixedSize(1129, 600);
 
-    //HexagonGrid *hexagonGrid = getCurrentPlayer()->hexagonGrid();
-    //hexagonGrid->drawGrid(centralScene);
+    // HexagonGrid *hexagonGrid = getCurrentPlayer()->hexagonGrid();
+    // hexagonGrid->drawGrid(centralScene);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

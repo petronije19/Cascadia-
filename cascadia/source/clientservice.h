@@ -25,6 +25,7 @@ signals:
     void connectedToServer();
     void disconnectedFromServer();
 
+    void startGame();
     void messageReceived(const QString& username, const QString &message);
     void boardReceived(QVector<Tile>& currentTiles,
                        QVector<QString>& currentTokensNames,

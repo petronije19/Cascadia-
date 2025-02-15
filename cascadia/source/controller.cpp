@@ -12,8 +12,6 @@ Controller::Controller(QObject *parent)
 
     lobbyView = new LobbyView(mainWindow);
     lobbyView->setPort(currentPort);
-
-    connect(lobbyView, &LobbyView::startMultiplayerGame, this, &Controller::on_startMultiplayerGame);
 }
 
 Controller::~Controller() {
@@ -37,6 +35,12 @@ void Controller::createLobby(const QString &username) {
 
     serverService = new ServerService();
 
+    connect(lobbyView, &LobbyView::startMultiplayerGame, this, [this](){
+        //posalji klijentima signal
+        serverService->startMultiplayerGame();
+        on_startMultiplayerGame();
+    });
+
     connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
     connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
     connect(serverService, &ServerService::serverStopped, mainWindow, &MainWindow::backToMainMenu);
@@ -56,6 +60,7 @@ void Controller::createLobby(const QString &username) {
 
 void Controller::joinLobby() {
 
+    serverService = nullptr;
     clientService = new ClientService();
     lobbyView->renderConnectToHostView();
 
@@ -63,6 +68,7 @@ void Controller::joinLobby() {
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::cancelWaiting, clientService, &ClientService::on_clientDisconnected);
 
+    connect(clientService, &ClientService::startGame, this, &Controller::on_startMultiplayerGame);
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::notifyHost);
     connect(clientService, &ClientService::connectedToServer, lobbyView, &LobbyView::renderClientWaitingView);
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);
@@ -108,17 +114,17 @@ void Controller::startSinglePlayerGame() {
 void Controller::on_startMultiplayerGame() {
 
     player = new Player(m_username);
-    qDebug() << player->getPlayerId();
 
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
     connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
     connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
 
-    if(serverService) {
-        startHostGame(player);
-    }
-    else {
+    if(!serverService) {
         startClientGame(player);
+    }
+    //TODO: sacekaj signal od klijenta!
+    else {
+        startHostGame(player);
     }
 }
 
@@ -129,7 +135,7 @@ void Controller::startHostGame(Player *player) {
     QVector<QString> playerNames = serverService->getUsernames();
     qDebug() << "First player: " + playerNames.first();
     qDebug() << "Last player: " + playerNames.last();
-    SetupGame *sg = new SetupGame(1, playerNames);
+    SetupGame *sg = new SetupGame(playerNames.length(), playerNames);
 
     QVector<Player*> players = serverService->getPlayers();
     qDebug() << "First player ID: ";
@@ -157,14 +163,15 @@ void Controller::startHostGame(Player *player) {
     QVector<QString> currentTokensNames = sg->currentTokens();
     QVector<Player*> playerOrder = sp->playerOrder();
 
-    serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
     serverService->broadcastBoard(currentTiles, currentTokensNames, currentTokens);
+    serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
 void Controller::startClientGame(Player *player) {
 
+    lobbyView->renderStartGameView();
     clientService->sendPlayer(player);
 }
 
@@ -181,14 +188,16 @@ void Controller::on_boardReceived(QVector<Tile>& currentTiles,
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
+    // board->setCurrentPlayer(player);
     mainWindow->setBoard(board);
 
-    // m_currentTiles.set(currentTiles);
-    // m_currentTokens.set(currentTokensNames);
+    setCurrentTiles(currentTiles);
+    setCurrentTokens(currentTokensNames);
 
     connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
     connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
+    qDebug() << board->getCurrentPlayer()->playerName();
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
@@ -215,4 +224,12 @@ void Controller::on_moveReceived(TileData *placedTileData,
                                  TileData *newTile,
                                  QString newToken){
 
+}
+
+void Controller::setCurrentTokens(const QVector<QString> &newCurrentTokens) {
+    m_currentTokens = newCurrentTokens;
+}
+
+void Controller::setCurrentTiles(const QVector<Tile> &newCurrentTiles) {
+    m_currentTiles = newCurrentTiles;
 }

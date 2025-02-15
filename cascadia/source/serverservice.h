@@ -19,6 +19,7 @@ public:
     quint16 startServer();
     QVector<QString> getUsernames();
     QVector<Player*> getPlayers();
+    void startMultiplayerGame();
     void broadcastBoard(QVector<Tile>& currentTiles,
                         QVector<QString>& currentTokensNames,
                         QVector<Token*> &currentTokens);

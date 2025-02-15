@@ -85,7 +85,12 @@ void LobbyView::renderHostView() {
     page->setLayout(VBLayout);
 
     QObject::connect(btns[0], &QPushButton::clicked, this, [this](){
+
         renderStartGameView();
+
+        //poslati signal controlleru da zapocne igru
+        emit startMultiplayerGame();
+
     });
     QObject::connect(btns[1], &QPushButton::clicked, this, &LobbyView::stopServerRequested);
 }
@@ -119,11 +124,11 @@ void LobbyView::renderStartGameView() {
             if (item->widget()) {
                 item->widget()->setVisible(false);
                 item->widget()->setParent(nullptr);
+                item->widget()->deleteLater();
             }
             delete item;
         }
-
-        delete oldLayout;
+        // oldLayout->deleteLater();
     }
 
     MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
@@ -132,15 +137,7 @@ void LobbyView::renderStartGameView() {
             mainWindow->board = nullptr;
         }
     }
-
-    // page->setLayout(VBLayout);
-    // page->update();
-
     // QObject::connect(backButton, &QPushButton::clicked, mainWindow, &MainWindow::backToMainMenu);
-
-
-    //poslati signal controlleru da zapocne igru
-    emit startMultiplayerGame();
 }
 
 void LobbyView::setPort(quint16 port)
@@ -198,7 +195,8 @@ void LobbyView::renderConnectToHostView() {
 
     QLineEdit *ipInput = new QLineEdit();
     ipInput->setFixedSize(200, 30);
-    ipInput->setPlaceholderText("e.g. 192.168.1.1");
+    ipInput->setText("192.168.185.1");
+    // ipInput->setPlaceholderText("e.g. 192.168.185.1");
     ipInput->setStyleSheet("font-size: 16px;");
     VBLayout->addWidget(ipInput, 0, Qt::AlignHCenter);
 
@@ -254,23 +252,10 @@ void LobbyView::renderClientWaitingView() {
             ->findChild<QStackedWidget *>("stackedWidget")
         );
 
-    currentWidget->setCurrentIndex(6);
+    currentWidget->setCurrentIndex(7);
 
-    QWidget *page = currentWidget->widget(6);
+    QWidget *page = currentWidget->widget(7);
     if (!page) return;
-
-    // ne radi kada se brise ovako
-    // if (page->layout()) {
-    //     QLayout *oldLayout = page->layout();
-    //     QLayoutItem *item;
-    //     while ((item = oldLayout->takeAt(0)) != nullptr) {
-    //         if (item->widget()) {
-    //             item->widget()->setParent(nullptr);
-    //         }
-    //         delete item;
-    //     }
-    //     delete oldLayout;
-    // }
 
     QVBoxLayout *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(10);

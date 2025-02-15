@@ -217,6 +217,10 @@ void ClientService::on_messageReceived(const QByteArray &data) {
                           turn.getNewTile(), turn.getNewToken());
     }
 
+    else if (type == "startGame") {
+        emit startGame();
+    }
+
     else {
         qWarning() << "ClientService: Unknown message type received:" << type;
     }

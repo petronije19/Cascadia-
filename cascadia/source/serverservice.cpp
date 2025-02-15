@@ -29,6 +29,15 @@ QVector<Player*> ServerService::getPlayers() {
     return server->getPlayers();
 }
 
+void ServerService::startMultiplayerGame() {
+
+    QVariantMap map;
+    map.insert("type", "startGame");
+    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
+    server->sendMessageToAllClientsExcept(jsonString, hostSocket);
+}
+
 void ServerService::broadcastBoard(QVector<Tile>& currentTiles,
                                    QVector<QString>& currentTokensNames,
                                    QVector<Token*> &currentTokens) {

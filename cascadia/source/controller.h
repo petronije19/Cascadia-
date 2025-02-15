@@ -26,6 +26,9 @@ public:
     void startHostGame(Player *player);
     void startClientGame(Player *player);
 
+    void setCurrentTiles(const QVector<Tile> &newCurrentTiles);
+    void setCurrentTokens(const QVector<QString> &newCurrentTokens);
+
 public slots:
     void createLobby(const QString &username);
     void joinLobby();

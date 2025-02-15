@@ -30,8 +30,6 @@ Game::Game(QVector<Tile> currentTiles,
     m_currentPlayer = m_playerOrder[0];
     m_turn = new Turn();
 
-    m_board->setCurrentPlayer(m_currentPlayer);
-    m_board->updateCurrentPlayerLabel();
     if(m_playerOrder.size() == 1){
         m_singleplayer = true;
     }

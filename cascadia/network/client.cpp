@@ -34,7 +34,7 @@ void Client::sendMessage(const QString &jsonString)
     m_socket->write(messageData);
     m_socket->flush();
 
-    qDebug() << "Client: JSON message sent to server: " << jsonString;
+    // qDebug() << "Client: JSON message sent to server: " << jsonString;
 }
 
 void Client::setUsername(const QString &username) {
