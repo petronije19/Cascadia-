@@ -113,38 +113,46 @@ void Controller::startSinglePlayerGame() {
 
 void Controller::on_startMultiplayerGame() {
 
-    player = new Player(m_username);
-
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
     connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
     connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
 
     if(!serverService) {
-        startClientGame(player);
+        startClientGame();
     }
     //TODO: sacekaj signal od klijenta!
     else {
-        startHostGame(player);
+        startHostGame();
     }
 }
 
-void Controller::startHostGame(Player *player) {
+void Controller::startHostGame() {
 
-    serverService->addNewPlayer(player);
-
+    //server vec ima sve username-ove
     QVector<QString> playerNames = serverService->getUsernames();
     qDebug() << "First player: " + playerNames.first();
     qDebug() << "Last player: " + playerNames.last();
     SetupGame *sg = new SetupGame(playerNames.length(), playerNames);
 
-    QVector<Player*> players = serverService->getPlayers();
+    QVector<Player*> players;
+    for (auto playerName : playerNames) {
+        Player* player = new Player(playerName);
+        players.append(player);
+    }
     qDebug() << "First player ID: ";
     qDebug() <<  players.first()->getPlayerId();
     qDebug() << "Last player ID: ";
     qDebug() << players.last()->getPlayerId();
+
     SetupPlayers *sp = new SetupPlayers(players);
 
-    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
+    for (auto player : players) {
+        if(player->playerName() == m_username) {
+            m_player = player;
+        }
+    }
+
+    board = new Board(mainWindow, mainWindow->getBackgroundColor(), m_player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
     mainWindow->setBoard(board);
@@ -169,10 +177,9 @@ void Controller::startHostGame(Player *player) {
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
-void Controller::startClientGame(Player *player) {
+void Controller::startClientGame() {
 
     lobbyView->renderStartGameView();
-    clientService->sendPlayer(player);
 }
 
 void Controller::on_boardReceived(QVector<Tile>& currentTiles,
@@ -185,6 +192,8 @@ void Controller::on_boardReceived(QVector<Tile>& currentTiles,
     }
 
     qDebug() << "Controller: board info received!";
+    //TODO: poslati postojeci player
+    Player* player = new Player(m_username);
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
@@ -208,6 +217,11 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
         return;
     }
 
+    for (auto player : playerOrder) {
+        if(player->playerName() == m_username) {
+            m_player = player;
+        }
+    }
     game = new Game(m_currentTiles, allTiles,
                     m_currentTokens, allTokens,
                     board, playerOrder);

@@ -23,8 +23,8 @@ public:
     ~Controller();
 
     void startSinglePlayerGame();
-    void startHostGame(Player *player);
-    void startClientGame(Player *player);
+    void startHostGame();
+    void startClientGame();
 
     void setCurrentTiles(const QVector<Tile> &newCurrentTiles);
     void setCurrentTokens(const QVector<QString> &newCurrentTokens);
@@ -60,7 +60,7 @@ private:
     ClientService *clientService = nullptr;
     quint16 currentPort = 12345;
     QString m_username;
-    Player *player;
+    Player* m_player;
     Game *game;
     Board* board;
 
