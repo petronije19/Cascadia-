@@ -38,12 +38,22 @@ void ServerService::startMultiplayerGame() {
     server->sendMessageToAllClientsExcept(jsonString, hostSocket);
 }
 
-void ServerService::broadcastBoard(QVector<Tile>& currentTiles,
-                                   QVector<QString>& currentTokensNames,
-                                   QVector<Token*> &currentTokens) {
-
+void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
+                                             QVector<QString>& allTokens,
+                                             QVector<Tile>& currentTiles,
+                                             QVector<QString>& currentTokensNames,
+                                             QVector<Token*> &currentTokens,
+                                             QVector<Player*>& playerOrder) {
     QVariantMap map;
-    map.insert("type", "board");
+    map.insert("type", "initializedGame");
+
+    QVariantList allTilesList;
+    for (const Tile &tile : allTiles) {
+        allTilesList.append(tile.toVariant());
+    }
+    map.insert("allTiles", allTilesList);
+    map.insert("allTokens", QVariant::fromValue(allTokens));
+
 
     QVariantList currentTilesList;
     for (const Tile &tile : currentTiles) {
@@ -59,25 +69,6 @@ void ServerService::broadcastBoard(QVector<Tile>& currentTiles,
     }
     map.insert("currentTokens", tokenList);
 
-    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
-    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
-
-    server->sendMessageToAllClients(jsonString);
-}
-
-void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
-                                             QVector<QString>& allTokens,
-                                             QVector<Player*>& playerOrder) {
-
-    QVariantMap map;
-    map.insert("type", "initializedGame");
-
-    QVariantList allTilesList;
-    for (const Tile &tile : allTiles) {
-        allTilesList.append(tile.toVariant());
-    }
-    map.insert("allTiles", allTilesList);
-    map.insert("allTokens", QVariant::fromValue(allTokens));
 
     QVariantList playerList;
     for (const Player *player : playerOrder) {
@@ -134,7 +125,7 @@ void ServerService::on_messageReceived(const QString& type, const QString& conte
     else if (type == "newClient") {
         qDebug() << "ServerService: New client connected:" << content;
     }
-    else if (type == "move" || type == "board" || type == "game") {
+    else if (type == "move" || type == "initializedGame") {
         qDebug() << "ServerService: Broadcasting message of type:" << type;
         server->sendMessageToAllClientsExcept(content, sender);
     }

@@ -30,7 +30,7 @@ QVariant HexagonGrid::toVariant() const {
         for (const Hexagon* hex : rowTiles) {
             row.append(hex->toVariant());
         }
-        matrix.append(row);
+        matrix.append(QVariant::fromValue(row));
     }
     map.insert("boardTiles", matrix);
 
@@ -39,6 +39,7 @@ QVariant HexagonGrid::toVariant() const {
 
 void HexagonGrid::fromVariant(const QVariant &variant) {
 
+    qDebug() << "HexagonGrid::fromVariant()";
     QVariantMap map = variant.toMap();
 
     rows = map.value("rows").toInt();
@@ -46,12 +47,14 @@ void HexagonGrid::fromVariant(const QVariant &variant) {
     hexSize = map.value("hexSize").toFloat();
 
     boardTiles.clear();
-
     QVariantList matrix = map.value("boardTiles").toList();
+    // qDebug() << matrix.length();
     for (const QVariant &rowVariant : matrix) {
         QVariantList rowList = rowVariant.toList();
+        // qDebug() << rowList.size();
         QVector<Hexagon*> row;
         for (const QVariant &hexVariant : rowList) {
+            // FIX: curenje memorije
             Hexagon* hex = new Hexagon();
             hex->fromVariant(hexVariant);
             row.append(hex);

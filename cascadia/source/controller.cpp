@@ -114,13 +114,11 @@ void Controller::startSinglePlayerGame() {
 void Controller::on_startMultiplayerGame() {
 
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
-    connect(clientService, &ClientService::boardReceived, this, &Controller::on_boardReceived);
     connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
 
     if(!serverService) {
         startClientGame();
     }
-    //TODO: sacekaj signal od klijenta!
     else {
         startHostGame();
     }
@@ -140,9 +138,9 @@ void Controller::startHostGame() {
         players.append(player);
     }
     qDebug() << "First player ID: ";
-    qDebug() <<  players.first()->getPlayerId();
+    qDebug() <<  players.first()->playerName();
     qDebug() << "Last player ID: ";
-    qDebug() << players.last()->getPlayerId();
+    qDebug() << players.last()->playerName();
 
     SetupPlayers *sp = new SetupPlayers(players);
 
@@ -150,11 +148,19 @@ void Controller::startHostGame() {
         if(player->playerName() == m_username) {
             m_player = player;
         }
+        qDebug() << player->playerName();
+        QVector<QVector<Hexagon*>> bt = player->hexagonGrid()->getBoardTiles();
+        if (!bt.isEmpty() && !bt.first().isEmpty()) {
+            qDebug() << "Prvi red postoji i sadrži elemente";
+        } else {
+            qDebug() << "Prvi red ne postoji ili je prazan";
+        }
     }
 
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), m_player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
+    board->setCurrentPlayer(m_player);
     mainWindow->setBoard(board);
 
     connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
@@ -171,8 +177,9 @@ void Controller::startHostGame() {
     QVector<QString> currentTokensNames = sg->currentTokens();
     QVector<Player*> playerOrder = sp->playerOrder();
 
-    serverService->broadcastBoard(currentTiles, currentTokensNames, currentTokens);
-    serverService->broadcastInitializedGame(allTiles, allTokens, playerOrder);
+    serverService->broadcastInitializedGame(allTiles, allTokens, currentTiles,
+                                            currentTokensNames, currentTokens,
+                                            playerOrder);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
@@ -182,36 +189,11 @@ void Controller::startClientGame() {
     lobbyView->renderStartGameView();
 }
 
-void Controller::on_boardReceived(QVector<Tile>& currentTiles,
-                                  QVector<QString>& currentTokensNames,
-                                  QVector<Token*> &currentTokens){
-
-    // za sada se poruka salje ali ne menjamo board, popraviti ako moze da se uopste ne salje poruka
-    if(serverService) {
-        return;
-    }
-
-    qDebug() << "Controller: board info received!";
-    //TODO: poslati postojeci player
-    Player* player = new Player(m_username);
-    board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
-    board->setIsMultiplayer(true);
-    board->createBoard(6);
-    // board->setCurrentPlayer(player);
-    mainWindow->setBoard(board);
-
-    setCurrentTiles(currentTiles);
-    setCurrentTokens(currentTokensNames);
-
-    connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
-    connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
-
-    qDebug() << board->getCurrentPlayer()->playerName();
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
-}
-
 void Controller::on_gameInitialized(QVector<Tile>& allTiles,
                                     QVector<QString>& allTokens,
+                                    QVector<Tile>& currentTiles,
+                                    QVector<QString>& currentTokensNames,
+                                    QVector<Token*> &currentTokens,
                                     QVector<Player*>& playerOrder){
     if(serverService) {
         return;
@@ -221,14 +203,43 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
         if(player->playerName() == m_username) {
             m_player = player;
         }
+        qDebug() << player->playerName();
+        QVector<QVector<Hexagon*>> bt = player->hexagonGrid()->getBoardTiles();
+        if (!bt.isEmpty() && !bt.first().isEmpty()) {
+            qDebug() << "Prvi red postoji i sadrži elemente";
+        } else {
+            qDebug() << "Prvi red ne postoji ili je prazan";
+        }
     }
-    game = new Game(m_currentTiles, allTiles,
-                    m_currentTokens, allTokens,
-                    board, playerOrder);
+    m_playerOrder = playerOrder;
+
+    qDebug() << "Controller: board info received!";
+    board = new Board(mainWindow, mainWindow->getBackgroundColor(), m_player);
+    board->setIsMultiplayer(true);
+    board->createBoard(6);
+    board->setCurrentPlayer(m_player);
+    mainWindow->setBoard(board);
+
+    setCurrentTiles(currentTiles);
+    setCurrentTokens(currentTokensNames);
+
+    connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
+    connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
+
+    qDebug() << board->getCurrentPlayer()->playerName();
+
+    QVector<Tile> m_allTiles = allTiles;
+    QVector<QString> m_allTokens = allTokens;
+
+    game = new Game(m_currentTiles, m_allTiles,
+                    m_currentTokens, m_allTokens,
+                    board, m_playerOrder);
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
+
+    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
 void Controller::on_moveReceived(TileData *placedTileData,

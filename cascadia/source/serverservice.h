@@ -20,11 +20,11 @@ public:
     QVector<QString> getUsernames();
     QVector<Player*> getPlayers();
     void startMultiplayerGame();
-    void broadcastBoard(QVector<Tile>& currentTiles,
-                        QVector<QString>& currentTokensNames,
-                        QVector<Token*> &currentTokens);
     void broadcastInitializedGame(QVector<Tile>& allTiles,
                                   QVector<QString>& allTokens,
+                                  QVector<Tile>& currentTiles,
+                                  QVector<QString>& currentTokensNames,
+                                  QVector<Token*> &currentTokens,
                                   QVector<Player*>& playerOrder);
     void addNewPlayer(Player* player);
 

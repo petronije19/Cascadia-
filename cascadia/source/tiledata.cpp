@@ -124,6 +124,7 @@ void TileData::fromVariant(const QVariant &variant) {
     animals.clear();
 
     const auto listAnimals = map.value("animals").toList();
+    qDebug((listAnimals.isEmpty()? "animals empty" : "ok"));
     for(const auto& animal : listAnimals) {
 
         // da je korisnicki definisan:

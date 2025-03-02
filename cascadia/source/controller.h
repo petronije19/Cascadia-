@@ -35,11 +35,11 @@ public slots:
     void on_usernameChanged(const QString &username);
     void on_startMultiplayerGame();
 
-    void on_boardReceived(QVector<Tile>& currentTiles,
-                          QVector<QString>& currentTokensNames,
-                          QVector<Token*> &currentTokens);
     void on_gameInitialized(QVector<Tile>& allTiles,
                             QVector<QString>& allTokens,
+                            QVector<Tile>& currentTiles,
+                            QVector<QString>& currentTokensNames,
+                            QVector<Token*> &currentTokens,
                             QVector<Player*>& playerOrder);
     void on_moveReceived(TileData *placedTileData,
                          TileData *placedTokenTileData,
@@ -47,11 +47,6 @@ public slots:
                          int playerId,
                          TileData *newTile,
                          QString newToken);
-
-signals:
-    void gameInitialized();
-    void boardReceived();
-    void moveReceived();
 
 private:
     MainWindow *mainWindow = nullptr;
@@ -66,6 +61,7 @@ private:
 
     QVector<Tile> m_currentTiles;
     QVector<QString> m_currentTokens;
+    QVector<Player*> m_playerOrder;
 
 };
 

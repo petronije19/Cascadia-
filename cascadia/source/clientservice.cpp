@@ -151,7 +151,22 @@ void ClientService::on_messageReceived(const QByteArray &data) {
         // emit clientConnected(username);
     }
 
-    else if (type == "board") {
+    else if (type == "initializedGame") {
+        QVariantList allTiles = json["allTiles"].toList();
+        QVariantList allTokens = json["allTokens"].toList();
+
+        QList<Tile> allTilesList;
+        for (const QVariant &var : allTiles) {
+            QVariantMap tileMap = var.toMap();
+            Tile tile;
+            tile.fromVariant(tileMap);
+            allTilesList.append(tile);
+        }
+        QList<QString> allTokensList;
+        for (const QVariant &var : allTokens) {
+            allTokensList.append(var.toString());
+        }
+
         QVariantList currentTiles = json["currentTiles"].toList();
         QVariantList currentTokensNames = json["currentTokensNames"].toList();
         QVariantList currentTokens = json["currentTokens"].toList();
@@ -180,32 +195,19 @@ void ClientService::on_messageReceived(const QByteArray &data) {
             token->fromVariant(var);
             currentTokensList.append(token);
         }
-        emit boardReceived(currentTilesList, currentTokensNamesList, currentTokensList);
-    }
 
-    else if (type == "initializedGame") {
-        QVariantList allTiles = json["allTiles"].toList();
-        QVariantList allTokens = json["allTokens"].toList();
         QVariantList players = json["players"].toList();
 
-        QList<Tile> allTilesList;
-        for (const QVariant &var : allTiles) {
-            QVariantMap tileMap = var.toMap();
-            Tile tile;
-            tile.fromVariant(tileMap);
-            allTilesList.append(tile);
-        }
-        QList<QString> allTokensList;
-        for (const QVariant &var : allTokens) {
-            allTokensList.append(var.toString());
-        }
         QList<Player*> playerList;
         for (const QVariant &var : players) {
             Player* player = new Player();
             player->fromVariant(var);
             playerList.append(player);
         }
-        emit gameInitialized(allTilesList, allTokensList, playerList);
+
+        emit gameInitialized(allTilesList, allTokensList, currentTilesList,
+                            currentTokensNamesList, currentTokensList,
+                            playerList);
     }
 
     else if (type == "move") {

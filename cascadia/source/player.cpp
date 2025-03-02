@@ -49,13 +49,10 @@ void Player::fromVariant(const QVariant &variant) {
 
     QVariantMap map = variant.toMap();
 
-    m_playerId = map.value("m_playerId", -1).toInt();
+    m_playerId = map.value("m_playerId", 1).toInt();
 
     m_hexagonGrid = new HexagonGrid();
     m_hexagonGrid->fromVariant(map.value("m_hexagonGrid"));
-    // ne moze HexagonGrid* m_hexagonGrid = map.value("m_hexagonGrid").fromVariant();
-    // jer fromVariant() nije definisan tako da alocira novi objekat
-
     m_playerName = map.value("m_playerName").toString();
     m_pineconeNumber = map.value("m_pineconeNumber", 0).toInt();
     m_pineconeButtonActivated = map.value("m_pineconeButtonActivated", false).toBool();
