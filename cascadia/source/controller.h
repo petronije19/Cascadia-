@@ -39,8 +39,7 @@ public slots:
                             QVector<QString>& allTokens,
                             QVector<Tile>& currentTiles,
                             QVector<QString>& currentTokensNames,
-                            QVector<Token*> &currentTokens,
-                            QVector<Player*>& playerOrder);
+                            QVector<Token*> &currentTokens);
     void on_moveReceived(TileData *placedTileData,
                          TileData *placedTokenTileData,
                          QString placedToken,

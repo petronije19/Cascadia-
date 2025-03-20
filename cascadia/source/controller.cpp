@@ -177,9 +177,13 @@ void Controller::startHostGame() {
     QVector<QString> currentTokensNames = sg->currentTokens();
     QVector<Player*> playerOrder = sp->playerOrder();
 
+    // broadcastujemo klijentima svaki id i 3 plocice sa
+    // serverService->broadcastPlayers(int id, QString username, QVector<TileData>);
+
+    // TODO: klijenti salju da su primili sve info i onda im server kaze da pokrenu igru
+
     serverService->broadcastInitializedGame(allTiles, allTokens, currentTiles,
-                                            currentTokensNames, currentTokens,
-                                            playerOrder);
+                                            currentTokensNames, currentTokens);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
@@ -193,25 +197,10 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
                                     QVector<QString>& allTokens,
                                     QVector<Tile>& currentTiles,
                                     QVector<QString>& currentTokensNames,
-                                    QVector<Token*> &currentTokens,
-                                    QVector<Player*>& playerOrder){
+                                    QVector<Token*> &currentTokens){
     if(serverService) {
         return;
     }
-
-    for (auto player : playerOrder) {
-        if(player->playerName() == m_username) {
-            m_player = player;
-        }
-        qDebug() << player->playerName();
-        QVector<QVector<Hexagon*>> bt = player->hexagonGrid()->getBoardTiles();
-        if (!bt.isEmpty() && !bt.first().isEmpty()) {
-            qDebug() << "Prvi red postoji i sadrži elemente";
-        } else {
-            qDebug() << "Prvi red ne postoji ili je prazan";
-        }
-    }
-    m_playerOrder = playerOrder;
 
     qDebug() << "Controller: board info received!";
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), m_player);
@@ -231,9 +220,9 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     QVector<Tile> m_allTiles = allTiles;
     QVector<QString> m_allTokens = allTokens;
 
-    game = new Game(m_currentTiles, m_allTiles,
-                    m_currentTokens, m_allTokens,
-                    board, m_playerOrder);
+    // game = new Game(m_currentTiles, m_allTiles,
+    //                 m_currentTokens, m_allTokens,
+    //                 board, m_playerOrder);
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 

@@ -31,8 +31,7 @@ signals:
                          QVector<QString>& allTokens,
                          QVector<Tile>& currentTiles,
                          QVector<QString>& currentTokensNames,
-                         QVector<Token*> &currentTokens,
-                         QVector<Player*>& playerOrder);
+                         QVector<Token*> &currentTokens);
     void moveReceived(TileData *placedTileData,
                       TileData *placedTokenTileData,
                       QString placedToken,

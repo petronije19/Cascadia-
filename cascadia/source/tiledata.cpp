@@ -102,13 +102,14 @@ QVariant TileData::toVariant() const {
     }
     map.insert("habitats", listHabitats);
 
+    // qDebug() << "SER: TileData QVariantMap content: " << map;
     return map;
 }
 
 void TileData::fromVariant(const QVariant &variant) {
 
     QVariantMap map = variant.toMap();
-    qDebug() << "TileData QVariantMap content: " << map;
+    // qDebug() << "DESER: TileData QVariantMap content: " << map;
 
     id = map.value("id").toInt();
     row = map.value("row").toInt();
@@ -123,9 +124,12 @@ void TileData::fromVariant(const QVariant &variant) {
 
     animals.clear();
 
-    const auto listAnimals = map.value("animals").toList();
-    qDebug((listAnimals.isEmpty()? "animals empty" : "ok"));
-    for(const auto& animal : listAnimals) {
+    QVariantList listAnimals = map.value("animals").toList();
+    qDebug() << (listAnimals.isEmpty()? "animals empty" : "ok");
+    qDebug() << "Total animals loaded:" << listAnimals.size();
+    animals.reserve(listAnimals.size());
+
+    for(const QVariant& animal : listAnimals) {
 
         // da je korisnicki definisan:
         // auto animalString = new QString();
@@ -133,14 +137,17 @@ void TileData::fromVariant(const QVariant &variant) {
         // animals.push_back(animalString);
 
         // ali posto je string onda moze ovako
-        qDebug() << "animals: " << animal;
+        qDebug() << "animals: " << animal.toString();
         animals.push_back(animal.toString());
     }
 
     habitats.clear();
 
-    const auto listHabitats = map.value("habitats").toList();
-    for(const auto& habitat : listHabitats) {
+    QVariantList listHabitats = map.value("habitats").toList();
+    qDebug() << "Total habitats loaded:" << listHabitats.size();
+    habitats.reserve(listHabitats.size());
+
+    for(const QVariant& habitat : listHabitats) {
         qDebug() << "habitats :" << habitat;
         habitats.push_back(habitat.toString());
     }

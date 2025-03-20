@@ -48,6 +48,7 @@ QVariant Player::toVariant() const {
 void Player::fromVariant(const QVariant &variant) {
 
     QVariantMap map = variant.toMap();
+    qDebug() << "Player::fromVariant" << map;
 
     m_playerId = map.value("m_playerId", 1).toInt();
 

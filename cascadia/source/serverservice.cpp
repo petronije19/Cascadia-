@@ -42,8 +42,7 @@ void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
                                              QVector<QString>& allTokens,
                                              QVector<Tile>& currentTiles,
                                              QVector<QString>& currentTokensNames,
-                                             QVector<Token*> &currentTokens,
-                                             QVector<Player*>& playerOrder) {
+                                             QVector<Token*> &currentTokens) {
     QVariantMap map;
     map.insert("type", "initializedGame");
 
@@ -68,13 +67,6 @@ void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
         tokenList.append(token->toVariant());
     }
     map.insert("currentTokens", tokenList);
-
-
-    QVariantList playerList;
-    for (const Player *player : playerOrder) {
-        playerList.append(player->toVariant());
-    }
-    map.insert("players", playerList);
 
 
     // Kompresujemo samo JSON podatke

@@ -152,6 +152,9 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     }
 
     else if (type == "initializedGame") {
+
+        qDebug() << "initializedGame" << json;
+
         QVariantList allTiles = json["allTiles"].toList();
         QVariantList allTokens = json["allTokens"].toList();
 
@@ -191,23 +194,16 @@ void ClientService::on_messageReceived(const QByteArray &data) {
                 qWarning() << "ClientService: Invalid Token QVariant";
                 continue;
             }
+            //currentTokensList nestaje kad izadjemo iz bloka
+            //ali se pokazivaci kopiraju i nastavljaju da zive u drugoj funkciji
             Token* token = new Token();
             token->fromVariant(var);
             currentTokensList.append(token);
         }
 
-        QVariantList players = json["players"].toList();
-
-        QList<Player*> playerList;
-        for (const QVariant &var : players) {
-            Player* player = new Player();
-            player->fromVariant(var);
-            playerList.append(player);
-        }
-
+        // Odgovornost za dealokaciju sada prelazi na novu funkciju koja je primila listu!!!
         emit gameInitialized(allTilesList, allTokensList, currentTilesList,
-                            currentTokensNamesList, currentTokensList,
-                            playerList);
+                            currentTokensNamesList, currentTokensList);
     }
 
     else if (type == "move") {

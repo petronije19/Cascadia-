@@ -32,6 +32,7 @@ private:
     QTcpSocket* m_socket;
     QString m_username;
     bool m_connected;
+    QByteArray m_buffer;
 };
 
 #endif // CLIENT_H

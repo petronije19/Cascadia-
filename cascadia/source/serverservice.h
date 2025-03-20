@@ -24,8 +24,7 @@ public:
                                   QVector<QString>& allTokens,
                                   QVector<Tile>& currentTiles,
                                   QVector<QString>& currentTokensNames,
-                                  QVector<Token*> &currentTokens,
-                                  QVector<Player*>& playerOrder);
+                                  QVector<Token*> &currentTokens);
     void addNewPlayer(Player* player);
 
     void setHostSocket(QTcpSocket *newHostSocket);
