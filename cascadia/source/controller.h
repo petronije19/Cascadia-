@@ -29,12 +29,17 @@ public:
     void setCurrentTiles(const QVector<Tile> &newCurrentTiles);
     void setCurrentTokens(const QVector<QString> &newCurrentTokens);
 
+signals:
+    void playerReceived();
+
 public slots:
     void createLobby(const QString &username);
     void joinLobby();
     void on_usernameChanged(const QString &username);
     void on_startMultiplayerGame();
 
+    void on_playerReceived(int id, const QString& username,
+                            QVector<TileData>& centralTilesList);
     void on_gameInitialized(QVector<Tile>& allTiles,
                             QVector<QString>& allTokens,
                             QVector<Tile>& currentTiles,
@@ -46,6 +51,7 @@ public slots:
                          int playerId,
                          TileData *newTile,
                          QString newToken);
+    void initialize();
 
 private:
     MainWindow *mainWindow = nullptr;
@@ -57,6 +63,7 @@ private:
     Player* m_player;
     Game *game;
     Board* board;
+    SetupGame *sg;
 
     QVector<Tile> m_currentTiles;
     QVector<QString> m_currentTokens;

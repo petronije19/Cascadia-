@@ -22,33 +22,40 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
         connect(clientSocket, &QTcpSocket::readyRead, this, [this, clientSocket]() {
 
             QByteArray rawData = clientSocket->readAll();
-            QJsonDocument doc = QJsonDocument::fromJson(rawData);
 
-            if (!doc.isObject()) {
-                qWarning() << "Server: Invalid JSON received:" << rawData;
-                return;
-            }
-
-            QVariantMap json = doc.toVariant().toMap();
+            QList<QByteArray> jsonMessages = rawData.split('\n'); // Razdvaja JSON poruke
+            for (const QByteArray &message : jsonMessages) {
+                if (message.trimmed().isEmpty()) continue;
 
 
-            if (json.contains("type") && json["type"].toString() == "newClient") {
+                QJsonDocument doc = QJsonDocument::fromJson(message);
 
-                if (!json.contains("content") || json["content"].type() != QVariant::String) {
-                    qWarning() << "Server: Invalid username format in message:" << rawData;
+                if (!doc.isObject()) {
+                    qWarning() << "Server: Invalid JSON received:" << rawData;
                     return;
                 }
 
-                QString username = json["content"].toString();
-                qDebug() << "Server: New client connected with username:" << username;
-                on_clientConnecting(username, clientSocket);
-            }
-            else {
-                QString type = json["type"].toString();
-                QString username = json["username"].toString();
-                QString content = json["content"].toString();
-                // prosledi ServerService-u za dalju obradu
-                emit newMessage(type, content, username, clientSocket);
+                QVariantMap json = doc.toVariant().toMap();
+
+
+                if (json.contains("type") && json["type"].toString() == "newClient") {
+
+                    if (!json.contains("content") || json["content"].type() != QVariant::String) {
+                        qWarning() << "Server: Invalid username format in message:" << rawData;
+                        return;
+                    }
+
+                    QString username = json["content"].toString();
+                    qDebug() << "Server: New client connected with username:" << username;
+                    on_clientConnecting(username, clientSocket);
+                }
+                else {
+                    QString type = json["type"].toString();
+                    QString username = json["username"].toString();
+                    QString content = json["content"].toString(); //vratice prazan string ako nema content
+                    // prosledi ServerService-u za dalju obradu
+                    emit newMessage(type, content, username, clientSocket);
+                }
             }
         });
     });
@@ -130,6 +137,10 @@ void Server::on_clientDisconnected()
     numClients--;
     qDebug() << "Server: Client diconnected from this server.";
     emit clientDisconnect();
+}
+
+int Server::getNumClients() const {
+    return numClients;
 }
 
 QVector<Player*> Server::getPlayers() const {

@@ -113,6 +113,7 @@ void Controller::startSinglePlayerGame() {
 
 void Controller::on_startMultiplayerGame() {
 
+    connect(clientService, &ClientService::playerReceived, this, &Controller::on_playerReceived);
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
     connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
 
@@ -130,7 +131,7 @@ void Controller::startHostGame() {
     QVector<QString> playerNames = serverService->getUsernames();
     qDebug() << "First player: " + playerNames.first();
     qDebug() << "Last player: " + playerNames.last();
-    SetupGame *sg = new SetupGame(playerNames.length(), playerNames);
+    sg = new SetupGame(playerNames.length(), playerNames);
 
     QVector<Player*> players;
     for (auto playerName : playerNames) {
@@ -170,27 +171,55 @@ void Controller::startHostGame() {
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
+    QVector<Player*> playerOrder = sp->playerOrder();
+
+    // TODO: ulepsati kod, napraviti novu klasu koja ce da sadrzi neophodne info
+    // tako da se salje vektor te nove klase, a ne jedan po jedan plejer
+    // onda ce imati smisla da svaki klijent potvrdi da je dobio podatke
+    for(auto player : playerOrder) {
+
+        QVector<TileData> centralTiles = player->getCentralTiles();
+        serverService->broadcastPlayer(player->getPlayerId(),
+                                        player->playerName(),
+                                        centralTiles);
+    }
+
+    // klijenti salju da su primili sve info i onda im server kaze da pokrenu igru
+    connect(this, &Controller::playerReceived, clientService, &ClientService::sendPlayerReceived);
+    connect(serverService, &ServerService::allPlayersReceived, this, &Controller::initialize);
+
+    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+}
+
+void Controller::initialize() {
+
     QVector<Token*> currentTokens = board->getCurrentTokens();
     QVector<Tile> allTiles = sg->allTiles();
     QVector<Tile> currentTiles = sg->currentTiles();
     QVector<QString> allTokens = sg->allTokens();
     QVector<QString> currentTokensNames = sg->currentTokens();
-    QVector<Player*> playerOrder = sp->playerOrder();
-
-    // broadcastujemo klijentima svaki id i 3 plocice sa
-    // serverService->broadcastPlayers(int id, QString username, QVector<TileData>);
-
-    // TODO: klijenti salju da su primili sve info i onda im server kaze da pokrenu igru
 
     serverService->broadcastInitializedGame(allTiles, allTokens, currentTiles,
                                             currentTokensNames, currentTokens);
-
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
+
 
 void Controller::startClientGame() {
 
     lobbyView->renderStartGameView();
+}
+
+void Controller::on_playerReceived(int id, const QString &username,
+                                    QVector<TileData> &centralTilesList) {
+
+    Player* player = new Player(id, username, centralTilesList);
+    m_playerOrder.append(player);
+
+    if(m_username == username) {
+        m_player = player;
+    }
+
+    emit playerReceived();
 }
 
 void Controller::on_gameInitialized(QVector<Tile>& allTiles,
@@ -202,7 +231,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
         return;
     }
 
-    qDebug() << "Controller: board info received!";
+    qDebug() << "Controller: game info received!";
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), m_player);
     board->setIsMultiplayer(true);
     board->createBoard(6);
@@ -220,9 +249,9 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     QVector<Tile> m_allTiles = allTiles;
     QVector<QString> m_allTokens = allTokens;
 
-    // game = new Game(m_currentTiles, m_allTiles,
-    //                 m_currentTokens, m_allTokens,
-    //                 board, m_playerOrder);
+    game = new Game(m_currentTiles, m_allTiles,
+                    m_currentTokens, m_allTokens,
+                    board, m_playerOrder);
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 

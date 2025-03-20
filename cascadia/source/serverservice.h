@@ -20,21 +20,25 @@ public:
     QVector<QString> getUsernames();
     QVector<Player*> getPlayers();
     void startMultiplayerGame();
+    void broadcastPlayer(int id, const QString& username,
+                          QVector<TileData>& centralTiles);
     void broadcastInitializedGame(QVector<Tile>& allTiles,
                                   QVector<QString>& allTokens,
                                   QVector<Tile>& currentTiles,
                                   QVector<QString>& currentTokensNames,
-                                  QVector<Token*> &currentTokens);
+                                  QVector<Token*>& currentTokens);
     void addNewPlayer(Player* player);
 
     void setHostSocket(QTcpSocket *newHostSocket);
 
     QTcpSocket *getHostSocket() const;
+    void checkNumOfReceived();
 
 signals:
     void clientConnected(const QString &username);
     void clientDisconnected();
     void serverStopped();
+    void allPlayersReceived();
 
 public slots:
     void on_stopServerRequested();
@@ -48,6 +52,7 @@ private slots:
 private:
     Server *server;
     QTcpSocket* hostSocket;
+    int receivedPlayers = 0;
 };
 
 #endif // SERVERSERVICE_H

@@ -12,6 +12,18 @@ Player::Player(QString playerName)
     m_myTurn = false;
 }
 
+Player::Player(int id, const QString &username, QVector<TileData> &centralTilesList)
+: m_playerId(id), m_playerName(username) {
+
+    m_hexagonGrid = new HexagonGrid(30, 30, 60);
+    m_pineconeNumber = 0;
+    m_pineconeButtonActivated = false;
+    m_myTurn = false;
+
+    // TODO:
+    // setCentralTiles(centralTilesList);
+}
+
 Player::Player(const Player& other)
     : m_playerName(other.m_playerName),
     m_hexagonGrid(other.m_hexagonGrid),
@@ -124,6 +136,24 @@ bool Player::myTurn() const {
 
 void Player::setMyTurn(bool newMyTurn) {
     m_myTurn = newMyTurn;
+}
+
+QVector<TileData> Player::getCentralTiles() {
+
+    QVector<TileData> tiles;
+    QVector<QVector<Hexagon *>> playerTiles = m_hexagonGrid->getBoardTiles();
+    QVector<std::pair<int, int>> centralPositions = {{11, 9}, {12, 9}, {12, 10}};
+
+    for(auto cp : centralPositions) {
+        Hexagon* hexagon = playerTiles[cp.first][cp.second];
+        if (hexagon) {
+            TileData* tileData = hexagon->getTileData();
+            if (tileData) {
+                tiles.append(*tileData);
+            }
+        }
+    }
+    return tiles;
 }
 
 void Player::setHexagonGrid(HexagonGrid *newHexagonGrid) {

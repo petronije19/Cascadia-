@@ -78,6 +78,19 @@ void ClientService::on_clientDisconnected() {
     client = nullptr;
 }
 
+void ClientService::sendPlayerReceived() {
+
+    QVariantMap messageData;
+    messageData["type"] = "playerReceived";
+
+    // Konvertujemo QVariantMap u JSON
+    QJsonDocument doc = QJsonDocument::fromVariant(messageData);
+    QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+
+    // Saljemo JSON string serveru
+    client->sendMessage(jsonString);
+}
+
 void ClientService::sendMove(const Turn &turn) {
 
     // Konvertujemo Turn u QVariantMap koristeći toVariant()
@@ -149,6 +162,23 @@ void ClientService::on_messageReceived(const QByteArray &data) {
         QString username = json["content"].toString();
         qDebug() << "ClientService: New client connected:" << username;
         // emit clientConnected(username);
+    }
+
+    else if (type == "players") {
+
+        int id = json["id"].toInt();
+        QString username = json["username"].toString();
+        QVariantList centralTiles = json["centralTiles"].toList();
+
+        QList<TileData> centralTilesList;
+        for (const QVariant &var : centralTiles) {
+            QVariantMap tileDataMap = var.toMap();
+            TileData tileData;
+            tileData.fromVariant(tileDataMap);
+            centralTilesList.append(tileData);
+        }
+
+        emit playerReceived(id, username, centralTilesList);
     }
 
     else if (type == "initializedGame") {

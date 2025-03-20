@@ -31,7 +31,7 @@ void Client::sendMessage(const QString &jsonString)
 
     QByteArray messageData = jsonString.toUtf8();
 
-    m_socket->write(messageData);
+    m_socket->write(messageData + "\n");
     m_socket->flush();
 
     // qDebug() << "Client: JSON message sent to server: " << jsonString;

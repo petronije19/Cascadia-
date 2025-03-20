@@ -23,6 +23,7 @@ public:
     quint16 getCurrentPort() const;
     QVector<QString> getUsernames() const;
     QVector<Player*> getPlayers() const;
+    int getNumClients() const;
 
 signals:
     void newClientConnected(const QString &username);

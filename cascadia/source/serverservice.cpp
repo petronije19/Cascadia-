@@ -38,15 +38,36 @@ void ServerService::startMultiplayerGame() {
     server->sendMessageToAllClientsExcept(jsonString, hostSocket);
 }
 
+void ServerService::broadcastPlayer(int id, const QString& username, QVector<TileData>& centralTiles) {
+
+    QVariantMap map;
+    map.insert("type", "players");
+
+    map.insert("id", id);
+    map.insert("username", username);
+
+    QVariantList centralTilesList;
+    for (const TileData &tileData : centralTiles) {
+        centralTilesList.append(tileData.toVariant());
+    }
+    map.insert("centralTiles", centralTilesList);
+
+    QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
+
+    server->sendMessageToAllClients(jsonString);
+}
+
 void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
                                              QVector<QString>& allTokens,
                                              QVector<Tile>& currentTiles,
                                              QVector<QString>& currentTokensNames,
-                                             QVector<Token*> &currentTokens) {
+                                             QVector<Token*>& currentTokens) {
     QVariantMap map;
     map.insert("type", "initializedGame");
 
     QVariantList allTilesList;
+    qDebug() << "allTiles size:" << allTiles.size();
     for (const Tile &tile : allTiles) {
         allTilesList.append(tile.toVariant());
     }
@@ -83,6 +104,7 @@ void ServerService::broadcastInitializedGame(QVector<Tile>& allTiles,
     QJsonDocument finalDoc = QJsonDocument::fromVariant(compressedMap);
     QString finalJsonString = QString::fromUtf8(finalDoc.toJson(QJsonDocument::Compact));
 
+    qDebug() << "server->sendMessageToAllClients(finalJsonString)";
     server->sendMessageToAllClients(finalJsonString);
 }
 
@@ -117,12 +139,24 @@ void ServerService::on_messageReceived(const QString& type, const QString& conte
     else if (type == "newClient") {
         qDebug() << "ServerService: New client connected:" << content;
     }
+    else if (type == "playerReceived") {
+        qDebug() << "ServerService: A client received player.";
+        receivedPlayers++;
+        checkNumOfReceived();
+    }
     else if (type == "move" || type == "initializedGame") {
         qDebug() << "ServerService: Broadcasting message of type:" << type;
         server->sendMessageToAllClientsExcept(content, sender);
     }
     else {
         qDebug() << "ServerService: Unknown message type received:" << type;
+    }
+}
+
+void ServerService::checkNumOfReceived() {
+    if(receivedPlayers == server->getNumClients()) {
+        qDebug() << "allPlayersReceived emitted";
+        emit allPlayersReceived();
     }
 }
 

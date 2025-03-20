@@ -27,6 +27,8 @@ signals:
 
     void startGame();
     void messageReceived(const QString& username, const QString &message);
+    void playerReceived(int id, const QString& username,
+                         QVector<TileData>& centralTilesList);
     void gameInitialized(QVector<Tile>& allTiles,
                          QVector<QString>& allTokens,
                          QVector<Tile>& currentTiles,
@@ -42,6 +44,7 @@ signals:
 public slots:
     void on_disconnectedFromServer();
     void on_clientDisconnected();
+    void sendPlayerReceived();
     void sendMove(const Turn &turn);
 
 private slots:

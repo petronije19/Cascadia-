@@ -11,7 +11,9 @@ public:
     Player();
     Player(const Player& other);
     Player(QString playerName);
-
+    Player(int id,
+           const QString &username,
+           QVector<TileData> &centralTilesList);
     QVariant toVariant() const override;
     void fromVariant(const QVariant &variant) override;
     void print();
@@ -27,6 +29,8 @@ public:
     std::map<QString, int> habitatScores() const;
     bool myTurn() const;
     void setMyTurn(bool newMyTurn);
+
+    QVector<TileData> getCentralTiles();
 
     void setHexagonGrid(HexagonGrid *newHexagonGrid);
     void calculateScore();
