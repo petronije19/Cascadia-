@@ -271,13 +271,9 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
-void Controller::on_moveReceived(TileData *placedTileData,
-                                 TileData *placedTokenTileData,
-                                 QString placedToken,
-                                 int playerId,
-                                 TileData *newTile,
-                                 QString newToken){
+void Controller::on_moveReceived(const Turn& turn){
 
+    // game->processOpponentMove(turn);
 }
 
 void Controller::setCurrentTokens(const QVector<QString> &newCurrentTokens) {

@@ -34,12 +34,7 @@ signals:
                          QVector<Tile>& currentTiles,
                          QVector<QString>& currentTokensNames,
                          QVector<Token*> &currentTokens);
-    void moveReceived(TileData *placedTileData,
-                      TileData *placedTokenTileData,
-                      QString placedToken,
-                      int playerId,
-                      TileData *newTile,
-                      QString newToken);
+    void moveReceived(const Turn& turn);
 
 public slots:
     void on_disconnectedFromServer();

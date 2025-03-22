@@ -10,7 +10,7 @@ public:
     Turn();
     Turn(TileData *tileData, TileData *placedTokenTileData,
         const QString &placedToken, int playerId, TileData *newTile,
-        const QString &newToken);
+        const QString &newToken, int selectedTileIndex, int selectedTokenIndex);
     Turn(const Turn& other);
 
     QVariant toVariant() const override;
@@ -21,25 +21,31 @@ public:
 
     void setPlacedTileData(TileData* newPlacedTileData);
     void setPlacedTokenTileData(TileData* newPlacedTokenTileData);
-    void setPlacedToken(QString* newPlacedToken);
-    void setPlayerId(int newPlayerId);
+    void setSelectedTileIndex(int newSelectedTileIndex);
     void setNewTile(TileData* newNewTile);
+    void setPlayerId(int newPlayerId);
+    void setPlacedToken(QString* newPlacedToken);
     void setNewToken(QString newNewToken);
+    void setSelectedTokenIndex(int newSelectedTokenIndex);
 
     TileData *getPlacedTileData() const;
     TileData *getPlacedTokenTileData() const;
-    QString getPlacedToken() const;
-    int getPlayerId() const;
+    int getSelectedTileIndex() const;
     TileData *getNewTile() const;
+    int getPlayerId() const;
+    QString getPlacedToken() const;
     QString getNewToken() const;
+    int getSelectedTokenIndex() const;
 
 private:
     TileData *placedTileData;
     TileData *placedTokenTileData;
-    QString placedToken;
-    int playerId;
+    int selectedTileIndex;
     TileData *newTile;
+    int playerId;
+    QString placedToken;
     QString newToken;
+    int selectedTokenIndex;
 };
 
 #endif // TURN_H

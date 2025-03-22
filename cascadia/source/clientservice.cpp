@@ -237,9 +237,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
         Turn turn;
         turn.fromVariant(json);
 
-        emit moveReceived(turn.getPlacedTileData(), turn.getPlacedTokenTileData(),
-                          turn.getPlacedToken(), turn.getPlayerId(),
-                          turn.getNewTile(), turn.getNewToken());
+        emit moveReceived(turn);
     }
 
     else if (type == "startGame") {
