@@ -93,6 +93,8 @@ public:
 
     QWidget *getParentWidget() const;
 
+    void showGrid(HexagonGrid* newGrid);
+
 public slots:
     void on_messageReceived(const QString& username, const QString& message);
 
@@ -101,6 +103,7 @@ signals:
 
 private:
     QWidget* parentWidget;
+    HexagonGrid* grid;
     QString backgroundColor;
     QPushButton* replaceDuplicateButton;
     QPushButton* usePineconeButton;

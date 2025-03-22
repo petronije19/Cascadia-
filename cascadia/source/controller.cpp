@@ -175,6 +175,7 @@ void Controller::startHostGame() {
     m_playerOrder = sp->playerOrder();
     if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
         board->lock();
+    board->showGrid(m_player->hexagonGrid());
 
     // TODO: ulepsati kod, napraviti novu klasu koja ce da sadrzi neophodne info
     // tako da se salje vektor te nove klase, a ne jedan po jedan plejer
@@ -252,6 +253,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     mainWindow->setBoard(board);
     if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
         board->lock();
+    board->showGrid(m_player->hexagonGrid());
 
     setCurrentTiles(currentTiles);
     setCurrentTokens(currentTokensNames);

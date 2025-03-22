@@ -494,7 +494,10 @@ void Game::onScoreButtonClicked(){
 
 void Game::onLeftArrowButtonClicked() {
     qDebug() << "Left Arrow button clicked.";
-    //m_board->setCurrentPlayer(m_playerOrder[(m_currentPlayer->getPlayerId() + 1) % numPlayers]);
+    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
+    m_board->setCurrentPlayer(m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() - 1 + numPlayers) % numPlayers]);
+    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
+    m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
 }
 
 void Game::onUndoButtonClicked() {
@@ -533,7 +536,10 @@ void Game::onRulesButtonClicked() {
 
 void Game::onRightArrowButtonClicked() {
     qDebug() << "Right Arrow button clicked.";
-    //m_board->setCurrentPlayer(m_playerOrder[(m_currentPlayer->getPlayerId() - 1 + numPlayers) % numPlayers]);
+    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
+    m_board->setCurrentPlayer(m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() + 1) % numPlayers]);
+    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
+    m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
 }
 
 void Game::onForceEndTurnButtonClicked() {

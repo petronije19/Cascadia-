@@ -6,6 +6,7 @@
 Board::Board(QWidget *parent, const QString &col, Player *player)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false), currentPlayer(player) {
     centralPositions += {{11, 9}, {12, 9}, {12, 10}};
+    grid = new HexagonGrid();
 }
 
 Board::~Board() {
@@ -339,8 +340,7 @@ QGraphicsView* Board::createCentralView() {
     view->setStyleSheet(QString("CustomGraphicsView {border: 4px solid #333333;}"));
     view->setFixedSize(1129, 600);
 
-    // HexagonGrid *hexagonGrid = getCurrentPlayer()->hexagonGrid();
-    // hexagonGrid->drawGrid(centralScene);
+    grid->drawGrid(centralScene);
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -692,6 +692,13 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
 
 QWidget *Board::getParentWidget() const {
     return parentWidget;
+}
+
+void Board::showGrid(HexagonGrid *newGrid) {
+    for(int i = 0; i < grid->getRows(); i++)
+        for(int j = 0; j < grid->getCols(); i++) {
+            grid->getBoardTiles()[i][j]->setTileData(*newGrid->getBoardTiles()[i][j]->getTileData());
+        }
 }
 
 void Board::setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons) {
