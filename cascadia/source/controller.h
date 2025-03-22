@@ -30,7 +30,7 @@ public:
     void setCurrentTokens(const QVector<QString> &newCurrentTokens);
 
 signals:
-    void playerReceived();
+    void playersReceived();
 
 public slots:
     void createLobby(const QString &username);
@@ -38,8 +38,7 @@ public slots:
     void on_usernameChanged(const QString &username);
     void on_startMultiplayerGame();
 
-    void on_playerReceived(int id, const QString& username,
-                            QVector<TileData>& centralTilesList);
+    void on_playersReceived(QVector<PlayerData>& playerDataList);
     void on_gameInitialized(QVector<Tile>& allTiles,
                             QVector<QString>& allTokens,
                             QVector<Tile>& currentTiles,

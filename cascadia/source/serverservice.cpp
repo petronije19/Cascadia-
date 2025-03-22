@@ -38,19 +38,16 @@ void ServerService::startMultiplayerGame() {
     server->sendMessageToAllClientsExcept(jsonString, hostSocket);
 }
 
-void ServerService::broadcastPlayer(int id, const QString& username, QVector<TileData>& centralTiles) {
+void ServerService::broadcastPlayer(QVector<PlayerData>& playerDataList) {
 
     QVariantMap map;
     map.insert("type", "players");
 
-    map.insert("id", id);
-    map.insert("username", username);
-
-    QVariantList centralTilesList;
-    for (const TileData &tileData : centralTiles) {
-        centralTilesList.append(tileData.toVariant());
+    QVariantList playerList;
+    for (const PlayerData& playerData : playerDataList) {
+        playerList.append(playerData.toVariant());
     }
-    map.insert("centralTiles", centralTilesList);
+    map.insert("playerDataList", playerList);
 
     QJsonDocument jsonDoc = QJsonDocument::fromVariant(map);
     QString jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
@@ -139,7 +136,7 @@ void ServerService::on_messageReceived(const QString& type, const QString& conte
     else if (type == "newClient") {
         qDebug() << "ServerService: New client connected:" << content;
     }
-    else if (type == "playerReceived") {
+    else if (type == "playersReceived") {
         qDebug() << "ServerService: A client received player.";
         receivedPlayers++;
         checkNumOfReceived();
@@ -154,7 +151,7 @@ void ServerService::on_messageReceived(const QString& type, const QString& conte
 }
 
 void ServerService::checkNumOfReceived() {
-    if(receivedPlayers == server->getNumClients()) {
+    if(receivedPlayers == server->getNumClients() - 1) { //bez hosta
         qDebug() << "allPlayersReceived emitted";
         emit allPlayersReceived();
     }

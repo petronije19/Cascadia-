@@ -40,6 +40,7 @@ add_executable(cascadia
     network/client.h network/client.cpp
     source/serializable.h
     source/turn.h source/turn.cpp
+    common/playerData.h common/playerData.cpp
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia)

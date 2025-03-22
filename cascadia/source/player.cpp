@@ -20,8 +20,7 @@ Player::Player(int id, const QString &username, QVector<TileData> &centralTilesL
     m_pineconeButtonActivated = false;
     m_myTurn = false;
 
-    // TODO:
-    // setCentralTiles(centralTilesList);
+    setCentralTiles(centralTilesList);
 }
 
 Player::Player(const Player& other)

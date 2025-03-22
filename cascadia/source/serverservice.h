@@ -10,6 +10,7 @@
 #include "hexagon.h"
 #include "token.h"
 #include "turn.h"
+#include "../common/playerData.h"
 
 class ServerService : public QObject {
     Q_OBJECT
@@ -20,8 +21,7 @@ public:
     QVector<QString> getUsernames();
     QVector<Player*> getPlayers();
     void startMultiplayerGame();
-    void broadcastPlayer(int id, const QString& username,
-                          QVector<TileData>& centralTiles);
+    void broadcastPlayer(QVector<PlayerData>& playerDataList);
     void broadcastInitializedGame(QVector<Tile>& allTiles,
                                   QVector<QString>& allTokens,
                                   QVector<Tile>& currentTiles,

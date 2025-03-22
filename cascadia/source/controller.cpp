@@ -1,4 +1,5 @@
 #include "controller.h"
+#include "../common/playerData.h"
 
 Controller::Controller(QObject *parent)
     : QObject(parent) {
@@ -113,7 +114,7 @@ void Controller::startSinglePlayerGame() {
 
 void Controller::on_startMultiplayerGame() {
 
-    connect(clientService, &ClientService::playerReceived, this, &Controller::on_playerReceived);
+    connect(clientService, &ClientService::playersReceived, this, &Controller::on_playersReceived);
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
     connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
 
@@ -176,16 +177,16 @@ void Controller::startHostGame() {
     // TODO: ulepsati kod, napraviti novu klasu koja ce da sadrzi neophodne info
     // tako da se salje vektor te nove klase, a ne jedan po jedan plejer
     // onda ce imati smisla da svaki klijent potvrdi da je dobio podatke
-    for(auto player : playerOrder) {
+    QVector<PlayerData> playerDataList;
+    for(const auto& player : playerOrder) {
 
-        QVector<TileData> centralTiles = player->getCentralTiles();
-        serverService->broadcastPlayer(player->getPlayerId(),
-                                        player->playerName(),
-                                        centralTiles);
+        PlayerData playerData(player->getPlayerId(), player->playerName(), player->getCentralTiles());
+        playerDataList.append(playerData);
     }
+    serverService->broadcastPlayer(playerDataList);
 
     // klijenti salju da su primili sve info i onda im server kaze da pokrenu igru
-    connect(this, &Controller::playerReceived, clientService, &ClientService::sendPlayerReceived);
+    connect(this, &Controller::playersReceived, clientService, &ClientService::sendPlayersReceived);
     connect(serverService, &ServerService::allPlayersReceived, this, &Controller::initialize);
 
     board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
@@ -209,18 +210,27 @@ void Controller::startClientGame() {
     lobbyView->renderStartGameView();
 }
 
-void Controller::on_playerReceived(int id, const QString &username,
-                                    QVector<TileData> &centralTilesList) {
+void Controller::on_playersReceived(QVector<PlayerData>& playerDataList) {
 
-    Player* player = new Player(id, username, centralTilesList);
-    player->setCentralTiles(centralTilesList);
-    m_playerOrder.append(player);
+    for(const auto& playerData : playerDataList) {
 
-    if(m_username == username) {
-        m_player = player;
+        QString playerName = playerData.getPlayerName();
+        QVector<TileData> tiles = playerData.getCentralTiles();
+
+        Player* player = new Player(playerData.getPlayerId(),
+                                    playerName,
+                                    tiles);
+        m_playerOrder.append(player);
+
+        if(m_username == playerName) {
+            m_player = player;
+        }
+
+        qDebug() << playerName;
+        qDebug() << tiles[0].getAnimals();
     }
 
-    emit playerReceived();
+    emit playersReceived();
 }
 
 void Controller::on_gameInitialized(QVector<Tile>& allTiles,

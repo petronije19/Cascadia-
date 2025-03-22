@@ -9,6 +9,7 @@
 #include "tile.h"
 #include "player.h"
 #include "turn.h"
+#include "../common/playerData.h"
 
 class ClientService : public QObject {
     Q_OBJECT
@@ -27,8 +28,7 @@ signals:
 
     void startGame();
     void messageReceived(const QString& username, const QString &message);
-    void playerReceived(int id, const QString& username,
-                         QVector<TileData>& centralTilesList);
+    void playersReceived(QVector<PlayerData>& playerDataList);
     void gameInitialized(QVector<Tile>& allTiles,
                          QVector<QString>& allTokens,
                          QVector<Tile>& currentTiles,
@@ -44,7 +44,7 @@ signals:
 public slots:
     void on_disconnectedFromServer();
     void on_clientDisconnected();
-    void sendPlayerReceived();
+    void sendPlayersReceived();
     void sendMove(const Turn &turn);
 
 private slots:
