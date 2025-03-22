@@ -24,6 +24,7 @@ public:
     QVector<QString> getUsernames() const;
     QVector<Player*> getPlayers() const;
     int getNumClients() const;
+    QString getHostAddress() const;
 
 signals:
     void newClientConnected(const QString &username);
@@ -46,6 +47,7 @@ private:
     bool _isStarted;
     int numClients = 0;
     quint16 currentPort = 0;
+    QString hostAddress;
 };
 
 #endif // SERVER_H

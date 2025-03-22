@@ -52,7 +52,7 @@ void Controller::createLobby(const QString &username) {
     qDebug() << "New port: " << currentPort;
 
     clientService = new ClientService();
-    clientService->connectToServer("192.168.185.1", currentPort, username);
+    clientService->connectToServer(serverService->getIpAddress(), currentPort, username);
     serverService->setHostSocket(clientService->getClient()->getSocket());
 
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView, &LobbyView::returnToMainMenu);

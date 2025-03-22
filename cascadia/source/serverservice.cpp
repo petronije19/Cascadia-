@@ -157,6 +157,10 @@ void ServerService::checkNumOfReceived() {
     }
 }
 
+QString ServerService::getIpAddress() {
+    return server->getHostAddress();
+}
+
 QTcpSocket *ServerService::getHostSocket() const {
     return hostSocket;
 }

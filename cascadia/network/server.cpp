@@ -87,7 +87,9 @@ void Server::printServerAddress() {
     const auto addresses = QNetworkInterface::allAddresses();
     for (const QHostAddress &address : addresses) {
         if (address.protocol() == QAbstractSocket::IPv4Protocol && !address.isLoopback()) {
-            qDebug() << "Server: Server is running on IP:" << address.toString();
+            hostAddress = address.toString();
+            qDebug() << "Server: Server is running on IP:" << hostAddress;
+            break;
         }
     }
 }
@@ -137,6 +139,10 @@ void Server::on_clientDisconnected()
     numClients--;
     qDebug() << "Server: Client diconnected from this server.";
     emit clientDisconnect();
+}
+
+QString Server::getHostAddress() const {
+    return hostAddress;
 }
 
 int Server::getNumClients() const {

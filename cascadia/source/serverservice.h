@@ -34,6 +34,8 @@ public:
     QTcpSocket *getHostSocket() const;
     void checkNumOfReceived();
 
+    QString getIpAddress();
+
 signals:
     void clientConnected(const QString &username);
     void clientDisconnected();
