@@ -156,6 +156,16 @@ QVector<TileData> Player::getCentralTiles() {
     return tiles;
 }
 
+void Player::setCentralTiles(QVector<TileData> &centralTilesList) {
+
+    QVector<std::pair<int, int>> centralPositions = {{11, 9}, {12, 9}, {12, 10}};
+    QVector<QVector<Hexagon*>> boardTiles = m_hexagonGrid->getBoardTiles();
+
+    for (int i = 0; i < centralPositions.size(); ++i) {
+        boardTiles[centralPositions[i].first][centralPositions[i].second]->setTileData(centralTilesList[i]);
+    }
+}
+
 void Player::setHexagonGrid(HexagonGrid *newHexagonGrid) {
     m_hexagonGrid = newHexagonGrid;
 }

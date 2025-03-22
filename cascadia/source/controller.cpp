@@ -213,6 +213,7 @@ void Controller::on_playerReceived(int id, const QString &username,
                                     QVector<TileData> &centralTilesList) {
 
     Player* player = new Player(id, username, centralTilesList);
+    player->setCentralTiles(centralTilesList);
     m_playerOrder.append(player);
 
     if(m_username == username) {

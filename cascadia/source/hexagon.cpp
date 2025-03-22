@@ -159,6 +159,14 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
     update();
 }
 
+void Hexagon::setTileData(const TileData &tileData) {
+
+    setTileData(tileData.getId(), tileData.getPlacedTile(),
+                tileData.getIsValid(),tileData.getPlacedToken(),
+                tileData.getAnimals(), tileData.getHabitats(),
+                tileData.getRotation());
+}
+
 QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation, QString placedToken) {
 
     int tileSize = 100;

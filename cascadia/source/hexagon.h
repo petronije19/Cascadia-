@@ -24,8 +24,10 @@ public:
 
     void drawHexagon(int row, int col, QGraphicsScene *scene);
     void drawHexagonView(int col, QGraphicsScene *scene);
+
     TileData *getTileData() const;
     void setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation);
+    void setTileData(const TileData &tileData);
 
     void setCurrentPixmap(const QPixmap &newCurrentPixmap);
 

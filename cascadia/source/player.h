@@ -31,6 +31,7 @@ public:
     void setMyTurn(bool newMyTurn);
 
     QVector<TileData> getCentralTiles();
+    void setCentralTiles(QVector<TileData> &centralTilesList);
 
     void setHexagonGrid(HexagonGrid *newHexagonGrid);
     void calculateScore();
