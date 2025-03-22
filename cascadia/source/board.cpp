@@ -215,7 +215,6 @@ void Board::setIsMultiplayer(bool newIsMultiplayer) {
 void Board::setCurrentPlayer(Player *newCurrentPlayer) {
     currentPlayer = newCurrentPlayer;
     currentPlayerLabel->setText(newCurrentPlayer->playerName());
-    qDebug() << currentPlayerLabel->text();
 }
 
 QLabel *Board::getCurrentPlayerLabel() const {
@@ -689,6 +688,10 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
     else {
         qDebug() << "Error: chatBox is not initialized!";
     }
+}
+
+QWidget *Board::getParentWidget() const {
+    return parentWidget;
 }
 
 void Board::setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons) {

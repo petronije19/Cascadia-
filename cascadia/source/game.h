@@ -105,6 +105,8 @@ public:
     void processTurnEnd();
     void calculateScore();
 
+    void processOpponentMove(const Turn& turn);
+
     QVector<Tile> currentTiles() const;
     Board *board() const;
     QVector<QString> currentTokens() const;
@@ -135,6 +137,7 @@ private:
     Board* m_board;
     int m_turnsLeft;
     QVector<Player*> m_playerOrder;
+    int numPlayers;
     Player* m_currentPlayer;
     QVector<Tile> m_currentTiles;
     QVector<Tile> m_allTiles;

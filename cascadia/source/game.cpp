@@ -19,6 +19,7 @@ Game::Game(QVector<Tile> currentTiles,
     m_allTokens(std::move(allTokens)),
     m_board(board) {
     m_playerOrder = allPlayers;
+    numPlayers = m_playerOrder.size();
     m_currentHexagons = m_board->getCurrentHexagons();
     m_currentHexagonTokens = m_board->getCurrentTokens();
     m_currentSelectedTile = nullptr;
@@ -364,6 +365,26 @@ void Game::calculateScore() {
     }
 }
 
+void Game::processOpponentMove(const Turn &turn) {
+    Hexagon* newTile = m_board->getCurrentHexagons()[turn.getSelectedTileIndex()];
+    if (newTile) {
+        newTile->setTileData(*turn.getPlacedTileData());
+    }
+
+    Token* newToken = m_board->getCurrentTokens()[turn.getSelectedTokenIndex()];
+    if (newToken) {
+        newToken->displayTokenImage(turn.getNewToken());
+    }
+
+    m_currentPlayer = m_playerOrder[turn.getPlayerId()];
+    QVector<QVector<Hexagon *> > tiles = m_currentPlayer->hexagonGrid()->getBoardTiles();
+
+    tiles[turn.getPlacedTileData()->getRow()][turn.getPlacedTileData()->getCol()]->setTileData(*turn.getPlacedTileData());
+    m_currentPlayer->hexagonGrid()->setValidNeighbours(turn.getPlacedTileData()->getRow(), turn.getPlacedTileData()->getCol());
+
+    tiles[turn.getPlacedTokenTileData()->getRow()][turn.getPlacedTokenTileData()->getCol()]->setTileData(*turn.getPlacedTokenTileData());
+}
+
 void Game::onReplaceDuplicateButtonClicked() {
 
     if (m_threeTokensSame.isEmpty()) {
@@ -473,6 +494,7 @@ void Game::onScoreButtonClicked(){
 
 void Game::onLeftArrowButtonClicked() {
     qDebug() << "Left Arrow button clicked.";
+    //m_board->setCurrentPlayer(m_playerOrder[(m_currentPlayer->getPlayerId() + 1) % numPlayers]);
 }
 
 void Game::onUndoButtonClicked() {
@@ -511,6 +533,7 @@ void Game::onRulesButtonClicked() {
 
 void Game::onRightArrowButtonClicked() {
     qDebug() << "Right Arrow button clicked.";
+    //m_board->setCurrentPlayer(m_playerOrder[(m_currentPlayer->getPlayerId() - 1 + numPlayers) % numPlayers]);
 }
 
 void Game::onForceEndTurnButtonClicked() {

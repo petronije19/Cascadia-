@@ -277,7 +277,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
 
 void Controller::on_moveReceived(const Turn& turn){
 
-    // game->processOpponentMove(turn);
+    game->processOpponentMove(turn);
 }
 
 void Controller::setCurrentTokens(const QVector<QString> &newCurrentTokens) {

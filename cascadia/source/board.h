@@ -91,6 +91,8 @@ public:
     void setCurrentTokens(const QVector<Token *> &newCurrentTokens);
     void setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons);
 
+    QWidget *getParentWidget() const;
+
 public slots:
     void on_messageReceived(const QString& username, const QString& message);
 
