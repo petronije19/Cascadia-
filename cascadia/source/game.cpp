@@ -243,7 +243,7 @@ void Game::processTurnEnd() {
     // TileData* tileData = m_lastPlacedHexagon->getTileData();
     m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
     // TileData* placedTokenTileData = m_placedTokenTile->getTileData();
-    m_turn->setPlacedTokenTileData(m_lastPlacedHexagon->getTileData());
+    m_turn->setPlacedTokenTileData(m_placedTokenTile->getTileData());
     // int playerId = m_currentPlayer->playerId();
     m_turn->setPlayerId(m_currentPlayer->playerId());
 
@@ -298,7 +298,7 @@ void Game::processTurnEnd() {
     drawNewTile();
 
     // QString placedToken = m_currentTokens[m_currentSelectedTokenIndex];
-    // m_turn->setPlacedToken(m_currentTokens[m_currentSelectedTokenIndex]);
+    m_turn->setPlacedToken(m_currentTokens[m_currentSelectedTokenIndex]);
 
     drawNewToken();
 
@@ -311,6 +311,9 @@ void Game::processTurnEnd() {
     // QString newToken = m_currentTokens[m_currentSelectedTokenIndex];
     m_turn->setNewToken(m_currentTokens[m_currentSelectedTokenIndex]);
 
+    m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
+    m_turn->setSelectedTokenIndex(m_currentSelectedTokenIndex);
+
     // Turn *turn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
 
     // testiranje
@@ -322,7 +325,10 @@ void Game::processTurnEnd() {
     // reconstructedTurn.fromVariant(serialized);
     // reconstructedTurn.print();
 
-    emit nextTurn(*m_turn);
+    if(!m_singleplayer) {
+        qDebug() << "Game: turn emitted!";
+        emit nextTurn(*m_turn);
+    }
 
     processTurnStart();
 }

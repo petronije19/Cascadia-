@@ -30,6 +30,7 @@ signals:
     void newClientConnected(const QString &username);
     void clientDisconnect();
     void newMessage(const QString& type, const QString& content, const QString& username, QTcpSocket* sender);
+    void moveReceived(const QString& type, const QVariantMap&, QTcpSocket* sender);
     void stopServer();
 
 public slots:

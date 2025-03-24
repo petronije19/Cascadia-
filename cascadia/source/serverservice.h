@@ -50,6 +50,7 @@ private slots:
     void on_newClientConnected(const QString &username);
     void on_clientDisconnected();
     void on_messageReceived(const QString& type, const QString& content, const QString& username, QTcpSocket* sender);
+    void on_moveReceived(const QString& type, const QVariantMap& contentMap, QTcpSocket* sender);
 
 private:
     Server *server;

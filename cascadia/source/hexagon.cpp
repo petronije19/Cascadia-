@@ -71,20 +71,17 @@ void Hexagon::fromVariant(const QVariant &variant) {
 
     hexagonSize = map.value("hexagonSize").toFloat();
 
-    // FIX: curenje memorije
     tileData = new TileData();
     tileData->fromVariant(map.value("tileData"));
-    qDebug() << "10";
 
-    qDebug() << tileData->getAnimals().front();
+    // qDebug() << tileData->getAnimals().front();
 
     // Rekonstruisanje slike na osnovu tileData
     generateImage(tileData->getAnimals(), tileData->getHabitats(),
                   tileData->getRotation(), tileData->getPlacedToken());
-    qDebug() << "20";
     hexagonVertices.clear();
     QVariantList vertices = map.value("vertices").toList();
-    qDebug() << "30";
+
     for (const QVariant &vertix : vertices) {
         hexagonVertices.push_back(vertix.toPointF());
     }
@@ -240,7 +237,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
 
     // Rotiraj oko definisane tačke
     QPointF rotationPoint = getPolygonCenter();
-    qDebug() << rotationPoint;
+    // qDebug() << rotationPoint;
 
     QTransform transform;
     transform.translate(rotationPoint.x(), rotationPoint.y()); // Premeštanje tačke u (0,0)

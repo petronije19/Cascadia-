@@ -24,7 +24,7 @@ public:
     void setSelectedTileIndex(int newSelectedTileIndex);
     void setNewTile(TileData* newNewTile);
     void setPlayerId(int newPlayerId);
-    void setPlacedToken(QString* newPlacedToken);
+    void setPlacedToken(QString newPlacedToken);
     void setNewToken(QString newNewToken);
     void setSelectedTokenIndex(int newSelectedTokenIndex);
 

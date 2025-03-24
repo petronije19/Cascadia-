@@ -37,7 +37,6 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
 
                 QVariantMap json = doc.toVariant().toMap();
 
-
                 if (json.contains("type") && json["type"].toString() == "newClient") {
 
                     if (!json.contains("content") || json["content"].type() != QVariant::String) {
@@ -49,10 +48,24 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
                     qDebug() << "Server: New client connected with username:" << username;
                     on_clientConnecting(username, clientSocket);
                 }
-                else {
+                else if (json.contains("type") && json["type"].toString() == "move") {
+
                     QString type = json["type"].toString();
-                    QString username = json["username"].toString();
+                    qDebug() << "Server: Received message of type:" << type;
+
+                    QVariantMap contentMap = json["content"].toMap();
+                    qDebug() << "Server:content: " << contentMap;
+
+                    // prosledi ServerService-u za dalju obradu
+                    emit moveReceived(type, contentMap, clientSocket);
+                }
+                else {
+                    // TODO: content i username su visak
+                    // ovde se ulazi samo za playerReceived
+                    QString type = json["type"].toString();
                     QString content = json["content"].toString(); //vratice prazan string ako nema content
+                    QString username = json["username"].toString();
+
                     // prosledi ServerService-u za dalju obradu
                     emit newMessage(type, content, username, clientSocket);
                 }

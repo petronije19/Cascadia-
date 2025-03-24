@@ -94,14 +94,17 @@ void ClientService::sendPlayersReceived() {
 void ClientService::sendMove(const Turn &turn) {
 
     // Konvertujemo Turn u QVariantMap koristeći toVariant()
-    QVariantMap moveData = turn.toVariant().toMap();
-    moveData["type"] = "move";  // Dodajemo kljuc koji nije u toVariant()
+    QVariantMap moveData;
+    moveData["type"] = "move";
+    moveData["content"] = turn.toVariant();
 
     // Konverzija u JSON format
     QJsonDocument doc = QJsonDocument::fromVariant(moveData);
     QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
     // Slanje JSON stringa serveru
+    qDebug() << "ClientService: move sent!";
+    qDebug() << jsonString;
     client->sendMessage(jsonString);
 }
 
@@ -180,7 +183,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
 
     else if (type == "initializedGame") {
 
-        qDebug() << "initializedGame" << json;
+        // qDebug() << "initializedGame" << json;
 
         QVariantList allTiles = json["allTiles"].toList();
         QVariantList allTokens = json["allTokens"].toList();
@@ -234,8 +237,17 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     }
 
     else if (type == "move") {
+
+        qDebug() << "ClientService: Received message of type:" << type;
+        QVariantMap contentMap = json["content"].toMap();
+        qDebug() << "ClientService: Content: " << contentMap;
+
         Turn turn;
-        turn.fromVariant(json);
+        turn.fromVariant(contentMap);
+
+        qDebug() << "ClientService: Turn: ";
+        qDebug() << "ClientService: Placed Token: " << turn.getPlacedToken();
+        qDebug() << "ClientService: Token Index: " << turn.getSelectedTokenIndex();
 
         emit moveReceived(turn);
     }

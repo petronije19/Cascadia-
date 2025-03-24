@@ -150,13 +150,6 @@ void Controller::startHostGame() {
         if(player->playerName() == m_username) {
             m_player = player;
         }
-        qDebug() << player->playerName();
-        QVector<QVector<Hexagon*>> bt = player->hexagonGrid()->getBoardTiles();
-        if (!bt.isEmpty() && !bt.first().isEmpty()) {
-            qDebug() << "Prvi red postoji i sadrži elemente";
-        } else {
-            qDebug() << "Prvi red ne postoji ili je prazan";
-        }
     }
 
     board = new Board(mainWindow, mainWindow->getBackgroundColor(), m_player);
@@ -279,6 +272,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
 
 void Controller::on_moveReceived(const Turn& turn){
 
+    qDebug() << "Controller: Move received!";
     game->processOpponentMove(turn);
 }
 

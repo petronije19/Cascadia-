@@ -8,7 +8,12 @@ Turn::Turn(TileData *tileData, TileData *placedTokenTileData,
            TileData *newTile, const QString &newToken,
            int selectedTileIndex, int selectedTokenIndex)
     : placedTileData(tileData), placedTokenTileData(placedTokenTileData), newToken(newToken),
-    selectedTileIndex(selectedTileIndex), selectedTokenIndex(selectedTokenIndex) {}
+    selectedTileIndex(selectedTileIndex), selectedTokenIndex(selectedTokenIndex) {
+
+    placedTileData = new TileData();
+    placedTokenTileData = new TileData();
+    newTile = new TileData();
+}
 
 Turn::Turn(const Turn& other)
     : placedTileData(other.placedTileData), placedTokenTileData(other.placedTokenTileData),
@@ -20,10 +25,12 @@ QVariant Turn::toVariant() const {
     QVariantMap map;
     map.insert("placedTileData", placedTileData->toVariant());
     map.insert("placedTokenTileData", placedTokenTileData->toVariant());
-    map.insert("placedToken", placedToken);
-    map.insert("playerId", playerId);
+    map.insert("selectedTileIndex", selectedTileIndex);
     map.insert("newTile", newTile->toVariant());
+    map.insert("playerId", playerId);
+    map.insert("placedToken", placedToken);
     map.insert("newToken", newToken);
+    map.insert("selectedTokenIndex", selectedTokenIndex);
 
     return map;
 }
@@ -31,12 +38,23 @@ QVariant Turn::toVariant() const {
 void Turn::fromVariant(const QVariant &variant) {
 
     QVariantMap map = variant.toMap();
+    qDebug() << "Turn::fromVariant: ";
+
+    placedTileData = new TileData();
     placedTileData->fromVariant(map.value("placedTileData"));
+
+    placedTokenTileData = new TileData();
     placedTokenTileData->fromVariant(map.value("placedTokenTileData"));
-    placedToken = map.value("placedToken").toString();
-    playerId = map.value("playerId").toInt();
+
+    selectedTileIndex = map.value("selectedTileIndex").toInt();
+
+    newTile = new TileData();
     newTile->fromVariant(map.value("newTile"));
+
+    playerId = map.value("playerId").toInt();
+    placedToken = map.value("placedToken").toString();
     newToken = map.value("newToken").toString();
+    selectedTokenIndex = map.value("selectedTokenIndex").toInt();
 }
 
 void Turn::print() {
@@ -77,8 +95,8 @@ void Turn::setPlayerId(int newPlayerId) {
     playerId = newPlayerId;
 }
 
-void Turn::setPlacedToken(QString* newPlacedToken) {
-    placedToken = *newPlacedToken;
+void Turn::setPlacedToken(QString newPlacedToken) {
+    placedToken = newPlacedToken;
 }
 
 void Turn::setNewToken(QString newNewToken) {

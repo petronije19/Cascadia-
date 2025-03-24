@@ -14,6 +14,7 @@ quint16 ServerService::startServer() {
         connect(server, &Server::newClientConnected, this, &ServerService::on_newClientConnected);
         connect(server, &Server::clientDisconnect, this, &ServerService::on_clientDisconnected);
         connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
+        connect(server, &Server::moveReceived, this, &ServerService::on_moveReceived);
         connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
     }
 
@@ -141,13 +142,30 @@ void ServerService::on_messageReceived(const QString& type, const QString& conte
         receivedPlayers++;
         checkNumOfReceived();
     }
-    else if (type == "move" || type == "initializedGame") {
-        qDebug() << "ServerService: Broadcasting message of type:" << type;
-        server->sendMessageToAllClientsExcept(content, sender);
-    }
     else {
         qDebug() << "ServerService: Unknown message type received:" << type;
     }
+}
+
+void ServerService::on_moveReceived(const QString &type, const QVariantMap &contentMap, QTcpSocket *sender) {
+
+    qDebug() << "ServerService: Broadcasting message of type:" << type;
+
+    // Turn turn;
+    // turn.fromVariant(contentMap);
+
+    // qDebug() << "ServerService: Broadcasting message of content: " << contentMap;
+
+    QVariantMap messageData;
+    messageData["type"] = "move";
+    messageData["content"] = contentMap;
+
+    QJsonDocument doc = QJsonDocument::fromVariant(messageData);
+    QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+
+    qDebug() << "ServerService: Broadcasting message of JSON content: " << jsonString;
+
+    server->sendMessageToAllClientsExcept(jsonString, sender);
 }
 
 void ServerService::checkNumOfReceived() {
