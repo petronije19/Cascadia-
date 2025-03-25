@@ -374,7 +374,7 @@ void Game::calculateScore() {
 void Game::processOpponentMove(const Turn &turn) {
     Hexagon* newTile = m_board->getCurrentHexagons()[turn.getSelectedTileIndex()];
     if (newTile) {
-        newTile->setTileData(*turn.getPlacedTileData());
+        newTile->setTileData(*turn.getNewTile());
     }
 
     Token* newToken = m_board->getCurrentTokens()[turn.getSelectedTokenIndex()];
@@ -382,11 +382,11 @@ void Game::processOpponentMove(const Turn &turn) {
         newToken->displayTokenImage(turn.getNewToken());
     }
 
-    m_currentPlayer = m_playerOrder[turn.getPlayerId()];
-    QVector<QVector<Hexagon *> > tiles = m_currentPlayer->hexagonGrid()->getBoardTiles();
+    Player* player = m_playerOrder[turn.getPlayerId()];
+    QVector<QVector<Hexagon *> > tiles = player->hexagonGrid()->getBoardTiles();
 
     tiles[turn.getPlacedTileData()->getRow()][turn.getPlacedTileData()->getCol()]->setTileData(*turn.getPlacedTileData());
-    m_currentPlayer->hexagonGrid()->setValidNeighbours(turn.getPlacedTileData()->getRow(), turn.getPlacedTileData()->getCol());
+    player->hexagonGrid()->setValidNeighbours(turn.getPlacedTileData()->getRow(), turn.getPlacedTileData()->getCol());
 
     tiles[turn.getPlacedTokenTileData()->getRow()][turn.getPlacedTokenTileData()->getCol()]->setTileData(*turn.getPlacedTokenTileData());
 }
