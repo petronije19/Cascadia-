@@ -237,14 +237,6 @@ void Game::processTurnEnd() {
  * processTurnStart()
 */
 
-    // poslati potez igraca
-    // poslati novoizvucenu plocicu i token
-
-    // TileData* tileData = m_lastPlacedHexagon->getTileData();
-    //m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
-    // TileData* placedTokenTileData = m_placedTokenTile->getTileData();
-    //m_turn->setPlacedTokenTileData(m_placedTokenTile->getTileData());
-    // int playerId = m_currentPlayer->playerId();
     m_turn->setPlayerId(m_currentPlayer->playerId());
 
     removeSelectedBorders();
@@ -256,19 +248,6 @@ void Game::processTurnEnd() {
     m_currentPlayer->hexagonGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
     Hexagon* lastPlacedHexagon=m_lastPlacedHexagon;
     m_lastPlacedHexagon = nullptr;
-
-    //Testiranje serijalizacije:
-    // QVariant serializedHexagon = lastPlacedHexagon->toVariant();
-    // Hexagon reconstructedHexagon = Hexagon(*lastPlacedHexagon);
-    // reconstructedHexagon.fromVariant(serializedHexagon);
-    // lastPlacedHexagon->print();
-    // reconstructedHexagon.print();
-
-    // QVariant serialized = m_currentPlayer->hexagonGrid()->toVariant();
-    // HexagonGrid* reconstructed = new HexagonGrid();
-    // reconstructed->fromVariant(serialized);
-    // m_currentPlayer->hexagonGrid()->print();
-    // reconstructed->print();
 
     if(m_placedTokenTile != nullptr && m_placedTokenTile->getTileData()->getHabitats().length() == 1){
 
@@ -297,7 +276,6 @@ void Game::processTurnEnd() {
     //if placedTokenTile has only one habitat -> player pinecone number++
     drawNewTile();
 
-    // QString placedToken = m_currentTokens[m_currentSelectedTokenIndex];
     m_turn->setPlacedToken(m_currentTokens[m_currentSelectedTokenIndex]);
 
     drawNewToken();
@@ -306,24 +284,11 @@ void Game::processTurnEnd() {
         removeSoloTilesAndTokens();
     }
 
-    // TileData *newTile = m_currentHexagons[m_currentSelectedTileIndex]->getTileData();
     m_turn->setNewTile(m_currentHexagons[m_currentSelectedTileIndex]->getTileData());
-    // QString newToken = m_currentTokens[m_currentSelectedTokenIndex];
     m_turn->setNewToken(m_currentTokens[m_currentSelectedTokenIndex]);
 
     m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
     m_turn->setSelectedTokenIndex(m_currentSelectedTokenIndex);
-
-    // Turn *turn = new Turn(*tileData, *placedTokenTileData, placedToken, playerId, *newTile, newToken);
-
-    // testiranje
-    // BUG: nije poslao poslednji potez
-    // BUG: na Force End Turn crash-uje
-    // m_turn->print();
-    // QVariant serialized = m_turn->toVariant();
-    // Turn reconstructedTurn = Turn(*m_turn);
-    // reconstructedTurn.fromVariant(serialized);
-    // reconstructedTurn.print();
 
     m_board->showGrid(m_currentPlayer->hexagonGrid());
 

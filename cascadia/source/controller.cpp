@@ -165,14 +165,13 @@ void Controller::startHostGame() {
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
+    connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
+
     m_playerOrder = sp->playerOrder();
     if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
         board->lock();
     board->showGrid(m_player->hexagonGrid());
 
-    // TODO: ulepsati kod, napraviti novu klasu koja ce da sadrzi neophodne info
-    // tako da se salje vektor te nove klase, a ne jedan po jedan plejer
-    // onda ce imati smisla da svaki klijent potvrdi da je dobio podatke
     QVector<PlayerData> playerDataList;
     for(const auto& player : m_playerOrder) {
 
