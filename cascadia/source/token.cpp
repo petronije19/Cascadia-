@@ -51,6 +51,7 @@ void Token::drawToken(QGraphicsScene *scene) {
 void Token::displayTokenImage(const QString &animal) {
 
     QString fileName = animal + ".png";
+    setAnimal(animal);
     currentImage = QPixmap(":/resources/tokens/" + fileName);
     pixmapItem->setPixmap(currentImage.scaled(2 * radius, 2 * radius));
     pixmapItem->setPos(-radius, -radius);
@@ -61,6 +62,14 @@ void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
 
     QGraphicsEllipseItem::mousePressEvent(event);
     emit tokenClicked(this);
+}
+
+QString Token::animal() const {
+    return m_animal;
+}
+
+void Token::setAnimal(const QString &newAnimal) {
+    m_animal = newAnimal;
 }
 
 int Token::getIndex() const {

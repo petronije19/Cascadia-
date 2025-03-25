@@ -238,10 +238,10 @@ QGraphicsScene *Board::getCentralScene() const {
     return centralScene;
 }
 
-void Board::updateCurrentPlayerLabel() {
+void Board::updateCurrentPlayerLabel(QString name) {
 
-    if (currentPlayerLabel && currentPlayer) {
-        currentPlayerLabel->setText(currentPlayer->playerName());
+    if (currentPlayerLabel) {
+        currentPlayerLabel->setText(name);
     }
 }
 

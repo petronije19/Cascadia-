@@ -22,6 +22,9 @@ public:
 
     int getIndex() const;
 
+    QString animal() const;
+    void setAnimal(const QString &newAnimal);
+
 signals:
     void tokenClicked(Token* token);
 
@@ -33,6 +36,7 @@ private:
     float radius;
     QPixmap currentImage;
     QGraphicsPixmapItem *pixmapItem;
+    QString m_animal;
 
     void initPixmap();
 };

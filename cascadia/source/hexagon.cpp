@@ -119,6 +119,8 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
 
 void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
 
+    getTileData()->setId(col);
+
     float xOffset = scene->width() / 2;
     float yOffset = scene->height() / 6 * col + col * 15;
 

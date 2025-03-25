@@ -241,9 +241,9 @@ void Game::processTurnEnd() {
     // poslati novoizvucenu plocicu i token
 
     // TileData* tileData = m_lastPlacedHexagon->getTileData();
-    m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
+    //m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
     // TileData* placedTokenTileData = m_placedTokenTile->getTileData();
-    m_turn->setPlacedTokenTileData(m_placedTokenTile->getTileData());
+    //m_turn->setPlacedTokenTileData(m_placedTokenTile->getTileData());
     // int playerId = m_currentPlayer->playerId();
     m_turn->setPlayerId(m_currentPlayer->playerId());
 
@@ -325,6 +325,8 @@ void Game::processTurnEnd() {
     // reconstructedTurn.fromVariant(serialized);
     // reconstructedTurn.print();
 
+    m_board->showGrid(m_currentPlayer->hexagonGrid());
+
     if(!m_singleplayer) {
         qDebug() << "Game: turn emitted!";
         emit nextTurn(*m_turn);
@@ -383,7 +385,7 @@ void Game::processOpponentMove(const Turn &turn) {
     }
 
     Player* player = m_playerOrder[turn.getPlayerId()];
-    QVector<QVector<Hexagon *> > tiles = player->hexagonGrid()->getBoardTiles();
+    QVector<QVector<Hexagon*>> tiles = player->hexagonGrid()->getBoardTiles();
 
     tiles[turn.getPlacedTileData()->getRow()][turn.getPlacedTileData()->getCol()]->setTileData(*turn.getPlacedTileData());
     player->hexagonGrid()->setValidNeighbours(turn.getPlacedTileData()->getRow(), turn.getPlacedTileData()->getCol());
@@ -477,6 +479,7 @@ void Game::onRotateCounterClockwiseButtonClicked() {
         }
 
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
+        m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
     }
 }
 
@@ -491,6 +494,7 @@ void Game::onRotateClockwiseButtonClicked() {
         }
 
         m_lastPlacedHexagon->setTileData(info->getId(),info->getPlacedTile(),info->getIsValid(),info->getPlacedToken(),info->getAnimals(),info->getHabitats(),rot); // Ažuriraj rotaciju pločice
+        m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
     }
 }
 
@@ -500,10 +504,9 @@ void Game::onScoreButtonClicked(){
 
 void Game::onLeftArrowButtonClicked() {
     qDebug() << "Left Arrow button clicked.";
-    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
-    m_board->setCurrentPlayer(m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() - 1 + numPlayers) % numPlayers]);
-    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
-    m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
+    Player* player = m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() - 1 + numPlayers) % numPlayers];
+    m_board->updateCurrentPlayerLabel(player->playerName());
+    m_board->showGrid(player->hexagonGrid());
 }
 
 void Game::onUndoButtonClicked() {
@@ -542,10 +545,9 @@ void Game::onRulesButtonClicked() {
 
 void Game::onRightArrowButtonClicked() {
     qDebug() << "Right Arrow button clicked.";
-    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
-    m_board->setCurrentPlayer(m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() + 1) % numPlayers]);
-    qDebug() << m_board->getCurrentPlayer()->getPlayerId();
-    m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
+    Player* player = m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() + 1) % numPlayers];
+    m_board->updateCurrentPlayerLabel(player->playerName());
+    m_board->showGrid(player->hexagonGrid());
 }
 
 void Game::onForceEndTurnButtonClicked() {
@@ -573,6 +575,8 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
         m_currentSelectedTile = nullptr;
         m_currentHexagons[m_currentSelectedTileIndex]->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
         m_lastPlacedHexagon = hexagon;
+        m_turn->setPlacedTileData(hexagon->getTileData());
+        m_turn->setSelectedTileIndex(hexagon->getTileData()->getId());
         m_board->enableCancelButton();
         m_board->enableConfirmButton();
         m_board->enablegetRotateClockwiseButton();
@@ -583,6 +587,8 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
         m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
         m_lastPlacedHexagon = hexagon;
         m_lastPlacedTile = m_lastPlacedHexagon->getTileData();
+        m_turn->setPlacedTileData(m_lastPlacedTile);
+        m_turn->setSelectedTileIndex(m_lastPlacedTile->getId());
     }
     else if(m_currentSelectedToken != ""
                && tileData->getPlacedTile()
@@ -590,6 +596,8 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
                && tileData->getAnimals().contains(m_currentSelectedToken)){
         hexagon->setTileData(tileData->getId(), true, false, m_currentSelectedToken, tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
         m_placedTokenTile = hexagon;
+        m_turn->setPlacedTokenTileData(hexagon->getTileData());
+        m_turn->setSelectedTokenIndex(hexagon->getTileData()->getId());
         m_board->disableUndoButton();
         m_board->disableTokenButton(m_currentSelectedTokenIndex);
         processTurnEnd();
@@ -601,6 +609,8 @@ void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
     removeSelectedBorders();
     if(m_lastPlacedHexagon == nullptr && !m_confirmButtonClicked) {
         m_currentSelectedTile = hexagon->getTileData();
+        m_turn->setNewTile(hexagon->getTileData());
+        m_turn->setSelectedTileIndex(hexagon->getTileData()->getId());
         for(int i = 0; i < m_currentTiles.size(); i++) {
             if(m_currentTiles[i].tileNumber() == m_currentSelectedTile->getId()) {
                 m_currentHexagons[i]->setPen(QPen(QColor(0, 206, 209), 5));
@@ -613,6 +623,8 @@ void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
 void Game::onCurrentTokenClicked(Token* token) {
 
     removeSelectedBorders();
+    m_turn->setNewToken(token->animal());
+    m_turn->setSelectedTokenIndex(token->getIndex());
     m_currentSelectedToken = m_currentTokens[token->getIndex()];
     m_currentSelectedTokenIndex = token->getIndex();
     m_board->enableForceEndTurn();
