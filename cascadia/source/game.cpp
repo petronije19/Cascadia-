@@ -36,11 +36,6 @@ Game::Game(QVector<Tile> currentTiles,
     else
         m_singleplayer = false;
 
-    if(m_currentPlayer->getPlayerId() == m_playerOrder[0]->getPlayerId())
-        onMove = true;
-    else
-        onMove = false;
-
     processTurnStart();
 }
 
@@ -298,7 +293,7 @@ void Game::processTurnEnd() {
     if(!m_singleplayer) {
         qDebug() << "Game: turn emitted!";
         m_board->lock();
-        onMove = false;
+        m_currentPlayer->setMyTurn(false);
         emit nextTurn(*m_turn);
     }
 
