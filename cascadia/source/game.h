@@ -163,6 +163,7 @@ private:
     Turn* m_turn;
 
     void removeSelectedBorders();
+    void processArrowClick();
 };
 
 #endif // GAME_H

@@ -246,7 +246,7 @@ void Game::processTurnEnd() {
     m_board->enableReplaceTokensButton();
     m_board->disableForceEndTurn();
     m_currentPlayer->hexagonGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
-    Hexagon* lastPlacedHexagon=m_lastPlacedHexagon;
+    Hexagon* lastPlacedHexagon = m_lastPlacedHexagon;
     m_lastPlacedHexagon = nullptr;
 
     if(m_placedTokenTile != nullptr && m_placedTokenTile->getTileData()->getHabitats().length() == 1){
@@ -256,24 +256,24 @@ void Game::processTurnEnd() {
         m_board->getPineconeText()->setText(QString::number(m_currentPlayer->pineconeNumber()));
     }
 
-    if(m_playerOrder.last() == m_currentPlayer){
-        m_currentPlayer = m_playerOrder[0];
-        m_turnsLeft--;
-        m_board->getTurnsLeftLabel()->setText("Turns left:  " + QString::number(m_turnsLeft));
-        if(m_turnsLeft == 0){
-            m_currentPlayer->hexagonGrid()->setValidNeighbours(lastPlacedHexagon->getTileData()->getRow(), lastPlacedHexagon->getTileData()->getCol());
-            showResults();
-            m_board->enableScoreButton();
-            return;
-            //end game
-        }
-    }
+    // if(m_playerOrder.last() == m_currentPlayer){
+    //     m_currentPlayer = m_playerOrder[0];
+    //     m_turnsLeft--;
+    //     m_board->getTurnsLeftLabel()->setText("Turns left:  " + QString::number(m_turnsLeft));
+    //     if(m_turnsLeft == 0){
+    //         m_currentPlayer->hexagonGrid()->setValidNeighbours(lastPlacedHexagon->getTileData()->getRow(), lastPlacedHexagon->getTileData()->getCol());
+    //         showResults();
+    //         m_board->enableScoreButton();
+    //         return;
+    //         //end game
+    //     }
+    // }
 
-    else{
-        int index = m_playerOrder.indexOf(m_currentPlayer);
-        m_currentPlayer = m_playerOrder[index+1];
-    }
-    //if placedTokenTile has only one habitat -> player pinecone number++
+    // else{
+    //     int index = m_playerOrder.indexOf(m_currentPlayer);
+    //     m_currentPlayer = m_playerOrder[index+1];
+    // }
+
     drawNewTile();
 
     m_turn->setPlacedToken(m_currentTokens[m_currentSelectedTokenIndex]);
@@ -290,14 +290,28 @@ void Game::processTurnEnd() {
     m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
     m_turn->setSelectedTokenIndex(m_currentSelectedTokenIndex);
 
-    m_board->showGrid(m_currentPlayer->hexagonGrid());
+    m_turnsLeft--;
+    m_board->getTurnsLeftLabel()->setText("Turns left:  " + QString::number(m_turnsLeft));
+    m_board->lock();
 
     if(!m_singleplayer) {
         qDebug() << "Game: turn emitted!";
         emit nextTurn(*m_turn);
     }
 
-    processTurnStart();
+    if(m_turnsLeft == 0) {
+        m_currentPlayer->hexagonGrid()->setValidNeighbours(lastPlacedHexagon->getTileData()->getRow(), lastPlacedHexagon->getTileData()->getCol());
+        m_board->showGrid(m_currentPlayer->hexagonGrid());
+        showResults();
+        m_board->enableScoreButton();
+        if(!m_singleplayer && m_currentPlayer->getPlayerId() == m_playerOrder[m_playerOrder.size() - 1]->getPlayerId()) {
+            // TODO: poslati poruku serveru da je kraj partije da bi on obavestio ostale igrace
+        }
+        return;
+    } else
+        processTurnStart();
+    // TODO: da ne postoji else grana ovde, vec server da posalje igracu signal da je on sad na potezu
+    // u tom trenutku onda igrac poziva funkcije unlock() i processTurnStart()
 }
 
 void Game::showResults() {
@@ -324,7 +338,6 @@ void Game::showResults() {
 
     window->show();
 }
-
 
 void Game::calculateScore() {
 
@@ -467,13 +480,6 @@ void Game::onScoreButtonClicked(){
     showResults();
 }
 
-void Game::onLeftArrowButtonClicked() {
-    qDebug() << "Left Arrow button clicked.";
-    Player* player = m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() - 1 + numPlayers) % numPlayers];
-    m_board->updateCurrentPlayerLabel(player->playerName());
-    m_board->showGrid(player->hexagonGrid());
-}
-
 void Game::onUndoButtonClicked() {
 
     removeSelectedBorders();
@@ -509,10 +515,22 @@ void Game::onRulesButtonClicked() {
 }
 
 void Game::onRightArrowButtonClicked() {
-    qDebug() << "Right Arrow button clicked.";
-    Player* player = m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() + 1) % numPlayers];
-    m_board->updateCurrentPlayerLabel(player->playerName());
-    m_board->showGrid(player->hexagonGrid());
+    m_board->setCurrentPlayer(m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() + 1) % numPlayers]);
+    processArrowClick();
+}
+
+void Game::onLeftArrowButtonClicked() {
+    m_board->setCurrentPlayer(m_playerOrder[(m_board->getCurrentPlayer()->getPlayerId() - 1 + numPlayers) % numPlayers]);
+    processArrowClick();
+}
+
+void Game::processArrowClick() {
+    m_board->updateCurrentPlayerLabel();
+    m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
+    if(m_currentPlayer->getPlayerId() != m_board->getCurrentPlayer()->getPlayerId())
+        m_board->lock();
+    else
+        m_board->unlock();
 }
 
 void Game::onForceEndTurnButtonClicked() {

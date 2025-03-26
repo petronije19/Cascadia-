@@ -32,7 +32,7 @@ public:
     QGraphicsView* createChatBox();
     void lock();
     void unlock();
-    void updateCurrentPlayerLabel(QString name);
+    void updateCurrentPlayerLabel();
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int>> getCentralPositions() const;
