@@ -66,7 +66,7 @@ void GameGui::setupUi() {
 
     QVector<Player*> playerOrder = m_game->playerOrder();
     for(int i = 0; i < playerOrder.size(); i++) {
-        QVector<QVector<Hexagon*>> hexagons = playerOrder[i]->hexagonGrid()->getBoardTiles();
+        QVector<QVector<Hexagon*>> hexagons = playerOrder[i]->hexagonGrid()->getTiles();
         for (auto& vecHex : hexagons)
             for (auto* hex : vecHex)
                 QObject::connect(hex, &Hexagon::hexagonClicked, m_game, &Game::onHexagonClicked);

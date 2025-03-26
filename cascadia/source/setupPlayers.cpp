@@ -49,7 +49,7 @@ std::map<int, QVector<Tile>> SetupPlayers::setupStartingTiles() {
 
 void SetupPlayers::generateTileData(Player* player, QVector<Tile>& startingTiles) {
 
-    QVector<QVector<Hexagon *>> playerTiles = player->hexagonGrid()->getBoardTiles();
+    QVector<QVector<Hexagon *>> playerTiles = player->hexagonGrid()->getTiles();
     QVector<std::pair<int, int>> centralPositions = {{11, 9}, {12, 9}, {12, 10}};
 
     playerTiles[centralPositions[0].first][centralPositions[0].second]->setTileData(startingTiles[0].tileNumber(),

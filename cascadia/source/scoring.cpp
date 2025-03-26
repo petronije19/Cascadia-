@@ -37,7 +37,7 @@ QVector<std::pair<int, int>> Scoring::findNeighborsWithToken(HexagonGrid* grid,
 
     QVector<std::pair<int, int>> neighborsWithToken;
     auto neighbours = grid->getNeighbours(startTile.first, startTile.second);
-    QVector<QVector<Hexagon *>> playerTiles = grid->getBoardTiles();
+    QVector<QVector<Hexagon *>> playerTiles = grid->getTiles();
 
     for (const auto& neighbour : neighbours) {
         TileData* neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
@@ -60,7 +60,7 @@ int Scoring::calculateElkScore(HexagonGrid* grid) {
     };
 
     // Prvo, pronaći sve "elk" tokene
-    QVector<QVector<Hexagon *>> playerTiles =grid->getBoardTiles();
+    QVector<QVector<Hexagon *>> playerTiles =grid->getTiles();
     for (auto& vecHex : playerTiles) {
         for (auto* hex:vecHex) {
             TileData* tile=hex->getTileData();
@@ -140,7 +140,7 @@ void Scoring::findElkLine(HexagonGrid* grid,
 
         // Prolazak kroz susede i dodavanje u liniju
         auto neighbours = grid->getNeighbours(token.first, token.second);
-        QVector<QVector<Hexagon *>> playerTiles = grid->getBoardTiles();
+        QVector<QVector<Hexagon *>> playerTiles = grid->getTiles();
         for (const auto& neighbour : neighbours) {
             if (playerTiles[neighbour.first][neighbour.second]->getTileData()->getPlacedToken() == "elk" &&
                 usedElkTokenIDs.find(neighbour) == usedElkTokenIDs.end()) {
@@ -159,7 +159,7 @@ int Scoring::calculateBearScore(HexagonGrid* grid) {
     std::unordered_set<std::pair<int, int>, PairHash> usedBearTokens;
     int confirmedBearPairs = 0;
 
-    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+    QVector<QVector<Hexagon*>> playerTiles = grid->getTiles();
     for(auto& vecHex : playerTiles) {
         for(auto* hex : vecHex) {
             TileData* tile = hex->getTileData();
@@ -222,7 +222,7 @@ int Scoring::calculateHawkScore(HexagonGrid* grid) {
     };
 
     int numIsolatedHawks = 0;
-    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+    QVector<QVector<Hexagon*>> playerTiles = grid->getTiles();
 
     for (auto& vecHex : playerTiles) {
         for (auto* hex : vecHex) {
@@ -261,7 +261,7 @@ int Scoring::calculateFoxScore(HexagonGrid* grid) {
     };
 
     int totalFoxScore = 0;
-    QVector<QVector<Hexagon*>> playerTiles = grid->getBoardTiles();
+    QVector<QVector<Hexagon*>> playerTiles = grid->getTiles();
 
     for (auto& vecHex : playerTiles) {
         for (auto* hex : vecHex) {
@@ -300,7 +300,7 @@ int Scoring::calculateSalmonScore(HexagonGrid* grid) {
 
     std::unordered_set<std::pair<int, int>,PairHash> usedSalmonTiles;
     int totalScore = 0;
-    QVector<QVector<Hexagon *>> playerTiles = grid->getBoardTiles();
+    QVector<QVector<Hexagon *>> playerTiles = grid->getTiles();
     for (auto& vecHex : playerTiles) {
         for (auto* hex:vecHex) {
             TileData* tile=hex->getTileData();
@@ -340,7 +340,7 @@ std::vector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const
 
         // Prolazak kroz susedne pločice
         auto neighbours = grid->getNeighbours(tile.first, tile.second);
-        QVector<QVector<Hexagon *>> playerTiles = grid->getBoardTiles();
+        QVector<QVector<Hexagon *>> playerTiles = grid->getTiles();
         for (const auto& neighbour : neighbours) {
             if (playerTiles[neighbour.first][neighbour.second]->getTileData()->getPlacedToken() == "salmon" &&
                 visited.find(neighbour) == visited.end()) {
@@ -370,7 +370,7 @@ std::map<QString, int> Scoring::calculatePlayerHabitatsScore(Player player) {
     habitatScores["lake"] = 0;
 
     HexagonGrid *grid = player.hexagonGrid();
-    QVector<QVector<Hexagon*>> tiles = grid->getBoardTiles();
+    QVector<QVector<Hexagon*>> tiles = grid->getTiles();
     int rows = grid->getRows();
     int cols = grid->getCols();
     for(int row = 0; row < rows; row++)
