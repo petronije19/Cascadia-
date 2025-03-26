@@ -524,7 +524,7 @@ void Game::processArrowClick() {
     m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
     if(m_currentPlayer->getPlayerId() != m_board->getCurrentPlayer()->getPlayerId())
         m_board->lock();
-    else if(onMove)
+    else if(m_currentPlayer->myTurn())
         m_board->unlock();
 }
 

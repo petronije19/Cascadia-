@@ -184,7 +184,7 @@ void Controller::startHostGame() {
     connect(this, &Controller::playersReceived, clientService, &ClientService::sendPlayersReceived);
     connect(serverService, &ServerService::allPlayersReceived, this, &Controller::initialize);
 
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+    //board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
 void Controller::initialize() {
@@ -266,7 +266,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
 
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
 
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+    //board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
 
 void Controller::on_moveReceived(const Turn& turn){

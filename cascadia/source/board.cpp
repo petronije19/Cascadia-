@@ -6,7 +6,7 @@
 Board::Board(QWidget *parent, const QString &col, Player *player)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false), currentPlayer(player) {
     centralPositions += {{11, 9}, {12, 9}, {12, 10}};
-    grid = new HexagonGrid();
+    grid = new HexagonGrid(30, 30, 60);
 }
 
 Board::~Board() {
@@ -686,6 +686,10 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
     else {
         qDebug() << "Error: chatBox is not initialized!";
     }
+}
+
+HexagonGrid *Board::getGrid() const {
+    return grid;
 }
 
 QWidget *Board::getParentWidget() const {

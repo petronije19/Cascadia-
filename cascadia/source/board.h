@@ -95,6 +95,8 @@ public:
 
     void showGrid(HexagonGrid* newGrid);
 
+    HexagonGrid *getGrid() const;
+
 public slots:
     void on_messageReceived(const QString& username, const QString& message);
 

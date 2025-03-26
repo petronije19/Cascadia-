@@ -139,7 +139,6 @@ private:
     QVector<Player*> m_playerOrder;
     int numPlayers;
     Player* m_currentPlayer;
-    bool onMove;
     QVector<Tile> m_currentTiles;
     QVector<Tile> m_allTiles;
     QVector<QString> m_currentTokens;
