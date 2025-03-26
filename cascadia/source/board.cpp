@@ -698,9 +698,9 @@ QWidget *Board::getParentWidget() const {
 
 void Board::showGrid(HexagonGrid *newGrid) {
     for(int i = 0; i < grid->getRows(); i++)
-        for(int j = 0; j < grid->getCols(); j++) {
+        for(int j = 0; j < grid->getCols(); j++)
             grid->getTiles()[i][j]->setTileData(*newGrid->getTiles()[i][j]->getTileData());
-        }
+    grid->drawSelectableTiles();
 }
 
 void Board::setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons) {

@@ -82,35 +82,18 @@ void HexagonGrid::initializeHexagons() {
 }
 
 void HexagonGrid::drawSelectableTiles() {
-
-    for(int row=0; row< rows; ++row){
-        for(int col=0; col<cols; ++col){
-            Hexagon* hex=boardTiles[row][col];
-            TileData* tileData=hex->getTileData();
-
-            tileData->setIsValid(false);
-        }
-    }
-
-    for(int row=0; row< rows; ++row){
-        for(int col=0; col<cols; ++col){
-            TileData* tileData=boardTiles[row][col]->getTileData();
-
-            if(tileData->getPlacedTile()){
+    for(int row = 0; row < rows; ++row)
+        for(int col = 0; col < cols; ++col)
+            if(boardTiles[row][col]->getTileData()->getPlacedTile())
                 setValidNeighbours(row,col);
-            }
-        }
-    }
 }
 
 void HexagonGrid::drawGrid(QGraphicsScene *scene) {
-
-    for (int row = 0; row < rows; ++row) {
+    for (int row = 0; row < rows; ++row)
         for (int col = 0; col < cols; ++col) {
             boardTiles[row][col]->drawHexagon(row, col, scene);
+            boardTiles[row][col]->getTileData()->setIsValid(false);
         }
-    }
-
     drawSelectableTiles();
 }
 
@@ -135,7 +118,7 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
             Hexagon*hex=boardTiles[newRow][newCol];
             TileData* tile=hex->getTileData();
 
-            if(!tile->getPlacedTile()){
+            if(!tile->getPlacedTile()) {
                 tile->setIsValid(true);
                 hex->setBrush(QBrush(QColor(219, 224, 157)));
             }
