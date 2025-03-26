@@ -12,7 +12,6 @@
 #include <QDebug>
 #include <QInputDialog>
 
-
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::CascadiaGame) {

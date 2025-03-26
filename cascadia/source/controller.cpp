@@ -135,7 +135,7 @@ void Controller::startHostGame() {
     sg = new SetupGame(playerNames.length(), playerNames);
 
     QVector<Player*> players;
-    for (auto playerName : playerNames) {
+    for (auto &playerName : playerNames) {
         Player* player = new Player(playerName);
         players.append(player);
     }

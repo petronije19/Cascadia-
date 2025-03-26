@@ -31,13 +31,15 @@ Game::Game(QVector<Tile> currentTiles,
     m_currentPlayer = m_playerOrder[0];
     m_turn = new Turn();
 
-    if(m_playerOrder.size() == 1){
+    if(m_playerOrder.size() == 1)
         m_singleplayer = true;
-    }
-
-    else{
+    else
         m_singleplayer = false;
-    }
+
+    if(m_currentPlayer->getPlayerId() == m_playerOrder[0]->getPlayerId())
+        onMove = true;
+    else
+        onMove = false;
 
     processTurnStart();
 }
@@ -296,23 +298,24 @@ void Game::processTurnEnd() {
     if(!m_singleplayer) {
         qDebug() << "Game: turn emitted!";
         m_board->lock();
+        onMove = false;
         emit nextTurn(*m_turn);
     }
 
     if(m_turnsLeft == 0) {
         m_currentPlayer->hexagonGrid()->setValidNeighbours(lastPlacedHexagon->getTileData()->getRow(), lastPlacedHexagon->getTileData()->getCol());
         m_board->showGrid(m_currentPlayer->hexagonGrid());
-        showResults();
-        m_board->enableScoreButton();
-        m_board->lock();
+        if(m_singleplayer || m_currentPlayer->getPlayerId() == m_playerOrder[m_playerOrder.size() - 1]->getPlayerId()) {
+            showResults();
+            m_board->enableScoreButton();
+            m_board->lock();
+        }
         if(!m_singleplayer && m_currentPlayer->getPlayerId() == m_playerOrder[m_playerOrder.size() - 1]->getPlayerId()) {
             // TODO: poslati poruku serveru da je kraj partije da bi on obavestio ostale igrace
         }
         return;
     } else
         processTurnStart();
-    // TODO: da ne postoji else grana ovde, vec server da posalje igracu signal da je on sad na potezu
-    // u tom trenutku onda igrac poziva funkcije unlock() i processTurnStart()
 }
 
 void Game::showResults() {
@@ -349,12 +352,14 @@ void Game::calculateScore() {
 }
 
 void Game::processOpponentMove(const Turn &turn) {
-    Hexagon* newTile = m_board->getCurrentHexagons()[turn.getSelectedTileIndex()];
+    const QList<Hexagon*>& hexagons = m_board->getCurrentHexagons();
+    Hexagon* newTile = hexagons[turn.getSelectedTileIndex()];
     if (newTile) {
         newTile->setTileData(*turn.getNewTile());
     }
 
-    Token* newToken = m_board->getCurrentTokens()[turn.getSelectedTokenIndex()];
+    const QList<Token*>& tokens = m_board->getCurrentTokens();
+    Token* newToken = tokens[turn.getSelectedTokenIndex()];
     if (newToken) {
         newToken->displayTokenImage(turn.getNewToken());
     }
@@ -519,7 +524,7 @@ void Game::processArrowClick() {
     m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
     if(m_currentPlayer->getPlayerId() != m_board->getCurrentPlayer()->getPlayerId())
         m_board->lock();
-    else
+    else if(onMove)
         m_board->unlock();
 }
 
