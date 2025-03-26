@@ -154,6 +154,8 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
         currentPixmap = QPixmap();
         if(isValid)
             setBrush(QBrush(QColor(219, 224, 157)));
+        else
+            setBrush(QBrush(Qt::cyan));
     }
 
     update();

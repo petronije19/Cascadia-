@@ -242,7 +242,7 @@ void Game::processTurnEnd() {
     m_board->enableFreeChoiceButton();
     m_board->enableReplaceTokensButton();
     m_board->disableForceEndTurn();
-    m_currentPlayer->hexagonGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
+    m_board->getGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
     Hexagon* lastPlacedHexagon = m_lastPlacedHexagon;
     m_lastPlacedHexagon = nullptr;
 
@@ -366,6 +366,10 @@ void Game::processOpponentMove(const Turn &turn) {
     player->hexagonGrid()->setValidNeighbours(turn.getPlacedTileData()->getRow(), turn.getPlacedTileData()->getCol());
 
     tiles[turn.getPlacedTokenTileData()->getRow()][turn.getPlacedTokenTileData()->getCol()]->setTileData(*turn.getPlacedTokenTileData());
+
+    if((m_currentPlayer->getPlayerId() == turn.getPlayerId()) % numPlayers) {
+        //TODO: obavestiti igraca da je on na potezu i pozvati processTurnStart() i board->unlock()
+    }
 }
 
 void Game::onReplaceDuplicateButtonClicked() {
@@ -539,9 +543,12 @@ void Game::onForceEndTurnButtonClicked() {
 
 void Game::onHexagonClicked(Hexagon* hexagon) {
     TileData* tileData = hexagon->getTileData();
+    int row = tileData->getRow();
+    int col = tileData->getCol();
 
     if(m_currentSelectedTile != nullptr && !tileData->getPlacedTile() && tileData->getIsValid()){
         hexagon->setTileData(m_currentSelectedTile->getId(), true, false, "", m_currentSelectedTile->getAnimals(), m_currentSelectedTile->getHabitats(), m_currentSelectedTile->getRotation());
+        m_currentPlayer->hexagonGrid()->getTiles()[row][col]->setTileData(m_currentSelectedTile->getId(), true, false, "", m_currentSelectedTile->getAnimals(), m_currentSelectedTile->getHabitats(), m_currentSelectedTile->getRotation());
         m_lastPlacedTile = hexagon->getTileData();
         m_currentSelectedTile = nullptr;
         m_currentHexagons[m_currentSelectedTileIndex]->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
@@ -555,6 +562,7 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
     }
     else if(m_lastPlacedTile != nullptr && m_currentSelectedToken == "" && !tileData->getPlacedTile() && tileData->getIsValid()){
         hexagon->setTileData(m_lastPlacedTile->getId(), true, false, "", m_lastPlacedTile->getAnimals(), m_lastPlacedTile->getHabitats(), m_lastPlacedTile->getRotation());
+        m_currentPlayer->hexagonGrid()->getTiles()[row][col]->setTileData(m_lastPlacedTile->getId(), true, false, "", m_lastPlacedTile->getAnimals(), m_lastPlacedTile->getHabitats(), m_lastPlacedTile->getRotation());
         m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
         m_lastPlacedHexagon = hexagon;
         m_lastPlacedTile = m_lastPlacedHexagon->getTileData();
@@ -566,6 +574,7 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
                && tileData->getPlacedToken() == ""
                && tileData->getAnimals().contains(m_currentSelectedToken)){
         hexagon->setTileData(tileData->getId(), true, false, m_currentSelectedToken, tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
+        m_currentPlayer->hexagonGrid()->getTiles()[row][col]->setTileData(tileData->getId(), true, false, m_currentSelectedToken, tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
         m_placedTokenTile = hexagon;
         m_turn->setPlacedTokenTileData(hexagon->getTileData());
         m_turn->setSelectedTokenIndex(hexagon->getTileData()->getId());
