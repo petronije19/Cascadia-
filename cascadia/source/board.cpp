@@ -2,6 +2,9 @@
 #include "customgraphicsview.h"
 #include "mainwindow.h"
 #include <QListWidget>
+#include <QGraphicsOpacityEffect>
+#include <QPropertyAnimation>
+#include <QTimer>
 
 Board::Board(QWidget *parent, const QString &col, Player *player)
     : parentWidget(dynamic_cast<QWidget*>(parent)), backgroundColor(col), isMultiplayer(false), currentPlayer(player) {
@@ -339,6 +342,49 @@ QGraphicsView* Board::createCentralView() {
     view->setFixedSize(1129, 600);
 
     grid->drawGrid(centralScene);
+
+
+    QWidget *container = new QWidget(view);
+    QVBoxLayout *layout = new QVBoxLayout(container);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(0);
+
+    int labelWidth = 200;
+    int labelHeight = 150;
+
+    QLabel *turnLabel = new QLabel("Your turn!", view);
+    turnLabel->setAlignment(Qt::AlignCenter);;
+    turnLabel->setFixedSize(labelWidth, labelHeight);
+    turnLabel->setStyleSheet("background-color: rgba(0, 0, 0, 150); color: white; font-size: 18px; border-radius: 0px;");
+    turnLabel->show();
+
+    QGraphicsOpacityEffect *opacityEffect = new QGraphicsOpacityEffect();
+    opacityEffect->setOpacity(0.8);
+    layout->addWidget(turnLabel);
+    container->setLayout(layout);
+    container->setGraphicsEffect(opacityEffect);
+    int containerX = (view->width() - turnLabel->width()) / 2;
+    int containerY = 40;
+    container->setGeometry(containerX, containerY, labelWidth, labelHeight);
+    container->hide();
+
+    QPropertyAnimation *flashAnimation = new QPropertyAnimation(opacityEffect, "opacity");
+    flashAnimation->setDuration(400);
+    flashAnimation->setStartValue(1.0);
+    flashAnimation->setEndValue(0.3);
+    flashAnimation->setEasingCurve(QEasingCurve::InOutQuad);
+    flashAnimation->setLoopCount(6);
+    flashAnimation->start();
+
+    QLabel *gifLabel = new QLabel();
+    QMovie *movie = new QMovie("://resources/icons and sound/timer.gif");
+    movie->setScaledSize(QSize(40, 40));
+    gifLabel->setMovie(movie);
+    gifLabel->setFixedSize(40, 40);
+    gifLabel->setStyleSheet("background: transparent");
+    layout->addWidget(gifLabel, 0, Qt::AlignCenter);
+    movie->start();
+
 
     view->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);

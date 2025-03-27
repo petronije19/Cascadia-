@@ -367,8 +367,10 @@ void Game::processOpponentMove(const Turn &turn) {
 
     tiles[turn.getPlacedTokenTileData()->getRow()][turn.getPlacedTokenTileData()->getCol()]->setTileData(*turn.getPlacedTokenTileData());
 
-    if((m_currentPlayer->getPlayerId() == turn.getPlayerId()) % numPlayers) {
-        //TODO: obavestiti igraca da je on na potezu i pozvati processTurnStart() i board->unlock()
+    if(m_currentPlayer->getPlayerId() == (turn.getPlayerId() + 1) % numPlayers) {
+        //TODO: obavestiti igraca da je on na potezu
+        processTurnStart();
+        m_board->unlock();
     }
 }
 

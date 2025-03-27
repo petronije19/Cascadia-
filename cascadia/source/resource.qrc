@@ -41,5 +41,6 @@
         <file>resources/placedTokens/elk.png</file>
         <file>resources/placedTokens/bear.png</file>
         <file>resources/icons and sound/loading.gif</file>
+        <file>resources/icons and sound/timer.gif</file>
     </qresource>
 </RCC>
