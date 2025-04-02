@@ -106,14 +106,8 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     polygon.translate(xOffset, yOffset);
     setPolygon(polygon);
     setPen(QPen(Qt::black));
-
-    if((row == 11 && col == 9) || (row == 12 && col == 9) || (row == 12 && col == 10)) {
-        this->getTileData()->setIsValid(false);
-    }
-    else {
-        this->getTileData()->setIsValid(false);
-        setBrush(QBrush(Qt::cyan));
-    }
+    setBrush(QBrush(Qt::cyan));
+    this->getTileData()->setIsValid(false);
     scene->addItem(this);
 }
 

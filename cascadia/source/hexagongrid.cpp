@@ -90,10 +90,8 @@ void HexagonGrid::drawSelectableTiles() {
 
 void HexagonGrid::drawGrid(QGraphicsScene *scene) {
     for (int row = 0; row < rows; ++row)
-        for (int col = 0; col < cols; ++col) {
+        for (int col = 0; col < cols; ++col)
             boardTiles[row][col]->drawHexagon(row, col, scene);
-            boardTiles[row][col]->getTileData()->setIsValid(false);
-        }
     drawSelectableTiles();
 }
 
@@ -115,8 +113,8 @@ void HexagonGrid::setValidNeighbours(int row, int col) {
         if (newRow >= 0 && newRow < boardTiles.size() &&
             newCol >= 0 && newCol < boardTiles[newRow].size()) {
             neighbours.append({newRow, newCol});
-            Hexagon*hex=boardTiles[newRow][newCol];
-            TileData* tile=hex->getTileData();
+            Hexagon* hex = boardTiles[newRow][newCol];
+            TileData* tile = hex->getTileData();
 
             if(!tile->getPlacedTile()) {
                 tile->setIsValid(true);

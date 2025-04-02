@@ -31,6 +31,8 @@ bool TileData::getIsValid() const {
 
 void TileData::setIsValid(bool newIsValid) {
     isValid = newIsValid;
+    if(newIsValid)
+        qDebug() << "(" << row << ", " << col << ")";
 }
 
 QString TileData::getPlacedToken() const {
