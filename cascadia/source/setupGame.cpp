@@ -130,7 +130,7 @@ void SetupGame::shuffleTokens(QVector<QString>& allTokens) {
 QVector<Tile> SetupGame::setupCurrentTiles(QVector<Tile>& allTiles) {
 
     QVector<Tile>tmpTiles(allTiles.begin(), allTiles.begin()+4);
-    allTiles.erase(allTiles.begin(), allTiles.begin()+4);
+    allTiles.erase(allTiles.cbegin(), allTiles.cbegin()+4);
 
     return tmpTiles;
 }
@@ -143,7 +143,7 @@ QVector<QString> SetupGame::setupCurrentTokens(QVector<QString>& allTokens) {
         tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
     }
 
-    allTokens.erase(allTokens.begin(), allTokens.begin()+4);
+    allTokens.erase(allTokens.cbegin(), allTokens.cbegin()+4);
 
     return tmpTokens;
 }
