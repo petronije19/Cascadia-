@@ -112,6 +112,8 @@ public:
     QVector<QString> currentTokens() const;
     QVector<Player*> playerOrder() const;
 
+    void setCurrentPlayer(Player *newCurrentPlayer);
+
 public slots:
     void onReplaceDuplicateButtonClicked();
     void onCancelButtonClicked();

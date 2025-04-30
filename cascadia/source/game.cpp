@@ -640,6 +640,10 @@ void Game::onReplaceTokensButtonClicked() {
     }
 }
 
+void Game::setCurrentPlayer(Player *newCurrentPlayer) {
+    m_currentPlayer = newCurrentPlayer;
+}
+
 QVector<Player*> Game::playerOrder() const {
     return m_playerOrder;
 }

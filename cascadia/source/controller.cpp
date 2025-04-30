@@ -261,6 +261,9 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     game = new Game(m_currentTiles, m_allTiles,
                     m_currentTokens, m_allTokens,
                     board, m_playerOrder);
+
+    game->setCurrentPlayer(m_player);
+
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
