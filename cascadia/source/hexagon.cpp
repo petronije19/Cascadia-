@@ -14,6 +14,8 @@
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
     tileData = new TileData(row, col);
+    tileData->setIsValid(false);
+    tileData->setPlacedTile(false);
 
     hexagonVertices.clear();
     for (int i = 0; i < 6; ++i) {
@@ -108,6 +110,7 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     setPen(QPen(Qt::black));
     setBrush(QBrush(Qt::cyan));
     this->getTileData()->setIsValid(false);
+
     scene->addItem(this);
 }
 
