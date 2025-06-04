@@ -102,7 +102,7 @@ void Controller::startSinglePlayerGame() {
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
-    board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
+    board->showGrid(player->hexagonGrid());
 
     //Testiranje serijalizacije:
     // player->print();
@@ -162,6 +162,8 @@ void Controller::startHostGame() {
     connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
     game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
+    game->setCurrentPlayer(m_player);
+
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 

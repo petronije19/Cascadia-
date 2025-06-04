@@ -772,8 +772,8 @@ void Board::unlock() {
 
     for(auto& h : currentHexagons)
         h->setEnabled(true);
-    for(auto& t : currentTokens)
-        t->setEnabled(true);
+    // for(auto& t : currentTokens)
+    //     t->setEnabled(true);
     usePineconeButton->setEnabled(true);
     undoButton->setEnabled(true);
     replaceDuplicateButton->setEnabled(true);

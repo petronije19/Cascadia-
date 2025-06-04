@@ -27,7 +27,7 @@ Game::Game(QVector<Tile> currentTiles,
     m_lastPlacedHexagon = nullptr;
     m_currentSelectedToken = "";
     m_placedTokenTile = nullptr;
-    m_turnsLeft = 3; // TODO: staviti 19
+    m_turnsLeft = 19;
     m_currentPlayer = m_playerOrder[0];
     m_turn = new Turn();
 
