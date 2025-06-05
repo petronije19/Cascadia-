@@ -48,7 +48,7 @@ private:
     QListWidget *clientListWidget;
     quint16 port;
 
-    //TODO: premestiti u drugu klasu
+    // TODO: premestiti u drugu klasu
     QListWidget *chatBox;
     QLineEdit *messageInput;
     QPushButton *sendButton;

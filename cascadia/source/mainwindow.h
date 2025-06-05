@@ -66,13 +66,6 @@ private:
     Settings *settings;
     Board *board;
     Controller *controller;
-
-    // LobbyView *lobbyView;
-    //TODO: premestiti u Controller
-    // ServerService *serverService;
-    // ClientService *clientService;
-    // quint16 currentPort = 12345;
-
     QString backgroundColor;
     QString buttonStyle;
 

@@ -21,6 +21,8 @@ void SetupPlayers::setupPlayerOrder() {
         generateTileData(m_playerOrder[i], allStartingTiles[i]);
         m_playerOrder[i]->setPlayerId(i);
     }
+
+    m_playerOrder[0]->setMyTurn(true);
 }
 
 std::map<int, QVector<Tile>> SetupPlayers::setupStartingTiles() {

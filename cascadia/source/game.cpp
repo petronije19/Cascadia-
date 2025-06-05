@@ -369,8 +369,9 @@ void Game::processOpponentMove(const Turn &turn) {
 
     if(m_currentPlayer->getPlayerId() == (turn.getPlayerId() + 1) % numPlayers) {
         //TODO: obavestiti igraca da je on na potezu
-        processTurnStart();
+        m_currentPlayer->setMyTurn(true);
         m_board->unlock();
+        processTurnStart();
     }
 }
 
@@ -523,8 +524,12 @@ void Game::onLeftArrowButtonClicked() {
 void Game::processArrowClick() {
     m_board->updateCurrentPlayerLabel();
     m_board->showGrid(m_board->getCurrentPlayer()->hexagonGrid());
-    if(m_currentPlayer->getPlayerId() != m_board->getCurrentPlayer()->getPlayerId())
+    if(m_currentPlayer->getPlayerId() != m_board->getCurrentPlayer()->getPlayerId()) {
         m_board->lock();
+        removeSelectedBorders();
+        m_currentSelectedTile = nullptr;
+        m_currentSelectedToken = nullptr;
+    }
     else if(m_currentPlayer->myTurn())
         m_board->unlock();
 }
@@ -592,6 +597,7 @@ void Game::onCurrentHexagonClicked(Hexagon* hexagon) {
         m_currentSelectedTile = hexagon->getTileData();
         m_turn->setNewTile(hexagon->getTileData());
         m_turn->setSelectedTileIndex(hexagon->getTileData()->getId());
+        // TODO: problem sa random plocicom koja ne moze da se klikne
         for(int i = 0; i < m_currentTiles.size(); i++) {
             if(m_currentTiles[i].tileNumber() == m_currentSelectedTile->getId()) {
                 m_currentHexagons[i]->setPen(QPen(QColor(0, 206, 209), 5));

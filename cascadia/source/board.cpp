@@ -758,7 +758,6 @@ void Board::setCurrentTokens(const QVector<Token *> &newCurrentTokens) {
 }
 
 void Board::lock() {
-
     for(auto& h : currentHexagons)
         h->setEnabled(false);
     for(auto& t : currentTokens)
@@ -769,7 +768,6 @@ void Board::lock() {
 }
 
 void Board::unlock() {
-
     for(auto& h : currentHexagons)
         h->setEnabled(true);
     // for(auto& t : currentTokens)
