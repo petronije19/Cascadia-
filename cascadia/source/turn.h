@@ -10,7 +10,8 @@ public:
     Turn();
     Turn(TileData *tileData, TileData *placedTokenTileData,
         const QString &placedToken, int playerId, TileData *newTile,
-        const QString &newToken, int selectedTileIndex, int selectedTokenIndex);
+        const QString &newToken, int selectedTileIndex, int selectedTokenIndex,
+        bool tokenExchanged, QVector<QString> tokens);
     Turn(const Turn& other);
 
     QVariant toVariant() const override;
@@ -37,6 +38,12 @@ public:
     QString getNewToken() const;
     int getSelectedTokenIndex() const;
 
+    bool getIfTokenExchanged() const;
+    void setIfTokenExchanged(bool newTokenExchanged);
+
+    QVector<QString> getExchangedTokens() const;
+    void setExchangedTokens(const QVector<QString>& tokens);
+
 private:
     TileData *placedTileData;
     TileData *placedTokenTileData;
@@ -46,6 +53,8 @@ private:
     QString placedToken;
     QString newToken;
     int selectedTokenIndex;
+    bool isTokenExchanged = false;
+    QVector<QString> tokens = QVector<QString>(4);
 };
 
 #endif // TURN_H

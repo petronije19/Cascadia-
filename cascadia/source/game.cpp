@@ -295,6 +295,7 @@ void Game::processTurnEnd() {
         m_board->lock();
         m_currentPlayer->setMyTurn(false);
         emit nextTurn(*m_turn);
+        m_turn->setIfTokenExchanged(false); // da li postoji race condition?
     }
 
     if(m_turnsLeft == 0) {
@@ -309,8 +310,9 @@ void Game::processTurnEnd() {
             // TODO: poslati poruku serveru da je kraj partije da bi on obavestio ostale igrace
         }
         return;
-    } else
+    } else {
         processTurnStart();
+    }
 }
 
 void Game::showResults() {
@@ -353,11 +355,23 @@ void Game::processOpponentMove(const Turn &turn) {
         newTile->setTileData(*turn.getNewTile());
     }
 
-    const QList<Token*>& tokens = m_board->getCurrentTokens();
-    Token* newToken = tokens[turn.getSelectedTokenIndex()];
-    if (newToken) {
-        newToken->displayTokenImage(turn.getNewToken());
+    if(turn.getIfTokenExchanged()) {
+        QVector<QString> newTokens = turn.getExchangedTokens();
+        for(int i = 0; i < 4; i++) {
+            QVector<Token*> tokens = m_board->getCurrentTokens();
+            tokens[i]->displayTokenImage(newTokens[i]);
+        }
     }
+
+    // zasto ne menjamo listu tokena?
+    // const QList<Token*>& tokens = m_board->getCurrentTokens();
+    // Token* newToken = tokens[turn.getSelectedTokenIndex()];
+    // if (newToken) {
+    //     newToken->displayTokenImage(turn.getNewToken());
+    // }
+
+    QVector<Token*> tokens = m_board->getCurrentTokens();
+    tokens[turn.getSelectedTokenIndex()]->displayTokenImage(turn.getNewToken());
 
     Player* player = m_playerOrder[turn.getPlayerId()];
     QVector<QVector<Hexagon*>> tiles = player->hexagonGrid()->getTiles();
@@ -633,6 +647,7 @@ void Game::onFreeChoiceButtonClicked() {
 
 void Game::onReplaceTokensButtonClicked() {
     m_board->getPineconeDialog()->close();
+
     if ((m_currentPlayer->pineconeNumber() > 0)) {
         m_currentPlayerUsedPineconeClearAllTokens = true;
         clearAllTokens();
@@ -641,6 +656,8 @@ void Game::onReplaceTokensButtonClicked() {
         if(m_currentPlayer->pineconeNumber() == 0) {
             m_board->disablePineconeButton();
         }
+        m_turn->setIfTokenExchanged(true);
+        m_turn->setExchangedTokens(m_currentTokens);
     } else {
         qDebug() << "Replace Tokens not allowed.";
     }
