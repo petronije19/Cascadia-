@@ -390,6 +390,7 @@ void Game::processOpponentMove(const Turn &turn) {
 }
 
 void Game::onReplaceDuplicateButtonClicked() {
+    // TODO: azurirati ovaj vektor kod igraca kada dobije Turn objekat
     if (m_threeTokensSame.isEmpty()) {
         return;
     }

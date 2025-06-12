@@ -30,9 +30,10 @@ public:
 
     void createBoard(int i);
     QGraphicsView* createChatBox();
+    void updateCurrentPlayerLabel();
+
     void lock();
     void unlock();
-    void updateCurrentPlayerLabel();
 
     QPushButton* getReplaceDuplicateButton() const;
     QVector<std::pair<int, int>> getCentralPositions() const;
@@ -134,6 +135,7 @@ private:
     QPushButton* replaceTokensButton;
     QDialog* pineconeDialog;
     bool isMultiplayer;
+    bool m_locked;
 
     QGraphicsView* createTopView();
     QGraphicsView* createCentralView();

@@ -247,6 +247,8 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     mainWindow->setBoard(board);
     if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
         board->lock();
+    else
+        m_player->setMyTurn(true);
     board->showGrid(m_player->hexagonGrid());
 
     setCurrentTiles(currentTiles);
