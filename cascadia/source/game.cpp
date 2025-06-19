@@ -310,8 +310,6 @@ void Game::processTurnEnd() {
             // TODO: poslati poruku serveru da je kraj partije da bi on obavestio ostale igrace
         }
         return;
-    } else {
-        processTurnStart();
     }
 }
 
@@ -431,6 +429,7 @@ QVector<QString> Game::currentTokens() const {
 void Game::onCancelButtonClicked() {
     removeSelectedBorders();
     TileData* tileData = m_lastPlacedHexagon->getTileData();
+    m_currentPlayer->hexagonGrid()->getTiles()[tileData->getRow()][tileData->getCol()]->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
     m_currentHexagons[m_currentSelectedTileIndex]->setTileData(tileData->getId(), true, false, "", tileData->getAnimals(), tileData->getHabitats(), tileData->getRotation());
     m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
     m_lastPlacedHexagon = nullptr;
@@ -586,6 +585,7 @@ void Game::onHexagonClicked(Hexagon* hexagon) {
         hexagon->setTileData(m_lastPlacedTile->getId(), true, false, "", m_lastPlacedTile->getAnimals(), m_lastPlacedTile->getHabitats(), m_lastPlacedTile->getRotation());
         m_currentPlayer->hexagonGrid()->getTiles()[row][col]->setTileData(m_lastPlacedTile->getId(), true, false, "", m_lastPlacedTile->getAnimals(), m_lastPlacedTile->getHabitats(), m_lastPlacedTile->getRotation());
         m_lastPlacedHexagon->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
+        m_currentPlayer->hexagonGrid()->getTiles()[m_lastPlacedHexagon->getTileData()->getRow()][m_lastPlacedHexagon->getTileData()->getCol()]->setTileData(0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
         m_lastPlacedHexagon = hexagon;
         m_lastPlacedTile = m_lastPlacedHexagon->getTileData();
         m_turn->setPlacedTileData(m_lastPlacedTile);
