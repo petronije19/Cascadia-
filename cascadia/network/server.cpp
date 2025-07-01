@@ -59,11 +59,20 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
                     // prosledi ServerService-u za dalju obradu
                     emit moveReceived(type, contentMap, clientSocket);
                 }
+                else if (json.contains("type") && json["type"].toString() == "tokens")
+                {
+                    QString type = json["type"].toString();
+
+                    QVariantList contentList = json["content"].toList();
+                    qDebug() << "Server:content: " << contentList;
+
+                    emit tokensReceided(type, contentList, clientSocket);
+                }
                 else {
-                    // TODO: content i username su visak
-                    // ovde se ulazi samo za playerReceived
+                    // TODO: content i username proveriti
                     QString type = json["type"].toString();
                     QString content = json["content"].toString(); //vratice prazan string ako nema content
+                    qDebug() << "Server: content: " + content;
                     QString username = json["username"].toString();
 
                     // prosledi ServerService-u za dalju obradu

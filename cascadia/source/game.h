@@ -106,6 +106,7 @@ public:
     void calculateScore();
 
     void processOpponentMove(const Turn& turn);
+    void changeTokens(const QVector<QString> &newTokens);
 
     QVector<Tile> currentTiles() const;
     Board *board() const;
@@ -134,6 +135,7 @@ public slots:
 
 signals:
     void nextTurn(const Turn& turn);
+    void duplicateReplaced(const QVector<QString>& newTokens);
 
 private:
     Board* m_board;

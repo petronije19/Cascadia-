@@ -117,6 +117,7 @@ void Controller::on_startMultiplayerGame() {
     connect(clientService, &ClientService::playersReceived, this, &Controller::on_playersReceived);
     connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
     connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
+    connect(clientService, &ClientService::tokensChanged, this, &Controller::on_tokensChanged);
 
     if(!serverService) {
         startClientGame();
@@ -168,6 +169,7 @@ void Controller::startHostGame() {
     gameGui->setupUi();
 
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
+    connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
 
     m_playerOrder = sp->playerOrder();
     if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
@@ -272,6 +274,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     gameGui->setupUi();
 
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
+    connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
 
     //board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }
@@ -280,6 +283,12 @@ void Controller::on_moveReceived(const Turn& turn){
 
     qDebug() << "Controller: Move received!";
     game->processOpponentMove(turn);
+}
+
+void Controller::on_tokensChanged(const QVector<QString> &newTokens) {
+
+    qDebug() << "Controller: Changing Tokens!";
+    game->changeTokens(newTokens);
 }
 
 void Controller::setCurrentTokens(const QVector<QString> &newCurrentTokens) {

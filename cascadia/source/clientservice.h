@@ -35,12 +35,14 @@ signals:
                          QVector<QString>& currentTokensNames,
                          QVector<Token*> &currentTokens);
     void moveReceived(const Turn& turn);
+    void tokensChanged(const QVector<QString> &newTokens);
 
 public slots:
     void on_disconnectedFromServer();
     void on_clientDisconnected();
     void sendPlayersReceived();
     void sendMove(const Turn &turn);
+    void sendTokens(const QVector<QString> &newTokens);
 
 private slots:
     void on_connectedToServer();

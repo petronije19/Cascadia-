@@ -31,6 +31,7 @@ signals:
     void clientDisconnect();
     void newMessage(const QString& type, const QString& content, const QString& username, QTcpSocket* sender);
     void moveReceived(const QString& type, const QVariantMap&, QTcpSocket* sender);
+    void tokensReceided(const QString& type, const QVariantList&, QTcpSocket* sender);
     void stopServer();
 
 public slots:

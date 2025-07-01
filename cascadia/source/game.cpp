@@ -387,7 +387,23 @@ void Game::processOpponentMove(const Turn &turn) {
     }
 }
 
+void Game::changeTokens(const QVector<QString> &newTokens) {
+
+    qDebug() << "Game: Changing Tokens!";
+    QVector<Token*> tokens = m_board->getCurrentTokens();
+
+    for(int i = 0; i < newTokens.length(); i++) {
+        qDebug() << "    " << newTokens[i];
+        m_currentTokens[i] = newTokens[i];
+        tokens[i]->displayTokenImage(newTokens[i]);
+        tokens[i]->setAnimal(newTokens[i]);
+    }
+}
+
 void Game::onReplaceDuplicateButtonClicked() {
+
+    qDebug() << "ReplaceDuplicateButtonClicked";
+
     // TODO: azurirati ovaj vektor kod igraca kada dobije Turn objekat
     if (m_threeTokensSame.isEmpty()) {
         return;
@@ -396,15 +412,28 @@ void Game::onReplaceDuplicateButtonClicked() {
     removeSelectedBorders();
 
     QVector<QString> oldTokens;
-    for(int i = 0; i < 3 && !m_allTokens.empty(); ++i){
+    QVector<QString> newTokens;
+    QVector<Token*> tokens = m_board->getCurrentTokens();
+
+    for(int i = 0; i < m_currentTokens.size(); i++){
+
         if(m_currentTokens[i] == m_threeTokensSame){
+
             QString newToken = m_allTokens.back();
             m_allTokens.pop_back();
             oldTokens.push_back(m_currentTokens[i]);
+            newTokens.push_back(newToken);
+
             m_currentTokens[i] = newToken;
-            m_currentHexagonTokens[i]->displayTokenImage(newToken);
+            tokens[i]->displayTokenImage(newToken);
+            tokens[i]->setAnimal(newToken);
+        }
+        else {
+            newTokens.push_back(m_currentTokens[i]);
         }
     }
+
+    duplicateReplaced(newTokens);
 
     for (auto &t : oldTokens) {
         m_allTokens.push_back(t);

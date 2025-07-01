@@ -15,6 +15,7 @@ quint16 ServerService::startServer() {
         connect(server, &Server::clientDisconnect, this, &ServerService::on_clientDisconnected);
         connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
         connect(server, &Server::moveReceived, this, &ServerService::on_moveReceived);
+        connect(server, &Server::tokensReceided, this, &ServerService::on_tokensReceived);
         connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
     }
 
@@ -125,7 +126,7 @@ void ServerService::on_clientDisconnected() {
 void ServerService::on_messageReceived(const QString& type, const QString& content, const QString& username, QTcpSocket* sender) {
 
     if (type == "message") {
-        qDebug() << "ServerService: Chat message received:" << content;
+        // qDebug() << "ServerService: Chat message received:" << content;
         QVariantMap messageData;
         messageData["type"] = "message";
         messageData["username"] = username;
@@ -163,8 +164,24 @@ void ServerService::on_moveReceived(const QString &type, const QVariantMap &cont
     QJsonDocument doc = QJsonDocument::fromVariant(messageData);
     QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-    qDebug() << "ServerService: Broadcasting message of JSON content: " << jsonString;
+    // qDebug() << "ServerService: Broadcasting message of JSON content: " << jsonString;
 
+    server->sendMessageToAllClientsExcept(jsonString, sender);
+}
+
+void ServerService::on_tokensReceived(const QString &type, const QVariantList &contentList, QTcpSocket *sender) {
+
+    qDebug() << "ServerService: Broadcasting message of type:" << type;
+
+    QVariantMap map;
+    map["type"] = "tokens";
+    map["content"] = contentList;
+
+    QJsonDocument doc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+
+    qDebug() << "ServerService: Broadcasting tokens";
+    qDebug() << contentList;
     server->sendMessageToAllClientsExcept(jsonString, sender);
 }
 

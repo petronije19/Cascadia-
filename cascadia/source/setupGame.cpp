@@ -137,14 +137,24 @@ QVector<Tile> SetupGame::setupCurrentTiles(QVector<Tile>& allTiles) {
 
 QVector<QString> SetupGame::setupCurrentTokens(QVector<QString>& allTokens) {
 
-    QVector<QString>tmpTokens(allTokens.begin(), allTokens.begin()+4);
-    while(checkIfAllTokensAreSame(tmpTokens)){
-        shuffleTokens(allTokens);
-        tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
+    // QVector<QString>tmpTokens(allTokens.begin(), allTokens.begin()+4);
+    // while(checkIfAllTokensAreSame(tmpTokens)){
+    //     shuffleTokens(allTokens);
+    //     tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
+    // }
+
+    // allTokens.erase(allTokens.begin(), allTokens.begin()+4);
+
+    // return tmpTokens;
+
+    // hardcode for Change Duplicate button debug
+    QVector<QString> tmpTokens;
+    tmpTokens << "bear" << "bear" << "bear" << "elk";
+    // Remove these tokens from allTokens to avoid duplicates
+    for (const QString& t : tmpTokens) {
+        auto it = std::find(allTokens.begin(), allTokens.end(), t);
+        if (it != allTokens.end()) allTokens.erase(it);
     }
-
-    allTokens.erase(allTokens.begin(), allTokens.begin()+4);
-
     return tmpTokens;
 }
 

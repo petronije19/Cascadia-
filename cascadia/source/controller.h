@@ -45,6 +45,7 @@ public slots:
                             QVector<QString>& currentTokensNames,
                             QVector<Token*> &currentTokens);
     void on_moveReceived(const Turn& turn);
+    void on_tokensChanged(const QVector<QString>& newTokens);
     void initialize();
 
 private:
