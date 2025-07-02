@@ -66,7 +66,7 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
                     QVariantList contentList = json["content"].toList();
                     qDebug() << "Server:content: " << contentList;
 
-                    emit tokensReceided(type, contentList, clientSocket);
+                    emit tokensReceived(type, contentList, clientSocket);
                 }
                 else {
                     // TODO: content i username proveriti

@@ -15,7 +15,7 @@ quint16 ServerService::startServer() {
         connect(server, &Server::clientDisconnect, this, &ServerService::on_clientDisconnected);
         connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
         connect(server, &Server::moveReceived, this, &ServerService::on_moveReceived);
-        connect(server, &Server::tokensReceided, this, &ServerService::on_tokensReceived);
+        connect(server, &Server::tokensReceived, this, &ServerService::on_tokensReceived);
         connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
     }
 

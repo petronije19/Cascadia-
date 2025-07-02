@@ -136,6 +136,7 @@ public slots:
 signals:
     void nextTurn(const Turn& turn);
     void duplicateReplaced(const QVector<QString>& newTokens);
+    void tokensReplaced(const QVector<QString>& newTokens);
 
 private:
     Board* m_board;

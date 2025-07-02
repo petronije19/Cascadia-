@@ -170,6 +170,7 @@ void Controller::startHostGame() {
 
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
     connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
+    connect(game, &Game::tokensReplaced, clientService, &ClientService::sendTokens);
 
     m_playerOrder = sp->playerOrder();
     if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
@@ -275,6 +276,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
 
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
     connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
+    connect(game, &Game::tokensReplaced, clientService, &ClientService::sendTokens);
 
     //board->getCurrentPlayer()->hexagonGrid()->drawGrid(board->getCentralScene());
 }

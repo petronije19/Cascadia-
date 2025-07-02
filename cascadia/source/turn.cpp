@@ -6,11 +6,9 @@ Turn::Turn() {}
 Turn::Turn(TileData *tileData, TileData *placedTokenTileData,
            const QString &placedToken, int playerId,
            TileData *newTile, const QString &newToken,
-           int selectedTileIndex, int selectedTokenIndex,
-           bool tokenExchanged, QVector<QString> tokens)
+           int selectedTileIndex, int selectedTokenIndex)
     : placedTileData(tileData), placedTokenTileData(placedTokenTileData), newToken(newToken),
-    selectedTileIndex(selectedTileIndex), selectedTokenIndex(selectedTokenIndex),
-    isTokenExchanged(isTokenExchanged), tokens(tokens) {
+    selectedTileIndex(selectedTileIndex), selectedTokenIndex(selectedTokenIndex) {
 
     placedTileData = new TileData();
     placedTokenTileData = new TileData();
@@ -33,13 +31,6 @@ QVariant Turn::toVariant() const {
     map.insert("placedToken", placedToken);
     map.insert("newToken", newToken);
     map.insert("selectedTokenIndex", selectedTokenIndex);
-    map.insert("isTokenExchanged", isTokenExchanged);
-
-    QVariantList tokenList;
-    for (const QString &token : tokens) {
-        tokenList.append(token);
-    }
-    map.insert("tokens", tokenList);
 
     return map;
 }
@@ -64,14 +55,6 @@ void Turn::fromVariant(const QVariant &variant) {
     placedToken = map.value("placedToken").toString();
     newToken = map.value("newToken").toString();
     selectedTokenIndex = map.value("selectedTokenIndex").toInt();
-
-    isTokenExchanged = map.value("isTokenExchanged").toBool();
-
-    QVariantList tokenList = map.value("tokens").toList();
-    tokens.clear();
-    for (int i = 0; i < tokenList.size() && i < 4; ++i) {
-        tokens.append(tokenList[i].toString());
-    }
 }
 
 void Turn::print() {
@@ -154,20 +137,4 @@ QString Turn::getNewToken() const {
 
 int Turn::getSelectedTokenIndex() const {
     return selectedTokenIndex;
-}
-
-bool Turn::getIfTokenExchanged() const {
-    return isTokenExchanged;
-}
-
-void Turn::setIfTokenExchanged(bool newTokenExchanged) {
-    isTokenExchanged = newTokenExchanged;
-}
-
-QVector<QString> Turn::getExchangedTokens() const {
-    return this->tokens;
-}
-
-void Turn::setExchangedTokens(const QVector<QString> &tokens) {
-    this->tokens = tokens;
 }
