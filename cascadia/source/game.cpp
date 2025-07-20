@@ -28,7 +28,7 @@ Game::Game(QVector<Tile> currentTiles,
     m_currentSelectedToken = "";
     m_placedTokenTile = nullptr;
     m_turnsLeft = 19;
-    m_currentPlayer = m_playerOrder[0];
+    m_currentPlayer = m_playerOrder[0];  //azurira se odmah po pravljenju svakog igraca
     m_turn = new Turn();
 
     if(m_playerOrder.size() == 1)
@@ -363,9 +363,9 @@ void Game::processOpponentMove(const Turn &turn) {
     tiles[turn.getPlacedTokenTileData()->getRow()][turn.getPlacedTokenTileData()->getCol()]->setTileData(*turn.getPlacedTokenTileData());
 
     if(m_currentPlayer->getPlayerId() == (turn.getPlayerId() + 1) % numPlayers) {
-        //TODO: obavestiti igraca da je on na potezu
         m_currentPlayer->setMyTurn(true);
         m_board->unlock();
+        turnStart();
         processTurnStart();
     }
 }
@@ -380,10 +380,6 @@ void Game::changeTokens(const QVector<QString> &newTokens) {
         m_currentBoardTokens[i]->displayTokenImage(newTokens[i]);
         m_currentBoardTokens[i]->setAnimal(newTokens[i]);
     }
-}
-
-void Game::updateTokenBag(const QVector<QString> &newTokens) {
-
 }
 
 void Game::onReplaceDuplicateButtonClicked() {

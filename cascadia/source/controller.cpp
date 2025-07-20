@@ -169,6 +169,7 @@ void Controller::startHostGame() {
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
+    connect(game, &Game::turnStart, board, &Board::on_turnStart);
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
     connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
     connect(game, &Game::tokensReplaced, clientService, &ClientService::sendTokens);
@@ -276,6 +277,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
 
+    connect(game, &Game::turnStart, board, &Board::on_turnStart);
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
     connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
     connect(game, &Game::tokensReplaced, clientService, &ClientService::sendTokens);

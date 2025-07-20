@@ -21,6 +21,7 @@
 #include <QMessageBox>
 #include <QGraphicsPixmapItem>
 #include <QGraphicsProxyWidget>
+#include <QPropertyAnimation>
 
 class Board : public QObject {
     Q_OBJECT
@@ -100,6 +101,7 @@ public:
 
 public slots:
     void on_messageReceived(const QString& username, const QString& message);
+    void on_turnStart();
 
 signals:
     void messageEntered(const QString &message);
@@ -136,6 +138,11 @@ private:
     QDialog* pineconeDialog;
     bool isMultiplayer;
     bool m_locked;
+
+    QWidget *container = nullptr;
+    QLabel *turnLabel = nullptr;
+    QLabel *gifLabel = nullptr;
+    QPropertyAnimation *flashAnimation = nullptr;
 
     QGraphicsView* createTopView();
     QGraphicsView* createCentralView();

@@ -107,7 +107,6 @@ public:
 
     void processOpponentMove(const Turn& turn);
     void changeTokens(const QVector<QString> &newTokens);
-    void updateTokenBag(const QVector<QString> &newTokens);
 
     QVector<Tile> currentTiles() const;
     Board *board() const;
@@ -140,6 +139,7 @@ signals:
     void duplicateReplaced(const QVector<QString>& newTokens);
     void tokensReplaced(const QVector<QString>& newTokens);
     void tokensShuffled(const QVector<QString>& allTokens);
+    void turnStart();
 
 private:
     Board* m_board;

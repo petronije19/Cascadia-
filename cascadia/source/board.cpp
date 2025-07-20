@@ -3,7 +3,6 @@
 #include "mainwindow.h"
 #include <QListWidget>
 #include <QGraphicsOpacityEffect>
-#include <QPropertyAnimation>
 #include <QTimer>
 
 Board::Board(QWidget *parent, const QString &col, Player *player)
@@ -344,7 +343,7 @@ QGraphicsView* Board::createCentralView() {
     grid->drawGrid(centralScene);
 
 
-    QWidget *container = new QWidget(view);
+    container = new QWidget(view);
     QVBoxLayout *layout = new QVBoxLayout(container);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
@@ -352,7 +351,7 @@ QGraphicsView* Board::createCentralView() {
     int labelWidth = 200;
     int labelHeight = 150;
 
-    QLabel *turnLabel = new QLabel("Your turn!", view);
+    turnLabel = new QLabel("Your turn!", view);
     turnLabel->setAlignment(Qt::AlignCenter);;
     turnLabel->setFixedSize(labelWidth, labelHeight);
     turnLabel->setStyleSheet("background-color: rgba(0, 0, 0, 150); color: white; font-size: 18px; border-radius: 0px;");
@@ -368,15 +367,17 @@ QGraphicsView* Board::createCentralView() {
     container->setGeometry(containerX, containerY, labelWidth, labelHeight);
     container->hide();
 
-    QPropertyAnimation *flashAnimation = new QPropertyAnimation(opacityEffect, "opacity");
+    flashAnimation = new QPropertyAnimation(opacityEffect, "opacity");
     flashAnimation->setDuration(400);
     flashAnimation->setStartValue(1.0);
     flashAnimation->setEndValue(0.3);
     flashAnimation->setEasingCurve(QEasingCurve::InOutQuad);
-    flashAnimation->setLoopCount(6);
-    flashAnimation->start();
+    flashAnimation->setLoopCount(4);
+    QObject::connect(flashAnimation, &QPropertyAnimation::finished, [this]() {
+        container->hide();
+    });
 
-    QLabel *gifLabel = new QLabel();
+    gifLabel = new QLabel();
     QMovie *movie = new QMovie("://resources/icons and sound/timer.gif");
     movie->setScaledSize(QSize(40, 40));
     gifLabel->setMovie(movie);
@@ -732,6 +733,17 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
     else {
         qDebug() << "Error: chatBox is not initialized!";
     }
+}
+
+void Board::on_turnStart() {
+
+    if (!container || !turnLabel || !flashAnimation)
+        return;
+
+    turnLabel->show();
+    container->show();
+
+    flashAnimation->start();
 }
 
 HexagonGrid *Board::getGrid() const {
