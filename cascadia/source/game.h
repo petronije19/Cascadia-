@@ -22,7 +22,7 @@ public:
     void processTurnStart();
 
     void checkDuplicateTokens();
-    void clearDuplicateTokens();
+    // void clearDuplicateTokens();
     void clearAllTokens();
 
     void removeSoloTilesAndTokens();    //singleplayer
@@ -107,6 +107,7 @@ public:
 
     void processOpponentMove(const Turn& turn);
     void changeTokens(const QVector<QString> &newTokens);
+    void updateTokenBag(const QVector<QString> &newTokens);
 
     QVector<Tile> currentTiles() const;
     Board *board() const;
@@ -114,6 +115,7 @@ public:
     QVector<Player*> playerOrder() const;
 
     void setCurrentPlayer(Player *newCurrentPlayer);
+    void setAllTokens(const QVector<QString> &newAllTokens);
 
 public slots:
     void onReplaceDuplicateButtonClicked();
@@ -137,6 +139,7 @@ signals:
     void nextTurn(const Turn& turn);
     void duplicateReplaced(const QVector<QString>& newTokens);
     void tokensReplaced(const QVector<QString>& newTokens);
+    void tokensShuffled(const QVector<QString>& allTokens);
 
 private:
     Board* m_board;
@@ -149,7 +152,7 @@ private:
     QVector<QString> m_currentTokens;
     QVector<QString> m_allTokens;
     QVector<Hexagon*> m_currentHexagons;
-    QVector<Token*> m_currentHexagonTokens;
+    QVector<Token*> m_currentBoardTokens;
     TileData* m_lastPlacedTile;
     TileData* m_currentSelectedTile;
     int m_currentSelectedTileIndex;

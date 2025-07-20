@@ -54,7 +54,7 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
                     qDebug() << "Server: Received message of type:" << type;
 
                     QVariantMap contentMap = json["content"].toMap();
-                    qDebug() << "Server:content: " << contentMap;
+                    // qDebug() << "Server:content: " << contentMap;
 
                     // prosledi ServerService-u za dalju obradu
                     emit moveReceived(type, contentMap, clientSocket);
@@ -64,9 +64,18 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
                     QString type = json["type"].toString();
 
                     QVariantList contentList = json["content"].toList();
-                    qDebug() << "Server:content: " << contentList;
+                    // qDebug() << "Server:content: " << contentList;
 
                     emit tokensReceived(type, contentList, clientSocket);
+                }
+                else if (json.contains("type") && json["type"].toString() == "bag")
+                {
+                    QString type = json["type"].toString();
+
+                    QVariantList contentList = json["content"].toList();
+                    // qDebug() << "Server:content: " << contentList;
+
+                    emit tokenBagReceived(type, contentList, clientSocket);
                 }
                 else {
                     // TODO: content i username proveriti

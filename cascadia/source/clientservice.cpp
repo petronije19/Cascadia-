@@ -104,7 +104,7 @@ void ClientService::sendMove(const Turn &turn) {
 
     // Slanje JSON stringa serveru
     qDebug() << "ClientService: move sent!";
-    qDebug() << jsonString;
+    // qDebug() << jsonString;
     client->sendMessage(jsonString);
 }
 
@@ -125,6 +125,25 @@ void ClientService::sendTokens(const QVector<QString> &newTokens) {
 
     // Slanje JSON stringa serveru
     qDebug() << "ClientService: tokens sent!";
+    qDebug() << jsonString;
+    client->sendMessage(jsonString);
+}
+
+void ClientService::sendAllTokens(const QVector<QString> &tokenBag) {
+
+    QVariantMap map;
+    map["type"] = "bag";
+
+    QVariantList tokenList;
+    for (const QString &token : tokenBag) {
+        tokenList.append(token);
+    }
+    map.insert("content", tokenList);
+
+    QJsonDocument doc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+
+    qDebug() << "ClientService: bag sent!";
     qDebug() << jsonString;
     client->sendMessage(jsonString);
 }
@@ -282,6 +301,17 @@ void ClientService::on_messageReceived(const QByteArray &data) {
             qDebug() << "   token: " + tokenList[i].toString();
         }
         emit tokensChanged(tokens);
+    }
+
+    else if (type == "bag") {
+        qDebug() << "ClientService: Token bag received";
+        QVariantList tokenList = json["content"].toList();
+        QVector<QString> tokens;
+        for (int i = 0; i < tokenList.size(); i++) {
+            tokens.append(tokenList[i].toString());
+            qDebug() << "   token: " + tokenList[i].toString();
+        }
+        emit tokenBagReceived(tokens);
     }
 
     else if (type == "startGame") {

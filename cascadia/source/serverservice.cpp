@@ -16,6 +16,7 @@ quint16 ServerService::startServer() {
         connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
         connect(server, &Server::moveReceived, this, &ServerService::on_moveReceived);
         connect(server, &Server::tokensReceived, this, &ServerService::on_tokensReceived);
+        connect(server, &Server::tokenBagReceived, this, &ServerService::on_tokenBagReceived);
         connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
     }
 
@@ -181,7 +182,23 @@ void ServerService::on_tokensReceived(const QString &type, const QVariantList &c
     QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
     qDebug() << "ServerService: Broadcasting tokens";
-    qDebug() << contentList;
+    // qDebug() << contentList;
+    server->sendMessageToAllClientsExcept(jsonString, sender);
+}
+
+void ServerService::on_tokenBagReceived(const QString &type, const QVariantList &contentList, QTcpSocket *sender) {
+
+    qDebug() << "ServerService: Broadcasting message of type:" << type;
+
+    QVariantMap map;
+    map["type"] = "bag";
+    map["content"] = contentList;
+
+    QJsonDocument doc = QJsonDocument::fromVariant(map);
+    QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+
+    qDebug() << "ServerService: Broadcasting token bag";
+    // qDebug() << contentList;
     server->sendMessageToAllClientsExcept(jsonString, sender);
 }
 

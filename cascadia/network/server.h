@@ -32,6 +32,7 @@ signals:
     void newMessage(const QString& type, const QString& content, const QString& username, QTcpSocket* sender);
     void moveReceived(const QString& type, const QVariantMap&, QTcpSocket* sender);
     void tokensReceived(const QString& type, const QVariantList&, QTcpSocket* sender);
+    void tokenBagReceived(const QString& type, const QVariantList&, QTcpSocket* sender);
     void stopServer();
 
 public slots:
