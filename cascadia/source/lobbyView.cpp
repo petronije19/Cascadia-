@@ -65,6 +65,13 @@ void LobbyView::renderHostView() {
     HBLayout->addWidget(clientListWidget);
     HBLayout->addSpacerItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
 
+    QLineEdit *ipField = new QLineEdit(QString("IP Address: %1").arg(m_ipAddress));
+    ipField->setReadOnly(true);
+    ipField->setAlignment(Qt::AlignCenter);
+    ipField->setStyleSheet("color: white; font-size: 14px; font-weight: bold; background: transparent; border: none;");
+    ipField->setContentsMargins(0, 0, 0, 0);
+
+    VBLayout->addWidget(ipField);
     VBLayout->addItem(HBLayout);
 
     QVector<QPushButton*> btns;
@@ -101,6 +108,10 @@ void LobbyView::stopServerRequested() {
 
     MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
     mainWindow->backToMainMenu();
+}
+
+void LobbyView::setIpAddress(const QString &newIpAddress) {
+    m_ipAddress = newIpAddress;
 }
 
 void LobbyView::renderStartGameView() {

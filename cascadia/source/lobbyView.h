@@ -26,6 +26,7 @@ public:
     void renderStartGameView();
 
     void setPort(quint16 port);
+    void setIpAddress(const QString &newIpAddress);
 
 signals:
     void stopServer();
@@ -47,6 +48,7 @@ private:
     QWidget *parentWidget;
     QListWidget *clientListWidget;
     quint16 port;
+    QString m_ipAddress;
 
     // TODO: premestiti u drugu klasu
     QListWidget *chatBox;
