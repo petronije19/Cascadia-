@@ -43,9 +43,6 @@ void PlayerData::fromVariant(const QVariant &variant) {
     QVariantList centralTilesList = map["centralTiles"].toList();
 
     for (const QVariant& centralTile : centralTilesList) {
-        // TileData* tileData = new TileData();
-        // tileData->fromVariant(centralTile);
-        // centralTiles.append(tileData);
         TileData tileData;
         tileData.fromVariant(centralTile);
         centralTiles.append(tileData);

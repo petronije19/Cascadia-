@@ -30,69 +30,6 @@ Player::Player(const Player& other)
     m_pineconeButtonActivated(other.m_pineconeButtonActivated),
     m_myTurn(other.m_myTurn) {}
 
-QVariant Player::toVariant() const {
-
-    QVariantMap map;
-    map.insert("m_playerId", m_playerId);
-    map.insert("m_hexagonGrid", m_hexagonGrid->toVariant());
-    map.insert("m_playerName", m_playerName);
-    map.insert("m_pineconeNumber", m_pineconeNumber);
-    map.insert("m_pineconeButtonActivated", m_pineconeButtonActivated);
-
-    QVariantMap mapPoints;
-    for(const auto& [key, value] : m_animalPoints) {
-        mapPoints.insert(key, value);
-    }
-    map.insert("m_animalPoints", mapPoints);
-
-    QVariantMap mapScores;
-    for(const auto& [key, value] : m_habitatScores) {
-        mapScores.insert(key, value);
-    }
-    map.insert("m_habitatScores", mapScores);
-
-    map.insert("m_myTurn", m_myTurn);
-
-    return map;
-}
-
-void Player::fromVariant(const QVariant &variant) {
-
-    QVariantMap map = variant.toMap();
-    qDebug() << "Player::fromVariant" << map;
-
-    m_playerId = map.value("m_playerId", 1).toInt();
-
-    m_hexagonGrid = new HexagonGrid();
-    m_hexagonGrid->fromVariant(map.value("m_hexagonGrid"));
-    m_playerName = map.value("m_playerName").toString();
-    m_pineconeNumber = map.value("m_pineconeNumber", 0).toInt();
-    m_pineconeButtonActivated = map.value("m_pineconeButtonActivated", false).toBool();
-
-    // QMap ne podrzava destrukturiranje auto& [key, value].
-    // vec samo std::map<QString, QVariant>
-
-    m_animalPoints.clear();
-    QVariantMap mapPoints = map.value("m_animalPoints").toMap();
-    for (auto it = mapPoints.begin(); it != mapPoints.end(); ++it) {
-        m_animalPoints.insert(std::make_pair(it.key(), it.value().toInt()));
-    }
-
-    m_habitatScores.clear();
-    QVariantMap mapScores = map.value("m_habitatScores").toMap();
-    for (auto it = mapScores.begin(); it != mapScores.end(); ++it) {
-        m_habitatScores.insert(std::make_pair(it.key(), it.value().toInt()));
-    }
-
-    m_myTurn = map.value("m_playerId").toInt();
-}
-
-void Player::print() {
-    qDebug() << "Player::print: ";
-    qDebug() << m_playerId;
-    qDebug() << m_playerName;
-}
-
 int Player::playerId() const {
     return m_playerId;
 }

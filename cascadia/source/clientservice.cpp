@@ -41,27 +41,6 @@ Client *ClientService::getClient() const {
     return client;
 }
 
-void ClientService::sendPlayer(Player *player) {
-
-    // Konvertujemo Player objekat u QVariantMap koristeci njegov toVariant metod
-    QVariantMap playerData = player->toVariant().toMap();
-
-    // Pravimo JSON objekt koji sadrzi podatke o igracu
-    QJsonObject json;
-    json["type"] = "player";
-
-    // Dodajemo sve kljuceve iz playerData direktno u json objekt
-    for (auto it = playerData.begin(); it != playerData.end(); ++it) {
-        json[it.key()] = QJsonValue::fromVariant(it.value());
-    }
-
-    // Pretvaramo JSON objekt u string i saljemo ga serveru
-    QJsonDocument doc(json);
-    QString jsonString = doc.toJson(QJsonDocument::Compact);
-
-    client->sendMessage(jsonString);
-}
-
 void ClientService::on_connectedToServer() {
     emit connectedToServer();
 }

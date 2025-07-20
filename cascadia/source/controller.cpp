@@ -106,13 +106,6 @@ void Controller::startSinglePlayerGame() {
     GameGui *gameGui = new GameGui(game);
     gameGui->setupUi();
     board->showGrid(player->hexagonGrid());
-
-    //Testiranje serijalizacije:
-    // player->print();
-    // QVariant serializedPlayer = player->toVariant();
-    // Player reconstructedPlayer = Player(*player);
-    // reconstructedPlayer.fromVariant(serializedPlayer);
-    // reconstructedPlayer.print();
 }
 
 void Controller::on_startMultiplayerGame() {

@@ -17,56 +17,6 @@ HexagonGrid::~HexagonGrid() {
     }
 }
 
-QVariant HexagonGrid::toVariant() const {
-
-    QVariantMap map;
-    map.insert("rows", rows);
-    map.insert("cols", cols);
-    map.insert("hexSize", hexSize);
-
-    QVariantList matrix;
-    for (const QVector<Hexagon*> &rowTiles : boardTiles) {
-        QVariantList row;
-        for (const Hexagon* hex : rowTiles) {
-            row.append(hex->toVariant());
-        }
-        matrix.append(QVariant::fromValue(row));
-    }
-    map.insert("boardTiles", matrix);
-
-    return map;
-}
-
-void HexagonGrid::fromVariant(const QVariant &variant) {
-
-    QVariantMap map = variant.toMap();
-    // qDebug() << "HexagonGrid::fromVariant()" << map;
-
-    rows = map.value("rows").toInt();
-    cols = map.value("cols").toInt();
-    hexSize = map.value("hexSize").toFloat();
-
-    for (QList<Hexagon *> &row : boardTiles) {
-        qDeleteAll(row);
-        row.clear();
-    }
-    boardTiles.clear();
-
-    QVariantList matrix = map.value("boardTiles").toList();
-    // qDebug() << matrix.length();
-    for (const QVariant &rowVariant : matrix) {
-        QVariantList rowList = rowVariant.toList();
-        // qDebug() << rowList.size();
-        QVector<Hexagon*> row;
-        for (const QVariant &hexVariant : rowList) {
-            Hexagon* hex = new Hexagon();
-            hex->fromVariant(hexVariant);
-            row.append(hex);
-        }
-        boardTiles.append(row);
-    }
-}
-
 void HexagonGrid::initializeHexagons() {
 
     boardTiles.resize(rows);

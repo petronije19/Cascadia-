@@ -20,7 +20,6 @@ public:
     void sendMessageToServer(const QString &message);
     QString getUsername();
     Client *getClient() const;
-    void sendPlayer(Player* player);
 
 signals:
     void connectedToServer();

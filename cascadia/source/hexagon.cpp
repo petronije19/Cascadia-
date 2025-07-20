@@ -49,53 +49,6 @@ Hexagon::~Hexagon() {
     delete tileData;
 }
 
-QVariant Hexagon::toVariant() const {
-
-    QVariantMap map;
-    map.insert("hexagonSize", hexagonSize);
-
-    // QVector<QPointF> hexagonVertices;
-    QVariantList vertices;
-    for (const auto &vertix : hexagonVertices) {
-        vertices.append(QVariant::fromValue(vertix)); // QPointF se moze staviti u QVariant
-    }
-    map.insert("vertices", vertices);
-
-    map.insert("tileData", tileData->toVariant());
-
-    return map;
-}
-
-void Hexagon::fromVariant(const QVariant &variant) {
-
-    QVariantMap map = variant.toMap();
-    // qDebug() << "Hexagon::fromVariant()" << map;
-
-    hexagonSize = map.value("hexagonSize").toFloat();
-
-    tileData = new TileData();
-    tileData->fromVariant(map.value("tileData"));
-
-    // qDebug() << tileData->getAnimals().front();
-
-    // Rekonstruisanje slike na osnovu tileData
-    generateImage(tileData->getAnimals(), tileData->getHabitats(),
-                  tileData->getRotation(), tileData->getPlacedToken());
-    hexagonVertices.clear();
-    QVariantList vertices = map.value("vertices").toList();
-
-    for (const QVariant &vertix : vertices) {
-        hexagonVertices.push_back(vertix.toPointF());
-    }
-}
-
-//Testiranje
-void Hexagon::print() {
-    qDebug() << "*****Hexagon print: ";
-    qDebug() << hexagonSize;
-    qDebug() << tileData->getHabitats();
-}
-
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
 
     float yOffset = row * 1.5 * hexagonSize;

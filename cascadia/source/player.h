@@ -6,7 +6,7 @@
 #include <QString>
 #include "serializable.h"
 
-class Player : public Serializable{
+class Player {
 public:
     Player();
     Player(const Player& other);
@@ -14,9 +14,6 @@ public:
     Player(int id,
            const QString &username,
            QVector<TileData> &centralTilesList);
-    QVariant toVariant() const override;
-    void fromVariant(const QVariant &variant) override;
-    void print();
 
     int playerId() const;
     HexagonGrid* hexagonGrid() const;
