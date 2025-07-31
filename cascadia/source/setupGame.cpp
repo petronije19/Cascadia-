@@ -129,8 +129,8 @@ void SetupGame::shuffleTokens(QVector<QString>& allTokens) {
 
 QVector<Tile> SetupGame::setupCurrentTiles(QVector<Tile>& allTiles) {
 
-    QVector<Tile>tmpTiles(allTiles.begin(), allTiles.begin()+4);
-    allTiles.erase(allTiles.begin(), allTiles.begin()+4);
+    QVector<Tile>tmpTiles(allTiles.constBegin(), allTiles.constBegin()+4);
+    allTiles.erase(allTiles.constBegin(), allTiles.constBegin()+4);
 
     return tmpTiles;
 }
@@ -152,8 +152,9 @@ QVector<QString> SetupGame::setupCurrentTokens(QVector<QString>& allTokens) {
     tmpTokens << "bear" << "bear" << "bear" << "elk";
     // Remove these tokens from allTokens to avoid duplicates
     for (const QString& t : tmpTokens) {
-        auto it = std::find(allTokens.begin(), allTokens.end(), t);
-        if (it != allTokens.end()) allTokens.erase(it);
+        int index = allTokens.indexOf(t);
+        if (index != -1)
+            allTokens.removeAt(index);
     }
     return tmpTokens;
 }
