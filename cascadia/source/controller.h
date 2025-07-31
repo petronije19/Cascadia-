@@ -2,7 +2,7 @@
 #define CONTROLLER_H
 
 #include "mainwindow.h"
-#include "./ui_mainwindow.h"
+//#include "ui_mainwindow.h"
 #include "setupGame.h"
 #include "game.h"
 #include "lobbyView.h"
