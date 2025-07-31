@@ -10,9 +10,9 @@ Turn::Turn(TileData *tileData, TileData *placedTokenTileData,
     : placedTileData(tileData), placedTokenTileData(placedTokenTileData), newToken(newToken),
     selectedTileIndex(selectedTileIndex), selectedTokenIndex(selectedTokenIndex) {
 
-    placedTileData = new TileData();
+    /*placedTileData = new TileData();
     placedTokenTileData = new TileData();
-    newTile = new TileData();
+    newTile = new TileData();*/
 }
 
 Turn::Turn(const Turn& other)
