@@ -2,29 +2,30 @@
 #define HEXAGONGRID_H
 
 #include <QGraphicsPolygonItem>
-#include <QPolygonF>
 #include <QGraphicsScene>
-#include <QVector>
 #include <QPointF>
+#include <QPolygonF>
+#include <QVector>
+
 #include "hexagon.h"
 #include "serializable.h"
 
-class HexagonGrid {
-
-public:
+class HexagonGrid
+{
+   public:
     HexagonGrid(int rows, int cols, float hexagonSize);
     HexagonGrid();
     ~HexagonGrid();
 
-    void drawGrid(QGraphicsScene *scene);
+    void drawGrid(QGraphicsScene* scene);
     void setValidNeighbours(int row, int col);
     QVector<std::pair<int, int>> getNeighbours(int row, int col);
-    QVector<QVector<Hexagon *> > &getTiles();
+    QVector<QVector<Hexagon*>>& getTiles();
     void drawSelectableTiles();
     int getRows() const;
     int getCols() const;
 
-private:
+   private:
     int rows;
     int cols;
     float hexSize;
@@ -33,4 +34,4 @@ private:
     void initializeHexagons();
 };
 
-#endif // HEXAGONGRID_H
+#endif	// HEXAGONGRID_H

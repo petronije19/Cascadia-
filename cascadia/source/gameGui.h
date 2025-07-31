@@ -7,18 +7,19 @@
 class Board;
 class Game;
 
-class GameGui : public QObject {
+class GameGui : public QObject
+{
     Q_OBJECT
 
-public:
+   public:
     explicit GameGui(Game* game, QObject* parent = nullptr);
     void setupUi();
 
     void drawTiles();
     void drawTokens();
 
-private:
+   private:
     Game* m_game;
 };
 
-#endif // GAMEGUI_H
+#endif	// GAMEGUI_H

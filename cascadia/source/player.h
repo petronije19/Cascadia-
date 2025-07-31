@@ -1,19 +1,21 @@
 #ifndef PLAYER_H
 #define PLAYER_H
 
-#include "hexagongrid.h"
-#include <map>
 #include <QString>
+#include <map>
+
+#include "hexagongrid.h"
 #include "serializable.h"
 
-class Player {
-public:
+class Player
+{
+   public:
     Player();
     Player(const Player& other);
     Player(QString playerName);
     Player(int id,
-           const QString &username,
-           QVector<TileData> &centralTilesList);
+	   const QString& username,
+	   QVector<TileData>& centralTilesList);
 
     int playerId() const;
     HexagonGrid* hexagonGrid() const;
@@ -28,15 +30,15 @@ public:
     void setMyTurn(bool newMyTurn);
 
     QVector<TileData> getCentralTiles();
-    void setCentralTiles(QVector<TileData> &centralTilesList);
+    void setCentralTiles(QVector<TileData>& centralTilesList);
 
-    void setHexagonGrid(HexagonGrid *newHexagonGrid);
+    void setHexagonGrid(HexagonGrid* newHexagonGrid);
     void calculateScore();
 
     void setPlayerId(int newPlayerId);
     int getPlayerId();
 
-private:
+   private:
     int m_playerId;
     HexagonGrid* m_hexagonGrid;
     QString m_playerName;
@@ -47,4 +49,4 @@ private:
     bool m_myTurn;
 };
 
-#endif // PLAYER_H
+#endif	// PLAYER_H

@@ -1,27 +1,42 @@
 #include "turn.h"
+
 #include <QVariant>
 
 Turn::Turn() {}
 
-Turn::Turn(TileData *tileData, TileData *placedTokenTileData,
-           const QString &placedToken, int playerId,
-           TileData *newTile, const QString &newToken,
-           int selectedTileIndex, int selectedTokenIndex)
-    : placedTileData(tileData), placedTokenTileData(placedTokenTileData), newToken(newToken),
-    selectedTileIndex(selectedTileIndex), selectedTokenIndex(selectedTokenIndex) {
-
+Turn::Turn(TileData* tileData,
+	   TileData* placedTokenTileData,
+	   const QString& placedToken,
+	   int playerId,
+	   TileData* newTile,
+	   const QString& newToken,
+	   int selectedTileIndex,
+	   int selectedTokenIndex)
+    : placedTileData(tileData),
+      placedTokenTileData(placedTokenTileData),
+      newToken(newToken),
+      selectedTileIndex(selectedTileIndex),
+      selectedTokenIndex(selectedTokenIndex)
+{
     /*placedTileData = new TileData();
     placedTokenTileData = new TileData();
     newTile = new TileData();*/
 }
 
 Turn::Turn(const Turn& other)
-    : placedTileData(other.placedTileData), placedTokenTileData(other.placedTokenTileData),
-    placedToken(other.placedToken), playerId(other.playerId), newTile(other.newTile), newToken(other.newToken),
-    selectedTileIndex(other.selectedTileIndex), selectedTokenIndex(other.selectedTokenIndex) {}
+    : placedTileData(other.placedTileData),
+      placedTokenTileData(other.placedTokenTileData),
+      placedToken(other.placedToken),
+      playerId(other.playerId),
+      newTile(other.newTile),
+      newToken(other.newToken),
+      selectedTileIndex(other.selectedTileIndex),
+      selectedTokenIndex(other.selectedTokenIndex)
+{
+}
 
-QVariant Turn::toVariant() const {
-
+QVariant Turn::toVariant() const
+{
     QVariantMap map;
     map.insert("placedTileData", placedTileData->toVariant());
     map.insert("placedTokenTileData", placedTokenTileData->toVariant());
@@ -35,8 +50,8 @@ QVariant Turn::toVariant() const {
     return map;
 }
 
-void Turn::fromVariant(const QVariant &variant) {
-
+void Turn::fromVariant(const QVariant& variant)
+{
     QVariantMap map = variant.toMap();
     qDebug() << "Turn::fromVariant: ";
 
@@ -57,7 +72,8 @@ void Turn::fromVariant(const QVariant &variant) {
     selectedTokenIndex = map.value("selectedTokenIndex").toInt();
 }
 
-void Turn::print() {
+void Turn::print()
+{
     qDebug() << "Turn::print: ";
     qDebug() << placedTileData->getAnimals();
     qDebug() << placedTokenTileData->getHabitats();
@@ -65,76 +81,96 @@ void Turn::print() {
     qDebug() << newToken;
 }
 
-void Turn::setPlacedTileData(TileData* newPlacedTileData) {
-    if (newPlacedTileData) {
-        placedTileData = newPlacedTileData;
+void Turn::setPlacedTileData(TileData* newPlacedTileData)
+{
+    if (newPlacedTileData)
+    {
+	placedTileData = newPlacedTileData;
     }
-    else {
-        qDebug() << "Tried to setPlacedTileData with nullptr!";
-    }
-}
-
-void Turn::setPlacedTokenTileData(TileData* newPlacedTokenTileData) {
-    if (newPlacedTokenTileData) {
-        placedTokenTileData = newPlacedTokenTileData;
-    }
-    else {
-        qDebug() << "Tried to setPlacedTokenTileData with nullptr!";
+    else
+    {
+	qDebug() << "Tried to setPlacedTileData with nullptr!";
     }
 }
 
-void Turn::setSelectedTileIndex(int newSelectedTileIndex) {
+void Turn::setPlacedTokenTileData(TileData* newPlacedTokenTileData)
+{
+    if (newPlacedTokenTileData)
+    {
+	placedTokenTileData = newPlacedTokenTileData;
+    }
+    else
+    {
+	qDebug() << "Tried to setPlacedTokenTileData with nullptr!";
+    }
+}
+
+void Turn::setSelectedTileIndex(int newSelectedTileIndex)
+{
     selectedTileIndex = newSelectedTileIndex;
 }
 
-void Turn::setNewTile(TileData* newNewTile) {
+void Turn::setNewTile(TileData* newNewTile)
+{
     newTile = newNewTile;
 }
 
-void Turn::setPlayerId(int newPlayerId) {
+void Turn::setPlayerId(int newPlayerId)
+{
     playerId = newPlayerId;
 }
 
-void Turn::setPlacedToken(QString newPlacedToken) {
+void Turn::setPlacedToken(QString newPlacedToken)
+{
     placedToken = newPlacedToken;
 }
 
-void Turn::setNewToken(QString newNewToken) {
+void Turn::setNewToken(QString newNewToken)
+{
     newToken = newNewToken;
 }
 
-void Turn::setSelectedTokenIndex(int newSelectedTokenIndex) {
+void Turn::setSelectedTokenIndex(int newSelectedTokenIndex)
+{
     selectedTokenIndex = newSelectedTokenIndex;
 }
 
-TileData *Turn::getPlacedTileData() const {
+TileData* Turn::getPlacedTileData() const
+{
     return placedTileData;
 }
 
-TileData *Turn::getPlacedTokenTileData() const {
+TileData* Turn::getPlacedTokenTileData() const
+{
     return placedTokenTileData;
 }
 
-int Turn::getSelectedTileIndex() const {
+int Turn::getSelectedTileIndex() const
+{
     return selectedTileIndex;
 }
 
-TileData *Turn::getNewTile() const {
+TileData* Turn::getNewTile() const
+{
     return newTile;
 }
 
-int Turn::getPlayerId() const {
+int Turn::getPlayerId() const
+{
     return playerId;
 }
 
-QString Turn::getPlacedToken() const {
+QString Turn::getPlacedToken() const
+{
     return placedToken;
 }
 
-QString Turn::getNewToken() const {
+QString Turn::getNewToken() const
+{
     return newToken;
 }
 
-int Turn::getSelectedTokenIndex() const {
+int Turn::getSelectedTokenIndex() const
+{
     return selectedTokenIndex;
 }

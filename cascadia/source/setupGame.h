@@ -1,11 +1,13 @@
 #ifndef SETUPGAME_H
 #define SETUPGAME_H
 
-#include "tile.h"
 #include <map>
 
-class SetupGame {
-public:
+#include "tile.h"
+
+class SetupGame
+{
+   public:
     SetupGame(int numOfPlayers, QVector<QString>& playerNames);
 
     int numOfPlayers();
@@ -27,7 +29,7 @@ public:
 
     bool checkIfAllTokensAreSame(QVector<QString>& tokens) const;
 
-private:
+   private:
     int m_numOfPlayers;
     QVector<QString> m_playerNames;
     QVector<Tile> m_allTiles;
@@ -36,4 +38,4 @@ private:
     QVector<QString> m_currentTokens;
 };
 
-#endif // SETUPGAME_H
+#endif	// SETUPGAME_H

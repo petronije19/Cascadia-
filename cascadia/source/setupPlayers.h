@@ -1,14 +1,16 @@
 #ifndef SETUPPLAYERS_H
 #define SETUPPLAYERS_H
 
-#include "player.h"
-#include "tile.h"
 #include <QString>
 #include <QVector>
 #include <map>
 
-class SetupPlayers{
-public:
+#include "player.h"
+#include "tile.h"
+
+class SetupPlayers
+{
+   public:
     SetupPlayers(QVector<Player*>& players);
 
     void setupPlayerOrder();
@@ -18,9 +20,9 @@ public:
 
     QVector<Player*> playerOrder() const;
 
-private:
+   private:
     int m_numOfPlayers;
     QVector<Player*> m_playerOrder;
 };
 
-#endif // SETUPPLAYERS_H
+#endif	// SETUPPLAYERS_H

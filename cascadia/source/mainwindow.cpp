@@ -1,20 +1,21 @@
 #include "mainwindow.h"
-#include "./ui_mainwindow.h"
-#include "setupGame.h"
-#include "game.h"
-#include "lobbyView.h"
-#include "gameGui.h"
-#include "setupPlayers.h"
-#include <QDesktopServices>
-#include <QPushButton>
-#include <QLineEdit>
-#include <QDesktopServices>
-#include <QDebug>
-#include <QInputDialog>
 
-MainWindow::MainWindow(QWidget *parent)
-    : QMainWindow(parent)
-    , ui(new Ui::CascadiaGame) {
+#include <QDebug>
+#include <QDesktopServices>
+#include <QInputDialog>
+#include <QLineEdit>
+#include <QPushButton>
+
+#include "./ui_mainwindow.h"
+#include "game.h"
+#include "gameGui.h"
+#include "lobbyView.h"
+#include "setupGame.h"
+#include "setupPlayers.h"
+
+MainWindow::MainWindow(QWidget* parent)
+    : QMainWindow(parent), ui(new Ui::CascadiaGame)
+{
     ui->setupUi(this);
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
@@ -22,164 +23,200 @@ MainWindow::MainWindow(QWidget *parent)
     board = nullptr;
     settings = new Settings();
 
-    ui->stackedWidget->setStyleSheet(QString("QWidget { background-color: %1; }").arg(backgroundColor));
+    ui->stackedWidget->setStyleSheet(
+	QString("QWidget { background-color: %1; }").arg(backgroundColor));
 
     QColor buttonColor(backgroundColor);
     buttonColor = buttonColor.darker(120);
-    buttonStyle = QString("QPushButton {"
-                          "   background-color: %1;"
-                          "   border: 4px solid #333333;"
-                          "   color: white;"
-                          "   font-size: 16px;"
-                          "   font-weight: bold;"
-                          "}"
-                          "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }"
-                          ).arg(buttonColor.name());
+    buttonStyle =
+	QString(
+	    "QPushButton {"
+	    "   background-color: %1;"
+	    "   border: 4px solid #333333;"
+	    "   color: white;"
+	    "   font-size: 16px;"
+	    "   font-weight: bold;"
+	    "}"
+	    "QPushButton:hover { background-color: rgba(255, 255, 255, 30); }")
+	    .arg(buttonColor.name());
 
     QVector<QPushButton*> mainBtns;
     setupMainMenu(ui->stackedWidget->widget(0), mainBtns);
     connectButtons(mainBtns);
-
-
 }
 
-MainWindow::~MainWindow() {
+MainWindow::~MainWindow()
+{
     delete ui;
     delete board;
     delete settings;
 }
 
-QString MainWindow::getBackgroundColor() const {
+QString MainWindow::getBackgroundColor() const
+{
     return backgroundColor;
 }
 
-Ui::CascadiaGame *MainWindow::getUi() const {
+Ui::CascadiaGame* MainWindow::getUi() const
+{
     return ui;
 }
 
-void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons) {
+void MainWindow::setupMainMenu(QWidget* currentWidget,
+			       QVector<QPushButton*>& buttons)
+{
+    if (currentWidget)
+    {
+	if (board)
+	{
+	    delete board;
+	    board = nullptr;
+	}
 
-    if (currentWidget) {
+	QVBoxLayout* VBLayout = new QVBoxLayout();
+	VBLayout->setSpacing(7);
+	VBLayout->setContentsMargins(0, 0, 0, 0);
 
-        if (board) {
-            delete board;
-            board = nullptr;
-        }
-
-        QVBoxLayout *VBLayout = new QVBoxLayout();
-        VBLayout->setSpacing(7);
-        VBLayout->setContentsMargins(0, 0, 0, 0);
-
-        QStringList buttonLabels = {"Start Game", "Multiplayer", "Rules", "Settings", "Exit"};
-        for (const QString &label : buttonLabels) {
-            QPushButton *button = new QPushButton(label);
-            button->setFixedSize(200, 50);
-            button->setStyleSheet(buttonStyle);
-            VBLayout->addWidget(button, 0, Qt::AlignHCenter);
-            buttons.append(button);
-        }
-        currentWidget->setLayout(VBLayout);
-    } else {
-        qDebug() << "Main Menu Widget not initialized!";
+	QStringList buttonLabels = {"Start Game",
+				    "Multiplayer",
+				    "Rules",
+				    "Settings",
+				    "Exit"};
+	for (const QString& label : buttonLabels)
+	{
+	    QPushButton* button = new QPushButton(label);
+	    button->setFixedSize(200, 50);
+	    button->setStyleSheet(buttonStyle);
+	    VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+	    buttons.append(button);
+	}
+	currentWidget->setLayout(VBLayout);
+    }
+    else
+    {
+	qDebug() << "Main Menu Widget not initialized!";
     }
 }
 
-void MainWindow::connectButtons(QVector<QPushButton*>& buttons) {
-
+void MainWindow::connectButtons(QVector<QPushButton*>& buttons)
+{
     connect(buttons[0], &QPushButton::clicked, this, &MainWindow::singlePlayer);
     connect(buttons[1], &QPushButton::clicked, this, &MainWindow::multiPlayer);
     connect(buttons[2], &QPushButton::clicked, this, &MainWindow::displayRules);
-    connect(buttons[3], &QPushButton::clicked, this, &MainWindow::settingsWindow);
+    connect(buttons[3],
+	    &QPushButton::clicked,
+	    this,
+	    &MainWindow::settingsWindow);
     connect(buttons[4], &QPushButton::clicked, this, &MainWindow::exitGame);
 }
 
-void MainWindow::singlePlayer() {
-
+void MainWindow::singlePlayer()
+{
     ui->stackedWidget->setCurrentIndex(1);
 
-    if (board) {
-        delete board;
-        board = nullptr;
+    if (board)
+    {
+	delete board;
+	board = nullptr;
     }
 
-    QWidget *gameWidget = ui->stackedWidget->widget(1);
-    if (gameWidget->layout()) {
-        QLayout *layout = gameWidget->layout();
-        QLayoutItem *item;
-        while ((item = layout->takeAt(0)) != nullptr) {
-            delete item->widget();
-            delete item;
-        }
-        delete layout;
+    QWidget* gameWidget = ui->stackedWidget->widget(1);
+    if (gameWidget->layout())
+    {
+	QLayout* layout = gameWidget->layout();
+	QLayoutItem* item;
+	while ((item = layout->takeAt(0)) != nullptr)
+	{
+	    delete item->widget();
+	    delete item;
+	}
+	delete layout;
     }
 
     controller->startSinglePlayerGame();
 }
 
-void MainWindow::multiPlayer() {
-
+void MainWindow::multiPlayer()
+{
     ui->stackedWidget->setCurrentIndex(2);
 
-    if (board) {
-        delete board;
-        board = nullptr;
+    if (board)
+    {
+	delete board;
+	board = nullptr;
     }
 
     if (ui->stackedWidget->widget(2)->layout())
-        delete ui->stackedWidget->widget(2)->layout();
+	delete ui->stackedWidget->widget(2)->layout();
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
+    QVBoxLayout* VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(7);
     VBLayout->setContentsMargins(0, 0, 0, 0);
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Create Lobby", "Join Lobby", "Back"};
-    for (const QString &label : buttonLabels) {
-        QPushButton *button = new QPushButton(label);
-        button->setFixedSize(200, 50);
-        button->setStyleSheet(buttonStyle);
-        btns.append(button);
-        VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+    for (const QString& label : buttonLabels)
+    {
+	QPushButton* button = new QPushButton(label);
+	button->setFixedSize(200, 50);
+	button->setStyleSheet(buttonStyle);
+	btns.append(button);
+	VBLayout->addWidget(button, 0, Qt::AlignHCenter);
     }
     ui->stackedWidget->widget(2)->setLayout(VBLayout);
 
-    //QObject::connect(btns[0], &QPushButton::clicked, controller, &Controller::createLobby);
-    QObject::connect(btns[0], &QPushButton::clicked, this, &MainWindow::onCreateLobbyClicked);
-    QObject::connect(btns[1], &QPushButton::clicked, controller, &Controller::joinLobby);
-    QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
+    // QObject::connect(btns[0], &QPushButton::clicked, controller,
+    // &Controller::createLobby);
+    QObject::connect(btns[0],
+		     &QPushButton::clicked,
+		     this,
+		     &MainWindow::onCreateLobbyClicked);
+    QObject::connect(btns[1],
+		     &QPushButton::clicked,
+		     controller,
+		     &Controller::joinLobby);
+    QObject::connect(btns[2],
+		     &QPushButton::clicked,
+		     this,
+		     &MainWindow::backToMainMenu);
 }
 
-void MainWindow::displayRules() {
+void MainWindow::displayRules()
+{
+    QUrl url(
+	"https://drive.google.com/file/d/1fY8-__M2f0QSxvBi0P2oycG6F0l1yJiI/"
+	"view");
 
-    QUrl url("https://drive.google.com/file/d/1fY8-__M2f0QSxvBi0P2oycG6F0l1yJiI/view");
-
-    if (!QDesktopServices::openUrl(url)) {
-        qDebug() << "Failed to open PDF.";
+    if (!QDesktopServices::openUrl(url))
+    {
+	qDebug() << "Failed to open PDF.";
     }
 }
 
-Settings *MainWindow::getSettings() const {
+Settings* MainWindow::getSettings() const
+{
     return settings;
 }
 
-QString MainWindow::getButtonStyle() const {
+QString MainWindow::getButtonStyle() const
+{
     return buttonStyle;
 }
 
-void MainWindow::settingsWindow() {
-
+void MainWindow::settingsWindow()
+{
     ui->stackedWidget->setCurrentIndex(5);
     if (ui->stackedWidget->widget(5)->layout())
-        delete ui->stackedWidget->widget(5)->layout();
+	delete ui->stackedWidget->widget(5)->layout();
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
+    QVBoxLayout* VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(30);
     VBLayout->setContentsMargins(0, 0, 0, 0);
     VBLayout->setAlignment(Qt::AlignCenter);
     settings->getToggleButton()->setStyleSheet(buttonStyle);
     VBLayout->addWidget(settings->getToggleButton(), 0, Qt::AlignHCenter);
 
-    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    QHBoxLayout* buttonLayout = new QHBoxLayout();
     buttonLayout->setSpacing(20);
     settings->getDecreaseButton()->setStyleSheet(buttonStyle);
     buttonLayout->addWidget(settings->getDecreaseButton(), 0, Qt::AlignHCenter);
@@ -188,42 +225,59 @@ void MainWindow::settingsWindow() {
     buttonLayout->addWidget(settings->getIncreaseButton(), 0, Qt::AlignHCenter);
     VBLayout->addLayout(buttonLayout);
 
-    QHBoxLayout *bottomLayout = new QHBoxLayout();
+    QHBoxLayout* bottomLayout = new QHBoxLayout();
     bottomLayout->setContentsMargins(0, 70, 0, 0);
     settings->getBackButton()->setStyleSheet(buttonStyle);
     bottomLayout->addWidget(settings->getBackButton(), 0, Qt::AlignLeft);
     VBLayout->addLayout(bottomLayout);
 
     ui->stackedWidget->widget(5)->setLayout(VBLayout);
-    QObject::connect(settings->getBackButton(), &QPushButton::clicked, this, &MainWindow::backToMainMenu);
-    QObject::connect(settings->getToggleButton(), &QPushButton::clicked, settings, &Settings::toggleMusic);
-    QObject::connect(settings->getIncreaseButton(), &QPushButton::clicked, settings, &Settings::increaseVolume);
-    QObject::connect(settings->getDecreaseButton(), &QPushButton::clicked, settings, &Settings::decreaseVolume);
+    QObject::connect(settings->getBackButton(),
+		     &QPushButton::clicked,
+		     this,
+		     &MainWindow::backToMainMenu);
+    QObject::connect(settings->getToggleButton(),
+		     &QPushButton::clicked,
+		     settings,
+		     &Settings::toggleMusic);
+    QObject::connect(settings->getIncreaseButton(),
+		     &QPushButton::clicked,
+		     settings,
+		     &Settings::increaseVolume);
+    QObject::connect(settings->getDecreaseButton(),
+		     &QPushButton::clicked,
+		     settings,
+		     &Settings::decreaseVolume);
 }
 
-void MainWindow::exitGame() {
+void MainWindow::exitGame()
+{
     close();
 }
 
-Board *MainWindow::getBoard() const {
+Board* MainWindow::getBoard() const
+{
     return board;
 }
 
-void MainWindow::setBoard(Board *board) {
+void MainWindow::setBoard(Board* board)
+{
     this->board = board;
 }
 
-void MainWindow::setController(Controller *controller) {
+void MainWindow::setController(Controller* controller)
+{
     this->controller = controller;
 }
 
-void MainWindow::backToMainMenu() {
-
+void MainWindow::backToMainMenu()
+{
     ui->stackedWidget->setCurrentIndex(0);
     setFixedSize(800, 600);
 }
 
-void MainWindow::onCreateLobbyClicked() {
+void MainWindow::onCreateLobbyClicked()
+{
     bool ok;
 
     QInputDialog inputDialog;
@@ -232,106 +286,116 @@ void MainWindow::onCreateLobbyClicked() {
     inputDialog.setTextValue("");
 
     inputDialog.setStyleSheet(
-        "QInputDialog {"
-        "   background-color: #f6d57c;"
-        "   font-weight: bold;"
-        "}"
-        "QInputDialog QPushButton {"
-        "   background-color: #934e20;"
-        "   border: 2px solid #333333;"
-        "   color: white;"
-        "   font-size: 16px;"
-        "   font-weight: bold;"
-        "   min-width: 50px;"
-        "   min-height: 30px;"
-        "}"
-        "QInputDialog QPushButton:hover {"
-        "   background-color: #bf7c3f;"
-        "}"
-        "QInputDialog QLabel {"
-        "   font-size: 16px;"
-        "   color: #333333;"
-        "}"
-        "QInputDialog QLineEdit {"
-        "   font-size: 16px;"
-        "   border: 2px solid #333333;"
-        "   padding: 5px;"
-        "   background-color: white;"
-        "   color: black;"
-        "}"
-        );
+	"QInputDialog {"
+	"   background-color: #f6d57c;"
+	"   font-weight: bold;"
+	"}"
+	"QInputDialog QPushButton {"
+	"   background-color: #934e20;"
+	"   border: 2px solid #333333;"
+	"   color: white;"
+	"   font-size: 16px;"
+	"   font-weight: bold;"
+	"   min-width: 50px;"
+	"   min-height: 30px;"
+	"}"
+	"QInputDialog QPushButton:hover {"
+	"   background-color: #bf7c3f;"
+	"}"
+	"QInputDialog QLabel {"
+	"   font-size: 16px;"
+	"   color: #333333;"
+	"}"
+	"QInputDialog QLineEdit {"
+	"   font-size: 16px;"
+	"   border: 2px solid #333333;"
+	"   padding: 5px;"
+	"   background-color: white;"
+	"   color: black;"
+	"}");
 
-    if (inputDialog.exec() == QDialog::Accepted) {
-        QString username = inputDialog.textValue();
-        if (!username.isEmpty()) {
-            controller->createLobby(username);
-        }
+    if (inputDialog.exec() == QDialog::Accepted)
+    {
+	QString username = inputDialog.textValue();
+	if (!username.isEmpty())
+	{
+	    controller->createLobby(username);
+	}
     }
 }
 
-QString MainWindow::showDialogForUsername() {
+QString MainWindow::showDialogForUsername()
+{
     QDialog dialog(this);
     dialog.setWindowTitle("Dobrodošli");
 
-    QVBoxLayout *layout = new QVBoxLayout(&dialog);
-    QLabel *label = new QLabel("Dobrodošli u igru! Unesite korisničko ime:", &dialog);
+    QVBoxLayout* layout = new QVBoxLayout(&dialog);
+    QLabel* label =
+	new QLabel("Dobrodošli u igru! Unesite korisničko ime:", &dialog);
     layout->addWidget(label);
 
-    QLineEdit *lineEdit = new QLineEdit(&dialog);
+    QLineEdit* lineEdit = new QLineEdit(&dialog);
     lineEdit->setPlaceholderText("Unesite ime...");
     layout->addWidget(lineEdit);
 
-    QPushButton *okButton = new QPushButton("OK", &dialog);
-    QPushButton *cancelButton = new QPushButton("Cancel", &dialog);
+    QPushButton* okButton = new QPushButton("OK", &dialog);
+    QPushButton* cancelButton = new QPushButton("Cancel", &dialog);
 
-    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    QHBoxLayout* buttonLayout = new QHBoxLayout();
     buttonLayout->addWidget(okButton);
     buttonLayout->addWidget(cancelButton);
     layout->addLayout(buttonLayout);
 
     dialog.setStyleSheet(
-        "QDialog {"
-        "   background-color: #f6d57c;"
-        "   font-weight: bold;"
-        "}"
-        "QPushButton {"
-        "   background-color: #934e20;"
-        "   border: 2px solid #333333;"
-        "   color: white;"
-        "   font-size: 16px;"
-        "   font-weight: bold;"
-        "   min-width: 50px;"
-        "   min-height: 30px;"
-        "}"
-        "QPushButton:hover {"
-        "   background-color: #bf7c3f;"
-        "}"
-        "QLineEdit {"
-        "   font-size: 16px;"
-        "   border: 2px solid #333333;"
-        "   padding: 5px;"
-        "   background-color: white;"
-        "   color: black;"
-        "}"
-        );
+	"QDialog {"
+	"   background-color: #f6d57c;"
+	"   font-weight: bold;"
+	"}"
+	"QPushButton {"
+	"   background-color: #934e20;"
+	"   border: 2px solid #333333;"
+	"   color: white;"
+	"   font-size: 16px;"
+	"   font-weight: bold;"
+	"   min-width: 50px;"
+	"   min-height: 30px;"
+	"}"
+	"QPushButton:hover {"
+	"   background-color: #bf7c3f;"
+	"}"
+	"QLineEdit {"
+	"   font-size: 16px;"
+	"   border: 2px solid #333333;"
+	"   padding: 5px;"
+	"   background-color: white;"
+	"   color: black;"
+	"}");
 
-    QObject::connect(okButton, &QPushButton::clicked, &dialog, [lineEdit, &dialog]() {
-        if (!lineEdit->text().isEmpty()) {
-            dialog.accept();
-        }
-    });
+    QObject::connect(okButton,
+		     &QPushButton::clicked,
+		     &dialog,
+		     [lineEdit, &dialog]()
+		     {
+			 if (!lineEdit->text().isEmpty())
+			 {
+			     dialog.accept();
+			 }
+		     });
 
-    QObject::connect(cancelButton, &QPushButton::clicked, &dialog, &QDialog::reject);
+    QObject::connect(cancelButton,
+		     &QPushButton::clicked,
+		     &dialog,
+		     &QDialog::reject);
 
     int result = dialog.exec();
 
-    if (result == QDialog::Accepted && !lineEdit->text().isEmpty()) {
-        return lineEdit->text();
+    if (result == QDialog::Accepted && !lineEdit->text().isEmpty())
+    {
+	return lineEdit->text();
     }
-    else {
-        backToMainMenu();
-        return QString();
+    else
+    {
+	backToMainMenu();
+	return QString();
     }
 }
-
-

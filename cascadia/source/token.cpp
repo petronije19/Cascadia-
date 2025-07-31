@@ -1,14 +1,14 @@
 #include "token.h"
+
+#include <QBuffer>
+#include <QDebug>
 #include <QGraphicsScene>
 #include <QGraphicsSceneMouseEvent>
-#include <QDebug>
-#include <QBuffer>
 
-Token::Token(){}
+Token::Token() {}
 
-Token::Token(int i)
-    : index(i) {
-
+Token::Token(int i) : index(i)
+{
     radius = 25.0f;
 
     setRect(-radius, -radius, 2 * radius, 2 * radius);
@@ -17,8 +17,8 @@ Token::Token(int i)
     initPixmap();
 }
 
-QVariant Token::toVariant() const {
-
+QVariant Token::toVariant() const
+{
     QVariantMap map;
 
     map.insert("index", index);
@@ -27,20 +27,21 @@ QVariant Token::toVariant() const {
     return map;
 }
 
-void Token::fromVariant(const QVariant &variant) {
-
+void Token::fromVariant(const QVariant& variant)
+{
     QVariantMap map = variant.toMap();
 
     index = map.value("index").toInt();
     radius = map.value("radius").toDouble();
 }
 
-void Token::initPixmap() {
+void Token::initPixmap()
+{
     pixmapItem = new QGraphicsPixmapItem(this);
 }
 
-void Token::drawToken(QGraphicsScene *scene) {
-
+void Token::drawToken(QGraphicsScene* scene)
+{
     float xOffset = scene->width() / 2 + scene->width() / 5 - 100;
     float yOffset = scene->height() / 6 * index + scene->height() / 4;
 
@@ -48,8 +49,8 @@ void Token::drawToken(QGraphicsScene *scene) {
     scene->addItem(this);
 }
 
-void Token::displayTokenImage(const QString &animal) {
-
+void Token::displayTokenImage(const QString& animal)
+{
     QString fileName = animal + ".png";
     setAnimal(animal);
     currentImage = QPixmap(":/resources/tokens/" + fileName);
@@ -58,20 +59,23 @@ void Token::displayTokenImage(const QString &animal) {
     update();
 }
 
-void Token::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-
+void Token::mousePressEvent(QGraphicsSceneMouseEvent* event)
+{
     QGraphicsEllipseItem::mousePressEvent(event);
     emit tokenClicked(this);
 }
 
-QString Token::animal() const {
+QString Token::animal() const
+{
     return m_animal;
 }
 
-void Token::setAnimal(const QString &newAnimal) {
+void Token::setAnimal(const QString& newAnimal)
+{
     m_animal = newAnimal;
 }
 
-int Token::getIndex() const {
+int Token::getIndex() const
+{
     return index;
 }
