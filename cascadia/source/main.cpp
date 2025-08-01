@@ -11,5 +11,6 @@ int main(int argc, char* argv[])
     Controller controller;
     // MainWindow w;
     // w.show();
+    // This comment is just for testing!
     return a.exec();
 }
