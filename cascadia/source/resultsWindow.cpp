@@ -122,7 +122,7 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
             m_winnerLabel->setText("WINNER: " + results[i].first->playerName());
         }
 
-        strongestHabitatWithScore = strongestHabitat + " - " + QString::number(maxHabitatScore);
+        strongestHabitatWithScore = strongestHabitat + " : " + QString::number(maxHabitatScore);
 
         QTableWidgetItem *strongestEnvItem = new QTableWidgetItem(strongestHabitatWithScore);
         m_table->setItem(i, results[i].second.size() + 1, strongestEnvItem);

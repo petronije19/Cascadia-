@@ -3,6 +3,10 @@
 #include "token.h"
 #include <QDebug>
 
+
+#include<QString>
+#include<QVector>
+
 GameGui::GameGui(Game *game, QObject* parent)
     : QObject(parent), m_game(game) {
 
@@ -83,7 +87,7 @@ void GameGui::setupUi() {
 
 void GameGui::drawTiles() {
 
-    std::vector<Tile> tiles = m_game->currentTiles();
+    QVector<Tile> tiles = m_game->currentTiles();
     QVector<Hexagon*> hexagons = m_game->board()->getCurrentHexagons();
     for(int i = 0; i < tiles.size(); i++)
         hexagons[i]->setTileData(tiles[i].tileNumber(), true, false, "", tiles[i].animals(), tiles[i].habitats(), tiles[i].rotation());
@@ -91,10 +95,10 @@ void GameGui::drawTiles() {
 
 void GameGui::drawTokens() {
 
-    std::vector<std::string> animals = m_game->currentTokens();
+    QVector<QString> animals = m_game->currentTokens();
     QVector<Token*> tokens = m_game->board()->getCurrentTokens();
     for(int i = 0; i < animals.size(); i++) {
-        QString animal = QString::fromStdString(animals[i]);
+        QString animal = animals[i];
         tokens[i]->displayTokenImage(animal);
     }
 }

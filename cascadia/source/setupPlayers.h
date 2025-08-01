@@ -13,7 +13,7 @@ public:
 
     void setupPlayerOrder(QVector<QString>& playerNames);
 
-    std::map<int, std::vector<Tile>> setupStartingTiles();
+    std::map<int, QVector<Tile>> setupStartingTiles();
     void generateTileData(Player* player, QVector<Tile>& startingTiles);
 
     QVector<Player*> playerOrder() const;

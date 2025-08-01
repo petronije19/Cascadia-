@@ -5,7 +5,10 @@
 #include <QVector>
 #include <QDebug>
 
-SetupGame::SetupGame(int numOfPlayers, std::vector<std::string>& playerNames)
+#include<QString>
+
+
+SetupGame::SetupGame(int numOfPlayers, QVector<QString>& playerNames)
     : m_numOfPlayers(numOfPlayers), m_playerNames(playerNames) {
     m_allTiles = setupTiles(m_numOfPlayers);
     m_allTokens = setupTokens();
@@ -17,13 +20,13 @@ int SetupGame::numOfPlayers() {
     return m_numOfPlayers;
 }
 
-std::vector<std::string> SetupGame::playerNames() {
+QVector<QString> SetupGame::playerNames() {
     return m_playerNames;
 }
 
-std::map<std::string, int> SetupGame::tokenNumbers() {
+std::map<QString, int> SetupGame::tokenNumbers() {
 
-    std::map<std::string, int> mapToken;
+    std::map<QString, int> mapToken;
 
     //change numbers to customize game
     mapToken["bear"] = 20;
@@ -35,27 +38,27 @@ std::map<std::string, int> SetupGame::tokenNumbers() {
     return mapToken;
 }
 
-std::vector<Tile> SetupGame::allTiles() const {
+QVector<Tile> SetupGame::allTiles() const {
     return m_allTiles;
 }
 
-std::vector<std::string> SetupGame::allTokens() const {
+QVector<QString> SetupGame::allTokens() const {
     return m_allTokens;
 }
 
-std::vector<Tile> SetupGame::currentTiles() const {
+QVector<Tile> SetupGame::currentTiles() const {
     return m_currentTiles;
 }
 
-std::vector<std::string> SetupGame::currentTokens() const {
+QVector<QString> SetupGame::currentTokens() const {
     return m_currentTokens;
 }
 
-std::vector<Tile> SetupGame::setupTiles(int numOfPlayers) {
+QVector<Tile> SetupGame::setupTiles(int numOfPlayers) {
 
     TileStorage tileStorage("://resources/storage.json", "allTiles");
 
-    std::vector<Tile> tiles = tileStorage.allTiles();
+    QVector<Tile> tiles = tileStorage.allTiles();
 
     if (tiles.empty()) {
         throw std::runtime_error("Error: No tiles loaded from storage!");
@@ -82,15 +85,15 @@ std::vector<Tile> SetupGame::setupTiles(int numOfPlayers) {
         throw std::runtime_error("Error: Not enough tiles available!");
     }
 
-    std::vector<Tile> selectedTiles(tiles.begin(), tiles.begin() + tilesToDraw);
+    QVector<Tile> selectedTiles(tiles.begin(), tiles.begin() + tilesToDraw);
     return selectedTiles;
 }
 
-std::vector<std::string> SetupGame::setupTokens() {
+QVector<QString> SetupGame::setupTokens() {
 
-    std::vector<std::string> allTokens;
-    std::map<std::string, int> tokens = tokenNumbers();
-    std::map<std::string, int>::iterator it = tokens.begin();
+    QVector<QString> allTokens;
+    std::map<QString, int> tokens = tokenNumbers();
+    std::map<QString, int>::iterator it = tokens.begin();
     while (it != tokens.end()){
         while (it->second != 0){
             allTokens.push_back(it->first);
@@ -104,7 +107,7 @@ std::vector<std::string> SetupGame::setupTokens() {
     return allTokens;
 }
 
-void SetupGame::shuffleTiles(std::vector<Tile>& data) {
+void SetupGame::shuffleTiles(QVector<Tile>& data) {
 
     int n = data.size();
     std::srand(std::time(0));
@@ -115,7 +118,7 @@ void SetupGame::shuffleTiles(std::vector<Tile>& data) {
     }
 }
 
-void SetupGame::shuffleTokens(std::vector<std::string>& allTokens) {
+void SetupGame::shuffleTokens(QVector<QString>& allTokens) {
 
     int n=allTokens.size();
     std::srand(std::time(0));
@@ -127,17 +130,17 @@ void SetupGame::shuffleTokens(std::vector<std::string>& allTokens) {
     }
 }
 
-std::vector<Tile> SetupGame::setupCurrentTiles(std::vector<Tile>& allTiles) {
+QVector<Tile> SetupGame::setupCurrentTiles(QVector<Tile>& allTiles) {
 
-    std::vector<Tile>tmpTiles(allTiles.begin(), allTiles.begin()+4);
+    QVector<Tile>tmpTiles(allTiles.begin(), allTiles.begin()+4);
     allTiles.erase(allTiles.begin(), allTiles.begin()+4);
 
     return tmpTiles;
 }
 
-std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>& allTokens) {
+QVector<QString> SetupGame::setupCurrentTokens(QVector<QString>& allTokens) {
 
-    std::vector<std::string>tmpTokens(allTokens.begin(), allTokens.begin()+4);
+    QVector<QString>tmpTokens(allTokens.begin(), allTokens.begin()+4);
     while(checkIfAllTokensAreSame(tmpTokens)){
         shuffleTokens(allTokens);
         tmpTokens.assign(allTokens.begin(), allTokens.begin()+4);
@@ -148,13 +151,13 @@ std::vector<std::string> SetupGame::setupCurrentTokens(std::vector<std::string>&
     return tmpTokens;
 }
 
-bool SetupGame::checkIfAllTokensAreSame(std::vector<std::string>& tokens) const {
+bool SetupGame::checkIfAllTokensAreSame(QVector<QString>& tokens) const {
 
     if(tokens.empty()){
         return false;
     }
 
-    const std::string& firstToken=tokens[0];
+    const QString& firstToken=tokens[0];
 
     for(const auto& token : tokens){
         if(token != firstToken){

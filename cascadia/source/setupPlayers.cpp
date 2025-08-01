@@ -1,7 +1,9 @@
 #include "setupPlayers.h"
 #include "tileStorage.h"
-#include <vector>
 #include <random>
+
+#include<QString>
+#include<QVector>
 
 SetupPlayers::SetupPlayers(QVector<QString> &playerNames)
     : m_playerNames(playerNames) {
@@ -12,7 +14,7 @@ SetupPlayers::SetupPlayers(QVector<QString> &playerNames)
 
 void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
 
-    std::vector<int> numbers;
+    QVector<int> numbers;
     for(int i = 0; i < m_numOfPlayers; i++){
         numbers.push_back(i);
     }
@@ -22,24 +24,24 @@ void SetupPlayers::setupPlayerOrder(QVector<QString> &playerNames) {
     std::shuffle(numbers.begin(), numbers.end(), rng);
 
     QVector<int> indexOrder(numbers.begin(), numbers.end());
-    std::map<int, std::vector<Tile>> allStartingTiles = setupStartingTiles();
+    std::map<int, QVector<Tile>> allStartingTiles = setupStartingTiles();
 
     for(int i = 0; i < m_numOfPlayers; i++){
         int index = indexOrder[i];
         Player* player = new Player(i+1, playerNames[index]);
-        //popravi kasnije kad se zamene svi std::vector sa QVector
-        std::vector tmp = allStartingTiles[i];
+        //popravi kasnije kad se zamene svi QVector sa QVector
+        QVector tmp = allStartingTiles[i];
         QVector<Tile> startingTiles(tmp.begin(), tmp.end());
         generateTileData(player, startingTiles);
         m_playerOrder.push_back(player);
     }
 }
 
-std::map<int, std::vector<Tile>> SetupPlayers::setupStartingTiles() {
+std::map<int, QVector<Tile>> SetupPlayers::setupStartingTiles() {
 
     TileStorage tileStorage("://resources/storage.json", "startingTiles");
-    std::vector<std::vector<Tile>> startingTiles = tileStorage.startingTiles();
-    std::map<int, std::vector<Tile>> selectedStartingTiles;
+    QVector<QVector<Tile>> startingTiles = tileStorage.startingTiles();
+    std::map<int, QVector<Tile>> selectedStartingTiles;
 
     QVector<int> numbers;
     int numberOfStartingSets = 5;

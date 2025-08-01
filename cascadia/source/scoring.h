@@ -32,18 +32,18 @@ public:
     int calculateFoxScore(HexagonGrid* grid);
     int calculateSalmonScore(HexagonGrid* grid);
 
-    std::vector<std::pair<int, int>>findSalmonRun(HexagonGrid* grid, const std::pair<int, int>& startTile);
+    QVector<std::pair<int, int>>findSalmonRun(HexagonGrid* grid, const std::pair<int, int>& startTile);
 
-    void generateAllElkLines(HexagonGrid* grid, std::vector<std::pair<int, int>>& allElkTokens,
-                             std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
+    void generateAllElkLines(HexagonGrid* grid, QVector<std::pair<int, int>>& allElkTokens,
+                             QVector<QVector<std::pair<int, int>>>& confirmedElkLines,
                              std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
 
-    void processStandaloneElkLine(std::vector<std::pair<int, int>>& elkLine, std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
+    void processStandaloneElkLine(QVector<std::pair<int, int>>& elkLine, QVector<QVector<std::pair<int, int>>>& confirmedElkLines,
                                   std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
 
     void findElkLine(HexagonGrid* grid,
                      const std::pair<int, int>& startToken,
-                     std::vector<std::pair<int, int>>& elkLine,
+                     QVector<std::pair<int, int>>& elkLine,
                      std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs);
 
     std::map<QString, int> playerAnimalScore() const;

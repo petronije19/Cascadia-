@@ -7,13 +7,16 @@
 #include "tile.h"
 #include "gameGui.h"
 
+#include<QString>
+#include<QVector>
+
 class Game : public QObject{
     Q_OBJECT
 public:
-    Game(std::vector<Tile> currentTiles,
-         std::vector<Tile> allTiles,
-         std::vector<std::string> currentTokens,
-         std::vector<std::string> allTokens,
+    Game(QVector<Tile> currentTiles,
+         QVector<Tile> allTiles,
+         QVector<QString> currentTokens,
+         QVector<QString> allTokens,
          Board* board,
          QVector<Player*> allPlayers
         );
@@ -104,9 +107,9 @@ public:
     void processTurnEnd();
     void calculateScore();
 
-    std::vector<Tile> currentTiles() const;
+    QVector<Tile> currentTiles() const;
     Board *board() const;
-    std::vector<std::string> currentTokens() const;
+    QVector<QString> currentTokens() const;
     QVector<Player*> playerOrder() const;
 
 public slots:
@@ -132,10 +135,10 @@ private:
     int m_turnsLeft;
     QVector<Player*> m_playerOrder;
     Player* m_currentPlayer;
-    std::vector<Tile> m_currentTiles;
-    std::vector<Tile> m_allTiles;
-    std::vector<std::string> m_currentTokens;
-    std::vector<std::string> m_allTokens;
+    QVector<Tile> m_currentTiles;
+    QVector<Tile> m_allTiles;
+    QVector<QString> m_currentTokens;
+    QVector<QString> m_allTokens;
     QVector<Hexagon*> m_currentHexagons;
     QVector<Token*> m_currentHexagonTokens;
     TileData* m_lastPlacedTile;
@@ -145,7 +148,7 @@ private:
     int m_currentSelectedTokenIndex;
     Hexagon* m_placedTokenTile;
     Hexagon* m_lastPlacedHexagon;
-    std::string m_threeTokensSame;
+    QString m_threeTokensSame;
     bool m_singleplayer;
     bool m_confirmButtonClicked;
     bool m_threeTokensSameChanged;

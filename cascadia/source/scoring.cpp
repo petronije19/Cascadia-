@@ -1,8 +1,10 @@
 #include "scoring.h"
 #include <unordered_set>
-#include <vector>
 #include <utility>
 #include <algorithm>
+
+#include<QString>
+#include<QVector>
 
 Scoring::Scoring(Player player)
     : m_player(player) {
@@ -51,9 +53,9 @@ QVector<std::pair<int, int>> Scoring::findNeighborsWithToken(HexagonGrid* grid,
 
 int Scoring::calculateElkScore(HexagonGrid* grid) {
 
-    std::vector<std::pair<int, int>> allElkTokens;
+    QVector<std::pair<int, int>> allElkTokens;
     std::unordered_set<std::pair<int, int>, PairHash> usedElkTokenIDs;
-    std::vector<std::vector<std::pair<int, int>>> confirmedElkLines;
+    QVector<QVector<std::pair<int, int>>> confirmedElkLines;
 
     static const std::unordered_map<int, int> elkScoringValues = {
         {1, 2}, {2, 5}, {3, 9}, {4, 13}
@@ -92,13 +94,13 @@ int Scoring::calculateElkScore(HexagonGrid* grid) {
 }
 
 void Scoring::generateAllElkLines(HexagonGrid* grid,
-                                  std::vector<std::pair<int, int>>& allElkTokens,
-                                  std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
+                                  QVector<std::pair<int, int>>& allElkTokens,
+                                  QVector<QVector<std::pair<int, int>>>& confirmedElkLines,
                                   std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs) {
 
     for (const auto& startToken : allElkTokens) {
         if (usedElkTokenIDs.find(startToken) == usedElkTokenIDs.end()) {
-            std::vector<std::pair<int, int>> elkLine;
+            QVector<std::pair<int, int>> elkLine;
             findElkLine(grid, startToken, elkLine, usedElkTokenIDs);
             if (!elkLine.empty()) {
                 confirmedElkLines.push_back(elkLine);
@@ -107,8 +109,8 @@ void Scoring::generateAllElkLines(HexagonGrid* grid,
     }
 }
 
-void Scoring::processStandaloneElkLine(std::vector<std::pair<int, int>>& elkLine,
-                                       std::vector<std::vector<std::pair<int, int>>>& confirmedElkLines,
+void Scoring::processStandaloneElkLine(QVector<std::pair<int, int>>& elkLine,
+                                       QVector<QVector<std::pair<int, int>>>& confirmedElkLines,
                                        std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs) {
 
     if (elkLine.size() <= 4) {
@@ -116,7 +118,8 @@ void Scoring::processStandaloneElkLine(std::vector<std::pair<int, int>>& elkLine
         usedElkTokenIDs.insert(elkLine.begin(), elkLine.end());
     } else {
         for (size_t i = 0; i < elkLine.size(); i += 4) {
-            std::vector<std::pair<int, int>> chunk(elkLine.begin() + i, elkLine.begin() + std::min(i + 4, elkLine.size()));
+            QVector<std::pair<int, int>> chunk(elkLine.begin() + i, elkLine.begin() +
+                                        std::min(static_cast<qsizetype>(i + 4), elkLine.size()));
             confirmedElkLines.push_back(chunk);
             usedElkTokenIDs.insert(chunk.begin(), chunk.end());
         }
@@ -125,10 +128,10 @@ void Scoring::processStandaloneElkLine(std::vector<std::pair<int, int>>& elkLine
 
 void Scoring::findElkLine(HexagonGrid* grid,
                           const std::pair<int, int>& startToken,
-                          std::vector<std::pair<int, int>>& elkLine,
+                          QVector<std::pair<int, int>>& elkLine,
                           std::unordered_set<std::pair<int, int>, PairHash>& usedElkTokenIDs) {
 
-    std::vector<std::pair<int, int>> stack = {startToken};
+    QVector<std::pair<int, int>> stack = {startToken};
 
     while (!stack.empty()) {
         auto token = stack.back();
@@ -170,7 +173,7 @@ int Scoring::calculateBearScore(HexagonGrid* grid) {
                     continue;
                 }
 
-                std::vector<std::pair<int, int>> potentialBearPairs;
+                QVector<std::pair<int, int>> potentialBearPairs;
                 auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());
 
                 // Provera da li susedna plocica sadrzi medveda
@@ -185,7 +188,7 @@ int Scoring::calculateBearScore(HexagonGrid* grid) {
                 if(potentialBearPairs.size() == 1) {
                     auto potentialNeighbour = potentialBearPairs[0];
                     auto pairNeighbourTiles = grid->getNeighbours(potentialNeighbour.first, potentialNeighbour.second);
-                    std::vector<std::pair<int, int>> additionalBears;
+                    QVector<std::pair<int, int>> additionalBears;
                     for(const auto& neighbour : pairNeighbourTiles) {
                         auto neighbourTile = playerTiles[neighbour.first][neighbour.second]->getTileData();
                         if(neighbourTile->getPlacedToken() == "bear") {
@@ -307,7 +310,7 @@ int Scoring::calculateSalmonScore(HexagonGrid* grid) {
             if (tile->getPlacedToken() == "salmon" &&
                 usedSalmonTiles.find({tile->getRow(), tile->getCol()}) == usedSalmonTiles.end()) {
                 // Pronalazi sve povezane pločice lososa
-                std::vector<std::pair<int, int>> salmonRun = findSalmonRun(grid, {tile->getRow(), tile->getCol()});
+                QVector<std::pair<int, int>> salmonRun = findSalmonRun(grid, {tile->getRow(), tile->getCol()});
 
                 // Dodavanje pločica u obrađene
                 for (const auto& tile : salmonRun) {
@@ -324,11 +327,11 @@ int Scoring::calculateSalmonScore(HexagonGrid* grid) {
     return totalScore;
 }
 
-std::vector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const std::pair<int, int>& startTile) {
+QVector<std::pair<int, int>> Scoring::findSalmonRun(HexagonGrid* grid, const std::pair<int, int>& startTile) {
 
-    std::vector<std::pair<int, int>> runTiles;
+    QVector<std::pair<int, int>> runTiles;
     std::unordered_set<std::pair<int, int>, PairHash> visited;
-    std::vector<std::pair<int, int>> stack = {startTile};
+    QVector<std::pair<int, int>> stack = {startTile};
 
     while (!stack.empty()) {
         auto tile = stack.back();
@@ -447,7 +450,7 @@ std::map<QString, QString> Scoring::habitatSides(QVector<QVector<Hexagon*>>& til
         for(const auto& sn : sideNames)
             sides[sn] = habitats[0];
     else {
-        std::vector<QString> habs = {habitats[0], habitats[1], habitats[1], habitats[1], habitats[0], habitats[0]};
+        QVector<QString> habs = {habitats[0], habitats[1], habitats[1], habitats[1], habitats[0], habitats[0]};
         int rotation = tiles[row][col]->getTileData()->getRotation();
         std::rotate(habs.rbegin(), habs.rbegin() + (rotation / 60), habs.rend());
         for(int i = 0; i < 6; i++)

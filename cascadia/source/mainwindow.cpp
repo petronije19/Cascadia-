@@ -11,6 +11,9 @@
 #include <QDesktopServices>
 #include <QDebug>
 
+#include<QString>
+#include<QVector>
+
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::CascadiaGame) {
@@ -133,7 +136,7 @@ void MainWindow::singlePlayer() {
     board->createBoard(1);
 
     QVector<QString> playerNames;
-    std::vector<std::string> playerNames2;
+    QVector<QString> playerNames2;
     playerNames.push_back("Petar");
     playerNames2.push_back("Petar");
     Player *player2 = new Player(1, "David");
