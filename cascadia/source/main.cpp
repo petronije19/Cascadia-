@@ -12,5 +12,6 @@ int main(int argc, char* argv[])
     // MainWindow w;
     // w.show();
     // This comment is just for testing!
+    // Another test comment...
     return a.exec();
 }
