@@ -1,0 +1,13 @@
+<map id="HexagonGrid::drawGrid" name="HexagonGrid::drawGrid">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,180,80"/>
+<area shape="rect" id="Node000002" href="$classHexagonGrid.html#a9cf98f78a397284e4226d405397d5510" title=" " alt="" coords="228,47,443,87"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="180,65,214,65,214,70,180,70"/>
+<area shape="rect" id="Node000003" href="$classHexagonGrid.html#a5c0adc9174803853dcd250aed190a406" title=" " alt="" coords="491,55,732,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="443,65,477,65,477,70,443,70"/>
+<area shape="rect" id="Node000004" href="$classTileData.html#a18b524040d0612261b57f35f495ca45f" title=" " alt="" coords="780,5,953,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="677,52,786,31,787,36,678,57"/>
+<area shape="rect" id="Node000005" href="$classHexagon.html#ab342e9f61b869b21230e68d49e6ba65a" title=" " alt="" coords="785,55,949,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="732,65,771,65,771,70,732,70"/>
+<area shape="rect" id="Node000006" href="$classTileData.html#a07f6f6d325aa8eb6133330469d93a0ce" title=" " alt="" coords="793,104,941,129"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="678,77,787,99,786,104,677,83"/>
+</map>

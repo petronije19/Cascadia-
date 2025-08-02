@@ -1,0 +1,7 @@
+<map id="SetupPlayers::generateTileData" name="SetupPlayers::generateTileData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,233,56"/>
+<area shape="rect" id="Node000002" href="$classHexagonGrid.html#ac110e70a21a052dcd7d1cb7389594688" title=" " alt="" coords="281,5,448,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,29,267,25,268,31,234,34"/>
+<area shape="rect" id="Node000003" href="$classPlayer.html#a149592f6358db5f9629970e81239168d" title=" " alt="" coords="287,55,442,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="234,52,274,56,273,61,233,57"/>
+</map>

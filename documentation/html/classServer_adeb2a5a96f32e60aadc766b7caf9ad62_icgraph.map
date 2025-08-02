@@ -1,0 +1,20 @@
+<map id="Server::sendMessageToAllClients" name="Server::sendMessageToAllClients">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1500,35,1692,75"/>
+<area shape="rect" id="Node000002" href="$classServerService.html#a9070ffd90adb589c16fe895b75fc1abe" title=" " alt="" coords="1268,5,1452,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1486,44,1452,39,1452,34,1487,38"/>
+<area shape="rect" id="Node000009" href="$classServerService.html#aeb340c451d3d75405fb180f2f5db45e8" title=" " alt="" coords="1036,63,1220,103"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="1486,64,1221,80,1220,75,1486,59"/>
+<area shape="rect" id="Node000003" href="$classController.html#a28d5755bc8fed07cebd88f857f0f83df" title=" " alt="" coords="1053,13,1203,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1254,28,1203,28,1203,23,1254,23"/>
+<area shape="rect" id="Node000004" href="$classController.html#a5c99b296037f4432f173c73b14b490bd" title=" " alt="" coords="795,42,988,67"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1039,39,988,45,988,40,1039,34"/>
+<area shape="rect" id="Node000005" href="$classController.html#a1a6d5a1e38a672885d4564550615d60b" title=" " alt="" coords="487,42,747,67"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="781,57,747,57,747,52,781,52"/>
+<area shape="rect" id="Node000006" href="$classController.html#a59067e9544c842b51ce25330f4689f90" title=" " alt="" coords="264,17,439,42"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="472,44,439,40,439,35,473,38"/>
+<area shape="rect" id="Node000008" href="$classController.html#ab2593817a6b83c57320ba60b743aa1b6" title=" " alt="" coords="273,66,430,91"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="473,70,430,74,430,69,473,65"/>
+<area shape="rect" id="Node000007" href="$classMainWindow.html#ad60a97abaa681c5a695e29629dd33c8a" title=" " alt="" coords="5,9,216,49"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="250,32,216,32,216,27,250,27"/>
+<area shape="poly" id="edge9_Node000009_Node000004" title=" " alt="" coords="1022,73,988,69,988,63,1023,68"/>
+</map>

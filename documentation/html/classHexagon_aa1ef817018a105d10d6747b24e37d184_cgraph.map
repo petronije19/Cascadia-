@@ -1,0 +1,7 @@
+<map id="Hexagon::generateImage" name="Hexagon::generateImage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,192,56"/>
+<area shape="rect" id="Node000002" href="$classHexagon.html#ace4a027d8889d54c489f641edf6b294b" title=" " alt="" coords="240,5,455,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,31,226,28,227,33,193,36"/>
+<area shape="rect" id="Node000003" href="$classHexagon.html#ab25e91b43bfa0ad33ade66fcd3afcc3b" title=" " alt="" coords="245,55,449,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="193,50,232,53,231,59,192,55"/>
+</map>

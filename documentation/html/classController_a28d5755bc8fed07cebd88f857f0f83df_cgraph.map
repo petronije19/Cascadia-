@@ -1,0 +1,17 @@
+<map id="Controller::initialize" name="Controller::initialize">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,141,156,167"/>
+<area shape="rect" id="Node000002" href="$classSetupGame.html#a886b9aa263a46ef6b1735ab50d399ac5" title=" " alt="" coords="225,5,379,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,139,135,91,167,63,203,40,217,33,220,38,205,44,170,67,139,94,94,143"/>
+<area shape="rect" id="Node000003" href="$classSetupGame.html#a4e899e0ff44461c157f8bf78ce3bd99f" title=" " alt="" coords="219,55,385,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,139,148,115,203,90,230,81,231,86,205,95,150,119,105,144"/>
+<area shape="rect" id="Node000004" href="$classServerService.html#a9070ffd90adb589c16fe895b75fc1abe" title=" " alt="" coords="210,105,394,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="156,141,196,136,197,141,156,147"/>
+<area shape="rect" id="Node000006" href="$classSetupGame.html#a787d178e5838c7c1051e6abb52a2b170" title=" " alt="" coords="211,169,393,195"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="156,161,198,166,197,171,156,166"/>
+<area shape="rect" id="Node000007" href="$classSetupGame.html#a2476b8d70f3a3b15b6e843f014d4a448" title=" " alt="" coords="204,219,400,244"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="110,164,205,203,234,213,233,218,203,209,108,169"/>
+<area shape="rect" id="Node000008" href="$classBoard.html#ac2c3bbd0ec7654c1fcd134a768f0402d" title=" " alt="" coords="211,268,393,293"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="96,165,141,208,172,232,205,253,224,261,222,266,203,258,169,237,138,212,92,169"/>
+<area shape="rect" id="Node000005" href="$classServer.html#adeb2a5a96f32e60aadc766b7caf9ad62" title=" " alt="" coords="448,105,640,145"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="394,122,435,122,435,127,394,127"/>
+</map>

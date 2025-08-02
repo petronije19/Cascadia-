@@ -1,0 +1,37 @@
+<map id="Graphical Class Hierarchy" name="Graphical Class Hierarchy">
+<area shape="rect" id="Node000000" title=" " alt="" coords="9,449,172,475"/>
+<area shape="rect" id="Node000001" href="$classToken.html" title=" " alt="" coords="251,449,309,475"/>
+<area shape="poly" id="edge2_Node000000_Node000001" title=" " alt="" coords="186,459,250,459,250,465,186,465"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="5,5,176,31"/>
+<area shape="rect" id="Node000009" href="$classHexagon.html" title=" " alt="" coords="240,5,320,31"/>
+<area shape="poly" id="edge3_Node000010_Node000009" title=" " alt="" coords="190,15,240,15,240,21,190,21"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="53,227,128,252"/>
+<area shape="poly" id="edge13_Node000002_Node000001" title=" " alt="" coords="105,263,151,346,185,393,226,435,252,450,249,455,222,439,181,396,147,349,101,266"/>
+<area shape="poly" id="edge10_Node000002_Node000009" title=" " alt="" coords="101,213,119,176,146,130,181,82,222,40,240,29,243,33,226,44,185,86,151,133,124,178,105,215"/>
+<area shape="rect" id="Node000003" href="$classBoard.html" title=" " alt="" coords="250,301,310,327"/>
+<area shape="poly" id="edge4_Node000002_Node000003" title=" " alt="" coords="138,255,250,300,248,305,136,260"/>
+<area shape="rect" id="Node000004" href="$classClient.html" title=" " alt="" coords="250,351,310,376"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="119,259,167,296,225,336,251,349,248,354,223,340,164,301,116,263"/>
+<area shape="rect" id="Node000005" href="$classClientService.html" title=" " alt="" coords="226,400,334,425"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="111,262,159,322,191,355,226,385,246,397,244,402,222,390,187,359,155,325,106,265"/>
+<area shape="rect" id="Node000006" href="$classController.html" title=" " alt="" coords="237,55,323,80"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="106,214,154,153,187,119,222,89,242,78,245,82,226,94,190,123,158,156,110,217"/>
+<area shape="rect" id="Node000007" href="$classGame.html" title=" " alt="" coords="249,104,311,129"/>
+<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="115,216,164,178,223,138,248,126,250,131,225,143,167,182,119,220"/>
+<area shape="rect" id="Node000008" href="$classGameGui.html" title=" " alt="" coords="239,153,321,179"/>
+<area shape="poly" id="edge9_Node000002_Node000008" title=" " alt="" coords="136,219,245,176,247,181,138,224"/>
+<area shape="rect" id="Node000011" href="$classServer.html" title=" " alt="" coords="248,203,312,228"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="141,230,248,217,248,222,142,236"/>
+<area shape="rect" id="Node000012" href="$classServerService.html" title=" " alt="" coords="224,252,336,277"/>
+<area shape="poly" id="edge12_Node000002_Node000012" title=" " alt="" coords="142,243,224,255,224,260,142,249"/>
+<area shape="rect" id="Node000013" href="$classSerializable.html" title=" " alt="" coords="41,548,140,573"/>
+<area shape="poly" id="edge17_Node000013_Node000001" title=" " alt="" coords="123,539,223,484,249,471,252,476,225,488,126,543"/>
+<area shape="rect" id="Node000014" href="$classPlayerData.html" title=" " alt="" coords="233,597,327,623"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="154,574,233,595,231,600,152,579"/>
+<area shape="rect" id="Node000015" href="$classTile.html" title=" " alt="" coords="257,647,303,672"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="126,578,225,633,258,648,256,653,223,638,123,583"/>
+<area shape="rect" id="Node000016" href="$classTileData.html" title=" " alt="" coords="241,499,319,524"/>
+<area shape="poly" id="edge16_Node000013_Node000016" title=" " alt="" coords="152,542,240,519,241,524,154,547"/>
+<area shape="rect" id="Node000017" href="$classTurn.html" title=" " alt="" coords="255,548,305,573"/>
+<area shape="poly" id="edge18_Node000013_Node000017" title=" " alt="" coords="154,558,255,558,255,563,154,563"/>
+</map>

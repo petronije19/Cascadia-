@@ -1,0 +1,16 @@
+<map id="LobbyView::renderStartGameView" name="LobbyView::renderStartGameView">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1044,37,1288,62"/>
+<area shape="rect" id="Node000002" href="$classLobbyView.html#aa671e753827db2bdad7bcf3c2f39554d" title=" " alt="" coords="515,13,719,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1030,46,719,32,719,27,1030,41"/>
+<area shape="rect" id="Node000005" href="$classController.html#a31e6bac7593364dfc95c08d8d36183ef" title=" " alt="" coords="795,62,996,87"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="1031,65,996,68,996,63,1030,59"/>
+<area shape="rect" id="Node000003" href="$classController.html#a59067e9544c842b51ce25330f4689f90" title=" " alt="" coords="264,13,439,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="501,28,439,28,439,23,501,23"/>
+<area shape="rect" id="Node000004" href="$classMainWindow.html#ad60a97abaa681c5a695e29629dd33c8a" title=" " alt="" coords="5,5,216,45"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="250,28,216,28,216,23,250,23"/>
+<area shape="rect" id="Node000006" href="$classController.html#a1a6d5a1e38a672885d4564550615d60b" title=" " alt="" coords="487,62,747,87"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="781,77,747,77,747,72,781,72"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="533,62,486,53,419,41,420,35,487,48,534,57"/>
+<area shape="rect" id="Node000007" href="$classController.html#ab2593817a6b83c57320ba60b743aa1b6" title=" " alt="" coords="273,62,430,87"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="473,77,430,77,430,72,473,72"/>
+</map>

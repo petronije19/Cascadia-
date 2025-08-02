@@ -1,0 +1,12 @@
+<map id="LobbyView::stopServer" name="LobbyView::stopServer">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1025,13,1196,38"/>
+<area shape="rect" id="Node000002" href="$classController.html#a59067e9544c842b51ce25330f4689f90" title=" " alt="" coords="264,13,439,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1012,28,439,28,439,23,1012,23"/>
+<area shape="rect" id="Node000004" href="$classLobbyView.html#a01a28612ddf8f5700fe3e8265ccb722d" title=" " alt="" coords="739,38,977,63"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1012,38,978,41,977,36,1011,33"/>
+<area shape="rect" id="Node000003" href="$classMainWindow.html#ad60a97abaa681c5a695e29629dd33c8a" title=" " alt="" coords="5,5,216,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="250,28,216,28,216,23,250,23"/>
+<area shape="rect" id="Node000005" href="$classLobbyView.html#aa671e753827db2bdad7bcf3c2f39554d" title=" " alt="" coords="487,38,691,63"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="725,53,691,53,691,48,725,48"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="473,41,438,37,439,32,473,36"/>
+</map>

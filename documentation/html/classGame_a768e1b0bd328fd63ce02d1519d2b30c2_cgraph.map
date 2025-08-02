@@ -1,0 +1,16 @@
+<map id="Game::checkDuplicateTokens" name="Game::checkDuplicateTokens">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,219,80"/>
+<area shape="rect" id="Node000002" href="$classGame.html#a41f630ffae8ba8ba6ff94a2c3c26e8bf" title=" " alt="" coords="299,55,461,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,73,285,73,285,79,219,79"/>
+<area shape="rect" id="Node000007" href="$classBoard.html#abdaed817339cd9c6e9e9fbcce8707abc" title=" " alt="" coords="267,105,493,145"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="173,77,273,99,272,104,172,83"/>
+<area shape="poly" id="edge2_Node000002_Node000001" title=" " alt="" coords="298,62,233,61,233,56,298,56"/>
+<area shape="rect" id="Node000003" href="$classSetupGame.html#a0837250d9ba56466ddd5f9748e82b95f" title=" " alt="" coords="541,5,736,31"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="447,52,557,31,558,36,448,57"/>
+<area shape="rect" id="Node000005" href="$classGame.html#aee1b47f3e682ce1769cc8e4af3382f92" title=" " alt="" coords="553,55,725,80"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="462,65,539,65,539,70,462,70"/>
+<area shape="rect" id="Node000006" href="$classGame.html#ae614964f6c027ea8b3d01bb7f4bda340" title=" " alt="" coords="556,104,721,129"/>
+<area shape="poly" id="edge6_Node000002_Node000006" title=" " alt="" coords="448,77,558,99,557,104,447,83"/>
+<area shape="rect" id="Node000004" href="$classSetupGame.html#a4e899e0ff44461c157f8bf78ce3bd99f" title=" " alt="" coords="784,5,951,31"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="736,15,770,15,770,21,736,21"/>
+</map>

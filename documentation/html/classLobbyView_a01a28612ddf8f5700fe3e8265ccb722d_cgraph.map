@@ -1,0 +1,7 @@
+<map id="LobbyView::stopServerRequested" name="LobbyView::stopServerRequested">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,244,56"/>
+<area shape="rect" id="Node000002" href="$classMainWindow.html#acfdcbca480a7afa01cf11cbbe235101e" title=" " alt="" coords="292,5,519,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="244,30,278,27,279,32,245,35"/>
+<area shape="rect" id="Node000003" href="$classLobbyView.html#a41c74338aefdd21a99fba99088a92fde" title=" " alt="" coords="320,55,491,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="245,51,306,56,306,62,244,56"/>
+</map>

@@ -1,0 +1,5 @@
+<map id="Player::setCentralTiles" name="Player::setCentralTiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="165,5,335,31"/>
+<area shape="rect" id="Node000002" href="$classPlayer.html#a0297bc436e53968853b233c779e77398" title=" " alt="" coords="5,5,117,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="151,21,118,21,118,15,151,15"/>
+</map>

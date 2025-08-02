@@ -1,0 +1,15 @@
+<map id="SetupPlayers::SetupPlayers" name="SetupPlayers::SetupPlayers">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,205,105"/>
+<area shape="rect" id="Node000002" href="$classSetupPlayers.html#ad91e7f5b53ec44bb812b3cd77f01013d" title=" " alt="" coords="253,73,445,113"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="206,90,239,90,239,95,206,95"/>
+<area shape="rect" id="Node000003" href="$classSetupPlayers.html#a403ff442321ed3404dd91cf3c384be61" title=" " alt="" coords="493,51,721,76"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="445,79,482,75,482,80,446,84"/>
+<area shape="rect" id="Node000006" href="$classSetupPlayers.html#af32de2f5ab93bc8b8b1f63d9768c085e" title=" " alt="" coords="506,101,709,141"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="446,100,493,106,492,111,445,106"/>
+<area shape="rect" id="Node000004" href="$classHexagonGrid.html#ac110e70a21a052dcd7d1cb7389594688" title=" " alt="" coords="779,5,945,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="679,48,776,30,777,36,680,53"/>
+<area shape="rect" id="Node000005" href="$classPlayer.html#a149592f6358db5f9629970e81239168d" title=" " alt="" coords="785,55,939,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="721,62,771,63,771,69,721,68"/>
+<area shape="rect" id="Node000007" href="$classTileStorage.html#a78c52e76a219c4a95b15aeb7cb943a89" title=" " alt="" coords="769,108,955,133"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="709,118,756,118,756,123,709,123"/>
+</map>

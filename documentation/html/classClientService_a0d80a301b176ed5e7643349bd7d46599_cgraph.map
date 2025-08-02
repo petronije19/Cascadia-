@@ -1,0 +1,13 @@
+<map id="ClientService::connectToServer" name="ClientService::connectToServer">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,73,187,113"/>
+<area shape="rect" id="Node000002" href="$classClient.html#a9ce3a42731df631923c830cad7fdd3a9" title=" " alt="" coords="261,5,434,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,70,234,39,266,31,267,36,235,45,147,75"/>
+<area shape="rect" id="Node000003" href="$classClient.html#ad72fed0d7b7c7e0695186decaa191c7c" title=" " alt="" coords="251,55,443,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="186,81,237,76,238,81,187,86"/>
+<area shape="rect" id="Node000004" href="$classClient.html#af7c36a0583fe7e886278ef369bd8b19e" title=" " alt="" coords="254,104,441,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="187,99,240,104,240,109,187,104"/>
+<area shape="rect" id="Node000005" href="$classClientService.html#ae7f08327452591cb56edebbed9470120" title=" " alt="" coords="235,154,460,194"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="154,110,235,138,265,147,263,152,234,143,152,115"/>
+<area shape="rect" id="Node000006" href="$classClientService.html#aa16ec001f672f7caef48daf3db08723f" title=" " alt="" coords="508,154,711,194"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="460,171,494,171,494,177,460,177"/>
+</map>

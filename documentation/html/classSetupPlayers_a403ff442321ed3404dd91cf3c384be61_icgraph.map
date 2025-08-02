@@ -1,0 +1,7 @@
+<map id="SetupPlayers::generateTileData" name="SetupPlayers::generateTileData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="493,13,721,38"/>
+<area shape="rect" id="Node000002" href="$classSetupPlayers.html#ad91e7f5b53ec44bb812b3cd77f01013d" title=" " alt="" coords="253,5,445,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="480,28,446,28,446,23,480,23"/>
+<area shape="rect" id="Node000003" href="$classSetupPlayers.html#add3e959546850ea391f91a3bd37ea1f0" title=" " alt="" coords="5,13,205,38"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,28,205,28,205,23,240,23"/>
+</map>

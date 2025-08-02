@@ -1,0 +1,7 @@
+<map id="ServerService::getIpAddress" name="ServerService::getIpAddress">
+<area shape="rect" id="Node000001" title=" " alt="" coords="487,13,692,38"/>
+<area shape="rect" id="Node000002" href="$classController.html#a59067e9544c842b51ce25330f4689f90" title=" " alt="" coords="264,13,439,38"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="473,28,439,28,439,23,473,23"/>
+<area shape="rect" id="Node000003" href="$classMainWindow.html#ad60a97abaa681c5a695e29629dd33c8a" title=" " alt="" coords="5,5,216,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="250,28,216,28,216,23,250,23"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Controller::Controller" name="Controller::Controller">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,164,56"/>
+<area shape="rect" id="Node000002" href="$classMainWindow.html#ac27e5728a5ab3432150750bf6232a5a6" title=" " alt="" coords="212,5,409,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,32,198,28,198,33,164,37"/>
+<area shape="rect" id="Node000003" href="$classLobbyView.html#a6922b754e2c40d6c4340dd07b1cddf90" title=" " alt="" coords="237,55,384,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,49,224,55,224,61,164,54"/>
+</map>

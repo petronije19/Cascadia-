@@ -1,0 +1,7 @@
+<map id="Turn::print" name="Turn::print">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,92,56"/>
+<area shape="rect" id="Node000002" href="$classTileData.html#af89ec161d589ddcfa5b8ea343e7980c3" title=" " alt="" coords="141,5,300,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,34,127,29,128,34,93,40"/>
+<area shape="rect" id="Node000003" href="$classTileData.html#abb82d29cc7a97db39cb490d72574e2b3" title=" " alt="" coords="140,55,301,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="93,47,127,52,126,57,92,52"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="Player::calculateScore" name="Player::calculateScore">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,172,56"/>
+<area shape="rect" id="Node000002" href="$classScoring.html#a2df34e005acdfc883887c8b26e6cc76a" title=" " alt="" coords="225,5,426,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,32,211,28,211,33,173,37"/>
+<area shape="rect" id="Node000003" href="$classScoring.html#a3148247170af80021c6d9d3e2adcb380" title=" " alt="" coords="220,55,431,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="173,49,207,53,206,58,172,54"/>
+</map>

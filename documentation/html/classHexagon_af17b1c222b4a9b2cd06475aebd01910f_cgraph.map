@@ -1,0 +1,23 @@
+<map id="Hexagon::setTileData" name="Hexagon::setTileData">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,203,168,228"/>
+<area shape="rect" id="Node000002" href="$classHexagon.html#aa1ef817018a105d10d6747b24e37d184" title=" " alt="" coords="216,29,403,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,201,138,135,173,97,215,64,226,58,228,62,217,68,177,101,142,139,97,204"/>
+<area shape="rect" id="Node000005" href="$classTileData.html#ac06022af4e37a781d30f631ce82d8cf4" title=" " alt="" coords="230,79,389,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="99,201,147,158,180,134,215,113,231,106,233,111,217,118,183,138,150,162,102,205"/>
+<area shape="rect" id="Node000006" href="$classTileData.html#ace0d1131438eb0943cdcf6a161f1b8f8" title=" " alt="" coords="229,128,389,153"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="116,200,215,162,241,154,242,160,217,167,118,205"/>
+<area shape="rect" id="Node000007" href="$classTileData.html#a6fb5d27d121f1931a2c8a9788573bc43" title=" " alt="" coords="251,177,368,203"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="168,203,237,196,237,201,168,209"/>
+<area shape="rect" id="Node000008" href="$classTileData.html#a07f6f6d325aa8eb6133330469d93a0ce" title=" " alt="" coords="235,227,383,252"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="168,221,222,227,222,233,168,227"/>
+<area shape="rect" id="Node000009" href="$classTileData.html#a4149fc1b67551c6840cc3b0fe45b8d78" title=" " alt="" coords="223,276,395,301"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="121,226,217,261,246,270,245,275,215,266,119,231"/>
+<area shape="rect" id="Node000010" href="$classTileData.html#aaa1d393fc35ee9ffc96c8d05b3ca6663" title=" " alt="" coords="217,325,402,351"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="103,226,151,267,183,290,217,310,237,319,235,323,215,315,180,295,148,272,99,230"/>
+<area shape="rect" id="Node000011" href="$classTileData.html#ad701eec1d74c5d49c7ab95389de3b72a" title=" " alt="" coords="229,375,389,400"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="98,227,143,291,177,328,217,360,232,367,229,372,215,364,174,332,139,294,93,230"/>
+<area shape="rect" id="Node000003" href="$classHexagon.html#ace4a027d8889d54c489f641edf6b294b" title=" " alt="" coords="451,5,665,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="403,30,437,27,437,32,403,36"/>
+<area shape="rect" id="Node000004" href="$classHexagon.html#ab25e91b43bfa0ad33ade66fcd3afcc3b" title=" " alt="" coords="456,55,660,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="403,49,442,53,442,58,403,54"/>
+</map>

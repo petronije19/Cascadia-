@@ -1,0 +1,19 @@
+<map id="network/client.cpp" name="network/client.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="285,5,427,31"/>
+<area shape="rect" id="Node000002" href="$client_8h.html" title=" " alt="" coords="105,79,175,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,33,189,77,187,72,320,28"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="200,79,275,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="338,33,270,74,267,69,336,28"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="299,79,413,104"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="359,31,359,65,353,65,353,31"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="438,79,565,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="381,28,467,70,464,75,378,33"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="589,79,696,104"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="403,28,584,73,582,78,401,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,80,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="126,106,71,146,68,141,123,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="105,152,175,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="143,104,143,138,137,138,137,104"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="200,152,296,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="159,102,220,142,217,147,156,106"/>
+</map>

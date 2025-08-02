@@ -1,0 +1,7 @@
+<map id="Game::currentTiles" name="Game::currentTiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="408,5,555,31"/>
+<area shape="rect" id="Node000002" href="$classGameGui.html#a06a088f173fde8f388fcad90a8ce584f" title=" " alt="" coords="205,5,360,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,21,360,21,360,15,394,15"/>
+<area shape="rect" id="Node000003" href="$classGameGui.html#a18c67c7292d305560f406c1b33de8624" title=" " alt="" coords="5,5,157,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="191,21,158,21,158,15,191,15"/>
+</map>

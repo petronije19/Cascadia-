@@ -1,0 +1,7 @@
+<map id="Board::createBoard" name="Board::createBoard">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,152,31"/>
+<area shape="rect" id="Node000002" href="$classBoard.html#aef263251fd68ad3cc4c6e292b3c46208" title=" " alt="" coords="200,5,364,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,15,186,15,186,21,152,21"/>
+<area shape="rect" id="Node000003" href="$classBoard.html#aa6c70019e2786364c0685a4b87e2d283" title=" " alt="" coords="412,5,587,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="364,15,398,15,398,21,364,21"/>
+</map>

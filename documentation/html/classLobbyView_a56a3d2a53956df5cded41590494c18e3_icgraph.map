@@ -1,0 +1,8 @@
+<map id="LobbyView::cancelWaiting" name="LobbyView::cancelWaiting">
+<area shape="rect" id="Node000001" title=" " alt="" coords="520,5,711,31"/>
+<area shape="rect" id="Node000002" href="$classController.html#ab2593817a6b83c57320ba60b743aa1b6" title=" " alt="" coords="5,5,163,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,21,163,21,163,15,506,15"/>
+<area shape="rect" id="Node000003" href="$classLobbyView.html#a968ccbeb920fd70fbc3b335bbcdd3b87" title=" " alt="" coords="211,31,472,56"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="507,31,472,34,472,29,506,25"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="199,32,163,28,163,23,199,27"/>
+</map>

@@ -1,0 +1,13 @@
+<map id="source/customgraphicsview.cpp" name="source/customgraphicsview.cpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="141,5,370,31"/>
+<area shape="rect" id="Node000002" href="$customgraphicsview_8h.html" title=" " alt="" coords="172,79,339,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="258,31,258,65,253,65,253,31"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,152,127,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="226,107,111,149,109,144,224,102"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="151,152,245,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,106,218,143,214,139,244,103"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="269,152,359,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="267,103,298,140,294,143,263,106"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="384,152,495,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="286,102,397,144,395,149,284,107"/>
+</map>

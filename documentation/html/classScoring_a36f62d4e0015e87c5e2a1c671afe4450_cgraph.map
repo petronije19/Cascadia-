@@ -1,0 +1,13 @@
+<map id="Scoring::calculateHawkScore" name="Scoring::calculateHawkScore">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,104,216,129"/>
+<area shape="rect" id="Node000002" href="$classTileData.html#a742ac72d96b2f9cdef41031f7ce13ba4" title=" " alt="" coords="306,5,433,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="133,102,191,71,263,39,292,31,293,36,265,45,193,76,135,106"/>
+<area shape="rect" id="Node000003" href="$classHexagonGrid.html#aa8ce94acafe498782c987f5ba381a4b6" title=" " alt="" coords="264,55,475,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="177,101,288,80,289,85,178,107"/>
+<area shape="rect" id="Node000004" href="$classTileData.html#aa5785e72902309eb39dc87a46d76da03" title=" " alt="" coords="276,104,463,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="216,114,263,114,263,119,216,119"/>
+<area shape="rect" id="Node000005" href="$classTileData.html#ae58bcc0ea0892a7ae6de30e8d8b74fc0" title=" " alt="" coords="302,153,437,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="178,127,289,148,288,153,177,132"/>
+<area shape="rect" id="Node000006" href="$classHexagonGrid.html#ac110e70a21a052dcd7d1cb7389594688" title=" " alt="" coords="286,203,453,228"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="136,127,193,157,265,187,294,197,293,202,263,193,191,162,133,132"/>
+</map>

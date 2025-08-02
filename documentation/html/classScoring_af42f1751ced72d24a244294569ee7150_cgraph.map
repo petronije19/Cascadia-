@@ -1,0 +1,20 @@
+<map id="Scoring::calculatePlayerHabitatsScore" name="Scoring::calculatePlayerHabitatsScore">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,146,184,186"/>
+<area shape="rect" id="Node000002" href="$classScoring.html#a4390900bf4484118323dd24699bf64fe" title=" " alt="" coords="232,55,417,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,144,174,116,231,89,252,81,254,86,233,94,177,120,129,148"/>
+<area shape="rect" id="Node000006" href="$classHexagonGrid.html#a6e4f2153858df472ac145fe79544c3eb" title=" " alt="" coords="243,104,407,129"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="184,144,251,130,252,135,185,149"/>
+<area shape="rect" id="Node000007" href="$classHexagonGrid.html#a7a103952fa726d297cc60f27801dc11e" title=" " alt="" coords="239,153,410,179"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="185,163,226,163,226,169,185,169"/>
+<area shape="rect" id="Node000008" href="$classHexagonGrid.html#ac110e70a21a052dcd7d1cb7389594688" title=" " alt="" coords="241,203,408,228"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="185,183,252,197,251,202,184,188"/>
+<area shape="rect" id="Node000009" href="$classPlayer.html#a149592f6358db5f9629970e81239168d" title=" " alt="" coords="247,252,402,277"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="129,184,177,212,233,238,254,246,252,251,231,243,174,216,126,188"/>
+<area shape="poly" id="edge2_Node000002_Node000002" title=" " alt="" coords="287,56,279,46,283,36,299,30,325,28,357,32,369,41,366,46,355,37,325,33,300,35,287,40,284,46,291,53"/>
+<area shape="rect" id="Node000003" href="$classScoring.html#a4a7047ed2368044847af571acd81131f" title=" " alt="" coords="465,5,649,31"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="385,52,483,31,484,36,386,57"/>
+<area shape="rect" id="Node000004" href="$classScoring.html#a2a32c7b825a2bae24625206c7868f16c" title=" " alt="" coords="471,55,644,80"/>
+<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="418,65,457,65,457,70,418,70"/>
+<area shape="rect" id="Node000005" href="$classScoring.html#aca57542f7322f8ccb7a83ecf4ff602c6" title=" " alt="" coords="478,104,637,129"/>
+<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="386,77,484,98,483,104,385,83"/>
+</map>

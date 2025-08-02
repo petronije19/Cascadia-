@@ -1,0 +1,18 @@
+<map id="Scoring::calculateElkScore" name="Scoring::calculateElkScore">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,107,199,132"/>
+<area shape="rect" id="Node000002" href="$classScoring.html#af72279c46187c00044c84b92d0d837d6" title=" " alt="" coords="247,5,453,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,104,180,77,246,48,289,32,291,37,248,52,182,81,128,109"/>
+<area shape="rect" id="Node000005" href="$classHexagonGrid.html#ac110e70a21a052dcd7d1cb7389594688" title=" " alt="" coords="721,55,887,80"/>
+<area shape="poly" id="edge8_Node000001_Node000005" title=" " alt="" coords="169,104,246,93,495,74,707,66,707,71,496,79,247,98,170,109"/>
+<area shape="rect" id="Node000006" href="$classTileData.html#a742ac72d96b2f9cdef41031f7ce13ba4" title=" " alt="" coords="287,107,413,132"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="199,117,273,117,273,122,199,122"/>
+<area shape="rect" id="Node000007" href="$classTileData.html#aa5785e72902309eb39dc87a46d76da03" title=" " alt="" coords="257,156,443,181"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="167,129,273,151,272,156,166,135"/>
+<area shape="rect" id="Node000008" href="$classTileData.html#ae58bcc0ea0892a7ae6de30e8d8b74fc0" title=" " alt="" coords="283,205,417,231"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="125,130,180,161,248,192,272,199,270,204,246,196,177,165,123,134"/>
+<area shape="rect" id="Node000003" href="$classScoring.html#a2ecb09d688442f7a2fc15f8f64712810" title=" " alt="" coords="501,5,651,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="454,15,487,15,487,21,454,21"/>
+<area shape="rect" id="Node000004" href="$classHexagonGrid.html#aa8ce94acafe498782c987f5ba381a4b6" title=" " alt="" coords="699,5,909,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="651,15,685,15,685,21,651,21"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="636,28,732,49,731,54,635,33"/>
+</map>

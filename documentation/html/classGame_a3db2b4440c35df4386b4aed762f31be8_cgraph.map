@@ -1,0 +1,7 @@
+<map id="Game::onCurrentTokenClicked" name="Game::onCurrentTokenClicked">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,223,56"/>
+<area shape="rect" id="Node000002" href="$classBoard.html#aa5c4afb29075b22571306dd4dbd0c7d4" title=" " alt="" coords="271,5,469,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="223,30,257,27,257,32,223,35"/>
+<area shape="rect" id="Node000003" href="$classToken.html#a6246adb9e44a086fc004d6bd4d34b3f4" title=" " alt="" coords="308,55,432,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="223,51,295,58,294,63,223,56"/>
+</map>

@@ -1,0 +1,9 @@
+<map id="TileStorage::startingTiles" name="TileStorage::startingTiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="744,13,929,38"/>
+<area shape="rect" id="Node000002" href="$classSetupPlayers.html#af32de2f5ab93bc8b8b1f63d9768c085e" title=" " alt="" coords="493,5,696,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="730,28,696,28,696,23,730,23"/>
+<area shape="rect" id="Node000003" href="$classSetupPlayers.html#ad91e7f5b53ec44bb812b3cd77f01013d" title=" " alt="" coords="253,5,445,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="480,28,445,28,445,23,480,23"/>
+<area shape="rect" id="Node000004" href="$classSetupPlayers.html#add3e959546850ea391f91a3bd37ea1f0" title=" " alt="" coords="5,13,205,38"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="240,28,205,28,205,23,240,23"/>
+</map>

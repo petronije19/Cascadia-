@@ -1,0 +1,7 @@
+<map id="LobbyView::renderClientWaitingView" name="LobbyView::renderClientWaitingView">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,267,56"/>
+<area shape="rect" id="Node000002" href="$classMainWindow.html#acfdcbca480a7afa01cf11cbbe235101e" title=" " alt="" coords="315,5,541,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="267,29,301,26,301,32,267,35"/>
+<area shape="rect" id="Node000003" href="$classLobbyView.html#a56a3d2a53956df5cded41590494c18e3" title=" " alt="" coords="333,55,523,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="267,51,319,56,319,61,267,57"/>
+</map>

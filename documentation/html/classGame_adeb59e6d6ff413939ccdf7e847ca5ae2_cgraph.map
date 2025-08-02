@@ -1,0 +1,11 @@
+<map id="Game::drawNewTile" name="Game::drawNewTile">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,160,105"/>
+<area shape="rect" id="Node000002" href="$classTile.html#a33a55a086ec34d2d7e7d55cf28090e79" title=" " alt="" coords="218,5,325,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,77,207,40,223,33,225,38,209,44,116,82"/>
+<area shape="rect" id="Node000003" href="$classTile.html#ae28f75c8e46d0d832d2fea51ce76f241" title=" " alt="" coords="218,55,325,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="160,80,204,74,205,79,161,85"/>
+<area shape="rect" id="Node000004" href="$classTile.html#a527ce2bf4774027e5876a428a9989bb5" title=" " alt="" coords="219,104,324,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,100,205,106,205,111,160,105"/>
+<area shape="rect" id="Node000005" href="$classTile.html#a93ab38151eb252cdae179d13345c6d9b" title=" " alt="" coords="208,153,335,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="117,103,226,146,224,151,115,108"/>
+</map>

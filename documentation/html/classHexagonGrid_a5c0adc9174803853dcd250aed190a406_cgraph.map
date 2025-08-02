@@ -1,0 +1,9 @@
+<map id="HexagonGrid::setValidNeighbours" name="HexagonGrid::setValidNeighbours">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,247,80"/>
+<area shape="rect" id="Node000002" href="$classTileData.html#a18b524040d0612261b57f35f495ca45f" title=" " alt="" coords="295,5,468,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,52,301,31,302,36,193,57"/>
+<area shape="rect" id="Node000003" href="$classHexagon.html#ab342e9f61b869b21230e68d49e6ba65a" title=" " alt="" coords="299,55,463,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="247,65,286,65,286,70,247,70"/>
+<area shape="rect" id="Node000004" href="$classTileData.html#a07f6f6d325aa8eb6133330469d93a0ce" title=" " alt="" coords="307,104,455,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="193,77,302,99,301,104,192,83"/>
+</map>

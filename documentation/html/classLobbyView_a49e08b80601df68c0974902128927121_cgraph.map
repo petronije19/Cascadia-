@@ -1,0 +1,5 @@
+<map id="LobbyView::returnToMainMenu" name="LobbyView::returnToMainMenu">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,227,31"/>
+<area shape="rect" id="Node000002" href="$classMainWindow.html#acfdcbca480a7afa01cf11cbbe235101e" title=" " alt="" coords="275,5,501,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="227,15,261,15,261,21,227,21"/>
+</map>

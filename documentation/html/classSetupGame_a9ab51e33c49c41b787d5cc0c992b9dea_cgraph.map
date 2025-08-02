@@ -1,0 +1,9 @@
+<map id="SetupGame::setupTiles" name="SetupGame::setupTiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,179,80"/>
+<area shape="rect" id="Node000002" href="$classTileStorage.html#ad3363ddd04bf7a85eb56d34d73a17697" title=" " alt="" coords="251,5,401,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,52,251,31,252,36,153,57"/>
+<area shape="rect" id="Node000003" href="$classSetupGame.html#ac1adf73dfa62b286ba36938acf61e849" title=" " alt="" coords="227,55,425,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="179,65,213,65,213,70,179,70"/>
+<area shape="rect" id="Node000004" href="$classSetupGame.html#ab276017c05591fb50c3625e2c4725170" title=" " alt="" coords="235,104,417,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="153,77,252,98,251,104,152,83"/>
+</map>

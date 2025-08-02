@@ -1,0 +1,7 @@
+<map id="TileStorage::TileStorage" name="TileStorage::TileStorage">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,45,184,70"/>
+<area shape="rect" id="Node000002" href="$classTileStorage.html#a17af0ae1b399290b8c41db0ed80f92a4" title=" " alt="" coords="233,5,421,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="184,42,219,37,220,43,185,48"/>
+<area shape="rect" id="Node000003" href="$classTileStorage.html#ac0e1bf3ffd3639bdcae1760d078151d3" title=" " alt="" coords="232,69,423,109"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="185,67,219,72,218,77,184,72"/>
+</map>

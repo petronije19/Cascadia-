@@ -1,0 +1,9 @@
+<map id="ClientService::sendMove" name="ClientService::sendMove">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,188,56"/>
+<area shape="rect" id="Node000002" href="$classClient.html#a288256d4752a558bbaeb5923b5764f31" title=" " alt="" coords="236,5,393,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,30,222,26,223,31,188,35"/>
+<area shape="rect" id="Node000003" href="$classTurn.html#ac5cfd6f21c6cabb871b8605919737c81" title=" " alt="" coords="257,55,373,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="188,51,243,57,242,62,188,56"/>
+<area shape="rect" id="Node000004" href="$classTileData.html#adf94c2684a516e016bfd4004477a858b" title=" " alt="" coords="441,55,585,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="373,65,428,65,428,70,373,70"/>
+</map>

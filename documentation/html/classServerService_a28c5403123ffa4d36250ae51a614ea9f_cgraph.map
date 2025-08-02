@@ -1,0 +1,7 @@
+<map id="ServerService::checkNumOfReceived" name="ServerService::checkNumOfReceived">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,35,209,75"/>
+<area shape="rect" id="Node000002" href="$classServerService.html#aa09177e64656fceec892a04f55290d62" title=" " alt="" coords="257,5,441,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="209,40,244,35,244,41,210,45"/>
+<area shape="rect" id="Node000003" href="$classServer.html#a9b7f1576207ce2a95ba397f4a902208c" title=" " alt="" coords="265,70,434,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="210,64,251,69,251,74,209,69"/>
+</map>

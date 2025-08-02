@@ -1,0 +1,15 @@
+<map id="ServerService::allPlayersReceived" name="ServerService::allPlayersReceived">
+<area shape="rect" id="Node000001" title=" " alt="" coords="1047,35,1231,75"/>
+<area shape="rect" id="Node000002" href="$classServerService.html#a28c5403123ffa4d36250ae51a614ea9f" title=" " alt="" coords="795,5,999,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1033,45,998,40,999,35,1034,39"/>
+<area shape="rect" id="Node000003" href="$classController.html#a5c99b296037f4432f173c73b14b490bd" title=" " alt="" coords="800,70,993,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="1033,70,994,74,993,69,1033,64"/>
+<area shape="rect" id="Node000004" href="$classController.html#a1a6d5a1e38a672885d4564550615d60b" title=" " alt="" coords="487,70,747,95"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="787,85,747,85,747,80,787,80"/>
+<area shape="rect" id="Node000005" href="$classController.html#a59067e9544c842b51ce25330f4689f90" title=" " alt="" coords="264,45,439,70"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="472,72,439,68,439,63,473,66"/>
+<area shape="rect" id="Node000007" href="$classController.html#ab2593817a6b83c57320ba60b743aa1b6" title=" " alt="" coords="273,94,430,119"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="473,98,430,102,430,97,473,93"/>
+<area shape="rect" id="Node000006" href="$classMainWindow.html#ad60a97abaa681c5a695e29629dd33c8a" title=" " alt="" coords="5,37,216,77"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="250,60,216,60,216,55,250,55"/>
+</map>

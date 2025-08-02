@@ -1,0 +1,5 @@
+<map id="Controller::startClientGame" name="Controller::startClientGame">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,207,31"/>
+<area shape="rect" id="Node000002" href="$classLobbyView.html#a969d93226d4b534ca49c5a2f6a1b3998" title=" " alt="" coords="255,5,499,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="207,15,241,15,241,21,207,21"/>
+</map>

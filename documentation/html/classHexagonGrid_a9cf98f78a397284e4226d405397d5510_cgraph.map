@@ -1,0 +1,11 @@
+<map id="HexagonGrid::drawSelectableTiles" name="HexagonGrid::drawSelectableTiles">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,47,220,87"/>
+<area shape="rect" id="Node000002" href="$classHexagonGrid.html#a5c0adc9174803853dcd250aed190a406" title=" " alt="" coords="268,55,509,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,65,254,65,254,70,220,70"/>
+<area shape="rect" id="Node000003" href="$classTileData.html#a18b524040d0612261b57f35f495ca45f" title=" " alt="" coords="557,5,731,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="455,52,564,31,565,36,456,57"/>
+<area shape="rect" id="Node000004" href="$classHexagon.html#ab342e9f61b869b21230e68d49e6ba65a" title=" " alt="" coords="562,55,726,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="510,65,548,65,548,70,510,70"/>
+<area shape="rect" id="Node000005" href="$classTileData.html#a07f6f6d325aa8eb6133330469d93a0ce" title=" " alt="" coords="570,104,718,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="456,77,565,99,564,104,455,83"/>
+</map>

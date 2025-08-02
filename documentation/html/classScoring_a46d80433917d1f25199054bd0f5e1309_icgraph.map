@@ -1,0 +1,36 @@
+<map id="Scoring::calculatePlayerAnimalScore" name="Scoring::calculatePlayerAnimalScore">
+<area shape="rect" id="Node000001" title=" " alt="" coords="2208,56,2387,96"/>
+<area shape="rect" id="Node000002" href="$classGame.html#ae24c83c817ea298627e71aa2a5508302" title=" " alt="" coords="1996,38,2160,63"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2194,67,2160,63,2160,57,2195,61"/>
+<area shape="rect" id="Node000016" href="$classScoring.html#a13350916380b4cdd4e6f5b82ec4e113d" title=" " alt="" coords="2015,87,2141,113"/>
+<area shape="poly" id="edge18_Node000001_Node000016" title=" " alt="" coords="2194,90,2142,96,2141,90,2194,85"/>
+<area shape="rect" id="Node000003" href="$classGame.html#a38af246673715a8204abdfa7a7329cf1" title=" " alt="" coords="1797,38,1948,63"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="1983,53,1948,53,1948,48,1983,48"/>
+<area shape="rect" id="Node000004" href="$classGame.html#aa2fbe6b86fbd8f24b1ee569be751e3ee" title=" " alt="" coords="1539,9,1749,34"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1784,42,1743,37,1743,31,1784,37"/>
+<area shape="rect" id="Node000013" href="$classGame.html#a1187935d88d63bb411fad9d24bd4a3e6" title=" " alt="" coords="1559,62,1729,87"/>
+<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="1784,63,1730,68,1729,63,1784,57"/>
+<area shape="rect" id="Node000005" href="$classGameGui.html#ad4f17e23dd942fa2d19cf1ee99971877" title=" " alt="" coords="1087,62,1228,87"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="1525,25,1404,31,1276,45,1198,65,1197,59,1276,40,1404,25,1525,19"/>
+<area shape="rect" id="Node000006" href="$classController.html#a0c1662f6f2e07aa025bc1e33c885662c" title=" " alt="" coords="807,13,1026,38"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="1084,62,1038,52,983,41,984,35,1039,47,1086,57"/>
+<area shape="rect" id="Node000011" href="$classController.html#a5c99b296037f4432f173c73b14b490bd" title=" " alt="" coords="820,62,1013,87"/>
+<area shape="poly" id="edge10_Node000005_Node000011" title=" " alt="" coords="1073,77,1014,77,1014,72,1073,72"/>
+<area shape="rect" id="Node000012" href="$classController.html#a9137a9b9a2d5aa500c7e11e22ee9a9a3" title=" " alt="" coords="795,111,1039,137"/>
+<area shape="poly" id="edge12_Node000005_Node000012" title=" " alt="" coords="1086,93,1039,103,984,114,983,109,1038,97,1084,88"/>
+<area shape="rect" id="Node000007" href="$classController.html#a1a6d5a1e38a672885d4564550615d60b" title=" " alt="" coords="487,38,747,63"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="794,38,747,42,747,37,793,33"/>
+<area shape="rect" id="Node000008" href="$classController.html#a59067e9544c842b51ce25330f4689f90" title=" " alt="" coords="264,13,439,38"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="472,40,439,36,439,31,473,34"/>
+<area shape="rect" id="Node000010" href="$classController.html#ab2593817a6b83c57320ba60b743aa1b6" title=" " alt="" coords="273,62,430,87"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="473,66,430,70,430,65,473,61"/>
+<area shape="rect" id="Node000009" href="$classMainWindow.html#ad60a97abaa681c5a695e29629dd33c8a" title=" " alt="" coords="5,5,216,45"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="250,28,216,28,216,23,250,23"/>
+<area shape="poly" id="edge11_Node000011_Node000007" title=" " alt="" coords="806,68,747,64,747,58,806,63"/>
+<area shape="rect" id="Node000014" href="$classGame.html#a0d401adb2fd2fdc89d421a89190458b1" title=" " alt="" coords="1276,55,1491,95"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="1545,77,1491,77,1491,72,1545,72"/>
+<area shape="rect" id="Node000015" href="$classGame.html#a699cc07b5338b6e258fb0afb4d890831" title=" " alt="" coords="1288,119,1479,145"/>
+<area shape="poly" id="edge16_Node000013_Node000015" title=" " alt="" coords="1573,93,1442,122,1441,117,1571,88"/>
+<area shape="poly" id="edge15_Node000014_Node000005" title=" " alt="" coords="1262,77,1229,77,1229,72,1262,72"/>
+<area shape="poly" id="edge17_Node000015_Node000005" title=" " alt="" coords="1314,119,1275,109,1204,90,1205,85,1277,104,1315,114"/>
+</map>

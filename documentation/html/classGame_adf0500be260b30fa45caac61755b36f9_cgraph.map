@@ -1,0 +1,11 @@
+<map id="Game::onRightArrowButtonClicked" name="Game::onRightArrowButtonClicked">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,47,205,87"/>
+<area shape="rect" id="Node000002" href="$classBoard.html#a71adff126eb4656c95dc5fe701263184" title=" " alt="" coords="253,5,432,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="202,45,267,31,268,36,203,50"/>
+<area shape="rect" id="Node000003" href="$classPlayer.html#aa7089e8f004f302ddc1dfa19d1e5e661" title=" " alt="" coords="270,55,415,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="206,65,256,65,256,70,206,70"/>
+<area shape="rect" id="Node000004" href="$classBoard.html#a809ba6f6246232987c6c2f2723053a3f" title=" " alt="" coords="254,104,431,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="203,85,268,99,267,104,202,90"/>
+<area shape="rect" id="Node000005" href="$classPlayer.html#aec4d0f6273eee944f1bae9f8fb4317d6" title=" " alt="" coords="480,104,631,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="432,114,466,114,466,119,432,119"/>
+</map>
