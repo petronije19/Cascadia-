@@ -107,7 +107,7 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
 
 Server::~Server() {
   if (_isStarted) {
-    stopServer();
+    emit stopServer();
   }
   qDebug()
       << "Server: Server destructor called. Resources have been cleaned up.";

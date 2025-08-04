@@ -113,7 +113,6 @@ void Game::clearAllTokens() {
    */
   QVector<QString> oldTokens;
   QVector<QString> newTokens;
-  QVector<Token *> tokens = m_board->getCurrentTokens();
 
   for (int i = 0; i < 4 && !m_allTokens.empty(); i++) {
     QString newToken = m_allTokens.back();
@@ -126,13 +125,13 @@ void Game::clearAllTokens() {
     m_currentBoardTokens[i]->setAnimal(newToken);
   }
 
-  tokensReplaced(newTokens);
+  emit tokensReplaced(newTokens);
 
   for (auto &t : oldTokens) {
     m_allTokens.push_back(t);
   }
   SetupGame::shuffleTokens(m_allTokens);
-  tokensShuffled(m_allTokens);
+  emit tokensShuffled(m_allTokens);
 
   checkDuplicateTokens();
 }
@@ -388,7 +387,7 @@ void Game::processOpponentMove(const Turn &turn) {
   if (m_currentPlayer->getPlayerId() == (turn.getPlayerId() + 1) % numPlayers) {
     m_currentPlayer->setMyTurn(true);
     m_board->unlock();
-    turnStart();
+    emit turnStart();
     processTurnStart();
   }
 }
@@ -453,10 +452,10 @@ void Game::onReplaceDuplicateButtonClicked() {
     clearAllTokens();
   } else {
 
-    duplicateReplaced(newTokens);
+    emit duplicateReplaced(newTokens);
 
     SetupGame::shuffleTokens(m_allTokens);
-    tokensShuffled(m_allTokens);
+    emit tokensShuffled(m_allTokens);
   }
 
   m_board->disableReplaceDuplicateButton();
@@ -745,7 +744,7 @@ void Game::onReplaceTokensButtonClicked() {
     for (int i = 0; i < m_currentBoardTokens.size(); i++) {
       newTokens.append(m_currentBoardTokens[i]->animal());
     }
-    tokensReplaced(newTokens);
+    emit tokensReplaced(newTokens);
   } else {
     qDebug() << "Replace Tokens not allowed.";
   }
