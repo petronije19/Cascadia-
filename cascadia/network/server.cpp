@@ -39,7 +39,7 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
         if (json.contains("type") && json["type"].toString() == "newClient") {
 
           if (!json.contains("content") ||
-              json["content"].type() != QVariant::String) {
+              json["content"].typeId() != QMetaType::QString) {
             qWarning() << "Server: Invalid username format in message:"
                        << rawData;
             return;
