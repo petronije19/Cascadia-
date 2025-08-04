@@ -242,7 +242,6 @@ void Hexagon::drawAnimalImages(QPainter &painter,
 QPointF Hexagon::getPolygonCenter() const {
 
   QPolygonF poly = polygon();
-  // TODO: proveriti zasto
   if (poly.isEmpty()) {
     qWarning() << "Polygon is empty!";
     return QPointF(0, 0);

@@ -409,7 +409,6 @@ void Game::onReplaceDuplicateButtonClicked() {
 
   qDebug() << "ReplaceDuplicateButtonClicked";
 
-  // TODO: azurirati ovaj vektor kod igraca kada dobije Turn objekat
   if (m_threeTokensSame.isEmpty()) {
     return;
   }
