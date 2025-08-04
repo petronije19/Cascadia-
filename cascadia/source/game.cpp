@@ -360,6 +360,7 @@ void Game::calculateScore() {
 
 void Game::processOpponentMove(const Turn &turn) {
 
+  m_allTiles.pop_back();
   const QList<Hexagon *> &hexagons = m_board->getCurrentHexagons();
   Hexagon *newTile = hexagons[turn.getSelectedTileIndex()];
   if (newTile) {
