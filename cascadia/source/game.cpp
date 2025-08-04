@@ -298,6 +298,9 @@ void Game::processTurnEnd() {
     m_board->lock();
     m_currentPlayer->setMyTurn(false);
     emit nextTurn(*m_turn);
+  } else {
+    m_currentPlayer->setMyTurn(true);
+    processTurnStart();
   }
 
   if (m_turnsLeft == 0) {
