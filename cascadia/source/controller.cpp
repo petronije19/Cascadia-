@@ -2,10 +2,6 @@
 #include "../common/playerData.h"
 
 Controller::Controller(QObject *parent) : QObject(parent) {
-
-  serverService = nullptr;
-  clientService = nullptr;
-
   mainWindow = new MainWindow();
   mainWindow->setController(this);
   mainWindow->show();
@@ -26,14 +22,6 @@ Controller::~Controller() {
   if (sg) {
     delete sg;
     sg = nullptr;
-  }
-  if (serverService) {
-    delete serverService;
-    serverService = nullptr;
-  }
-  if (clientService) {
-    delete clientService;
-    clientService = nullptr;
   }
 
   qDeleteAll(m_playerOrder);
@@ -60,7 +48,7 @@ void Controller::createLobby(const QString &username) {
 
   m_username = username;
 
-  serverService = new ServerService();
+  serverService = new ServerService(this);
 
   connect(lobbyView, &LobbyView::startMultiplayerGame, this, [this]() {
     // posalji klijentima signal
@@ -84,7 +72,7 @@ void Controller::createLobby(const QString &username) {
   lobbyView->setIpAddress(ipAddress);
   lobbyView->renderHostView();
 
-  clientService = new ClientService();
+  clientService = new ClientService(this);
   clientService->connectToServer(ipAddress, currentPort, username);
   serverService->setHostSocket(clientService->getClient()->getSocket());
 
@@ -256,6 +244,18 @@ void Controller::initialize() {
   serverService->broadcastInitializedGame(allTiles, allTokens, currentTiles,
                                           currentTokensNames, currentTokens);
 }
+
+void Controller::setClientService(ClientService *newClientService) {
+  clientService = newClientService;
+}
+
+void Controller::setServerService(ServerService *newServerService) {
+  serverService = newServerService;
+}
+
+ClientService *Controller::getClientService() const { return clientService; }
+
+ServerService *Controller::getServerService() const { return serverService; }
 
 void Controller::startClientGame() { lobbyView->renderStartGameView(); }
 

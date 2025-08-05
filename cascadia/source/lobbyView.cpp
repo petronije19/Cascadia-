@@ -27,16 +27,15 @@ void LobbyView::renderHostView() {
 
   if (page->layout()) {
     QLayout *oldLayout = page->layout();
-
     QLayoutItem *item;
     while ((item = oldLayout->takeAt(0)) != nullptr) {
       if (item->widget()) {
-        item->widget()->setParent(nullptr);
+        item->widget()->deleteLater();
       }
       delete item;
     }
-
-    delete oldLayout;
+    page->setLayout(nullptr);
+    oldLayout->deleteLater();
   }
 
   QVBoxLayout *VBLayout = new QVBoxLayout();
@@ -133,17 +132,15 @@ void LobbyView::renderStartGameView() {
 
   if (page->layout()) {
     QLayout *oldLayout = page->layout();
-
     QLayoutItem *item;
     while ((item = oldLayout->takeAt(0)) != nullptr) {
       if (item->widget()) {
-        item->widget()->setVisible(false);
-        item->widget()->setParent(nullptr);
         item->widget()->deleteLater();
       }
       delete item;
     }
-    // oldLayout->deleteLater();
+    page->setLayout(nullptr);
+    oldLayout->deleteLater();
   }
 
   MainWindow *mainWindow = dynamic_cast<MainWindow *>(parentWidget);
@@ -175,16 +172,15 @@ void LobbyView::renderConnectToHostView() {
 
   if (page->layout()) {
     QLayout *oldLayout = page->layout();
-
     QLayoutItem *item;
     while ((item = oldLayout->takeAt(0)) != nullptr) {
       if (item->widget()) {
-        item->widget()->setParent(nullptr);
+        item->widget()->deleteLater();
       }
       delete item;
     }
-
-    delete oldLayout;
+    page->setLayout(nullptr);
+    oldLayout->deleteLater();
   }
 
   QVBoxLayout *VBLayout = new QVBoxLayout();
@@ -350,11 +346,12 @@ void LobbyView::returnToMainMenu() {
     QLayoutItem *item;
     while ((item = oldLayout->takeAt(0)) != nullptr) {
       if (item->widget()) {
-        item->widget()->setParent(nullptr);
+        item->widget()->deleteLater();
       }
       delete item;
     }
-    delete oldLayout;
+    page->setLayout(nullptr);
+    oldLayout->deleteLater();
   }
 
   QVBoxLayout *VBLayout = new QVBoxLayout();

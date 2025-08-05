@@ -20,12 +20,20 @@ Turn::Turn(const Turn &other)
       selectedTokenIndex(other.selectedTokenIndex) {}
 
 Turn::~Turn() {
-  delete placedTileData;
-  placedTileData = nullptr;
-  delete placedTokenTileData;
-  placedTokenTileData = nullptr;
-  delete newTile;
-  newTile = nullptr;
+  if (ownsData) {
+    if (placedTileData) {
+      delete placedTileData;
+      placedTileData = nullptr;
+    }
+    if (placedTokenTileData) {
+      delete placedTokenTileData;
+      placedTokenTileData = nullptr;
+    }
+    if (newTile) {
+      delete newTile;
+      newTile = nullptr;
+    }
+  }
 }
 
 QVariant Turn::toVariant() const {
@@ -44,6 +52,7 @@ QVariant Turn::toVariant() const {
 }
 
 void Turn::fromVariant(const QVariant &variant) {
+  ownsData = true;
 
   QVariantMap map = variant.toMap();
   qDebug() << "Turn::fromVariant: ";

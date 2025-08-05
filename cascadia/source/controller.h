@@ -28,6 +28,14 @@ public:
   void setCurrentTiles(const QVector<Tile> &newCurrentTiles);
   void setCurrentTokens(const QVector<QString> &newCurrentTokens);
 
+  ServerService *getServerService() const;
+
+  ClientService *getClientService() const;
+
+  void setServerService(ServerService *newServerService);
+
+  void setClientService(ClientService *newClientService);
+
 signals:
   void playersReceived();
 

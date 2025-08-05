@@ -16,7 +16,7 @@ class ServerService : public QObject {
   Q_OBJECT
 
 public:
-  ServerService();
+  ServerService(QObject *parent = nullptr);
   ~ServerService();
   quint16 startServer();
   QVector<QString> getUsernames();

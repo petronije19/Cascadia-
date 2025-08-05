@@ -3,7 +3,7 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 
-ClientService::ClientService() : client{nullptr} {}
+ClientService::ClientService(QObject *parent) : client{nullptr} {}
 
 ClientService::~ClientService() {
   delete client;

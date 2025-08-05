@@ -15,7 +15,7 @@ class ClientService : public QObject {
   Q_OBJECT
 
 public:
-  ClientService();
+  ClientService(QObject *parent = nullptr);
   ~ClientService();
   void connectToServer(const QString &hostAddress, quint16 port,
                        const QString &username);

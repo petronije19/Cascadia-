@@ -47,6 +47,7 @@ private:
   QString placedToken;
   QString newToken;
   int selectedTokenIndex;
+  bool ownsData = false;
 };
 
 #endif // TURN_H

@@ -2,7 +2,7 @@
 #include <QDebug>
 #include <QJsonDocument>
 
-ServerService::ServerService() : server{nullptr} {}
+ServerService::ServerService(QObject *parent) : server{nullptr} {}
 
 ServerService::~ServerService() { delete server; }
 

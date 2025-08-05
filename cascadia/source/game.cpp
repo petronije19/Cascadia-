@@ -36,7 +36,6 @@ Game::Game(QVector<Tile> currentTiles, QVector<Tile> allTiles,
 }
 
 Game::~Game() {
-  qDebug() << "Game destructor called";
   delete m_turn;
   m_turn = nullptr;
 }
