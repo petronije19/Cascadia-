@@ -3,13 +3,16 @@
 
 #include "player.h"
 #include "tile.h"
+#include <QObject>
 #include <QString>
 #include <QVector>
 #include <map>
 
-class SetupPlayers {
+class SetupPlayers : public QObject {
+  Q_OBJECT
+
 public:
-  SetupPlayers(QVector<Player *> &players);
+  SetupPlayers(QVector<Player *> &players, QObject *parent = nullptr);
   ~SetupPlayers();
 
   void setupPlayerOrder();

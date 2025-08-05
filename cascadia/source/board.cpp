@@ -365,7 +365,8 @@ QGraphicsView *Board::createCentralView() {
                    [this]() { container->hide(); });
 
   gifLabel = new QLabel();
-  QMovie *movie = new QMovie("://resources/icons and sound/timer.gif");
+  QMovie *movie =
+      new QMovie("://resources/icons and sound/timer.gif", QByteArray(), this);
   movie->setScaledSize(QSize(40, 40));
   gifLabel->setMovie(movie);
   gifLabel->setFixedSize(40, 40);

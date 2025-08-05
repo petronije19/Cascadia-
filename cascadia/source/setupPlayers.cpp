@@ -2,9 +2,8 @@
 #include "tileStorage.h"
 #include <random>
 
-SetupPlayers::SetupPlayers(QVector<Player *> &players)
-    : m_playerOrder(players) {
-
+SetupPlayers::SetupPlayers(QVector<Player *> &players, QObject *parent)
+    : QObject(parent), m_playerOrder(players) {
   m_numOfPlayers = m_playerOrder.size();
   setupPlayerOrder();
 }

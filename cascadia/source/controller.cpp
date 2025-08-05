@@ -27,6 +27,11 @@ Controller::~Controller() {
   qDeleteAll(m_playerOrder);
   m_playerOrder.clear();
 
+  if (lobbyView) {
+    delete lobbyView;
+    lobbyView = nullptr;
+  }
+
   if (mainWindow) {
     delete mainWindow;
     mainWindow = nullptr;
@@ -127,12 +132,12 @@ void Controller::startSinglePlayerGame() {
 
   QVector<QString> playerNames;
   playerNames.push_back(m_username);
-  SetupGame *sg = new SetupGame(1, playerNames);
-  SetupPlayers *sp = new SetupPlayers(players);
+  sg = new SetupGame(1, playerNames);
+  SetupPlayers *sp = new SetupPlayers(players, this);
 
   Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(),
                         sg->allTokens(), board, sp->playerOrder());
-  GameGui *gameGui = new GameGui(game);
+  GameGui *gameGui = new GameGui(game, this);
   gameGui->setupUi();
   board->showGrid(player->hexagonGrid());
 }

@@ -14,21 +14,21 @@ Settings::Settings(QWidget *parent)
   m_mediaPlayer->setSource(mediaUrl);
   m_mediaPlayer->play();
 
-  toggleButton = new QPushButton();
+  toggleButton = new QPushButton(this);
   toggleButton->setFixedSize(100, 40);
   toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
 
-  increaseButton = new QPushButton("+");
+  increaseButton = new QPushButton("+", this);
   increaseButton->setFixedSize(80, 50);
 
-  decreaseButton = new QPushButton("-");
+  decreaseButton = new QPushButton("-", this);
   decreaseButton->setFixedSize(80, 50);
 
-  volumeLabel = new QLabel("50%");
+  volumeLabel = new QLabel("50%", this);
   volumeLabel->setAlignment(Qt::AlignCenter);
   volumeLabel->setFixedSize(50, 50);
 
-  backButton = new QPushButton("Back");
+  backButton = new QPushButton("Back", this);
   backButton->setFixedSize(150, 50);
 }
 

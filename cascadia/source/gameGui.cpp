@@ -4,7 +4,6 @@
 #include <QDebug>
 
 GameGui::GameGui(Game *game, QObject *parent) : QObject(parent), m_game(game) {
-
   drawTiles();
   drawTokens();
 }
