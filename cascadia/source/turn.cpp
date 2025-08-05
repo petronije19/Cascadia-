@@ -21,8 +21,11 @@ Turn::Turn(const Turn &other)
 
 Turn::~Turn() {
   delete placedTileData;
+  placedTileData = nullptr;
   delete placedTokenTileData;
+  placedTokenTileData = nullptr;
   delete newTile;
+  newTile = nullptr;
 }
 
 QVariant Turn::toVariant() const {

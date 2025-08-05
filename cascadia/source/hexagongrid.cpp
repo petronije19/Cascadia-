@@ -8,6 +8,17 @@ HexagonGrid::HexagonGrid(int rows, int cols, float hexSize)
 
 HexagonGrid::HexagonGrid() : rows(0), cols(0), hexSize(0.0f) {}
 
+HexagonGrid::HexagonGrid(const HexagonGrid &other)
+    : rows(other.rows), cols(other.cols), hexSize(other.hexSize) {
+  boardTiles.resize(rows);
+  for (int row = 0; row < rows; ++row) {
+    boardTiles[row].resize(cols);
+    for (int col = 0; col < cols; ++col) {
+      boardTiles[row][col] = new Hexagon(*other.boardTiles[row][col]);
+    }
+  }
+}
+
 HexagonGrid::~HexagonGrid() {
 
   for (int row = 0; row < rows; ++row) {

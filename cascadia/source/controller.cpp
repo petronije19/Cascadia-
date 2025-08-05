@@ -15,16 +15,34 @@ Controller::Controller(QObject *parent) : QObject(parent) {
 }
 
 Controller::~Controller() {
-  delete game;
-  delete board;
-  delete sg;
-  delete serverService;
-  delete clientService;
+  if (game) {
+    delete game;
+    game = nullptr;
+  }
+  if (board) {
+    delete board;
+    board = nullptr;
+  }
+  if (sg) {
+    delete sg;
+    sg = nullptr;
+  }
+  if (serverService) {
+    delete serverService;
+    serverService = nullptr;
+  }
+  if (clientService) {
+    delete clientService;
+    clientService = nullptr;
+  }
 
   qDeleteAll(m_playerOrder);
   m_playerOrder.clear();
 
-  delete mainWindow;
+  if (mainWindow) {
+    delete mainWindow;
+    mainWindow = nullptr;
+  }
 }
 
 // dobija username od servera kada host klikne start game

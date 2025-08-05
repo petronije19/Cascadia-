@@ -35,13 +35,14 @@ Hexagon::Hexagon(const Hexagon &other)
       currentPixmap(other.currentPixmap) {
 
   if (other.tileData) {
-    tileData = new TileData(
-        *other.tileData); // Pretpostavljamo da TileData ima copy constructor
+    tileData = new TileData(*other.tileData);
   } else {
     tileData = nullptr;
   }
 
   setPolygon(QPolygonF(hexagonVertices));
+  setBrush(other.brush());
+  setPen(other.pen());
 }
 
 Hexagon::~Hexagon() {

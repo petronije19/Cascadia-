@@ -24,7 +24,8 @@ Player::Player(int id, const QString &username,
 }
 
 Player::Player(const Player &other)
-    : m_playerName(other.m_playerName), m_hexagonGrid(other.m_hexagonGrid),
+    : m_playerName(other.m_playerName),
+      m_hexagonGrid(new HexagonGrid(*other.m_hexagonGrid)),
       m_pineconeNumber(other.m_pineconeNumber),
       m_pineconeButtonActivated(other.m_pineconeButtonActivated),
       m_myTurn(other.m_myTurn) {}

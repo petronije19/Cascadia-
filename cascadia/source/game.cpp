@@ -22,7 +22,7 @@ Game::Game(QVector<Tile> currentTiles, QVector<Tile> allTiles,
   m_lastPlacedHexagon = nullptr;
   m_currentSelectedToken = "";
   m_placedTokenTile = nullptr;
-  m_turnsLeft = 19;
+  m_turnsLeft = 3;
   m_currentPlayer =
       m_playerOrder[0]; // azurira se odmah po pravljenju svakog igraca
   m_turn = new Turn();
@@ -36,6 +36,7 @@ Game::Game(QVector<Tile> currentTiles, QVector<Tile> allTiles,
 }
 
 Game::~Game() {
+  qDebug() << "Game destructor called";
   delete m_turn;
   m_turn = nullptr;
 }
@@ -331,7 +332,7 @@ void Game::processTurnEnd() {
 
 void Game::showResults() {
   QVector<QPair<Player *, QVector<int>>> results;
-  calculateScore();
+  // calculateScore();
   for (auto &player : m_playerOrder) {
     QVector<int> playerScores;
     Scoring scoring(*player);
