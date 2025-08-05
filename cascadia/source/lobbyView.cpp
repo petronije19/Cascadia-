@@ -235,15 +235,15 @@ void LobbyView::renderConnectToHostView() {
                      QString username = usernameInput->text();
                      emit usernameChanged(username);
                      if (serverIp.isEmpty()) {
-                       qDebug() << "Server IP is empty!";
+                       // qDebug() << "Server IP is empty!";
                        return;
                      }
                      if (username.isEmpty()) {
-                       qDebug() << "Username is empty!";
+                       // qDebug() << "Username is empty!";
                        return;
                      }
-                     qDebug() << "Connect Join Game button to server";
-                     qDebug() << "Port: " << port;
+                     // qDebug() << "Connect Join Game button to server";
+                     // qDebug() << "Port: " << port;
 
                      emit connectToServer(serverIp, port, username);
                    });
@@ -288,13 +288,13 @@ void LobbyView::renderClientWaitingView() {
   QMovie *loadingGif = new QMovie("://resources/icons and sound/loading.gif",
                                   QByteArray(), this);
   if (!loadingGif->isValid()) {
-    qDebug() << "GIF could not be loaded!";
+    // qDebug() << "GIF could not be loaded!";
   } else {
     loadingGif->start();
   }
   loadingGif->setScaledSize(QSize(40, 40));
   connect(loadingGif, &QMovie::finished, this,
-          []() { qDebug() << "GIF finished!"; });
+          []() { /*qDebug() << "GIF finished!";*/ });
 
   QLabel *loadingLabel = new QLabel();
   loadingLabel->resize(40, 40);

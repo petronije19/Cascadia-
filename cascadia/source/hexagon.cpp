@@ -156,7 +156,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals,
   if (!habitatPixmap.isNull()) {
     painter.drawPixmap(xCoord, yCoord, width, height, habitatPixmap);
   } else {
-    qDebug() << "Failed to load habitat image:" << habitatPath;
+    // qDebug() << "Failed to load habitat image:" << habitatPath;
   }
 
   int animalSize = width / 3;
@@ -206,7 +206,7 @@ QPixmap Hexagon::generateImage(QVector<QString> animals,
 
   // Rotiraj oko definisane tačke
   QPointF rotationPoint = getPolygonCenter();
-  // qDebug() << rotationPoint;
+  // // qDebug() << rotationPoint;
 
   QTransform transform;
   transform.translate(rotationPoint.x(),
@@ -244,7 +244,7 @@ void Hexagon::drawAnimalImages(QPainter &painter,
       QRectF sourceRect = QRectF(animalPixmap.rect());
       painter.drawPixmap(targetRect, animalPixmap, sourceRect);
     } else {
-      qDebug() << "Failed to load animal image:" << animalPath;
+      // qDebug() << "Failed to load animal image:" << animalPath;
     }
   }
 }

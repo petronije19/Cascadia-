@@ -66,7 +66,7 @@ void Controller::createLobby(const QString &username) {
           &ServerService::on_stopServerRequested);
 
   currentPort = serverService->startServer();
-  qDebug() << "New port: " << currentPort;
+  // qDebug() << "New port: " << currentPort;
 
   QString ipAddress = serverService->getIpAddress();
   lobbyView->setIpAddress(ipAddress);
@@ -161,8 +161,8 @@ void Controller::startHostGame() {
 
   // server vec ima sve username-ove
   QVector<QString> playerNames = serverService->getUsernames();
-  qDebug() << "First player: " + playerNames.first();
-  qDebug() << "Last player: " + playerNames.last();
+  // qDebug() << "First player: " + playerNames.first();
+  // qDebug() << "Last player: " + playerNames.last();
   sg = new SetupGame(playerNames.length(), playerNames);
 
   QVector<Player *> players;
@@ -170,10 +170,10 @@ void Controller::startHostGame() {
     Player *player = new Player(playerName);
     players.append(player);
   }
-  qDebug() << "First player ID: ";
-  qDebug() << players.first()->playerName();
-  qDebug() << "Last player ID: ";
-  qDebug() << players.last()->playerName();
+  // qDebug() << "First player ID: ";
+  // qDebug() << players.first()->playerName();
+  // qDebug() << "Last player ID: ";
+  // qDebug() << players.last()->playerName();
 
   SetupPlayers *sp = new SetupPlayers(players);
 
@@ -273,8 +273,8 @@ void Controller::on_playersReceived(QVector<PlayerData> &playerDataList) {
       m_player = player;
     }
 
-    qDebug() << playerName;
-    qDebug() << tiles[0].getAnimals();
+    // qDebug() << playerName;
+    // qDebug() << tiles[0].getAnimals();
   }
 
   emit playersReceived();
@@ -289,7 +289,7 @@ void Controller::on_gameInitialized(QVector<Tile> &allTiles,
     return;
   }
 
-  qDebug() << "Controller: game info received!";
+  // qDebug() << "Controller: game info received!";
   board = new Board(mainWindow, mainWindow->getBackgroundColor(), m_player);
   board->setIsMultiplayer(true);
   board->createBoard(6);
@@ -309,7 +309,7 @@ void Controller::on_gameInitialized(QVector<Tile> &allTiles,
   connect(board, &Board::messageEntered, clientService,
           &ClientService::sendMessageToServer);
 
-  qDebug() << board->getCurrentPlayer()->playerName();
+  // qDebug() << board->getCurrentPlayer()->playerName();
 
   QVector<Tile> m_allTiles = allTiles;
   QVector<QString> m_allTokens = allTokens;
@@ -336,19 +336,19 @@ void Controller::on_gameInitialized(QVector<Tile> &allTiles,
 
 void Controller::on_moveReceived(const Turn &turn) {
 
-  qDebug() << "Controller: Move received!";
+  // qDebug() << "Controller: Move received!";
   game->processOpponentMove(turn);
 }
 
 void Controller::on_tokensChanged(const QVector<QString> &newTokens) {
 
-  qDebug() << "Controller: Changing Tokens!";
+  // qDebug() << "Controller: Changing Tokens!";
   game->changeTokens(newTokens);
 }
 
 void Controller::on_tokenBagReceived(const QVector<QString> &tokenBag) {
 
-  qDebug() << "Controller: Update Token Bag!";
+  // qDebug() << "Controller: Update Token Bag!";
   game->setAllTokens(tokenBag);
 }
 

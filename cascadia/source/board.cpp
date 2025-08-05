@@ -258,9 +258,9 @@ QGraphicsView *Board::createTopView() {
   leftArrowButton = new QPushButton("\u2190");
   undoButton = new QPushButton("Undo");
 
-  qDebug() << (this->getCurrentPlayer()
+  /* qDebug() << (this->getCurrentPlayer()
                    ? "Player: " + this->getCurrentPlayer()->playerName()
-                   : "Player is nullptr");
+                   : "Player is nullptr");*/
 
   currentPlayerLabel = new QLabel(getCurrentPlayer()->playerName());
   currentPlayerLabel->setFixedSize(200, 30);
@@ -617,7 +617,7 @@ QGraphicsView *Board::createLeftSideView() {
           mainWindow->setFixedSize(800, 600);
         }
       } else {
-        qDebug() << "QStackedWidget not found!";
+        // qDebug() << "QStackedWidget not found!";
       }
     }
   });
@@ -742,7 +742,7 @@ void Board::on_messageReceived(const QString &username,
   }
 
   else {
-    qDebug() << "Error: chatBox is not initialized!";
+    // qDebug() << "Error: chatBox is not initialized!";
   }
 }
 
@@ -807,7 +807,7 @@ void Board::showEnlargedImage(const QString &imagePath) {
 
   QPixmap pixmap(imagePath);
   if (pixmap.isNull()) {
-    qDebug() << "Greška pri učitavanju slike:" << imagePath;
+    // qDebug() << "Greška pri učitavanju slike:" << imagePath;
     return;
   }
 

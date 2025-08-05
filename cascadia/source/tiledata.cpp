@@ -23,7 +23,7 @@ bool TileData::getIsValid() const { return isValid; }
 void TileData::setIsValid(bool newIsValid) {
   isValid = newIsValid;
   // if(newIsValid)
-  // qDebug() << "(" << row << ", " << col << ")";
+  // // qDebug() << "(" << row << ", " << col << ")";
 }
 
 QString TileData::getPlacedToken() const { return placedToken; }
@@ -81,14 +81,14 @@ QVariant TileData::toVariant() const {
   }
   map.insert("habitats", listHabitats);
 
-  // qDebug() << "SER: TileData QVariantMap content: " << map;
+  // // qDebug() << "SER: TileData QVariantMap content: " << map;
   return map;
 }
 
 void TileData::fromVariant(const QVariant &variant) {
 
   QVariantMap map = variant.toMap();
-  // qDebug() << "DESER: TileData QVariantMap content: " << map;
+  // // qDebug() << "DESER: TileData QVariantMap content: " << map;
 
   id = map.value("id").toInt();
   row = map.value("row").toInt();
@@ -104,8 +104,8 @@ void TileData::fromVariant(const QVariant &variant) {
   animals.clear();
 
   QVariantList listAnimals = map.value("animals").toList();
-  // qDebug() << (listAnimals.isEmpty()? "animals empty" : "ok");
-  // qDebug() << "Total animals loaded:" << listAnimals.size();
+  // // qDebug() << (listAnimals.isEmpty()? "animals empty" : "ok");
+  // // qDebug() << "Total animals loaded:" << listAnimals.size();
   animals.reserve(listAnimals.size());
 
   for (const QVariant &animal : listAnimals) {
@@ -116,18 +116,18 @@ void TileData::fromVariant(const QVariant &variant) {
     // animals.push_back(animalString);
 
     // ali posto je string onda moze ovako
-    // qDebug() << "animals: " << animal.toString();
+    // // qDebug() << "animals: " << animal.toString();
     animals.push_back(animal.toString());
   }
 
   habitats.clear();
 
   QVariantList listHabitats = map.value("habitats").toList();
-  // qDebug() << "Total habitats loaded:" << listHabitats.size();
+  // // qDebug() << "Total habitats loaded:" << listHabitats.size();
   habitats.reserve(listHabitats.size());
 
   for (const QVariant &habitat : listHabitats) {
-    // qDebug() << "habitats :" << habitat;
+    // // qDebug() << "habitats :" << habitat;
     habitats.push_back(habitat.toString());
   }
 }

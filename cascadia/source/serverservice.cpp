@@ -28,7 +28,7 @@ quint16 ServerService::startServer() {
     connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
   }
 
-  qDebug() << "ServerService: Server port: " << server->getCurrentPort();
+  // qDebug() << "ServerService: Server port: " << server->getCurrentPort();
   return server->getCurrentPort();
 }
 
@@ -74,7 +74,7 @@ void ServerService::broadcastInitializedGame(
   map.insert("type", "initializedGame");
 
   QVariantList allTilesList;
-  qDebug() << "allTiles size:" << allTiles.size();
+  // qDebug() << "allTiles size:" << allTiles.size();
   for (const Tile &tile : allTiles) {
     allTilesList.append(tile.toVariant());
   }
@@ -110,7 +110,7 @@ void ServerService::broadcastInitializedGame(
   QString finalJsonString =
       QString::fromUtf8(finalDoc.toJson(QJsonDocument::Compact));
 
-  qDebug() << "server->sendMessageToAllClients(finalJsonString)";
+  // qDebug() << "server->sendMessageToAllClients(finalJsonString)";
   server->sendMessageToAllClients(finalJsonString);
 }
 
@@ -121,7 +121,8 @@ void ServerService::addNewPlayer(Player *player) {
 void ServerService::on_newClientConnected(const QString &username) {
 
   // Deserijalizacija username-a je zavrsena u Server
-  qDebug() << "ServerService: New client connected with username:" << username;
+  // qDebug() << "ServerService: New client connected with username:" <<
+  // username;
 
   emit clientConnected(username);
 }
@@ -134,7 +135,7 @@ void ServerService::on_messageReceived(const QString &type,
                                        QTcpSocket *sender) {
 
   if (type == "message") {
-    // qDebug() << "ServerService: Chat message received:" << content;
+    // // qDebug() << "ServerService: Chat message received:" << content;
     QVariantMap messageData;
     messageData["type"] = "message";
     messageData["username"] = username;
@@ -143,13 +144,13 @@ void ServerService::on_messageReceived(const QString &type,
     QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
     server->sendMessageToAllClientsExcept(jsonString, sender);
   } else if (type == "newClient") {
-    qDebug() << "ServerService: New client connected:" << content;
+    // qDebug() << "ServerService: New client connected:" << content;
   } else if (type == "playersReceived") {
-    qDebug() << "ServerService: A client received player.";
+    // qDebug() << "ServerService: A client received player.";
     receivedPlayers++;
     checkNumOfReceived();
   } else {
-    qDebug() << "ServerService: Unknown message type received:" << type;
+    // qDebug() << "ServerService: Unknown message type received:" << type;
   }
 }
 
@@ -157,12 +158,12 @@ void ServerService::on_moveReceived(const QString &type,
                                     const QVariantMap &contentMap,
                                     QTcpSocket *sender) {
 
-  qDebug() << "ServerService: Broadcasting message of type:" << type;
+  // qDebug() << "ServerService: Broadcasting message of type:" << type;
 
   // Turn turn;
   // turn.fromVariant(contentMap);
 
-  // qDebug() << "ServerService: Broadcasting message of content: " <<
+  // // qDebug() << "ServerService: Broadcasting message of content: " <<
   // contentMap;
 
   QVariantMap messageData;
@@ -172,7 +173,7 @@ void ServerService::on_moveReceived(const QString &type,
   QJsonDocument doc = QJsonDocument::fromVariant(messageData);
   QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-  // qDebug() << "ServerService: Broadcasting message of JSON content: " <<
+  // // qDebug() << "ServerService: Broadcasting message of JSON content: " <<
   // jsonString;
 
   server->sendMessageToAllClientsExcept(jsonString, sender);
@@ -182,7 +183,7 @@ void ServerService::on_tokensReceived(const QString &type,
                                       const QVariantList &contentList,
                                       QTcpSocket *sender) {
 
-  qDebug() << "ServerService: Broadcasting message of type:" << type;
+  // qDebug() << "ServerService: Broadcasting message of type:" << type;
 
   QVariantMap map;
   map["type"] = "tokens";
@@ -191,8 +192,8 @@ void ServerService::on_tokensReceived(const QString &type,
   QJsonDocument doc = QJsonDocument::fromVariant(map);
   QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-  qDebug() << "ServerService: Broadcasting tokens";
-  // qDebug() << contentList;
+  // qDebug() << "ServerService: Broadcasting tokens";
+  // // qDebug() << contentList;
   server->sendMessageToAllClientsExcept(jsonString, sender);
 }
 
@@ -200,7 +201,7 @@ void ServerService::on_tokenBagReceived(const QString &type,
                                         const QVariantList &contentList,
                                         QTcpSocket *sender) {
 
-  qDebug() << "ServerService: Broadcasting message of type:" << type;
+  // qDebug() << "ServerService: Broadcasting message of type:" << type;
 
   QVariantMap map;
   map["type"] = "bag";
@@ -209,14 +210,14 @@ void ServerService::on_tokenBagReceived(const QString &type,
   QJsonDocument doc = QJsonDocument::fromVariant(map);
   QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-  qDebug() << "ServerService: Broadcasting token bag";
-  // qDebug() << contentList;
+  // qDebug() << "ServerService: Broadcasting token bag";
+  // // qDebug() << contentList;
   server->sendMessageToAllClientsExcept(jsonString, sender);
 }
 
 void ServerService::checkNumOfReceived() {
   if (receivedPlayers == server->getNumClients() - 1) { // bez hosta
-    qDebug() << "allPlayersReceived emitted";
+    // qDebug() << "allPlayersReceived emitted";
     emit allPlayersReceived();
   }
 }
@@ -234,6 +235,6 @@ void ServerService::on_stopServerRequested() { server->on_stopServer(); }
 void ServerService::on_stopServer() {
   delete server;
   server = nullptr;
-  qDebug() << "ServerService: Server is nullptr again";
+  // qDebug() << "ServerService: Server is nullptr again";
   emit serverStopped();
 }

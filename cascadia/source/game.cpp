@@ -51,7 +51,7 @@ void Game::processTurnStart() {
   }
 
   for (int i = 0; i < 4 && !m_allTokens.empty(); i++) {
-    qDebug() << "   token[" << i << "] = " << m_currentTokens[i];
+    // qDebug() << "   token[" << i << "] = " << m_currentTokens[i];
   }
 
   checkDuplicateTokens();
@@ -86,7 +86,7 @@ void Game::checkDuplicateTokens() {
   if (maxCount == 4) {
     clearAllTokens();
   } else if (maxCount == 3 && !m_threeTokensSameChanged) {
-    qDebug() << "Game: There are 3 same tokens.";
+    // qDebug() << "Game: There are 3 same tokens.";
     m_threeTokensSame = maxKey;
     m_board->enableReplaceDuplicateButton();
   }
@@ -270,9 +270,9 @@ void Game::processTurnEnd() {
 
   m_turn->setPlacedToken(m_currentTokens[m_currentSelectedTokenIndex]);
 
-  qDebug() << "My tokens before drawing:";
+  // qDebug() << "My tokens before drawing:";
   for (int i = 0; i < m_currentTokens.length(); i++) {
-    qDebug() << "    " << m_currentTokens[i];
+    // qDebug() << "    " << m_currentTokens[i];
   }
 
   drawNewToken();
@@ -292,13 +292,13 @@ void Game::processTurnEnd() {
   m_board->getTurnsLeftLabel()->setText("Turns left:  " +
                                         QString::number(m_turnsLeft));
 
-  qDebug() << "My end turn tokens:";
+  // qDebug() << "My end turn tokens:";
   for (int i = 0; i < m_currentTokens.length(); i++) {
-    qDebug() << "    " << m_currentTokens[i];
+    // qDebug() << "    " << m_currentTokens[i];
   }
 
   if (!m_singleplayer) {
-    qDebug() << "Game: turn emitted!";
+    // qDebug() << "Game: turn emitted!";
     m_board->lock();
     m_currentPlayer->setMyTurn(false);
     emit nextTurn(*m_turn);
@@ -399,10 +399,10 @@ void Game::processOpponentMove(const Turn &turn) {
 
 void Game::changeTokens(const QVector<QString> &newTokens) {
 
-  qDebug() << "Game: Changing Tokens!";
+  // qDebug() << "Game: Changing Tokens!";
 
   for (int i = 0; i < newTokens.length(); i++) {
-    qDebug() << "    " << newTokens[i];
+    // qDebug() << "    " << newTokens[i];
     m_currentTokens[i] = newTokens[i];
     m_currentBoardTokens[i]->displayTokenImage(newTokens[i]);
     m_currentBoardTokens[i]->setAnimal(newTokens[i]);
@@ -411,7 +411,7 @@ void Game::changeTokens(const QVector<QString> &newTokens) {
 
 void Game::onReplaceDuplicateButtonClicked() {
 
-  qDebug() << "ReplaceDuplicateButtonClicked";
+  // qDebug() << "ReplaceDuplicateButtonClicked";
 
   if (m_threeTokensSame.isEmpty()) {
     return;
@@ -445,9 +445,9 @@ void Game::onReplaceDuplicateButtonClicked() {
     m_allTokens.push_back(t);
   }
 
-  qDebug() << "Replaced tokens:";
+  // qDebug() << "Replaced tokens:";
   for (int i = 0; i < newTokens.length(); i++) {
-    qDebug() << "    " << newTokens[i];
+    // qDebug() << "    " << newTokens[i];
   }
 
   if (std::adjacent_find(m_currentTokens.begin(), m_currentTokens.end(),
@@ -576,7 +576,7 @@ void Game::onRulesButtonClicked() {
   QUrl url(
       "https://drive.google.com/file/d/1fY8-__M2f0QSxvBi0P2oycG6F0l1yJiI/view");
   if (!QDesktopServices::openUrl(url)) {
-    qDebug() << "Failed to open PDF.";
+    // qDebug() << "Failed to open PDF.";
   }
 }
 
@@ -728,7 +728,7 @@ void Game::onFreeChoiceButtonClicked() {
       m_board->disablePineconeButton();
     }
   } else {
-    qDebug() << "Free choice not allowed.";
+    // qDebug() << "Free choice not allowed.";
   }
 }
 
@@ -751,12 +751,12 @@ void Game::onReplaceTokensButtonClicked() {
     }
     emit tokensReplaced(newTokens);
   } else {
-    qDebug() << "Replace Tokens not allowed.";
+    // qDebug() << "Replace Tokens not allowed.";
   }
 }
 
 void Game::setAllTokens(const QVector<QString> &newAllTokens) {
-  qDebug() << "Token bag updated!";
+  // qDebug() << "Token bag updated!";
   m_allTokens = newAllTokens;
 }
 

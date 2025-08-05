@@ -13,7 +13,7 @@ ClientService::~ClientService() {
 void ClientService::connectToServer(const QString &hostAddress, quint16 port,
                                     const QString &username) {
 
-  qDebug() << "ClientService: Connect to server user " << username;
+  // qDebug() << "ClientService: Connect to server user " << username;
 
   if (client == nullptr) {
     client = new Client(hostAddress, port, username);
@@ -56,7 +56,6 @@ void ClientService::on_disconnectedFromServer() {
 }
 
 void ClientService::on_clientDisconnected() {
-
   client->on_disconnectClient();
   delete client;
   client = nullptr;
@@ -87,8 +86,8 @@ void ClientService::sendMove(const Turn &turn) {
   QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
   // Slanje JSON stringa serveru
-  qDebug() << "ClientService: move sent!";
-  // qDebug() << jsonString;
+  // qDebug() << "ClientService: move sent!";
+  // // qDebug() << jsonString;
   client->sendMessage(jsonString);
 }
 
@@ -108,8 +107,8 @@ void ClientService::sendTokens(const QVector<QString> &newTokens) {
   QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
   // Slanje JSON stringa serveru
-  qDebug() << "ClientService: tokens sent!";
-  qDebug() << jsonString;
+  // qDebug() << "ClientService: tokens sent!";
+  // qDebug() << jsonString;
   client->sendMessage(jsonString);
 }
 
@@ -127,8 +126,8 @@ void ClientService::sendAllTokens(const QVector<QString> &tokenBag) {
   QJsonDocument doc = QJsonDocument::fromVariant(map);
   QString jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-  qDebug() << "ClientService: bag sent!";
-  qDebug() << jsonString;
+  // qDebug() << "ClientService: bag sent!";
+  // qDebug() << jsonString;
   client->sendMessage(jsonString);
 }
 
@@ -150,8 +149,8 @@ void ClientService::on_messageReceived(const QByteArray &data) {
 
   QString type = json["type"].toString();
 
-  qDebug() << "ClientService: Message received: ";
-  qDebug() << "[type]: " << type;
+  // qDebug() << "ClientService: Message received: ";
+  // qDebug() << "[type]: " << type;
 
   // Ako postoje kompresovani podaci, dekompresujemo ih
   if (json.contains("compressed") && json["compressed"].toBool()) {
@@ -187,7 +186,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
       return;
     }
     QString username = json["content"].toString();
-    qDebug() << "ClientService: New client connected:" << username;
+    // qDebug() << "ClientService: New client connected:" << username;
     // emit clientConnected(username);
   }
 
@@ -207,7 +206,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
 
   else if (type == "initializedGame") {
 
-    // qDebug() << "initializedGame" << json;
+    // // qDebug() << "initializedGame" << json;
 
     QVariantList allTiles = json["allTiles"].toList();
     QVariantList allTokens = json["allTokens"].toList();
@@ -267,38 +266,39 @@ void ClientService::on_messageReceived(const QByteArray &data) {
 
   else if (type == "move") {
 
-    // qDebug() << "ClientService: Received message of type:" << type;
+    // // qDebug() << "ClientService: Received message of type:" << type;
     QVariantMap contentMap = json["content"].toMap();
-    // qDebug() << "ClientService: Content: " << contentMap;
+    // // qDebug() << "ClientService: Content: " << contentMap;
 
     Turn turn;
     turn.fromVariant(contentMap);
 
-    qDebug() << "ClientService: Turn: ";
-    qDebug() << "ClientService: Placed Token: " << turn.getPlacedToken();
-    qDebug() << "ClientService: Token Index: " << turn.getSelectedTokenIndex();
+    // qDebug() << "ClientService: Turn: ";
+    // qDebug() << "ClientService: Placed Token: " << turn.getPlacedToken();
+    // qDebug() << "ClientService: Token Index: " <<
+    // turn.getSelectedTokenIndex();
 
     emit moveReceived(turn);
   }
 
   else if (type == "tokens") {
-    qDebug() << "ClientService: Tokens received";
+    // qDebug() << "ClientService: Tokens received";
     QVariantList tokenList = json["content"].toList();
     QVector<QString> tokens;
     for (int i = 0; i < tokenList.size(); i++) {
       tokens.append(tokenList[i].toString());
-      qDebug() << "   token: " + tokenList[i].toString();
+      // qDebug() << "   token: " + tokenList[i].toString();
     }
     emit tokensChanged(tokens);
   }
 
   else if (type == "bag") {
-    qDebug() << "ClientService: Token bag received";
+    // qDebug() << "ClientService: Token bag received";
     QVariantList tokenList = json["content"].toList();
     QVector<QString> tokens;
     for (int i = 0; i < tokenList.size(); i++) {
       tokens.append(tokenList[i].toString());
-      qDebug() << "   token: " + tokenList[i].toString();
+      // qDebug() << "   token: " + tokenList[i].toString();
     }
     emit tokenBagReceived(tokens);
   }

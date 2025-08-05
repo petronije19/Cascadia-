@@ -55,7 +55,7 @@ void Turn::fromVariant(const QVariant &variant) {
   ownsData = true;
 
   QVariantMap map = variant.toMap();
-  qDebug() << "Turn::fromVariant: ";
+  // qDebug() << "Turn::fromVariant: ";
 
   placedTileData = new TileData();
   placedTileData->fromVariant(map.value("placedTileData"));
@@ -75,18 +75,18 @@ void Turn::fromVariant(const QVariant &variant) {
 }
 
 void Turn::print() {
-  qDebug() << "Turn::print: ";
-  qDebug() << placedTileData->getAnimals();
-  qDebug() << placedTokenTileData->getHabitats();
-  qDebug() << placedToken;
-  qDebug() << newToken;
+  // qDebug() << "Turn::print: ";
+  // qDebug() << placedTileData->getAnimals();
+  // qDebug() << placedTokenTileData->getHabitats();
+  // qDebug() << placedToken;
+  // qDebug() << newToken;
 }
 
 void Turn::setPlacedTileData(TileData *newPlacedTileData) {
   if (newPlacedTileData) {
     placedTileData = newPlacedTileData;
   } else {
-    qDebug() << "Tried to setPlacedTileData with nullptr!";
+    // qDebug() << "Tried to setPlacedTileData with nullptr!";
   }
 }
 
@@ -94,7 +94,7 @@ void Turn::setPlacedTokenTileData(TileData *newPlacedTokenTileData) {
   if (newPlacedTokenTileData) {
     placedTokenTileData = newPlacedTokenTileData;
   } else {
-    qDebug() << "Tried to setPlacedTokenTileData with nullptr!";
+    // qDebug() << "Tried to setPlacedTokenTileData with nullptr!";
   }
 }
 
