@@ -315,7 +315,7 @@ void Game::processTurnEnd() {
     if (m_singleplayer ||
         m_currentPlayer->getPlayerId() ==
             m_playerOrder[m_playerOrder.size() - 1]->getPlayerId()) {
-      showResults();
+      calculateAndShowResults();
       m_board->enableScoreButton();
       m_board->lock();
     }
@@ -329,9 +329,8 @@ void Game::processTurnEnd() {
   }
 }
 
-void Game::showResults() {
+void Game::calculateAndShowResults() {
   QVector<QPair<Player *, QVector<int>>> results;
-  // calculateScore();
   for (auto &player : m_playerOrder) {
     QVector<int> playerScores;
     Scoring scoring(*player);
@@ -349,17 +348,6 @@ void Game::showResults() {
   resultsWindow *window = new resultsWindow();
   window->populateResults(results);
   window->show();
-}
-
-void Game::calculateScore() {
-  for (auto &player : m_playerOrder) {
-    Scoring scoring(*player);
-    scoring.calculatePlayerAnimalScore(*player);
-    scoring.calculatePlayerHabitatsScore(*player);
-
-    auto animalScores = scoring.playerAnimalScore();
-    auto habitatScores = scoring.playerHabitatScores();
-  }
 }
 
 void Game::processOpponentMove(const Turn &turn) {
@@ -543,7 +531,7 @@ void Game::onRotateClockwiseButtonClicked() {
   }
 }
 
-void Game::onScoreButtonClicked() { showResults(); }
+void Game::onScoreButtonClicked() { calculateAndShowResults(); }
 
 void Game::onUndoButtonClicked() {
   removeSelectedBorders();

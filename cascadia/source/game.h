@@ -23,7 +23,7 @@ public:
   void clearAllTokens();
 
   void removeSoloTilesAndTokens(); // singleplayer
-  void showResults();
+  void calculateAndShowResults();
 
   /* Buttons
    * click one of currentTiles -> check if lastPlacedTile is None
@@ -117,7 +117,6 @@ public:
   void drawNewToken();
 
   void processTurnEnd();
-  void calculateScore();
 
   void processOpponentMove(const Turn &turn);
   void changeTokens(const QVector<QString> &newTokens);
@@ -180,8 +179,6 @@ private:
   bool m_threeTokensSameChanged;
   bool m_currentPlayerUsedPineconeChooseAny;
   bool m_currentPlayerUsedPineconeClearAllTokens;
-  // QVector<TileData*> m_allPlacedTiles;
-  // QVector<QString> m_allPlacedTokens;
   Turn *m_turn;
 
   void removeSelectedBorders();
