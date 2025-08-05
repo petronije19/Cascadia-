@@ -243,7 +243,6 @@ void ClientService::on_messageReceived(const QByteArray &data) {
     for (const QVariant &var : currentTokensNames) {
       currentTokensNamesList.append(var.toString());
     }
-    QVector<Token *> currentTokensList;
     for (const QVariant &var : currentTokens) {
       if (!var.isValid() ||
           !QMetaType::canConvert(var.metaType(),
@@ -253,15 +252,12 @@ void ClientService::on_messageReceived(const QByteArray &data) {
       }
       // currentTokensList nestaje kad izadjemo iz bloka
       // ali se pokazivaci kopiraju i nastavljaju da zive u drugoj funkciji
-      Token *token = new Token();
-      token->fromVariant(var);
-      currentTokensList.append(token);
     }
 
     // Odgovornost za dealokaciju sada prelazi na novu funkciju koja je primila
     // listu!!!
     emit gameInitialized(allTilesList, allTokensList, currentTilesList,
-                         currentTokensNamesList, currentTokensList);
+                         currentTokensNamesList);
   }
 
   else if (type == "move") {

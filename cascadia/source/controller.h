@@ -48,8 +48,7 @@ public slots:
   void on_playersReceived(QVector<PlayerData> &playerDataList);
   void on_gameInitialized(QVector<Tile> &allTiles, QVector<QString> &allTokens,
                           QVector<Tile> &currentTiles,
-                          QVector<QString> &currentTokensNames,
-                          QVector<Token *> &currentTokens);
+                          QVector<QString> &currentTokensNames);
   void on_moveReceived(const Turn &turn);
   void on_tokensChanged(const QVector<QString> &newTokens);
   void on_tokenBagReceived(const QVector<QString> &newTokens);

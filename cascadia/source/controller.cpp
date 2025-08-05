@@ -288,8 +288,7 @@ void Controller::on_playersReceived(QVector<PlayerData> &playerDataList) {
 void Controller::on_gameInitialized(QVector<Tile> &allTiles,
                                     QVector<QString> &allTokens,
                                     QVector<Tile> &currentTiles,
-                                    QVector<QString> &currentTokensNames,
-                                    QVector<Token *> &currentTokens) {
+                                    QVector<QString> &currentTokensNames) {
   if (serverService) {
     return;
   }

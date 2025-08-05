@@ -32,8 +32,7 @@ signals:
   void playersReceived(QVector<PlayerData> &playerDataList);
   void gameInitialized(QVector<Tile> &allTiles, QVector<QString> &allTokens,
                        QVector<Tile> &currentTiles,
-                       QVector<QString> &currentTokensNames,
-                       QVector<Token *> &currentTokens);
+                       QVector<QString> &currentTokensNames);
   void moveReceived(const Turn &turn);
   void tokensChanged(const QVector<QString> &newTokens);
   void tokenBagReceived(const QVector<QString> &newTokens);
