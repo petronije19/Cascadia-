@@ -27,7 +27,7 @@ Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
   setPolygon(QPolygonF(hexagonVertices));
 }
 
-Hexagon::Hexagon() {}
+Hexagon::Hexagon() : tileData(nullptr), hexagonSize(0.0f) {}
 
 Hexagon::Hexagon(const Hexagon &other)
     : QGraphicsPolygonItem(), hexagonSize(other.hexagonSize),
@@ -44,7 +44,10 @@ Hexagon::Hexagon(const Hexagon &other)
   setPolygon(QPolygonF(hexagonVertices));
 }
 
-Hexagon::~Hexagon() { delete tileData; }
+Hexagon::~Hexagon() {
+  delete tileData;
+  tileData = nullptr;
+}
 
 void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
 
@@ -110,10 +113,16 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid,
   update();
 }
 
-void Hexagon::setTileData(const TileData &tileData) {
-  setTileData(tileData.getId(), tileData.getPlacedTile(), tileData.getIsValid(),
-              tileData.getPlacedToken(), tileData.getAnimals(),
-              tileData.getHabitats(), tileData.getRotation());
+void Hexagon::setTileData(const TileData &oTileData) {
+  if (tileData)
+    delete tileData;
+
+  tileData = new TileData(oTileData);
+
+  setTileData(tileData->getId(), tileData->getPlacedTile(),
+              tileData->getIsValid(), tileData->getPlacedToken(),
+              tileData->getAnimals(), tileData->getHabitats(),
+              tileData->getRotation());
 }
 
 QPixmap Hexagon::generateImage(QVector<QString> animals,

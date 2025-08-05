@@ -13,6 +13,8 @@ SetupGame::SetupGame(int numOfPlayers, QVector<QString> &playerNames)
   m_currentTokens = setupCurrentTokens(m_allTokens);
 }
 
+SetupGame::~SetupGame() {}
+
 int SetupGame::numOfPlayers() { return m_numOfPlayers; }
 
 QVector<QString> SetupGame::playerNames() { return m_playerNames; }

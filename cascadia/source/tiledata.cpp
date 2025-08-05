@@ -8,6 +8,8 @@ TileData::TileData(int row, int col) : row(row), col(col) {
   rotation = 0;
 }
 
+TileData::~TileData() {}
+
 int TileData::getRow() const { return row; }
 
 int TileData::getCol() const { return col; }

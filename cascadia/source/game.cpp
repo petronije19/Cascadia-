@@ -35,6 +35,11 @@ Game::Game(QVector<Tile> currentTiles, QVector<Tile> allTiles,
   processTurnStart();
 }
 
+Game::~Game() {
+  delete m_turn;
+  m_turn = nullptr;
+}
+
 void Game::processTurnStart() {
 
   m_confirmButtonClicked = false;

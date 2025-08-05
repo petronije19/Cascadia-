@@ -5,6 +5,11 @@
 
 ClientService::ClientService() : client{nullptr} {}
 
+ClientService::~ClientService() {
+  delete client;
+  client = nullptr;
+}
+
 void ClientService::connectToServer(const QString &hostAddress, quint16 port,
                                     const QString &username) {
 
@@ -46,12 +51,14 @@ void ClientService::on_connectedToServer() { emit connectedToServer(); }
 void ClientService::on_disconnectedFromServer() {
 
   emit disconnectedFromServer();
+  delete client;
   client = nullptr;
 }
 
 void ClientService::on_clientDisconnected() {
 
   client->on_disconnectClient();
+  delete client;
   client = nullptr;
 }
 

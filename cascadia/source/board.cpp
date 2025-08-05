@@ -14,8 +14,10 @@ Board::Board(QWidget *parent, const QString &col, Player *player)
 
 Board::~Board() {
 
-  for (auto v : views)
-    delete v;
+  qDeleteAll(views);
+  views.clear();
+  delete grid;
+  grid = nullptr;
 }
 
 void Board::createBoard(int i) {
@@ -233,6 +235,7 @@ QGraphicsView *Board::createTopView() {
   const int viewHeight = 60;
 
   QGraphicsScene *scene = new QGraphicsScene();
+  scene->setParent(this);
   scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
   QGraphicsView *view = new QGraphicsView(parentWidget);
@@ -314,6 +317,7 @@ QGraphicsView *Board::createTopView() {
 QGraphicsView *Board::createCentralView() {
 
   centralScene = new QGraphicsScene();
+  centralScene->setParent(this);
   centralScene->setSceneRect(0, 0, 2000, 2000);
 
   CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
@@ -351,6 +355,7 @@ QGraphicsView *Board::createCentralView() {
   container->hide();
 
   flashAnimation = new QPropertyAnimation(opacityEffect, "opacity");
+  flashAnimation->setParent(this);
   flashAnimation->setDuration(400);
   flashAnimation->setStartValue(1.0);
   flashAnimation->setEndValue(0.3);
@@ -380,6 +385,7 @@ QGraphicsView *Board::createBottomView() {
   const int viewHeight = 60;
 
   QGraphicsScene *scene = new QGraphicsScene();
+  scene->setParent(this);
   scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
   QGraphicsView *view = new QGraphicsView(parentWidget);
@@ -444,6 +450,7 @@ QGraphicsView *Board::createLeftSideView() {
   const int viewHeight = 750;
 
   QGraphicsScene *leftSideScene = new QGraphicsScene();
+  leftSideScene->setParent(this);
   leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
 
   QWidget *pineconeWidget = new QWidget();
@@ -630,6 +637,7 @@ QGraphicsView *Board::createLeftSideView() {
 QGraphicsView *Board::createRightSideView() {
 
   QGraphicsScene *rightSideScene = new QGraphicsScene();
+  rightSideScene->setParent(this);
   rightSideScene->setSceneRect(0, 0, 230, 560);
 
   QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
@@ -677,6 +685,7 @@ QGraphicsView *Board::createChatBox() {
   const int viewHeight = 180;
 
   QGraphicsScene *scene = new QGraphicsScene();
+  scene->setParent(this);
   scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
   QGraphicsView *view = new QGraphicsView(parentWidget);

@@ -19,6 +19,12 @@ Turn::Turn(const Turn &other)
       selectedTileIndex(other.selectedTileIndex),
       selectedTokenIndex(other.selectedTokenIndex) {}
 
+Turn::~Turn() {
+  delete placedTileData;
+  delete placedTokenTileData;
+  delete newTile;
+}
+
 QVariant Turn::toVariant() const {
 
   QVariantMap map;

@@ -1,24 +1,25 @@
 #ifndef RESULTSWINDOW_H
 #define RESULTSWINDOW_H
 
-#include <QWidget>
+#include "player.h"
+#include <QLabel>
+#include <QPushButton>
 #include <QTableWidget>
 #include <QVBoxLayout>
-#include <QPushButton>
-#include <QLabel>
-#include "player.h"
+#include <QWidget>
 
 class resultsWindow : public QWidget {
-    Q_OBJECT
+  Q_OBJECT
 
 public:
-    explicit resultsWindow(QWidget *parent = nullptr);
-    void populateResults(const QVector<QPair<Player*, QVector<int>>> &results) ;
+  explicit resultsWindow(QWidget *parent = nullptr);
+  ~resultsWindow();
+  void populateResults(const QVector<QPair<Player *, QVector<int>>> &results);
 
 private:
-    QTableWidget *m_table;
-    QPushButton *m_closeButton;
-    QLabel *m_winnerLabel;
+  QTableWidget *m_table;
+  QPushButton *m_closeButton;
+  QLabel *m_winnerLabel;
 };
 
 #endif // RESULTSWINDOW_H
