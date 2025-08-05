@@ -185,9 +185,9 @@ void ClientService::on_messageReceived(const QByteArray &data) {
       qWarning() << "ClientService: Invalid newClient message format:" << data;
       return;
     }
-    QString username = json["content"].toString();
-    // qDebug() << "ClientService: New client connected:" << username;
-    // emit clientConnected(username);
+    /* QString username = json["content"].toString();
+    qDebug() << "ClientService: New client connected:" << username;
+    emit clientConnected(username); */
   }
 
   else if (type == "players") {
