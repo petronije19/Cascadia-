@@ -457,6 +457,7 @@ void Game::onReplaceDuplicateButtonClicked() {
 QVector<QString> Game::currentTokens() const { return m_currentTokens; }
 
 void Game::onCancelButtonClicked() {
+  qDebug() << "CANCEL: " << m_currentSelectedTileIndex;
   removeSelectedBorders();
   TileData *tileData = m_lastPlacedHexagon->getTileData();
   m_currentPlayer->hexagonGrid()
@@ -534,6 +535,7 @@ void Game::onRotateClockwiseButtonClicked() {
 void Game::onScoreButtonClicked() { calculateAndShowResults(); }
 
 void Game::onUndoButtonClicked() {
+  qDebug() << "UNDO: " << m_currentSelectedTileIndex;
   removeSelectedBorders();
   m_board->getUsePineconeButton()->setEnabled(true);
   m_board->enableFreeChoiceButton();
@@ -610,6 +612,7 @@ void Game::onForceEndTurnButtonClicked() {
 }
 
 void Game::onHexagonClicked(Hexagon *hexagon) {
+  qDebug() << "HEXAGON: " << m_currentSelectedTileIndex;
   TileData *tileData = hexagon->getTileData();
   int row = tileData->getRow();
   int col = tileData->getCol();
@@ -632,7 +635,7 @@ void Game::onHexagonClicked(Hexagon *hexagon) {
         0, false, true, "", QVector<QString>(), QVector<QString>(), 0);
     m_lastPlacedHexagon = hexagon;
     m_turn->setPlacedTileData(hexagon->getTileData());
-    m_turn->setSelectedTileIndex(hexagon->getTileData()->getId());
+    m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
     m_board->enableCancelButton();
     m_board->enableConfirmButton();
     m_board->enablegetRotateClockwiseButton();
@@ -658,7 +661,7 @@ void Game::onHexagonClicked(Hexagon *hexagon) {
     m_lastPlacedHexagon = hexagon;
     m_lastPlacedTile = m_lastPlacedHexagon->getTileData();
     m_turn->setPlacedTileData(m_lastPlacedTile);
-    m_turn->setSelectedTileIndex(m_lastPlacedTile->getId());
+    m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
   } else if (m_currentSelectedToken != "" && tileData->getPlacedTile() &&
              tileData->getPlacedToken() == "" &&
              tileData->getAnimals().contains(m_currentSelectedToken)) {
@@ -672,7 +675,7 @@ void Game::onHexagonClicked(Hexagon *hexagon) {
         tileData->getRotation());
     m_placedTokenTile = hexagon;
     m_turn->setPlacedTokenTileData(hexagon->getTileData());
-    m_turn->setSelectedTokenIndex(hexagon->getTileData()->getId());
+    m_turn->setSelectedTokenIndex(m_currentSelectedTokenIndex);
     m_board->disableUndoButton();
     m_board->disableTokenButton(m_currentSelectedTokenIndex);
     processTurnEnd();
@@ -685,11 +688,9 @@ void Game::onCurrentHexagonClicked(Hexagon *hexagon) {
     hexagon->setPen(QPen(QColor(0, 206, 209), 5));
     m_currentSelectedTile = hexagon->getTileData();
     m_turn->setNewTile(m_currentSelectedTile);
-    m_turn->setSelectedTileIndex(m_currentSelectedTile->getId());
-    /*for(int i = 0; i < m_currentTiles.size(); i++)
-        if(m_currentHexagons[i]->getTileData()->getId() ==
-       m_currentSelectedTile->getId())*/
     m_currentSelectedTileIndex = m_currentSelectedTile->getIndex();
+    m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
+    qDebug() << "CURRENT HEXAGON: " << m_currentSelectedTileIndex;
   }
 }
 

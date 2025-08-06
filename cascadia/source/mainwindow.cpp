@@ -69,7 +69,7 @@ void MainWindow::setupMainMenu(QWidget *currentWidget,
       buttons.append(button);
     }
 
-    if (currentWidget->layout()) {
+    /*if (currentWidget->layout()) {
       QLayout *layout = currentWidget->layout();
       QLayoutItem *item;
       while ((item = layout->takeAt(0)) != nullptr) {
@@ -79,7 +79,9 @@ void MainWindow::setupMainMenu(QWidget *currentWidget,
       }
       currentWidget->setLayout(nullptr);
       // layout->deleteLater();
-    }
+    }*/
+    if (currentWidget->layout())
+      delete currentWidget->layout();
 
     currentWidget->setLayout(VBLayout);
   } else {
@@ -100,7 +102,7 @@ void MainWindow::singlePlayer() {
   ui->stackedWidget->setCurrentIndex(1);
 
   QWidget *gameWidget = ui->stackedWidget->widget(1);
-  if (gameWidget->layout()) {
+  /*if (gameWidget->layout()) {
     QLayout *layout = gameWidget->layout();
     QLayoutItem *item;
     while ((item = layout->takeAt(0)) != nullptr) {
@@ -109,7 +111,9 @@ void MainWindow::singlePlayer() {
       delete item;
     }
     // delete layout;
-  }
+  }*/
+  if (gameWidget->layout())
+    delete gameWidget->layout();
 
   controller->startSinglePlayerGame();
 }
@@ -118,7 +122,7 @@ void MainWindow::multiPlayer() {
   ui->stackedWidget->setCurrentIndex(2);
 
   QWidget *page = ui->stackedWidget->widget(2);
-  if (page->layout()) {
+  /*if (page->layout()) {
     QLayout *layout = page->layout();
     QLayoutItem *item;
     while ((item = layout->takeAt(0)) != nullptr) {
@@ -129,7 +133,9 @@ void MainWindow::multiPlayer() {
     }
     page->setLayout(nullptr);
     // layout->deleteLater();
-  }
+  }*/
+  if (page->layout())
+    delete page->layout();
 
   QVBoxLayout *VBLayout = new QVBoxLayout();
   VBLayout->setSpacing(7);
@@ -175,7 +181,7 @@ void MainWindow::settingsWindow() {
   ui->stackedWidget->setCurrentIndex(5);
 
   QWidget *page = ui->stackedWidget->widget(5);
-  if (page->layout()) {
+  /*if (page->layout()) {
     QLayout *layout = page->layout();
     QLayoutItem *item;
     while ((item = layout->takeAt(0)) != nullptr) {
@@ -186,7 +192,9 @@ void MainWindow::settingsWindow() {
     }
     page->setLayout(nullptr);
     // layout->deleteLater();
-  }
+  }*/
+  if (page->layout())
+    delete page->layout();
 
   QVBoxLayout *VBLayout = new QVBoxLayout();
   VBLayout->setSpacing(30);
