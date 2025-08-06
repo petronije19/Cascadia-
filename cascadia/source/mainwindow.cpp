@@ -78,7 +78,7 @@ void MainWindow::setupMainMenu(QWidget *currentWidget,
         delete item;
       }
       currentWidget->setLayout(nullptr);
-      layout->deleteLater();
+      // layout->deleteLater();
     }
 
     currentWidget->setLayout(VBLayout);
@@ -108,7 +108,7 @@ void MainWindow::singlePlayer() {
         item->widget()->setParent(nullptr);
       delete item;
     }
-    delete layout;
+    // delete layout;
   }
 
   controller->startSinglePlayerGame();
@@ -128,7 +128,7 @@ void MainWindow::multiPlayer() {
       delete item;
     }
     page->setLayout(nullptr);
-    layout->deleteLater();
+    // layout->deleteLater();
   }
 
   QVBoxLayout *VBLayout = new QVBoxLayout();
@@ -185,7 +185,7 @@ void MainWindow::settingsWindow() {
       delete item;
     }
     page->setLayout(nullptr);
-    layout->deleteLater();
+    // layout->deleteLater();
   }
 
   QVBoxLayout *VBLayout = new QVBoxLayout();

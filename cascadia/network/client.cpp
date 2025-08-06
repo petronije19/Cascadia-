@@ -87,7 +87,7 @@ void Client::on_disconnectClient() {
 
     // sve signal-slot veze koje su rucno definisane
     // ne utice na interne, ugradjene veze sa serverom (preko QTcpSocket-a)
-    disconnect(m_socket, nullptr, nullptr, nullptr);
+    disconnect(m_socket, nullptr, this, nullptr);
 
     if (m_socket->isOpen()) {
       m_socket->disconnectFromHost();
