@@ -1,30 +1,32 @@
 #ifndef SETUPPLAYERS_H
 #define SETUPPLAYERS_H
 
-#include "player.h"
-#include "tile.h"
 #include <QObject>
 #include <QString>
 #include <QVector>
 #include <map>
 
-class SetupPlayers : public QObject {
-  Q_OBJECT
+#include "player.h"
+#include "tile.h"
 
-public:
-  SetupPlayers(QVector<Player *> &players, QObject *parent = nullptr);
-  ~SetupPlayers();
+class SetupPlayers : public QObject
+{
+    Q_OBJECT
 
-  void setupPlayerOrder();
+  public:
+    SetupPlayers(QVector<Player *> &players, QObject *parent = nullptr);
+    ~SetupPlayers();
 
-  std::map<int, QVector<Tile>> setupStartingTiles();
-  void generateTileData(Player *player, QVector<Tile> &startingTiles);
+    void setupPlayerOrder();
 
-  QVector<Player *> playerOrder() const;
+    std::map<int, QVector<Tile>> setupStartingTiles();
+    void                         generateTileData(Player *player, QVector<Tile> &startingTiles);
 
-private:
-  int m_numOfPlayers;
-  QVector<Player *> m_playerOrder;
+    QVector<Player *> playerOrder() const;
+
+  private:
+    int               m_numOfPlayers;
+    QVector<Player *> m_playerOrder;
 };
 
 #endif // SETUPPLAYERS_H

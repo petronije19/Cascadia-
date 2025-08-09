@@ -1,45 +1,47 @@
 #ifndef TOKEN_H
 #define TOKEN_H
 
-#include "serializable.h"
 #include <QGraphicsEllipseItem>
 #include <QGraphicsSceneMouseEvent>
 #include <QObject>
 #include <QPixmap>
 #include <QStringList>
 
-class Token : public QObject, public QGraphicsEllipseItem, public Serializable {
-  Q_OBJECT
-public:
-  Token();
-  Token(int i);
-  ~Token();
+#include "serializable.h"
 
-  QVariant toVariant() const override;
-  void fromVariant(const QVariant &variant) override;
+class Token : public QObject, public QGraphicsEllipseItem, public Serializable
+{
+    Q_OBJECT
+  public:
+    Token();
+    Token(int i);
+    ~Token();
 
-  void drawToken(QGraphicsScene *scene);
-  void displayTokenImage(const QString &animal);
+    QVariant toVariant() const override;
+    void     fromVariant(const QVariant &variant) override;
 
-  int getIndex() const;
+    void drawToken(QGraphicsScene *scene);
+    void displayTokenImage(const QString &animal);
 
-  QString animal() const;
-  void setAnimal(const QString &newAnimal);
+    int getIndex() const;
 
-signals:
-  void tokenClicked(Token *token);
+    QString animal() const;
+    void    setAnimal(const QString &newAnimal);
 
-protected:
-  void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
+  signals:
+    void tokenClicked(Token *token);
 
-private:
-  int index;
-  float radius;
-  QPixmap currentImage;
-  QGraphicsPixmapItem *pixmapItem;
-  QString m_animal;
+  protected:
+    void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 
-  void initPixmap();
+  private:
+    int                  index;
+    float                radius;
+    QPixmap              currentImage;
+    QGraphicsPixmapItem *pixmapItem;
+    QString              m_animal;
+
+    void initPixmap();
 };
 
 #endif // TOKEN_H

@@ -1,25 +1,27 @@
 #ifndef TILESTORAGE_H
 #define TILESTORAGE_H
 
-#include "tile.h"
 #include <QString>
 #include <QVector>
 
-class TileStorage {
-public:
-  TileStorage(const QString &jsonFilePath, const QString &parseType);
-  ~TileStorage();
+#include "tile.h"
 
-  const QVector<Tile> &allTiles() const;
+class TileStorage
+{
+  public:
+    TileStorage(const QString &jsonFilePath, const QString &parseType);
+    ~TileStorage();
 
-  const QVector<QVector<Tile>> &startingTiles() const;
+    const QVector<Tile> &allTiles() const;
 
-  void parseAllTilesFromJson(const QString &jsonFilePath);
-  void parseStartingTilesFromJson(const QString &jsonFilePath);
+    const QVector<QVector<Tile>> &startingTiles() const;
 
-private:
-  QVector<Tile> m_allTiles;
-  QVector<QVector<Tile>> m_startingTiles;
+    void parseAllTilesFromJson(const QString &jsonFilePath);
+    void parseStartingTilesFromJson(const QString &jsonFilePath);
+
+  private:
+    QVector<Tile>          m_allTiles;
+    QVector<QVector<Tile>> m_startingTiles;
 };
 
 #endif // TILESTORAGE_H

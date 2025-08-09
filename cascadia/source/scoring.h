@@ -1,69 +1,68 @@
 #ifndef SCORING_H
 #define SCORING_H
 
-#include "hexagongrid.h"
-#include "player.h"
 #include <unordered_set>
 
-class Scoring {
-public:
-  struct PairHash {
-    template <typename T1, typename T2>
-    std::size_t operator()(const std::pair<T1, T2> &pair) const {
-      return std::hash<T1>()(pair.first) ^ std::hash<T2>()(pair.second);
-    }
-  };
+#include "hexagongrid.h"
+#include "player.h"
 
-  Scoring(const Player &player);
-  ~Scoring();
+class Scoring
+{
+  public:
+    struct PairHash
+    {
+        template <typename T1, typename T2>
+        std::size_t operator()(const std::pair<T1, T2> &pair) const
+        {
+            return std::hash<T1>()(pair.first) ^ std::hash<T2>()(pair.second);
+        }
+    };
 
-  std::map<QString, int> calculatePlayerAnimalScore(Player player);
-  std::map<QString, int> calculatePlayerHabitatsScore(Player player);
-  int calculateHabitat(QVector<QVector<Hexagon *>> &tiles, int row, int col,
-                       QString habitat, int score,
-                       QVector<QVector<bool>> &visited);
-  QVector<std::tuple<int, int, QString>>
-  getNeighbours(QVector<QVector<Hexagon *>> &tiles, int row, int col);
-  QString getAdjacentSide(QString side);
-  std::map<QString, QString> habitatSides(QVector<QVector<Hexagon *>> &tiles,
-                                          int row, int col);
+    Scoring(const Player &player);
+    ~Scoring();
 
-  QVector<std::pair<int, int>>
-  findNeighborsWithToken(HexagonGrid *grid,
-                         const std::pair<int, int> &startTile,
-                         const QString &token);
+    std::map<QString, int> calculatePlayerAnimalScore(Player player);
+    std::map<QString, int> calculatePlayerHabitatsScore(Player player);
+    int calculateHabitat(QVector<QVector<Hexagon *>> &tiles, int row, int col, QString habitat,
+                         int score, QVector<QVector<bool>> &visited);
+    QVector<std::tuple<int, int, QString>> getNeighbours(QVector<QVector<Hexagon *>> &tiles,
+                                                         int row, int col);
+    QString                                getAdjacentSide(QString side);
+    std::map<QString, QString> habitatSides(QVector<QVector<Hexagon *>> &tiles, int row, int col);
 
-  int calculateElkScore(HexagonGrid *grid);
-  int calculateBearScore(HexagonGrid *grid);
-  int calculateHawkScore(HexagonGrid *grid);
-  int calculateFoxScore(HexagonGrid *grid);
-  int calculateSalmonScore(HexagonGrid *grid);
+    QVector<std::pair<int, int>> findNeighborsWithToken(HexagonGrid               *grid,
+                                                        const std::pair<int, int> &startTile,
+                                                        const QString             &token);
 
-  std::vector<std::pair<int, int>>
-  findSalmonRun(HexagonGrid *grid, const std::pair<int, int> &startTile);
+    int calculateElkScore(HexagonGrid *grid);
+    int calculateBearScore(HexagonGrid *grid);
+    int calculateHawkScore(HexagonGrid *grid);
+    int calculateFoxScore(HexagonGrid *grid);
+    int calculateSalmonScore(HexagonGrid *grid);
 
-  void generateAllElkLines(
-      HexagonGrid *grid, std::vector<std::pair<int, int>> &allElkTokens,
-      std::vector<std::vector<std::pair<int, int>>> &confirmedElkLines,
-      std::unordered_set<std::pair<int, int>, PairHash> &usedElkTokenIDs);
+    std::vector<std::pair<int, int>> findSalmonRun(HexagonGrid               *grid,
+                                                   const std::pair<int, int> &startTile);
 
-  void processStandaloneElkLine(
-      std::vector<std::pair<int, int>> &elkLine,
-      std::vector<std::vector<std::pair<int, int>>> &confirmedElkLines,
-      std::unordered_set<std::pair<int, int>, PairHash> &usedElkTokenIDs);
+    void generateAllElkLines(HexagonGrid *grid, std::vector<std::pair<int, int>> &allElkTokens,
+                             std::vector<std::vector<std::pair<int, int>>>     &confirmedElkLines,
+                             std::unordered_set<std::pair<int, int>, PairHash> &usedElkTokenIDs);
 
-  void findElkLine(
-      HexagonGrid *grid, const std::pair<int, int> &startToken,
-      std::vector<std::pair<int, int>> &elkLine,
-      std::unordered_set<std::pair<int, int>, PairHash> &usedElkTokenIDs);
+    void
+    processStandaloneElkLine(std::vector<std::pair<int, int>>                  &elkLine,
+                             std::vector<std::vector<std::pair<int, int>>>     &confirmedElkLines,
+                             std::unordered_set<std::pair<int, int>, PairHash> &usedElkTokenIDs);
 
-  std::map<QString, int> playerAnimalScore() const;
-  std::map<QString, int> playerHabitatScores() const;
+    void findElkLine(HexagonGrid *grid, const std::pair<int, int> &startToken,
+                     std::vector<std::pair<int, int>>                  &elkLine,
+                     std::unordered_set<std::pair<int, int>, PairHash> &usedElkTokenIDs);
 
-private:
-  Player m_player;
-  std::map<QString, int> m_playerAnimalScores;
-  std::map<QString, int> m_playerHabitatScores;
+    std::map<QString, int> playerAnimalScore() const;
+    std::map<QString, int> playerHabitatScores() const;
+
+  private:
+    Player                 m_player;
+    std::map<QString, int> m_playerAnimalScores;
+    std::map<QString, int> m_playerHabitatScores;
 };
 
 #endif // SCORING_H

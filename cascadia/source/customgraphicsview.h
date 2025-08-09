@@ -2,21 +2,22 @@
 #define CUSTOMGRAPHICSVIEW_H
 
 #include <QGraphicsView>
-#include <QWheelEvent>
 #include <QKeyEvent>
 #include <QScrollBar>
+#include <QWheelEvent>
 
-class CustomGraphicsView : public QGraphicsView {
+class CustomGraphicsView : public QGraphicsView
+{
     Q_OBJECT
 
-public:
+  public:
     explicit CustomGraphicsView(QWidget *parent = nullptr);
 
-protected:
+  protected:
     void wheelEvent(QWheelEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
 
-private:
+  private:
     double zoomFactor;
 };
 

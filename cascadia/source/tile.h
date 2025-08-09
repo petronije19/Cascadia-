@@ -1,37 +1,39 @@
 #ifndef TILE_H
 #define TILE_H
 
-#include "serializable.h"
 #include <QString>
 #include <QVector>
 
-class Tile : public Serializable {
-public:
-  Tile();
-  Tile(int tileNumber, const QVector<QString> &habitats,
-       const QVector<QString> &animals, int rotation);
-  ~Tile();
+#include "serializable.h"
 
-  int tileNumber() const;
-  QVector<QString> habitats() const;
-  QVector<QString> animals() const;
-  int rotation() const;
+class Tile : public Serializable
+{
+  public:
+    Tile();
+    Tile(int tileNumber, const QVector<QString> &habitats, const QVector<QString> &animals,
+         int rotation);
+    ~Tile();
 
-  void setRotation(int rotation);
+    int              tileNumber() const;
+    QVector<QString> habitats() const;
+    QVector<QString> animals() const;
+    int              rotation() const;
 
-  void rotateClockwise();
-  void rotateCounterClockwise();
+    void setRotation(int rotation);
 
-  QString type() const;
+    void rotateClockwise();
+    void rotateCounterClockwise();
 
-  QVariant toVariant() const override;
-  void fromVariant(const QVariant &variant) override;
+    QString type() const;
 
-private:
-  int m_tileNumber;
-  QVector<QString> m_habitats;
-  QVector<QString> m_animals;
-  int m_rotation;
+    QVariant toVariant() const override;
+    void     fromVariant(const QVariant &variant) override;
+
+  private:
+    int              m_tileNumber;
+    QVector<QString> m_habitats;
+    QVector<QString> m_animals;
+    int              m_rotation;
 };
 
 #endif // TILE_H

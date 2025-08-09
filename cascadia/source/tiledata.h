@@ -1,57 +1,59 @@
 #ifndef TILEDATA_H
 #define TILEDATA_H
 
-#include "serializable.h"
 #include <QString>
 #include <QVector>
 
-class TileData : public Serializable {
-public:
-  TileData();
-  TileData(int row, int col);
-  ~TileData();
+#include "serializable.h"
 
-  int getRow() const;
+class TileData : public Serializable
+{
+  public:
+    TileData();
+    TileData(int row, int col);
+    ~TileData();
 
-  int getCol() const;
+    int getRow() const;
 
-  bool getPlacedTile() const;
-  void setPlacedTile(bool newPlacedTile);
+    int getCol() const;
 
-  bool getIsValid() const;
-  void setIsValid(bool newIsValid);
+    bool getPlacedTile() const;
+    void setPlacedTile(bool newPlacedTile);
 
-  QString getPlacedToken() const;
-  void setPlacedToken(const QString &newPlacedToken);
+    bool getIsValid() const;
+    void setIsValid(bool newIsValid);
 
-  QVector<QString> getAnimals() const;
-  void setAnimals(const QVector<QString> &newAnimals);
-  QVector<QString> getHabitats() const;
-  void setHabitats(const QVector<QString> &newHabitats);
-  int getRotation() const;
-  void setRotation(int newRotation);
+    QString getPlacedToken() const;
+    void    setPlacedToken(const QString &newPlacedToken);
 
-  int getId() const;
-  void setId(int newId);
+    QVector<QString> getAnimals() const;
+    void             setAnimals(const QVector<QString> &newAnimals);
+    QVector<QString> getHabitats() const;
+    void             setHabitats(const QVector<QString> &newHabitats);
+    int              getRotation() const;
+    void             setRotation(int newRotation);
 
-  QVariant toVariant() const override;
-  void fromVariant(const QVariant &variant) override;
+    int  getId() const;
+    void setId(int newId);
 
-  void setIndex(int newIndex);
+    QVariant toVariant() const override;
+    void     fromVariant(const QVariant &variant) override;
 
-  int getIndex() const;
+    void setIndex(int newIndex);
 
-private:
-  int id;
-  int row;
-  int col;
-  bool placedTile;
-  bool isValid;
-  QString placedToken;
-  QVector<QString> animals;
-  QVector<QString> habitats;
-  int rotation;
-  int index;
+    int getIndex() const;
+
+  private:
+    int              id;
+    int              row;
+    int              col;
+    bool             placedTile;
+    bool             isValid;
+    QString          placedToken;
+    QVector<QString> animals;
+    QVector<QString> habitats;
+    int              rotation;
+    int              index;
 };
 
 #endif // TILEDATA_H
