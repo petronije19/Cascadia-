@@ -352,11 +352,13 @@ void Game::calculateAndShowResults() {
 
 void Game::processOpponentMove(const Turn &turn) {
 
+  // qDebug() << "TURN INDEX: " << turn.getSelectedTileIndex();
   m_allTiles.pop_back();
   const QList<Hexagon *> &hexagons = m_board->getCurrentHexagons();
   Hexagon *newTile = hexagons[turn.getSelectedTileIndex()];
   if (newTile) {
     newTile->setTileData(*turn.getNewTile());
+    newTile->getTileData()->setIndex(turn.getSelectedTileIndex());
   }
 
   m_currentTokens[turn.getSelectedTokenIndex()] = turn.getNewToken();
@@ -457,7 +459,7 @@ void Game::onReplaceDuplicateButtonClicked() {
 QVector<QString> Game::currentTokens() const { return m_currentTokens; }
 
 void Game::onCancelButtonClicked() {
-  qDebug() << "CANCEL: " << m_currentSelectedTileIndex;
+  // qDebug() << "CANCEL: " << m_currentSelectedTileIndex;
   removeSelectedBorders();
   TileData *tileData = m_lastPlacedHexagon->getTileData();
   m_currentPlayer->hexagonGrid()
@@ -535,7 +537,7 @@ void Game::onRotateClockwiseButtonClicked() {
 void Game::onScoreButtonClicked() { calculateAndShowResults(); }
 
 void Game::onUndoButtonClicked() {
-  qDebug() << "UNDO: " << m_currentSelectedTileIndex;
+  // qDebug() << "UNDO: " << m_currentSelectedTileIndex;
   removeSelectedBorders();
   m_board->getUsePineconeButton()->setEnabled(true);
   m_board->enableFreeChoiceButton();
@@ -612,7 +614,7 @@ void Game::onForceEndTurnButtonClicked() {
 }
 
 void Game::onHexagonClicked(Hexagon *hexagon) {
-  qDebug() << "HEXAGON: " << m_currentSelectedTileIndex;
+  // qDebug() << "HEXAGON: " << m_currentSelectedTileIndex;
   TileData *tileData = hexagon->getTileData();
   int row = tileData->getRow();
   int col = tileData->getCol();
@@ -690,7 +692,7 @@ void Game::onCurrentHexagonClicked(Hexagon *hexagon) {
     m_turn->setNewTile(m_currentSelectedTile);
     m_currentSelectedTileIndex = m_currentSelectedTile->getIndex();
     m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
-    qDebug() << "CURRENT HEXAGON: " << m_currentSelectedTileIndex;
+    // qDebug() << "CURRENT HEXAGON: " << m_currentSelectedTileIndex;
   }
 }
 

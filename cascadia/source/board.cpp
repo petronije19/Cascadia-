@@ -13,7 +13,6 @@ Board::Board(QWidget *parent, const QString &col, Player *player)
 }
 
 Board::~Board() {
-
   qDeleteAll(views);
   views.clear();
   delete grid;
