@@ -100,7 +100,7 @@ void HexagonGrid::setValidNeighbours(int row, int col)
     }
 }
 
-QVector<std::pair<int, int>> HexagonGrid::getNeighbours(int row, int col)
+auto HexagonGrid::getNeighbours(int row, int col) -> QVector<std::pair<int, int>>
 {
     QVector<std::pair<int, int>> neighbours;
 
@@ -125,17 +125,17 @@ QVector<std::pair<int, int>> HexagonGrid::getNeighbours(int row, int col)
     return neighbours;
 }
 
-QVector<QVector<Hexagon *>> &HexagonGrid::getTiles()
+auto HexagonGrid::getTiles() -> QVector<QVector<Hexagon *>> &
 {
     return boardTiles;
 }
 
-int HexagonGrid::getRows() const
+auto HexagonGrid::getRows() const -> int
 {
     return rows;
 }
 
-int HexagonGrid::getCols() const
+auto HexagonGrid::getCols() const -> int
 {
     return cols;
 }

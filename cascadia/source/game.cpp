@@ -365,7 +365,7 @@ void Game::calculateAndShowResults()
         }
         results.append(qMakePair(player, playerScores));
     }
-    resultsWindow *window = new resultsWindow();
+    auto *window = new resultsWindow();
     window->populateResults(results);
     window->show();
 }
@@ -483,7 +483,7 @@ void Game::onReplaceDuplicateButtonClicked()
     m_board->disableReplaceDuplicateButton();
 }
 
-QVector<QString> Game::currentTokens() const
+auto Game::currentTokens() const -> QVector<QString>
 {
     return m_currentTokens;
 }
@@ -790,9 +790,9 @@ void Game::onReplaceTokensButtonClicked()
         }
 
         QVector<QString> newTokens;
-        for (int i = 0; i < m_currentBoardTokens.size(); i++)
+        for (auto &m_currentBoardToken : m_currentBoardTokens)
         {
-            newTokens.append(m_currentBoardTokens[i]->animal());
+            newTokens.append(m_currentBoardToken->animal());
         }
         emit tokensReplaced(newTokens);
     }
@@ -813,17 +813,17 @@ void Game::setCurrentPlayer(Player *newCurrentPlayer)
     m_currentPlayer = newCurrentPlayer;
 }
 
-QVector<Player *> Game::playerOrder() const
+auto Game::playerOrder() const -> QVector<Player *>
 {
     return m_playerOrder;
 }
 
-Board *Game::board() const
+auto Game::board() const -> Board *
 {
     return m_board;
 }
 
-QVector<Tile> Game::currentTiles() const
+auto Game::currentTiles() const -> QVector<Tile>
 {
     return m_currentTiles;
 }

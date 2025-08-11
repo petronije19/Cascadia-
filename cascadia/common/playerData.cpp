@@ -1,28 +1,30 @@
 #include "playerData.h"
 
-PlayerData::PlayerData() {}
+#include <utility>
 
-PlayerData::PlayerData(int id, const QString &name, const QVector<TileData> &tiles)
-    : playerId(id), playerName(name), centralTiles(tiles)
+PlayerData::PlayerData() = default;
+
+PlayerData::PlayerData(int id, QString name, const QVector<TileData> &tiles)
+    : playerId(id), playerName(std::move(name)), centralTiles(tiles)
 {
 }
 
-int PlayerData::getPlayerId() const
+auto PlayerData::getPlayerId() const -> int
 {
     return playerId;
 }
 
-const QString &PlayerData::getPlayerName() const
+auto PlayerData::getPlayerName() const -> const QString &
 {
     return playerName;
 }
 
-const QVector<TileData> &PlayerData::getCentralTiles() const
+auto PlayerData::getCentralTiles() const -> const QVector<TileData> &
 {
     return centralTiles;
 }
 
-QVariant PlayerData::toVariant() const
+auto PlayerData::toVariant() const -> QVariant
 {
     QVariantMap map;
     map["playerId"]   = playerId;

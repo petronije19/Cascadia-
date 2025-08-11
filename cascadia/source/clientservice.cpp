@@ -43,12 +43,12 @@ void ClientService::sendMessageToServer(const QString &message)
     client->sendMessage(jsonString);
 }
 
-QString ClientService::getUsername()
+auto ClientService::getUsername() -> QString
 {
     return client->getUsername();
 }
 
-Client *ClientService::getClient() const
+auto ClientService::getClient() const -> Client *
 {
     return client;
 }
@@ -305,9 +305,9 @@ void ClientService::on_messageReceived(const QByteArray &data)
         // qDebug() << "ClientService: Tokens received";
         QVariantList     tokenList = json["content"].toList();
         QVector<QString> tokens;
-        for (int i = 0; i < tokenList.size(); i++)
+        for (const auto &i : tokenList)
         {
-            tokens.append(tokenList[i].toString());
+            tokens.append(i.toString());
             // qDebug() << "   token: " + tokenList[i].toString();
         }
         emit tokensChanged(tokens);
@@ -318,9 +318,9 @@ void ClientService::on_messageReceived(const QByteArray &data)
         // qDebug() << "ClientService: Token bag received";
         QVariantList     tokenList = json["content"].toList();
         QVector<QString> tokens;
-        for (int i = 0; i < tokenList.size(); i++)
+        for (const auto &i : tokenList)
         {
-            tokens.append(tokenList[i].toString());
+            tokens.append(i.toString());
             // qDebug() << "   token: " + tokenList[i].toString();
         }
         emit tokenBagReceived(tokens);

@@ -20,7 +20,7 @@ TileStorage::TileStorage(const QString &jsonFilePath, const QString &parseType)
     }
 }
 
-TileStorage::~TileStorage() {}
+TileStorage::~TileStorage() = default;
 
 void TileStorage::parseAllTilesFromJson(const QString &jsonFilePath)
 {
@@ -120,12 +120,12 @@ void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath)
     }
 }
 
-const QVector<Tile> &TileStorage::allTiles() const
+auto TileStorage::allTiles() const -> const QVector<Tile> &
 {
     return m_allTiles;
 }
 
-const QVector<QVector<Tile>> &TileStorage::startingTiles() const
+auto TileStorage::startingTiles() const -> const QVector<QVector<Tile>> &
 {
     return m_startingTiles;
 }

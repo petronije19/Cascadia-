@@ -27,7 +27,7 @@ class Board : public QObject
 {
     Q_OBJECT
   public:
-    Board(QWidget *parent, const QString &backgroundColor, Player *player);
+    Board(QWidget *parent, QString backgroundColor, Player *player);
     ~Board();
 
     void           createBoard(int i);

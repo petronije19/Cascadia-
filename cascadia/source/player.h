@@ -13,7 +13,7 @@ class Player
     Player();
     Player(const Player &other);
     Player(QString playerName);
-    Player(int id, const QString &username, QVector<TileData> &centralTilesList);
+    Player(int id, QString username, QVector<TileData> &centralTilesList);
     ~Player();
 
     int                    playerId() const;

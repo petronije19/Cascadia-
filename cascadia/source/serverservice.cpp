@@ -12,7 +12,7 @@ ServerService::~ServerService()
 
 // generisanje JSON poruka za broadcast klijentima
 
-quint16 ServerService::startServer()
+auto ServerService::startServer() -> quint16
 {
     if (server == nullptr)
     {
@@ -31,12 +31,12 @@ quint16 ServerService::startServer()
     return server->getCurrentPort();
 }
 
-QVector<QString> ServerService::getUsernames()
+auto ServerService::getUsernames() -> QVector<QString>
 {
     return server->getUsernames();
 }
 
-QVector<Player *> ServerService::getPlayers()
+auto ServerService::getPlayers() -> QVector<Player *>
 {
     return server->getPlayers();
 }
@@ -235,12 +235,12 @@ void ServerService::checkNumOfReceived()
     }
 }
 
-QString ServerService::getIpAddress()
+auto ServerService::getIpAddress() -> QString
 {
     return server->getHostAddress();
 }
 
-QTcpSocket *ServerService::getHostSocket() const
+auto ServerService::getHostSocket() const -> QTcpSocket *
 {
     return hostSocket;
 }

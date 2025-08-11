@@ -4,9 +4,10 @@
 #include <QHostAddress>
 #include <QJsonDocument>
 #include <QVariantMap>
+#include <utility>
 
 Client::Client(QString ipAddress, quint16 port, QString username, QObject *parent)
-    : QObject(parent), m_socket(new QTcpSocket(this)), m_username(username)
+    : QObject(parent), m_socket(new QTcpSocket(this)), m_username(std::move(username))
 {
     connect(m_socket, &QTcpSocket::connected, this, &Client::on_connectClient);
     connect(m_socket, &QTcpSocket::disconnected, this, &Client::on_disconnectedFromServer);
@@ -122,17 +123,17 @@ void Client::on_disconnectedFromServer()
     on_disconnectClient();
 }
 
-QTcpSocket *Client::getSocket()
+auto Client::getSocket() -> QTcpSocket *
 {
     return m_socket;
 }
 
-QString Client::getUsername() const
+auto Client::getUsername() const -> QString
 {
     return m_username;
 }
 
-bool Client::isConnected() const
+auto Client::isConnected() const -> bool
 {
     return m_connected;
 }

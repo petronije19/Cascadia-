@@ -11,7 +11,7 @@ SetupPlayers::SetupPlayers(QVector<Player *> &players, QObject *parent)
     setupPlayerOrder();
 }
 
-SetupPlayers::~SetupPlayers() {}
+SetupPlayers::~SetupPlayers() = default;
 
 void SetupPlayers::setupPlayerOrder()
 {
@@ -30,7 +30,7 @@ void SetupPlayers::setupPlayerOrder()
     m_playerOrder[0]->setMyTurn(true);
 }
 
-std::map<int, QVector<Tile>> SetupPlayers::setupStartingTiles()
+auto SetupPlayers::setupStartingTiles() -> std::map<int, QVector<Tile>>
 {
     TileStorage                  tileStorage("://resources/storage.json", "startingTiles");
     QVector<QVector<Tile>>       startingTiles = tileStorage.startingTiles();
@@ -74,7 +74,7 @@ void SetupPlayers::generateTileData(Player *player, QVector<Tile> &startingTiles
         startingTiles[2].habitats(), startingTiles[2].rotation());
 }
 
-QVector<Player *> SetupPlayers::playerOrder() const
+auto SetupPlayers::playerOrder() const -> QVector<Player *>
 {
     return m_playerOrder;
 }

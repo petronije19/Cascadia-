@@ -1,11 +1,13 @@
 #include "player.h"
 
+#include <utility>
+
 #include "hexagongrid.h"
 #include "scoring.h"
 
-Player::Player() {}
+Player::Player() = default;
 
-Player::Player(QString playerName) : m_playerName(playerName)
+Player::Player(QString playerName) : m_playerName(std::move(playerName))
 {
     m_hexagonGrid             = new HexagonGrid(30, 30, 60);
     m_pineconeNumber          = 0;
@@ -13,8 +15,8 @@ Player::Player(QString playerName) : m_playerName(playerName)
     m_myTurn                  = false;
 }
 
-Player::Player(int id, const QString &username, QVector<TileData> &centralTilesList)
-    : m_playerId(id), m_playerName(username)
+Player::Player(int id, QString username, QVector<TileData> &centralTilesList)
+    : m_playerId(id), m_playerName(std::move(username))
 {
     m_hexagonGrid             = new HexagonGrid(30, 30, 60);
     m_pineconeNumber          = 0;
@@ -37,22 +39,22 @@ Player::~Player()
     m_hexagonGrid = nullptr;
 }
 
-int Player::playerId() const
+auto Player::playerId() const -> int
 {
     return m_playerId;
 }
 
-HexagonGrid *Player::hexagonGrid() const
+auto Player::hexagonGrid() const -> HexagonGrid *
 {
     return m_hexagonGrid;
 }
 
-QString Player::playerName() const
+auto Player::playerName() const -> QString
 {
     return m_playerName;
 }
 
-int Player::pineconeNumber() const
+auto Player::pineconeNumber() const -> int
 {
     return m_pineconeNumber;
 }
@@ -62,7 +64,7 @@ void Player::setPineconeNumber(int newPineconeNumber)
     m_pineconeNumber = newPineconeNumber;
 }
 
-bool Player::pineconeButtonActivated() const
+auto Player::pineconeButtonActivated() const -> bool
 {
     return m_pineconeButtonActivated;
 }
@@ -72,17 +74,17 @@ void Player::setPineconeButtonActivated(bool newPineconeButtonActivated)
     m_pineconeButtonActivated = newPineconeButtonActivated;
 }
 
-std::map<QString, int> Player::animalPoints() const
+auto Player::animalPoints() const -> std::map<QString, int>
 {
     return m_animalPoints;
 }
 
-std::map<QString, int> Player::habitatScores() const
+auto Player::habitatScores() const -> std::map<QString, int>
 {
     return m_habitatScores;
 }
 
-bool Player::myTurn() const
+auto Player::myTurn() const -> bool
 {
     return m_myTurn;
 }
@@ -92,7 +94,7 @@ void Player::setMyTurn(bool newMyTurn)
     m_myTurn = newMyTurn;
 }
 
-QVector<TileData> Player::getCentralTiles()
+auto Player::getCentralTiles() -> QVector<TileData>
 {
     QVector<TileData>            tiles;
     QVector<QVector<Hexagon *>>  playerTiles      = m_hexagonGrid->getTiles();
@@ -142,7 +144,7 @@ void Player::setPlayerId(int newPlayerId)
     m_playerId = newPlayerId;
 }
 
-int Player::getPlayerId()
+auto Player::getPlayerId() -> int
 {
     return m_playerId;
 }

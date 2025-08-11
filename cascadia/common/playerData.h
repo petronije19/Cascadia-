@@ -12,7 +12,7 @@ class PlayerData : public Serializable
 {
   public:
     PlayerData();
-    PlayerData(int id, const QString &name, const QVector<TileData> &tiles);
+    PlayerData(int id, QString name, const QVector<TileData> &tiles);
 
     int                      getPlayerId() const;
     const QString           &getPlayerName() const;

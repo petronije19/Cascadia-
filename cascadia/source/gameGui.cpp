@@ -11,7 +11,7 @@ GameGui::GameGui(Game *game, QObject *parent) : QObject(parent), m_game(game)
     drawTokens();
 }
 
-GameGui::~GameGui() {}
+GameGui::~GameGui() = default;
 
 void GameGui::setupUi()
 {
@@ -88,14 +88,13 @@ void GameGui::setupUi()
     }
 
     QVector<Hexagon *> currentHexagons = m_game->board()->getCurrentHexagons();
-    for (int i = 0; i < currentHexagons.size(); i++)
-        QObject::connect(currentHexagons[i], &Hexagon::hexagonClicked, m_game,
+    for (auto &currentHexagon : currentHexagons)
+        QObject::connect(currentHexagon, &Hexagon::hexagonClicked, m_game,
                          &Game::onCurrentHexagonClicked);
 
     QVector<Token *> currentTokens = m_game->board()->getCurrentTokens();
-    for (int i = 0; i < currentTokens.size(); i++)
-        QObject::connect(currentTokens[i], &Token::tokenClicked, m_game,
-                         &Game::onCurrentTokenClicked);
+    for (auto &currentToken : currentTokens)
+        QObject::connect(currentToken, &Token::tokenClicked, m_game, &Game::onCurrentTokenClicked);
 }
 
 void GameGui::drawTiles()

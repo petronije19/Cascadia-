@@ -5,7 +5,7 @@
 #include <QGraphicsScene>
 #include <QGraphicsSceneMouseEvent>
 
-Token::Token() {}
+Token::Token() = default;
 
 Token::Token(int i) : index(i)
 {
@@ -25,7 +25,7 @@ Token::~Token()
     }
 }
 
-QVariant Token::toVariant() const
+auto Token::toVariant() const -> QVariant
 {
     QVariantMap map;
 
@@ -73,7 +73,7 @@ void Token::mousePressEvent(QGraphicsSceneMouseEvent *event)
     emit tokenClicked(this);
 }
 
-QString Token::animal() const
+auto Token::animal() const -> QString
 {
     return m_animal;
 }
@@ -83,7 +83,7 @@ void Token::setAnimal(const QString &newAnimal)
     m_animal = newAnimal;
 }
 
-int Token::getIndex() const
+auto Token::getIndex() const -> int
 {
     return index;
 }

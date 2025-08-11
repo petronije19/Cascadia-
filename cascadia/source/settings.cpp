@@ -34,7 +34,7 @@ Settings::Settings(QWidget *parent)
     backButton->setFixedSize(150, 50);
 }
 
-Settings::~Settings() {}
+Settings::~Settings() = default;
 
 void Settings::toggleMusic()
 {
@@ -50,7 +50,7 @@ void Settings::toggleMusic()
     updateToggleIcon();
 }
 
-QLabel *Settings::getVolumeLabel() const
+auto Settings::getVolumeLabel() const -> QLabel *
 {
     return volumeLabel;
 }
@@ -77,22 +77,22 @@ void Settings::decreaseVolume()
     }
 }
 
-QPushButton *Settings::getDecreaseButton() const
+auto Settings::getDecreaseButton() const -> QPushButton *
 {
     return decreaseButton;
 }
 
-QPushButton *Settings::getIncreaseButton() const
+auto Settings::getIncreaseButton() const -> QPushButton *
 {
     return increaseButton;
 }
 
-QPushButton *Settings::getToggleButton() const
+auto Settings::getToggleButton() const -> QPushButton *
 {
     return toggleButton;
 }
 
-QPushButton *Settings::getBackButton() const
+auto Settings::getBackButton() const -> QPushButton *
 {
     return backButton;
 }

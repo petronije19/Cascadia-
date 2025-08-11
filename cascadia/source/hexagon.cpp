@@ -133,8 +133,8 @@ void Hexagon::setTileData(const TileData &oTileData)
                 tileData->getRotation());
 }
 
-QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation,
-                               QString placedToken)
+auto Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation,
+                            QString placedToken) -> QPixmap
 {
     int tileSize = 100;
     int width    = 88;  // BITNO
@@ -264,13 +264,13 @@ void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positi
     }
 }
 
-QPointF Hexagon::getPolygonCenter() const
+auto Hexagon::getPolygonCenter() const -> QPointF
 {
     QPolygonF poly = polygon();
     if (poly.isEmpty())
     {
         qWarning() << "Polygon is empty!";
-        return QPointF(0, 0);
+        return {0, 0};
     }
     qreal centerX = 0, centerY = 0;
 
@@ -283,7 +283,7 @@ QPointF Hexagon::getPolygonCenter() const
     centerX /= poly.size();
     centerY /= poly.size();
 
-    return QPointF(centerX, centerY);
+    return {centerX, centerY};
 }
 
 void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event)
@@ -327,7 +327,7 @@ void Hexagon::setCurrentPixmap(const QPixmap &newCurrentPixmap)
     update();
 }
 
-TileData *Hexagon::getTileData() const
+auto Hexagon::getTileData() const -> TileData *
 {
     return tileData;
 }

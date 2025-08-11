@@ -10,7 +10,7 @@ resultsWindow::resultsWindow(QWidget *parent)
     this->setStyleSheet("QWidget { background-color: #b05e27; }");
     this->setWindowTitle("Game Results");
 
-    QVBoxLayout *layout = new QVBoxLayout(this);
+    auto *layout = new QVBoxLayout(this);
     m_table->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     layout->addWidget(m_table);
     layout->addWidget(m_winnerLabel, 0, Qt::AlignCenter);
@@ -20,7 +20,7 @@ resultsWindow::resultsWindow(QWidget *parent)
     connect(m_closeButton, &QPushButton::clicked, this, &resultsWindow::close);
 }
 
-resultsWindow::~resultsWindow() {}
+resultsWindow::~resultsWindow() = default;
 
 void resultsWindow::populateResults(const QVector<QPair<Player *, QVector<int>>> &results)
 {
@@ -94,7 +94,7 @@ void resultsWindow::populateResults(const QVector<QPair<Player *, QVector<int>>>
 
     for (int i = 0; i < results.size(); ++i)
     {
-        QTableWidgetItem *nameItem = new QTableWidgetItem(results[i].first->playerName());
+        auto *nameItem = new QTableWidgetItem(results[i].first->playerName());
         m_table->setItem(i, 0, nameItem);
 
         int     totalScore      = 0;
@@ -109,8 +109,7 @@ void resultsWindow::populateResults(const QVector<QPair<Player *, QVector<int>>>
             int animalScore = results[i].second[j];
             totalScore += animalScore;
 
-            QTableWidgetItem *scoreItem =
-                new QTableWidgetItem(QString::number(results[i].second[j]));
+            auto *scoreItem = new QTableWidgetItem(QString::number(results[i].second[j]));
             m_table->setItem(i, j + 1, scoreItem);
 
             if (j >= 5)
@@ -133,13 +132,13 @@ void resultsWindow::populateResults(const QVector<QPair<Player *, QVector<int>>>
 
         strongestHabitatWithScore = strongestHabitat + " - " + QString::number(maxHabitatScore);
 
-        QTableWidgetItem *strongestEnvItem = new QTableWidgetItem(strongestHabitatWithScore);
+        auto *strongestEnvItem = new QTableWidgetItem(strongestHabitatWithScore);
         m_table->setItem(i, results[i].second.size() + 1, strongestEnvItem);
 
-        QTableWidgetItem *pineconeItem = new QTableWidgetItem(QString::number(pinecones));
+        auto *pineconeItem = new QTableWidgetItem(QString::number(pinecones));
         m_table->setItem(i, results[i].second.size() + 2, pineconeItem);
 
-        QTableWidgetItem *totalScoreItem = new QTableWidgetItem(QString::number(totalScore));
+        auto *totalScoreItem = new QTableWidgetItem(QString::number(totalScore));
         m_table->setItem(i, results[i].second.size() + 3, totalScoreItem);
     }
 

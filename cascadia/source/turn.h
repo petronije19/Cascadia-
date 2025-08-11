@@ -9,7 +9,7 @@ class Turn : public Serializable
   public:
     Turn();
     Turn(TileData *tileData, TileData *placedTokenTileData, const QString &placedToken,
-         int playerId, TileData *newTile, const QString &newToken, int selectedTileIndex,
+         int playerId, TileData *newTile, QString newToken, int selectedTileIndex,
          int selectedTokenIndex);
     Turn(const Turn &other);
     ~Turn();

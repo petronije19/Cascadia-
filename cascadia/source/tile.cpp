@@ -10,14 +10,14 @@ Tile::Tile(int tileNumber, const QVector<QString> &habitats, const QVector<QStri
 {
 }
 
-Tile::~Tile() {}
+Tile::~Tile() = default;
 
-int Tile::tileNumber() const
+auto Tile::tileNumber() const -> int
 {
     return m_tileNumber;
 }
 
-QVector<QString> Tile::habitats() const
+auto Tile::habitats() const -> QVector<QString>
 {
     QVector<QString> tmp;
     for (auto &str : m_habitats)
@@ -27,7 +27,7 @@ QVector<QString> Tile::habitats() const
     return tmp;
 }
 
-QVector<QString> Tile::animals() const
+auto Tile::animals() const -> QVector<QString>
 {
     QVector<QString> tmp;
     for (const auto &str : m_animals)
@@ -37,7 +37,7 @@ QVector<QString> Tile::animals() const
     return tmp;
 }
 
-int Tile::rotation() const
+auto Tile::rotation() const -> int
 {
     return m_rotation;
 }
@@ -57,7 +57,7 @@ void Tile::rotateCounterClockwise()
     m_rotation = (m_rotation - 60 + 360) % 360;
 }
 
-QString Tile::type() const
+auto Tile::type() const -> QString
 {
     QString habitatList = std::accumulate(m_habitats.begin(), m_habitats.end(), QString(),
                                           [](const QString &a, const QString &b)
@@ -72,7 +72,7 @@ QString Tile::type() const
         .arg(habitatList, animalList, QString::number(m_rotation));
 }
 
-QVariant Tile::toVariant() const
+auto Tile::toVariant() const -> QVariant
 {
     QVariantMap map;
     map.insert("m_tileNumber", m_tileNumber);

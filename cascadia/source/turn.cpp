@@ -1,14 +1,16 @@
 #include "turn.h"
 
 #include <QVariant>
+#include <utility>
 
-Turn::Turn() {}
+Turn::Turn() = default;
 
 Turn::Turn(TileData *tileData, TileData *placedTokenTileData, const QString &placedToken,
-           int playerId, TileData *newTile, const QString &newToken, int selectedTileIndex,
+           int playerId, TileData *newTile, QString newToken, int selectedTileIndex,
            int selectedTokenIndex)
-    : placedTileData(tileData), placedTokenTileData(placedTokenTileData), newToken(newToken),
-      selectedTileIndex(selectedTileIndex), selectedTokenIndex(selectedTokenIndex)
+    : placedTileData(tileData), placedTokenTileData(placedTokenTileData),
+      newToken(std::move(newToken)), selectedTileIndex(selectedTileIndex),
+      selectedTokenIndex(selectedTokenIndex)
 {
 }
 
@@ -42,7 +44,7 @@ Turn::~Turn()
     }
 }
 
-QVariant Turn::toVariant() const
+auto Turn::toVariant() const -> QVariant
 {
     QVariantMap map;
     map.insert("placedTileData", placedTileData->toVariant());
@@ -144,42 +146,42 @@ void Turn::setSelectedTokenIndex(int newSelectedTokenIndex)
     selectedTokenIndex = newSelectedTokenIndex;
 }
 
-TileData *Turn::getPlacedTileData() const
+auto Turn::getPlacedTileData() const -> TileData *
 {
     return placedTileData;
 }
 
-TileData *Turn::getPlacedTokenTileData() const
+auto Turn::getPlacedTokenTileData() const -> TileData *
 {
     return placedTokenTileData;
 }
 
-int Turn::getSelectedTileIndex() const
+auto Turn::getSelectedTileIndex() const -> int
 {
     return selectedTileIndex;
 }
 
-TileData *Turn::getNewTile() const
+auto Turn::getNewTile() const -> TileData *
 {
     return newTile;
 }
 
-int Turn::getPlayerId() const
+auto Turn::getPlayerId() const -> int
 {
     return playerId;
 }
 
-QString Turn::getPlacedToken() const
+auto Turn::getPlacedToken() const -> QString
 {
     return placedToken;
 }
 
-QString Turn::getNewToken() const
+auto Turn::getNewToken() const -> QString
 {
     return newToken;
 }
 
-int Turn::getSelectedTokenIndex() const
+auto Turn::getSelectedTokenIndex() const -> int
 {
     return selectedTokenIndex;
 }

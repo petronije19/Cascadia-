@@ -179,7 +179,7 @@ void Server::addNewPlayer(Player *player)
     // players.back()->getPlayerId();
 }
 
-bool Server::isStarted() const
+auto Server::isStarted() const -> bool
 {
     return this->_isStarted;
 }
@@ -205,27 +205,27 @@ void Server::on_clientDisconnected()
     emit clientDisconnect();
 }
 
-QString Server::getHostAddress() const
+auto Server::getHostAddress() const -> QString
 {
     return hostAddress;
 }
 
-int Server::getNumClients() const
+auto Server::getNumClients() const -> int
 {
     return numClients;
 }
 
-QVector<Player *> Server::getPlayers() const
+auto Server::getPlayers() const -> QVector<Player *>
 {
     return players;
 }
 
-QVector<QString> Server::getUsernames() const
+auto Server::getUsernames() const -> QVector<QString>
 {
     return usernames;
 }
 
-quint16 Server::getCurrentPort() const
+auto Server::getCurrentPort() const -> quint16
 {
     return currentPort;
 }

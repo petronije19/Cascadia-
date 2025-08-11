@@ -1,6 +1,6 @@
 #include "tiledata.h"
 
-TileData::TileData() {}
+TileData::TileData() = default;
 
 TileData::TileData(int row, int col) : row(row), col(col)
 {
@@ -9,19 +9,19 @@ TileData::TileData(int row, int col) : row(row), col(col)
     rotation    = 0;
 }
 
-TileData::~TileData() {}
+TileData::~TileData() = default;
 
-int TileData::getRow() const
+auto TileData::getRow() const -> int
 {
     return row;
 }
 
-int TileData::getCol() const
+auto TileData::getCol() const -> int
 {
     return col;
 }
 
-bool TileData::getPlacedTile() const
+auto TileData::getPlacedTile() const -> bool
 {
     return placedTile;
 }
@@ -31,7 +31,7 @@ void TileData::setPlacedTile(bool newPlacedTile)
     placedTile = newPlacedTile;
 }
 
-bool TileData::getIsValid() const
+auto TileData::getIsValid() const -> bool
 {
     return isValid;
 }
@@ -43,7 +43,7 @@ void TileData::setIsValid(bool newIsValid)
     // // qDebug() << "(" << row << ", " << col << ")";
 }
 
-QString TileData::getPlacedToken() const
+auto TileData::getPlacedToken() const -> QString
 {
     return placedToken;
 }
@@ -53,7 +53,7 @@ void TileData::setPlacedToken(const QString &newPlacedToken)
     placedToken = newPlacedToken;
 }
 
-QVector<QString> TileData::getAnimals() const
+auto TileData::getAnimals() const -> QVector<QString>
 {
     return animals;
 }
@@ -63,7 +63,7 @@ void TileData::setAnimals(const QVector<QString> &newAnimals)
     animals = newAnimals;
 }
 
-QVector<QString> TileData::getHabitats() const
+auto TileData::getHabitats() const -> QVector<QString>
 {
     return habitats;
 }
@@ -73,7 +73,7 @@ void TileData::setHabitats(const QVector<QString> &newHabitats)
     habitats = newHabitats;
 }
 
-int TileData::getRotation() const
+auto TileData::getRotation() const -> int
 {
     return rotation;
 }
@@ -83,7 +83,7 @@ void TileData::setRotation(int newRotation)
     rotation = newRotation;
 }
 
-int TileData::getId() const
+auto TileData::getId() const -> int
 {
     return id;
 }
@@ -93,7 +93,7 @@ void TileData::setId(int newId)
     id = newId;
 }
 
-QVariant TileData::toVariant() const
+auto TileData::toVariant() const -> QVariant
 {
     QVariantMap map; // za prosta polja
 
@@ -180,7 +180,7 @@ void TileData::setIndex(int newIndex)
     index = newIndex;
 }
 
-int TileData::getIndex() const
+auto TileData::getIndex() const -> int
 {
     return index;
 }
