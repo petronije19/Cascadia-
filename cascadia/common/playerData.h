@@ -5,8 +5,8 @@
 #include <QVariant>
 #include <QVector>
 
-#include "../source/serializable.h"
-#include "../source/tiledata.h"
+#include "serializable.h"
+#include "tileData.h"
 
 class PlayerData : public Serializable
 {

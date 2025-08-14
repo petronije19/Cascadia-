@@ -1,4 +1,4 @@
-#include "hexagongrid.h"
+#include "hexagonGrid.h"
 
 #include <QGraphicsScene>
 

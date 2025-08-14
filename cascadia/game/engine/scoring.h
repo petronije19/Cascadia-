@@ -3,7 +3,7 @@
 
 #include <unordered_set>
 
-#include "hexagongrid.h"
+#include "hexagonGrid.h"
 #include "player.h"
 
 class Scoring

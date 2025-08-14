@@ -1,4 +1,4 @@
-#include "mainwindow.h"
+#include "mainWindow.h"
 
 #include <QDebug>
 #include <QDesktopServices>
@@ -6,7 +6,7 @@
 #include <QLineEdit>
 #include <QPushButton>
 
-#include "./ui_mainwindow.h"
+#include "ui_mainwindow.h"
 #include "game.h"
 #include "gameGui.h"
 #include "lobbyView.h"

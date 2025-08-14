@@ -1,6 +1,6 @@
 #include "controller.h"
 
-#include "../common/playerData.h"
+#include "playerData.h"
 
 Controller::Controller(QObject *parent) : QObject(parent)
 {

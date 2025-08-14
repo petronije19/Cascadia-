@@ -7,7 +7,7 @@
 #include <QTcpServer>
 #include <QTcpSocket>
 
-#include "../source/player.h"
+#include "player.h"
 
 class Server : public QObject
 {

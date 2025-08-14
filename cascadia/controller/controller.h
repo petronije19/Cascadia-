@@ -1,14 +1,13 @@
 #ifndef CONTROLLER_H
 #define CONTROLLER_H
 
-#include "./ui_mainwindow.h"
 #include "board.h"
-#include "clientservice.h"
+#include "clientService.h"
 #include "game.h"
 #include "gameGui.h"
 #include "lobbyView.h"
-#include "mainwindow.h"
-#include "serverservice.h"
+#include "mainWindow.h"
+#include "serverService.h"
 #include "setupGame.h"
 #include "setupPlayers.h"
 

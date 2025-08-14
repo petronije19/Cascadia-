@@ -2,7 +2,7 @@
 
 #include <utility>
 
-#include "hexagongrid.h"
+#include "hexagonGrid.h"
 #include "scoring.h"
 
 Player::Player() = default;

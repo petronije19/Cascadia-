@@ -1,4 +1,4 @@
-#include "clientservice.h"
+#include "clientService.h"
 
 #include <QDebug>
 #include <QJsonDocument>

@@ -3,7 +3,7 @@
 #include <QVector>
 
 #include "controller.h"
-#include "mainwindow.h"
+#include "mainWindow.h"
 
 auto main(int argc, char *argv[]) -> int
 {

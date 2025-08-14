@@ -1,4 +1,4 @@
-#include "customgraphicsview.h"
+#include "customGraphicsView.h"
 
 CustomGraphicsView::CustomGraphicsView(QWidget *parent) : QGraphicsView(parent), zoomFactor(1.0)
 {

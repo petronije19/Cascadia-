@@ -9,7 +9,7 @@
 #include <QVector>
 
 #include "serializable.h"
-#include "tiledata.h"
+#include "tileData.h"
 
 class Hexagon : public QObject, public QGraphicsPolygonItem
 {

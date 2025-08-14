@@ -2,7 +2,7 @@
 
 #include <QDebug>
 
-#include "mainwindow.h"
+#include "mainWindow.h"
 
 LobbyView::LobbyView(QWidget *parent) : parentWidget(dynamic_cast<QWidget *>(parent)) {}
 

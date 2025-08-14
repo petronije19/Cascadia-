@@ -4,8 +4,8 @@
 
 #include <QObject>
 
-#include "../common/playerData.h"
-#include "../network/client.h"
+#include "playerData.h"
+#include "client.h"
 #include "hexagon.h"
 #include "player.h"
 #include "tile.h"

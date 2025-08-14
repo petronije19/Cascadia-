@@ -5,8 +5,8 @@
 #include <QTimer>
 #include <utility>
 
-#include "customgraphicsview.h"
-#include "mainwindow.h"
+#include "customGraphicsView.h"
+#include "mainWindow.h"
 
 Board::Board(QWidget *parent, QString col, Player *player)
     : parentWidget(dynamic_cast<QWidget *>(parent)), backgroundColor(std::move(col)),

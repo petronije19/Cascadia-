@@ -13,10 +13,10 @@
 #include <QVector>
 
 #include "board.h"
-#include "clientservice.h"
+#include "clientService.h"
 #include "controller.h"
 #include "lobbyView.h"
-#include "serverservice.h"
+#include "serverService.h"
 #include "settings.h"
 
 QT_BEGIN_NAMESPACE

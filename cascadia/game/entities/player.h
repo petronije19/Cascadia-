@@ -4,7 +4,7 @@
 #include <QString>
 #include <map>
 
-#include "hexagongrid.h"
+#include "hexagonGrid.h"
 #include "serializable.h"
 
 class Player
