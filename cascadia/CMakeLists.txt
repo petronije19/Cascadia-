@@ -19,64 +19,64 @@ add_executable(cascadia
     main.cpp
     resource.qrc
 
-    common/Serializable.h
-    common/Turn.h
-    common/Turn.cpp
-    common/PlayerData.h
-    common/PlayerData.cpp
+    common/serializable.h
+    common/turn.h
+    common/turn.cpp
+    common/playerData.h
+    common/playerData.cpp
 
-    controller/ServerService.h
-    controller/ServerService.cpp
-    controller/ClientService.h
-    controller/ClientService.cpp
-    controller/Controller.h
-    controller/Controller.cpp
-    controller/SetupPlayers.h
-    controller/SetupPlayers.cpp
-    controller/SetupGame.h
-    controller/SetupGame.cpp
+    controller/serverService.h
+    controller/serverService.cpp
+    controller/clientService.h
+    controller/clientService.cpp
+    controller/controller.h
+    controller/controller.cpp
+    controller/setupPlayers.h
+    controller/setupPlayers.cpp
+    controller/setupGame.h
+    controller/setupGame.cpp
 
-    game/board/HexagonGrid.h
-    game/board/HexagonGrid.cpp
-    game/board/Hexagon.h
-    game/board/Hexagon.cpp
-    game/board/Board.h
-    game/board/Board.cpp
+    game/board/hexagonGrid.h
+    game/board/hexagonGrid.cpp
+    game/board/hexagon.h
+    game/board/hexagon.cpp
+    game/board/board.h
+    game/board/board.cpp
 
-    game/engine/Game.h
-    game/engine/Game.cpp
-    game/engine/Scoring.h
-    game/engine/Scoring.cpp
+    game/engine/game.h
+    game/engine/game.cpp
+    game/engine/scoring.h
+    game/engine/scoring.cpp
 
-    game/entities/Tile.h
-    game/entities/Tile.cpp
-    game/entities/TileData.h
-    game/entities/TileData.cpp
-    game/entities/TileStorage.h
-    game/entities/TileStorage.cpp
-    game/entities/Token.h
-    game/entities/Token.cpp
-    game/entities/Player.h
-    game/entities/Player.cpp
+    game/entities/tile.h
+    game/entities/tile.cpp
+    game/entities/tileData.h
+    game/entities/tileData.cpp
+    game/entities/tileStorage.h
+    game/entities/tileStorage.cpp
+    game/entities/token.h
+    game/entities/token.cpp
+    game/entities/player.h
+    game/entities/player.cpp
 
-    network/Server.h
-    network/Server.cpp
-    network/Client.h
-    network/Client.cpp
+    network/server.h
+    network/server.cpp
+    network/client.h
+    network/client.cpp
 
-    views/MainWindow.ui
-    views/MainWindow.h
-    views/MainWindow.cpp
-    views/LobbyView.h
-    views/LobbyView.cpp
-    views/ResultsWindow.h
-    views/ResultsWindow.cpp
-    views/CustomGraphicsView.h
-    views/CustomGraphicsView.cpp
-    views/GameGui.h
-    views/GameGui.cpp
-    views/Settings.h
-    views/Settings.cpp
+    views/mainwindow.ui
+    views/mainWindow.h
+    views/mainWindow.cpp
+    views/lobbyView.h
+    views/lobbyView.cpp
+    views/resultsWindow.h
+    views/resultsWindow.cpp
+    views/customGraphicsView.h
+    views/customGraphicsView.cpp
+    views/gameGui.h
+    views/gameGui.cpp
+    views/settings.h
+    views/settings.cpp
 )
 
 target_include_directories(cascadia PRIVATE
