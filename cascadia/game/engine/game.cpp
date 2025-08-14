@@ -23,7 +23,7 @@ Game::Game(QVector<Tile> currentTiles, QVector<Tile> allTiles, QVector<QString> 
     m_lastPlacedHexagon    = nullptr;
     m_currentSelectedToken = "";
     m_placedTokenTile      = nullptr;
-    m_turnsLeft            = 10;
+    m_turnsLeft            = 19;
     m_currentPlayer        = m_playerOrder[0];
     m_turn                 = new Turn();
 
@@ -443,8 +443,7 @@ void Game::onRotateCounterClockwiseButtonClicked()
 
         m_lastPlacedHexagon->setTileData(info->getId(), info->getPlacedTile(), info->getIsValid(),
                                          info->getPlacedToken(), info->getAnimals(),
-                                         info->getHabitats(),
-                                         rot);
+                                         info->getHabitats(), rot);
         m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
     }
 }
@@ -463,8 +462,7 @@ void Game::onRotateClockwiseButtonClicked()
 
         m_lastPlacedHexagon->setTileData(info->getId(), info->getPlacedTile(), info->getIsValid(),
                                          info->getPlacedToken(), info->getAnimals(),
-                                         info->getHabitats(),
-                                         rot);
+                                         info->getHabitats(), rot);
         m_turn->setPlacedTileData(m_lastPlacedHexagon->getTileData());
     }
 }

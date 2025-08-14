@@ -10,7 +10,7 @@ Settings::Settings(QWidget *parent)
       isMusicPlaying(true)
 {
     m_mediaPlayer->setAudioOutput(m_audioOutput);
-    m_audioOutput->setVolume(0);
+    m_audioOutput->setVolume(0.5);
 
     QUrl mediaUrl("qrc:/resources/icons and sound/sound.mp3");
     m_mediaPlayer->setSource(mediaUrl);
