@@ -183,6 +183,7 @@ class Game : public QObject
 
     void removeSelectedBorders();
     void processArrowClick();
+    void finishGame();
 };
 
 #endif // GAME_H

@@ -328,21 +328,22 @@ void Game::processTurnEnd()
         m_currentPlayer->hexagonGrid()->setValidNeighbours(
             lastPlacedHexagon->getTileData()->getRow(), lastPlacedHexagon->getTileData()->getCol());
         m_board->showGrid(m_currentPlayer->hexagonGrid());
+
         if (m_singleplayer || m_currentPlayer->getPlayerId() ==
                                   m_playerOrder[m_playerOrder.size() - 1]->getPlayerId())
         {
-            calculateAndShowResults();
-            m_board->enableScoreButton();
-            m_board->lock();
+            finishGame();
         }
-        if (!m_singleplayer && m_currentPlayer->getPlayerId() ==
-                                   m_playerOrder[m_playerOrder.size() - 1]->getPlayerId())
-        {
-            // TODO: poslati poruku serveru da je kraj partije da bi on obavestio
-            // ostale igrace
-        }
+
         return;
     }
+}
+
+void Game::finishGame()
+{
+    calculateAndShowResults();
+    m_board->enableScoreButton();
+    m_board->lock();
 }
 
 void Game::calculateAndShowResults()
@@ -372,7 +373,6 @@ void Game::calculateAndShowResults()
 
 void Game::processOpponentMove(const Turn &turn)
 {
-    // qDebug() << "TURN INDEX: " << turn.getSelectedTileIndex();
     m_allTiles.pop_back();
     const QList<Hexagon *> &hexagons = m_board->getCurrentHexagons();
     Hexagon                *newTile  = hexagons[turn.getSelectedTileIndex()];
@@ -397,7 +397,13 @@ void Game::processOpponentMove(const Turn &turn)
     tiles[turn.getPlacedTokenTileData()->getRow()][turn.getPlacedTokenTileData()->getCol()]
         ->setTileData(*turn.getPlacedTokenTileData());
 
-    if (m_currentPlayer->getPlayerId() == (turn.getPlayerId() + 1) % numPlayers)
+    // The last move of the last player
+    if (m_turnsLeft == 0 && ((turn.getPlayerId() + 1) % numPlayers) == 0)
+    {
+        finishGame();
+    }
+
+    else if (m_currentPlayer->getPlayerId() == (turn.getPlayerId() + 1) % numPlayers)
     {
         m_currentPlayer->setMyTurn(true);
         m_board->unlock();
