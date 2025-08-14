@@ -19,99 +19,10 @@ class Game : public QObject
     void processTurnStart();
 
     void checkDuplicateTokens();
-    // void clearDuplicateTokens();
     void clearAllTokens();
 
-    void removeSoloTilesAndTokens(); // singleplayer
+    void removeSoloTilesAndTokens();
     void calculateAndShowResults();
-
-    /* Buttons
-     * click one of currentTiles -> check if lastPlacedTile is None
-     *                                      -> update currentSelectedTile
-     *                                      -> update currentSelectedTileIndex
-     *
-     * click one of hexgrid space -> check if currentSelectedTile is not None
-     *                                      -> check if space is empty
-     *                                              -> check isValid Flag
-     *                                                  -> place
-     * currentSelectedTile on that hexgrid space
-     *                                                  -> update lastPlacedTile
-     *                                                  -> enable confirm button
-     *                                                  -> enable rotateClockwise
-     * button
-     *                                                  -> enable
-     * rotateCounterClockwise button
-     *                                                  -> set currentSelectedTile
-     * to None
-     *
-     *                            -> else if lastPlacedTile is not None and
-     * currentSelectedToken is None
-     *                                      -> check if space is empty
-     *                                              -> check isValid Flag
-     *                                                  -> move lastPlacedTile to
-     * clicked hexgrid space
-     *                                                  -> update lastPlacedTile
-     *
-     *                            -> else if currentSelectedToken is not None
-     *                                      -> check if space is not empty
-     *                                              -> check if space doesn't have
-     * token
-     *                                                      -> check if space
-     * allowes currentSelectedToken to be placed
-     *                                                              -> place
-     * currentSelectedToken on that hexgrid space
-     *                                                              -> update
-     * placedTokenTile
-     *                                                              -> disable
-     * undo button
-     *                                                              -> set
-     * lastPlacedTile to None
-     *                                                              -> set
-     * currentSelectedToken to None
-     *                                                              ->
-     * processEndTurn()
-     *
-     * click one of currentTokens -> check if unlocked
-     *                                  -> update currentSelectedToken
-     *
-     * click confirm button -> enable undo button
-     *                      -> disable confirm button
-     *                      -> disable rotateClockwise button
-     *                      -> disable rotateCounterClockwise button
-     *                      -> check currentPlayerUsedPineconeChooseAny
-     *                          -> unlock appropriate token button(enable click)
-     *
-     * click undo -> remove lastPlacedTile from the board
-     *            -> lastPlacedTile = None
-     *            -> lock appropriate token button(disable click)
-     *            -> disable undo
-     *
-     * click rules -> open rules.pdf
-     *
-     * click left -> display left players screen
-     *
-     * click right -> display right players screen
-     *
-     * click Use Pinecone -> check current player pinecone number > 0
-     *                          -> display 2 new buttons (Clear All Tokens, Choose
-     * Any Tokens)
-     *
-     * click Clear All Tokens -> if currentPlayerUsedPineconeClearAllTokens ==
-     * false
-     *                              -> clearAllTokens()
-     *                              -> currentPlayerUsedPineconeClearAllTokens =
-     * true
-     *                              -> current player pinecone number - 1
-     *                              -> display change
-     *
-     * click Choose Any Token -> if currentPlayerUsedPineconeChooseAny == false
-     *                              -> currentPlayerUsedPineconeChooseAny = true
-     *                              -> current player pinecone number - 1
-     *
-     * click Replace Duplicate -> clearDuplicateTokens()
-     *                         -> display change
-     *                         -> disable Replace Duplicate button
-     */
 
     void drawNewTile();
     void drawNewToken();

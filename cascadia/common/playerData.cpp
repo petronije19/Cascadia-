@@ -46,7 +46,6 @@ void PlayerData::fromVariant(const QVariant &variant)
     playerId        = map["playerId"].toInt();
     playerName      = map["playerName"].toString();
 
-    // qDeleteAll(centralTiles);
     centralTiles.clear();
     QVariantList centralTilesList = map["centralTiles"].toList();
 

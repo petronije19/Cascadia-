@@ -15,8 +15,6 @@ ClientService::~ClientService()
 void ClientService::connectToServer(const QString &hostAddress, quint16 port,
                                     const QString &username)
 {
-    // qDebug() << "ClientService: Connect to server user " << username;
-
     if (client == nullptr)
     {
         client = new Client(hostAddress, port, username);
@@ -35,11 +33,9 @@ void ClientService::sendMessageToServer(const QString &message)
     messageData["username"] = client->getUsername();
     messageData["content"]  = message;
 
-    // Konvertujemo QVariantMap u JSON
     QJsonDocument doc        = QJsonDocument::fromVariant(messageData);
     QString       jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-    // Saljemo JSON string serveru
     client->sendMessage(jsonString);
 }
 
@@ -77,28 +73,21 @@ void ClientService::sendPlayersReceived()
     QVariantMap messageData;
     messageData["type"] = "playersReceived";
 
-    // Konvertujemo QVariantMap u JSON
     QJsonDocument doc        = QJsonDocument::fromVariant(messageData);
     QString       jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-    // Saljemo JSON string serveru
     client->sendMessage(jsonString);
 }
 
 void ClientService::sendMove(const Turn &turn)
 {
-    // Konvertujemo Turn u QVariantMap koristeći toVariant()
     QVariantMap moveData;
     moveData["type"]    = "move";
     moveData["content"] = turn.toVariant();
 
-    // Konverzija u JSON format
     QJsonDocument doc        = QJsonDocument::fromVariant(moveData);
     QString       jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-    // Slanje JSON stringa serveru
-    // qDebug() << "ClientService: move sent!";
-    // // qDebug() << jsonString;
     client->sendMessage(jsonString);
 }
 
@@ -114,13 +103,9 @@ void ClientService::sendTokens(const QVector<QString> &newTokens)
     }
     map.insert("content", tokenList);
 
-    // Konverzija u JSON format
     QJsonDocument doc        = QJsonDocument::fromVariant(map);
     QString       jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-    // Slanje JSON stringa serveru
-    // qDebug() << "ClientService: tokens sent!";
-    // qDebug() << jsonString;
     client->sendMessage(jsonString);
 }
 
@@ -139,14 +124,11 @@ void ClientService::sendAllTokens(const QVector<QString> &tokenBag)
     QJsonDocument doc        = QJsonDocument::fromVariant(map);
     QString       jsonString = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
 
-    // qDebug() << "ClientService: bag sent!";
-    // qDebug() << jsonString;
     client->sendMessage(jsonString);
 }
 
 void ClientService::on_messageReceived(const QByteArray &data)
 {
-    // Parsiranje JSON poruke u QVariant
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (!doc.isObject())
     {
@@ -164,10 +146,6 @@ void ClientService::on_messageReceived(const QByteArray &data)
 
     QString type = json["type"].toString();
 
-    // qDebug() << "ClientService: Message received: ";
-    // qDebug() << "[type]: " << type;
-
-    // Ako postoje kompresovani podaci, dekompresujemo ih
     if (json.contains("compressed") && json["compressed"].toBool())
     {
         QByteArray compressedData   = QByteArray::fromBase64(json["data"].toString().toUtf8());
@@ -179,7 +157,6 @@ void ClientService::on_messageReceived(const QByteArray &data)
             return;
         }
 
-        // Pretvaramo dekompresovane podatke nazad u JSON
         QJsonDocument decompressedDoc = QJsonDocument::fromJson(decompressedData);
         json                          = decompressedDoc.toVariant().toMap();
     }
@@ -203,9 +180,6 @@ void ClientService::on_messageReceived(const QByteArray &data)
             qWarning() << "ClientService: Invalid newClient message format:" << data;
             return;
         }
-        /* QString username = json["content"].toString();
-        qDebug() << "ClientService: New client connected:" << username;
-        emit clientConnected(username); */
     }
 
     else if (type == "players")
@@ -225,8 +199,6 @@ void ClientService::on_messageReceived(const QByteArray &data)
 
     else if (type == "initializedGame")
     {
-        // // qDebug() << "initializedGame" << json;
-
         QVariantList allTiles  = json["allTiles"].toList();
         QVariantList allTokens = json["allTokens"].toList();
 
@@ -274,54 +246,39 @@ void ClientService::on_messageReceived(const QByteArray &data)
                 qWarning() << "ClientService: Invalid Token QVariant";
                 continue;
             }
-            // currentTokensList nestaje kad izadjemo iz bloka
-            // ali se pokazivaci kopiraju i nastavljaju da zive u drugoj funkciji
         }
 
-        // Odgovornost za dealokaciju sada prelazi na novu funkciju koja je primila
-        // listu!!!
         emit gameInitialized(allTilesList, allTokensList, currentTilesList, currentTokensNamesList);
     }
 
     else if (type == "move")
     {
-        // // qDebug() << "ClientService: Received message of type:" << type;
         QVariantMap contentMap = json["content"].toMap();
-        // // qDebug() << "ClientService: Content: " << contentMap;
 
         Turn turn;
         turn.fromVariant(contentMap);
-
-        // qDebug() << "ClientService: Turn: ";
-        // qDebug() << "ClientService: Placed Token: " << turn.getPlacedToken();
-        // qDebug() << "ClientService: Token Index: " <<
-        // turn.getSelectedTokenIndex();
 
         emit moveReceived(turn);
     }
 
     else if (type == "tokens")
     {
-        // qDebug() << "ClientService: Tokens received";
         QVariantList     tokenList = json["content"].toList();
         QVector<QString> tokens;
         for (const auto &i : tokenList)
         {
             tokens.append(i.toString());
-            // qDebug() << "   token: " + tokenList[i].toString();
         }
         emit tokensChanged(tokens);
     }
 
     else if (type == "bag")
     {
-        // qDebug() << "ClientService: Token bag received";
         QVariantList     tokenList = json["content"].toList();
         QVector<QString> tokens;
         for (const auto &i : tokenList)
         {
             tokens.append(i.toString());
-            // qDebug() << "   token: " + tokenList[i].toString();
         }
         emit tokenBagReceived(tokens);
     }

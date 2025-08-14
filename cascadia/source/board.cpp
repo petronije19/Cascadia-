@@ -322,10 +322,6 @@ auto Board::createTopView() -> QGraphicsView *
     leftArrowButton = new QPushButton("\u2190");
     undoButton      = new QPushButton("Undo");
 
-    /* qDebug() << (this->getCurrentPlayer()
-                     ? "Player: " + this->getCurrentPlayer()->playerName()
-                     : "Player is nullptr");*/
-
     currentPlayerLabel = new QLabel(getCurrentPlayer()->playerName());
     currentPlayerLabel->setFixedSize(200, 30);
     currentPlayerLabel->setAlignment(Qt::AlignCenter);
@@ -667,7 +663,7 @@ auto Board::createLeftSideView() -> QGraphicsView *
                              }
                              else
                              {
-                                 // qDebug() << "QStackedWidget not found!";
+                                 qDebug() << "QStackedWidget not found!";
                              }
                          }
                      });
@@ -776,7 +772,6 @@ auto Board::createChatBox() -> QGraphicsView *
                     {
                         emit messageEntered(text);
                         messageInput->clear();
-                        // chatBox->addItem(this->currentPlayerLabel->text() + ": " + text);
                         chatBox->addItem(this->currentPlayer->playerName() + ": " + text);
                     }
                 });
@@ -789,13 +784,12 @@ void Board::on_messageReceived(const QString &username, const QString &message)
 {
     if (chatBox)
     {
-        // ispisati samo ako je poruka tipa "message"
         chatBox->addItem(username + ": " + message);
     }
 
     else
     {
-        // qDebug() << "Error: chatBox is not initialized!";
+        qDebug() << "Error: chatBox is not initialized!";
     }
 }
 
@@ -853,8 +847,6 @@ void Board::unlock()
 {
     for (auto &h : currentHexagons)
         h->setEnabled(true);
-    // for(auto& t : currentTokens)
-    //     t->setEnabled(true);
     usePineconeButton->setEnabled(true);
     undoButton->setEnabled(true);
     replaceDuplicateButton->setEnabled(true);
@@ -880,7 +872,7 @@ void Board::showEnlargedImage(const QString &imagePath)
     QPixmap pixmap(imagePath);
     if (pixmap.isNull())
     {
-        // qDebug() << "Greška pri učitavanju slike:" << imagePath;
+        qDebug() << "Failed to load image: " << imagePath;
         return;
     }
 

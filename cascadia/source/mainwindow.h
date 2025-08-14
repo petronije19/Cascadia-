@@ -42,7 +42,6 @@ class MainWindow : public QMainWindow
     Settings         *getSettings() const;
     QString           showDialogForUsername();
 
-    // quint16 getCurrentPort() const;
     void setController(Controller *controller);
 
     Board *getBoard() const;

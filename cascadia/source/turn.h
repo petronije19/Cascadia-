@@ -17,9 +17,6 @@ class Turn : public Serializable
     QVariant toVariant() const override;
     void     fromVariant(const QVariant &variant) override;
 
-    // testiranje
-    void print();
-
     void setPlacedTileData(TileData *newPlacedTileData);
     void setPlacedTokenTileData(TileData *newPlacedTokenTileData);
     void setSelectedTileIndex(int newSelectedTileIndex);

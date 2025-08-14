@@ -76,17 +76,6 @@ void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton *> &b
             buttons.append(button);
         }
 
-        /*if (currentWidget->layout()) {
-          QLayout *layout = currentWidget->layout();
-          QLayoutItem *item;
-          while ((item = layout->takeAt(0)) != nullptr) {
-            if (item->widget())
-              item->widget()->setParent(nullptr);
-            delete item;
-          }
-          currentWidget->setLayout(nullptr);
-          // layout->deleteLater();
-        }*/
         if (currentWidget->layout())
             delete currentWidget->layout();
 
@@ -94,7 +83,7 @@ void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton *> &b
     }
     else
     {
-        // qDebug() << "Main Menu Widget not initialized!";
+        qDebug() << "Main Menu Widget not initialized!";
     }
 }
 
@@ -112,16 +101,7 @@ void MainWindow::singlePlayer()
     ui->stackedWidget->setCurrentIndex(1);
 
     QWidget *gameWidget = ui->stackedWidget->widget(1);
-    /*if (gameWidget->layout()) {
-      QLayout *layout = gameWidget->layout();
-      QLayoutItem *item;
-      while ((item = layout->takeAt(0)) != nullptr) {
-        if (item->widget())
-          item->widget()->setParent(nullptr);
-        delete item;
-      }
-      // delete layout;
-    }*/
+
     if (gameWidget->layout())
         delete gameWidget->layout();
 
@@ -133,18 +113,7 @@ void MainWindow::multiPlayer()
     ui->stackedWidget->setCurrentIndex(2);
 
     QWidget *page = ui->stackedWidget->widget(2);
-    /*if (page->layout()) {
-      QLayout *layout = page->layout();
-      QLayoutItem *item;
-      while ((item = layout->takeAt(0)) != nullptr) {
-        if (item->widget()) {
-          item->widget()->setParent(nullptr);
-        }
-        delete item;
-      }
-      page->setLayout(nullptr);
-      // layout->deleteLater();
-    }*/
+
     if (page->layout())
         delete page->layout();
 
@@ -164,8 +133,6 @@ void MainWindow::multiPlayer()
     }
     ui->stackedWidget->widget(2)->setLayout(VBLayout);
 
-    // QObject::connect(btns[0], &QPushButton::clicked, controller,
-    // &Controller::createLobby);
     QObject::connect(btns[0], &QPushButton::clicked, this, &MainWindow::onCreateLobbyClicked);
     QObject::connect(btns[1], &QPushButton::clicked, controller, &Controller::joinLobby);
     QObject::connect(btns[2], &QPushButton::clicked, this, &MainWindow::backToMainMenu);
@@ -177,7 +144,7 @@ void MainWindow::displayRules()
 
     if (!QDesktopServices::openUrl(url))
     {
-        // qDebug() << "Failed to open PDF.";
+        qDebug() << "Failed to open PDF.";
     }
 }
 
@@ -196,18 +163,6 @@ void MainWindow::settingsWindow()
     ui->stackedWidget->setCurrentIndex(5);
 
     QWidget *page = ui->stackedWidget->widget(5);
-    /*if (page->layout()) {
-      QLayout *layout = page->layout();
-      QLayoutItem *item;
-      while ((item = layout->takeAt(0)) != nullptr) {
-        if (item->widget()) {
-          item->widget()->setParent(nullptr);
-        }
-        delete item;
-      }
-      page->setLayout(nullptr);
-      // layout->deleteLater();
-    }*/
     if (page->layout())
         delete page->layout();
 

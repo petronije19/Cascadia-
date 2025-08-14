@@ -113,7 +113,7 @@ void resultsWindow::populateResults(const QVector<QPair<Player *, QVector<int>>>
             m_table->setItem(i, j + 1, scoreItem);
 
             if (j >= 5)
-            { // 5. do 9. indeks su okruženja
+            {
                 if (animalScore > maxHabitatScore)
                 {
                     maxHabitatScore = animalScore;

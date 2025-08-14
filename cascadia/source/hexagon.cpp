@@ -137,10 +137,10 @@ auto Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats,
                             QString placedToken) -> QPixmap
 {
     int tileSize = 100;
-    int width    = 88;  // BITNO
-    int height   = 100; // BITNO
-    int xCoord   = 6;   // JOS BITNIJE
-    int yCoord   = 0;   // JOS BITNIJE
+    int width    = 88;
+    int height   = 100;
+    int xCoord   = 6;
+    int yCoord   = 0;
 
     bool placed = false;
 
@@ -166,7 +166,7 @@ auto Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats,
     }
     else
     {
-        // qDebug() << "Failed to load habitat image:" << habitatPath;
+        qDebug() << "Failed to load habitat image:" << habitatPath;
     }
 
     int              animalSize = width / 3;
@@ -178,11 +178,11 @@ auto Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats,
         {
             positions = {
                 QPointF(width / 2 - animalSize / 2 + xCoord,
-                        height / 4.8), // Gornja pozicija
+                        height / 4.8), // Top position
                 QPointF(width / 3 - animalSize / 2 + xCoord,
-                        height / 2.2), // Leva pozicija
+                        height / 2.2), // Left position
                 QPointF(2 * width / 3 - animalSize / 2 + xCoord,
-                        height / 2.2) // Desna pozicija
+                        height / 2.2) // Right position
             };
         }
 
@@ -190,9 +190,9 @@ auto Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats,
         {
             positions = {
                 QPointF(width / 3 - animalSize / 3,
-                        height / 2 - animalSize / 2), // Leva pozicija
+                        height / 2 - animalSize / 2), // Left position
                 QPointF(2 * width / 3 - animalSize / 3,
-                        height / 2 - animalSize / 2) // Desna pozicija
+                        height / 2 - animalSize / 2) // Right position
             };
         }
 
@@ -200,7 +200,7 @@ auto Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats,
         {
             positions = {
                 QPointF(width / 2 - animalSize / 3,
-                        height / 2 - animalSize / 2) //  pozicija
+                        height / 2 - animalSize / 2)
             };
         }
         drawAnimalImages(painter, positions, animals, animalSize, placed);
@@ -217,15 +217,13 @@ auto Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats,
 
     painter.end();
 
-    // Rotiraj oko definisane tačke
     QPointF rotationPoint = getPolygonCenter();
-    // // qDebug() << rotationPoint;
 
     QTransform transform;
     transform.translate(rotationPoint.x(),
-                        rotationPoint.y());                      // Premeštanje tačke u (0,0)
-    transform.rotate(rotation);                                  // Rotacija za zadati ugao
-    transform.translate(-rotationPoint.x(), -rotationPoint.y()); // Vraćanje nazad
+                        rotationPoint.y());
+    transform.rotate(rotation);
+    transform.translate(-rotationPoint.x(), -rotationPoint.y());
 
     QPixmap rotatedImage = finalImage.transformed(transform, Qt::SmoothTransformation);
     QPixmap croppedImage = rotatedImage.copy((rotatedImage.width() - width) / 2,
@@ -259,7 +257,7 @@ void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positi
         }
         else
         {
-            // qDebug() << "Failed to load animal image:" << animalPath;
+            qDebug() << "Failed to load animal image:" << animalPath;
         }
     }
 }

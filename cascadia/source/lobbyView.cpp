@@ -50,7 +50,6 @@ void LobbyView::renderHostView()
     clientListWidget->setFixedSize(300, 250);
 
     QColor color(QString("#b05e27"));
-    // color = color.darker(120);
     QString style = QString("QListWidget {"
                             "   background-color: %1;"
                             "   border: 4px solid #333333;"
@@ -98,8 +97,6 @@ void LobbyView::renderHostView()
                      [this]()
                      {
                          renderStartGameView();
-
-                         // poslati signal controlleru da zapocne igru
                          emit startMultiplayerGame();
                      });
     QObject::connect(btns[1], &QPushButton::clicked, this, &LobbyView::stopServerRequested);
@@ -155,8 +152,6 @@ void LobbyView::renderStartGameView()
             mainWindow->board = nullptr;
         }
     }
-    // QObject::connect(backButton, &QPushButton::clicked, mainWindow,
-    // &MainWindow::backToMainMenu);
 }
 
 void LobbyView::setPort(quint16 port)
@@ -216,8 +211,7 @@ void LobbyView::renderConnectToHostView()
 
     auto *ipInput = new QLineEdit();
     ipInput->setFixedSize(200, 30);
-    ipInput->setText("192.168.185.1");
-    // ipInput->setPlaceholderText("e.g. 192.168.185.1");
+    ipInput->setPlaceholderText("e.g. 192.168.185.1");
     ipInput->setStyleSheet("font-size: 16px;");
     VBLayout->addWidget(ipInput, 0, Qt::AlignHCenter);
 
@@ -248,16 +242,14 @@ void LobbyView::renderConnectToHostView()
                          emit    usernameChanged(username);
                          if (serverIp.isEmpty())
                          {
-                             // qDebug() << "Server IP is empty!";
+                             qDebug() << "Server IP is empty!";
                              return;
                          }
                          if (username.isEmpty())
                          {
-                             // qDebug() << "Username is empty!";
+                             qDebug() << "Username is empty!";
                              return;
                          }
-                         // qDebug() << "Connect Join Game button to server";
-                         // qDebug() << "Port: " << port;
 
                          emit connectToServer(serverIp, port, username);
                      });
@@ -300,14 +292,13 @@ void LobbyView::renderClientWaitingView()
     auto *loadingGif = new QMovie("://resources/icons and sound/loading.gif", QByteArray(), this);
     if (!loadingGif->isValid())
     {
-        // qDebug() << "GIF could not be loaded!";
+        qDebug() << "GIF could not be loaded!";
     }
     else
     {
         loadingGif->start();
     }
     loadingGif->setScaledSize(QSize(40, 40));
-    connect(loadingGif, &QMovie::finished, this, []() { /*qDebug() << "GIF finished!";*/ });
 
     auto *loadingLabel = new QLabel();
     loadingLabel->resize(40, 40);
@@ -338,8 +329,6 @@ void LobbyView::removeClient()
 {
     clientListWidget->addItem("client disconnected");
 }
-
-void LobbyView::notifyHost() {}
 
 void LobbyView::returnToMainMenu()
 {

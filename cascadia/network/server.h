@@ -48,7 +48,7 @@ class Server : public QObject
   private:
     QTcpServer           *server;
     QVector<QTcpSocket *> clients;
-    QVector<QString>      usernames; // TODO: azurirati
+    QVector<QString>      usernames;
     QVector<Player *>     players;
     bool                  _isStarted;
     int                   numClients  = 0;

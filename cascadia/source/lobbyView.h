@@ -40,7 +40,6 @@ class LobbyView : public QWidget
   public slots:
     void addClientToList(const QString &username);
     void removeClient();
-    void notifyHost();
     void renderClientWaitingView();
     void returnToMainMenu();
     void stopServerRequested();

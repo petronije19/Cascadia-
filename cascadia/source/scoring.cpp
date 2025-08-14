@@ -61,7 +61,6 @@ auto Scoring::calculateElkScore(HexagonGrid *grid) -> int
 
     static const std::unordered_map<int, int> elkScoringValues = {{1, 2}, {2, 5}, {3, 9}, {4, 13}};
 
-    // Prvo, pronaći sve "elk" tokene
     QVector<QVector<Hexagon *>> playerTiles = grid->getTiles();
     for (auto &vecHex : playerTiles)
     {
@@ -75,12 +74,10 @@ auto Scoring::calculateElkScore(HexagonGrid *grid) -> int
         }
     }
 
-    // Ako postoje "elk" tokeni, generiši linije
     if (!allElkTokens.empty())
     {
         if (allElkTokens.size() == 1)
         {
-            // Ako postoji samo jedan token, dodajte ga kao liniju
             confirmedElkLines.push_back(allElkTokens);
             usedElkTokenIDs.insert(allElkTokens[0]);
         }
@@ -90,12 +87,11 @@ auto Scoring::calculateElkScore(HexagonGrid *grid) -> int
         }
     }
 
-    // Računanje poena za svaku liniju jelena
     int totalScore = 0;
     for (const auto &elkLine : confirmedElkLines)
     {
         int elkInLineNum = elkLine.size();
-        totalScore += elkScoringValues.at(std::min(elkInLineNum, 4)); // Limitiraj na 4
+        totalScore += elkScoringValues.at(std::min(elkInLineNum, 4));
     }
 
     return totalScore;
@@ -158,7 +154,6 @@ void Scoring::findElkLine(HexagonGrid *grid, const std::pair<int, int> &startTok
         usedElkTokenIDs.insert(token);
         elkLine.push_back(token);
 
-        // Prolazak kroz susede i dodavanje u liniju
         auto                        neighbours  = grid->getNeighbours(token.first, token.second);
         QVector<QVector<Hexagon *>> playerTiles = grid->getTiles();
         for (const auto &neighbour : neighbours)
@@ -199,7 +194,6 @@ auto Scoring::calculateBearScore(HexagonGrid *grid) -> int
                 std::vector<std::pair<int, int>> potentialBearPairs;
                 auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());
 
-                // Provera da li susedna plocica sadrzi medveda
                 for (const auto &neighbour : neighbourTiles)
                 {
                     auto neighbourTile =
@@ -210,7 +204,6 @@ auto Scoring::calculateBearScore(HexagonGrid *grid) -> int
                     }
                 }
 
-                // Ako postoji tacno jedan sused
                 if (potentialBearPairs.size() == 1)
                 {
                     auto potentialNeighbour = potentialBearPairs[0];
@@ -227,14 +220,12 @@ auto Scoring::calculateBearScore(HexagonGrid *grid) -> int
                         }
                     }
 
-                    // Ako susedan medved ima samo jednog suseda(pocetnog medveda)
                     if (additionalBears.size() == 1)
                     {
                         confirmedBearPairs++;
                     }
                 }
 
-                // Oznaci da je tekuci par iskoriscen
                 usedBearTokens.insert(tokenPos);
                 usedBearTokens.insert(potentialBearPairs.begin(), potentialBearPairs.end());
             }
@@ -244,7 +235,7 @@ auto Scoring::calculateBearScore(HexagonGrid *grid) -> int
     int totalBearScore = 0;
     if (confirmedBearPairs != 0)
     {
-        totalBearScore = bearScoringValues.at(std::min(confirmedBearPairs, 4)); // Max 4 pairs
+        totalBearScore = bearScoringValues.at(std::min(confirmedBearPairs, 4));
     }
 
     return totalBearScore;
@@ -265,7 +256,6 @@ auto Scoring::calculateHawkScore(HexagonGrid *grid) -> int
             TileData *tile = hex->getTileData();
             if (tile->getPlacedToken() == "hawk")
             {
-                // Proveri susedne pločice
                 auto neighbours        = grid->getNeighbours(tile->getRow(), tile->getCol());
                 bool neighbouringHawks = false;
 
@@ -280,7 +270,6 @@ auto Scoring::calculateHawkScore(HexagonGrid *grid) -> int
                     }
                 }
 
-                // Ako nema susednih sokola, povećaj brojač
                 if (!neighbouringHawks)
                 {
                     numIsolatedHawks++;
@@ -289,7 +278,6 @@ auto Scoring::calculateHawkScore(HexagonGrid *grid) -> int
         }
     }
 
-    // Limit sokola
     numIsolatedHawks = std::min(numIsolatedHawks, 8);
 
     return hawkScoringValues.at(numIsolatedHawks);
@@ -310,7 +298,6 @@ auto Scoring::calculateFoxScore(HexagonGrid *grid) -> int
             TileData *tile = hex->getTileData();
             if (tile->getPlacedToken() == "fox")
             {
-                // Pronadji sve jedinstvene susede
                 auto neighbourTiles = grid->getNeighbours(tile->getRow(), tile->getCol());
                 std::unordered_set<QString> neighbouringAnimals;
 
@@ -354,17 +341,14 @@ auto Scoring::calculateSalmonScore(HexagonGrid *grid) -> int
             if (tile->getPlacedToken() == "salmon" &&
                 usedSalmonTiles.find({tile->getRow(), tile->getCol()}) == usedSalmonTiles.end())
             {
-                // Pronalazi sve povezane pločice lososa
                 std::vector<std::pair<int, int>> salmonRun =
                     findSalmonRun(grid, {tile->getRow(), tile->getCol()});
 
-                // Dodavanje pločica u obrađene
                 for (const auto &tile : salmonRun)
                 {
                     usedSalmonTiles.insert(tile);
                 }
 
-                // Izračunavanje poena za trenutni niz lososa
                 int runSize = salmonRun.size();
                 totalScore += salmonScoringValues.at(std::min(runSize, 7));
             }
@@ -391,7 +375,6 @@ auto Scoring::findSalmonRun(HexagonGrid *grid, const std::pair<int, int> &startT
         visited.insert(tile);
         runTiles.push_back(tile);
 
-        // Prolazak kroz susedne pločice
         auto                        neighbours  = grid->getNeighbours(tile.first, tile.second);
         QVector<QVector<Hexagon *>> playerTiles = grid->getTiles();
         for (const auto &neighbour : neighbours)
