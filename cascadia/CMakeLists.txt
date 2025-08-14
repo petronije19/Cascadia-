@@ -9,38 +9,85 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
+set(CMAKE_AUTOUIC_SEARCH_PATHS
+    ${CMAKE_CURRENT_SOURCE_DIR}/views
+)
+
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Multimedia)
 
 add_executable(cascadia
-    source/mainwindow.ui
-    source/resource.qrc
-    source/main.cpp
-    source/mainwindow.h source/mainwindow.cpp
-    source/hexagongrid.h source/hexagongrid.cpp
-    source/customgraphicsview.h source/customgraphicsview.cpp
-    source/hexagon.h source/hexagon.cpp
-    source/setupPlayers.h source/setupPlayers.cpp
-    source/setupGame.cpp source/setupGame.h
-    source/tile.cpp source/tile.h
-    source/tileStorage.cpp source/tileStorage.h
-    source/board.h source/board.cpp
-    source/tiledata.h source/tiledata.cpp
-    source/token.h source/token.cpp
-    source/game.h source/game.cpp
-    source/player.h source/player.cpp
-    source/scoring.h source/scoring.cpp
-    source/gameGui.h source/gameGui.cpp
-    source/settings.cpp source/settings.h
-    source/lobbyView.h source/lobbyView.cpp
-    source/serverservice.h source/serverservice.cpp
-    source/clientservice.h source/clientservice.cpp
-    source/resultsWindow.h source/resultsWindow.cpp
-    source/controller.h source/controller.cpp
-    network/server.h network/server.cpp
-    network/client.h network/client.cpp
-    source/serializable.h
-    source/turn.h source/turn.cpp
-    common/playerData.h common/playerData.cpp
+    main.cpp
+    resource.qrc
+
+    common/serializable.h
+    common/turn.h
+    common/turn.cpp
+    common/playerData.h
+    common/playerData.cpp
+
+    controller/serverService.h
+    controller/serverService.cpp
+    controller/clientService.h
+    controller/clientService.cpp
+    controller/controller.h
+    controller/controller.cpp
+    controller/setupPlayers.h
+    controller/setupPlayers.cpp
+    controller/setupGame.h
+    controller/setupGame.cpp
+
+    game/board/hexagonGrid.h
+    game/board/hexagonGrid.cpp
+    game/board/hexagon.h
+    game/board/hexagon.cpp
+    game/board/board.h
+    game/board/board.cpp
+
+    game/engine/game.h
+    game/engine/game.cpp
+    game/engine/scoring.h
+    game/engine/scoring.cpp
+
+    game/entities/tile.h
+    game/entities/tile.cpp
+    game/entities/tileData.h
+    game/entities/tileData.cpp
+    game/entities/tileStorage.h
+    game/entities/tileStorage.cpp
+    game/entities/token.h
+    game/entities/token.cpp
+    game/entities/player.h
+    game/entities/player.cpp
+
+    network/server.h
+    network/server.cpp
+    network/client.h
+    network/client.cpp
+
+    views/mainwindow.ui
+    views/mainWindow.h
+    views/mainWindow.cpp
+    views/lobbyView.h
+    views/lobbyView.cpp
+    views/resultsWindow.h
+    views/resultsWindow.cpp
+    views/customGraphicsView.h
+    views/customGraphicsView.cpp
+    views/gameGui.h
+    views/gameGui.cpp
+    views/settings.h
+    views/settings.cpp
+)
+
+target_include_directories(cascadia PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/common
+    ${CMAKE_CURRENT_SOURCE_DIR}/controller
+    ${CMAKE_CURRENT_SOURCE_DIR}/game/board
+    ${CMAKE_CURRENT_SOURCE_DIR}/game/engine
+    ${CMAKE_CURRENT_SOURCE_DIR}/game/entities
+    ${CMAKE_CURRENT_SOURCE_DIR}/network
+    ${CMAKE_CURRENT_SOURCE_DIR}/views
 )
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia)
