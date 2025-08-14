@@ -24,10 +24,10 @@ class Client : public QObject
     void messageReceived(QByteArray data);
 
   public slots:
-    void on_connectClient();
-    void on_disconnectClient();
-    void on_disconnectedFromServer();
-    void on_readyRead();
+    void onConnectClient();
+    void onDisconnectClient();
+    void onDisconnectedFromServer();
+    void onReadyRead();
 
   private:
     QTcpSocket *m_socket;

@@ -16,13 +16,13 @@ auto ServerService::startServer() -> quint16
     {
         server = new Server(12345, 12355);
 
-        connect(server, &Server::newClientConnected, this, &ServerService::on_newClientConnected);
-        connect(server, &Server::clientDisconnect, this, &ServerService::on_clientDisconnected);
-        connect(server, &Server::newMessage, this, &ServerService::on_messageReceived);
-        connect(server, &Server::moveReceived, this, &ServerService::on_moveReceived);
-        connect(server, &Server::tokensReceived, this, &ServerService::on_tokensReceived);
-        connect(server, &Server::tokenBagReceived, this, &ServerService::on_tokenBagReceived);
-        connect(server, &Server::stopServer, this, &ServerService::on_stopServer);
+        connect(server, &Server::newClientConnected, this, &ServerService::onNewClientConnected);
+        connect(server, &Server::clientDisconnect, this, &ServerService::onClientDisconnected);
+        connect(server, &Server::newMessage, this, &ServerService::onMessageReceived);
+        connect(server, &Server::moveReceived, this, &ServerService::onMoveReceived);
+        connect(server, &Server::tokensReceived, this, &ServerService::onTokensReceived);
+        connect(server, &Server::tokenBagReceived, this, &ServerService::onTokenBagReceived);
+        connect(server, &Server::stopServer, this, &ServerService::onStopServer);
     }
 
     return server->getCurrentPort();
@@ -116,17 +116,17 @@ void ServerService::addNewPlayer(Player *player)
     server->addNewPlayer(player);
 }
 
-void ServerService::on_newClientConnected(const QString &username)
+void ServerService::onNewClientConnected(const QString &username)
 {
     emit clientConnected(username);
 }
 
-void ServerService::on_clientDisconnected()
+void ServerService::onClientDisconnected()
 {
     emit clientDisconnected();
 }
 
-void ServerService::on_messageReceived(const QString &type, const QString &content,
+void ServerService::onMessageReceived(const QString &type, const QString &content,
                                        const QString &username, QTcpSocket *sender)
 {
     if (type == "message")
@@ -154,7 +154,7 @@ void ServerService::on_messageReceived(const QString &type, const QString &conte
     }
 }
 
-void ServerService::on_moveReceived(const QString &type, const QVariantMap &contentMap,
+void ServerService::onMoveReceived(const QString &type, const QVariantMap &contentMap,
                                     QTcpSocket *sender)
 {
     QVariantMap messageData;
@@ -167,7 +167,7 @@ void ServerService::on_moveReceived(const QString &type, const QVariantMap &cont
     server->sendMessageToAllClientsExcept(jsonString, sender);
 }
 
-void ServerService::on_tokensReceived(const QString &type, const QVariantList &contentList,
+void ServerService::onTokensReceived(const QString &type, const QVariantList &contentList,
                                       QTcpSocket *sender)
 {
     QVariantMap map;
@@ -180,7 +180,7 @@ void ServerService::on_tokensReceived(const QString &type, const QVariantList &c
     server->sendMessageToAllClientsExcept(jsonString, sender);
 }
 
-void ServerService::on_tokenBagReceived(const QString &type, const QVariantList &contentList,
+void ServerService::onTokenBagReceived(const QString &type, const QVariantList &contentList,
                                         QTcpSocket *sender)
 {
     QVariantMap map;
@@ -216,12 +216,12 @@ void ServerService::setHostSocket(QTcpSocket *newHostSocket)
     hostSocket = newHostSocket;
 }
 
-void ServerService::on_stopServerRequested()
+void ServerService::onStopServerRequested()
 {
-    server->on_stopServer();
+    server->onStopServer();
 }
 
-void ServerService::on_stopServer()
+void ServerService::onStopServer()
 {
     delete server;
     server = nullptr;

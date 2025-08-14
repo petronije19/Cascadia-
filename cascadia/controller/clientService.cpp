@@ -19,10 +19,10 @@ void ClientService::connectToServer(const QString &hostAddress, quint16 port,
     {
         client = new Client(hostAddress, port, username);
 
-        connect(client, &Client::clientConnected, this, &ClientService::on_connectedToServer);
+        connect(client, &Client::clientConnected, this, &ClientService::onConnectedToServer);
         connect(client, &Client::clientDisconnected, this,
-                &ClientService::on_disconnectedFromServer);
-        connect(client, &Client::messageReceived, this, &ClientService::on_messageReceived);
+                &ClientService::onDisconnectedFromServer);
+        connect(client, &Client::messageReceived, this, &ClientService::onMessageReceived);
     }
 }
 
@@ -49,21 +49,21 @@ auto ClientService::getClient() const -> Client *
     return client;
 }
 
-void ClientService::on_connectedToServer()
+void ClientService::onConnectedToServer()
 {
     emit connectedToServer();
 }
 
-void ClientService::on_disconnectedFromServer()
+void ClientService::onDisconnectedFromServer()
 {
     emit disconnectedFromServer();
     delete client;
     client = nullptr;
 }
 
-void ClientService::on_clientDisconnected()
+void ClientService::onClientDisconnected()
 {
-    client->on_disconnectClient();
+    client->onDisconnectClient();
     delete client;
     client = nullptr;
 }
@@ -127,7 +127,7 @@ void ClientService::sendAllTokens(const QVector<QString> &tokenBag)
     client->sendMessage(jsonString);
 }
 
-void ClientService::on_messageReceived(const QByteArray &data)
+void ClientService::onMessageReceived(const QByteArray &data)
 {
     QJsonDocument doc = QJsonDocument::fromJson(data);
     if (!doc.isObject())
@@ -163,7 +163,7 @@ void ClientService::on_messageReceived(const QByteArray &data)
 
     if (type == "disconnect")
     {
-        client->on_disconnectedFromServer();
+        client->onDisconnectedFromServer();
     }
 
     else if (type == "message")

@@ -57,7 +57,7 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent) : QObject{pa
 
                                     QString username = json["content"].toString();
 
-                                    on_clientConnecting(username, clientSocket);
+                                    onClientConnecting(username, clientSocket);
                                 }
                                 else if (json.contains("type") && json["type"].toString() == "move")
                                 {
@@ -166,11 +166,11 @@ auto Server::isStarted() const -> bool
     return this->_isStarted;
 }
 
-void Server::on_clientConnecting(const QString &username, QTcpSocket *clientSocket)
+void Server::onClientConnecting(const QString &username, QTcpSocket *clientSocket)
 {
     numClients++;
 
-    connect(clientSocket, &QTcpSocket::disconnected, this, &Server::on_clientDisconnected);
+    connect(clientSocket, &QTcpSocket::disconnected, this, &Server::onClientDisconnected);
 
     clients.append(clientSocket);
     usernames.append(username);
@@ -178,7 +178,7 @@ void Server::on_clientConnecting(const QString &username, QTcpSocket *clientSock
     emit newClientConnected(username);
 }
 
-void Server::on_clientDisconnected()
+void Server::onClientDisconnected()
 {
     numClients--;
     emit clientDisconnect();
@@ -209,7 +209,7 @@ auto Server::getCurrentPort() const -> quint16
     return currentPort;
 }
 
-void Server::on_stopServer()
+void Server::onStopServer()
 {
     for (QTcpSocket *client : clients)
     {

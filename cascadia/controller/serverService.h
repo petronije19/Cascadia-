@@ -44,18 +44,18 @@ class ServerService : public QObject
     void allPlayersReceived();
 
   public slots:
-    void on_stopServerRequested();
-    void on_stopServer();
+    void onStopServerRequested();
+    void onStopServer();
 
   private slots:
-    void on_newClientConnected(const QString &username);
-    void on_clientDisconnected();
-    void on_messageReceived(const QString &type, const QString &content, const QString &username,
+    void onNewClientConnected(const QString &username);
+    void onClientDisconnected();
+    void onMessageReceived(const QString &type, const QString &content, const QString &username,
                             QTcpSocket *sender);
-    void on_moveReceived(const QString &type, const QVariantMap &contentMap, QTcpSocket *sender);
-    void on_tokensReceived(const QString &type, const QVariantList &contentList,
+    void onMoveReceived(const QString &type, const QVariantMap &contentMap, QTcpSocket *sender);
+    void onTokensReceived(const QString &type, const QVariantList &contentList,
                            QTcpSocket *sender);
-    void on_tokenBagReceived(const QString &type, const QVariantList &contentList,
+    void onTokenBagReceived(const QString &type, const QVariantList &contentList,
                              QTcpSocket *sender);
 
   private:

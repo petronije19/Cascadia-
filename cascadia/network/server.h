@@ -39,11 +39,11 @@ class Server : public QObject
     void stopServer();
 
   public slots:
-    void on_stopServer();
+    void onStopServer();
 
   private slots:
-    void on_clientConnecting(const QString &username, QTcpSocket *clientSocket);
-    void on_clientDisconnected();
+    void onClientConnecting(const QString &username, QTcpSocket *clientSocket);
+    void onClientDisconnected();
 
   private:
     QTcpServer           *server;

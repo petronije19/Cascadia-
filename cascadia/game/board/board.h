@@ -101,8 +101,8 @@ class Board : public QObject
     HexagonGrid *getGrid() const;
 
   public slots:
-    void on_messageReceived(const QString &username, const QString &message);
-    void on_turnStart();
+    void onMessageReceived(const QString &username, const QString &message);
+    void onTurnStart();
 
   signals:
     void messageEntered(const QString &message);

@@ -56,14 +56,14 @@ void Controller::createLobby(const QString &username)
             [this]()
             {
                 serverService->startMultiplayerGame();
-                on_startMultiplayerGame();
+                onStartMultiplayerGame();
             });
 
     connect(serverService, &ServerService::clientConnected, lobbyView, &LobbyView::addClientToList);
     connect(serverService, &ServerService::clientDisconnected, lobbyView, &LobbyView::removeClient);
     connect(serverService, &ServerService::serverStopped, mainWindow, &MainWindow::backToMainMenu);
     connect(lobbyView, &LobbyView::stopServer, serverService,
-            &ServerService::on_stopServerRequested);
+            &ServerService::onStopServerRequested);
 
     currentPort = serverService->startServer();
 
@@ -86,19 +86,19 @@ void Controller::joinLobby()
     clientService = new ClientService();
     lobbyView->renderConnectToHostView();
 
-    connect(lobbyView, &LobbyView::usernameChanged, this, &Controller::on_usernameChanged);
+    connect(lobbyView, &LobbyView::usernameChanged, this, &Controller::onUsernameChanged);
     connect(lobbyView, &LobbyView::connectToServer, clientService, &ClientService::connectToServer);
     connect(lobbyView, &LobbyView::cancelWaiting, clientService,
-            &ClientService::on_clientDisconnected);
+            &ClientService::onClientDisconnected);
 
-    connect(clientService, &ClientService::startGame, this, &Controller::on_startMultiplayerGame);
+    connect(clientService, &ClientService::startGame, this, &Controller::onStartMultiplayerGame);
     connect(clientService, &ClientService::connectedToServer, lobbyView,
             &LobbyView::renderClientWaitingView);
     connect(clientService, &ClientService::disconnectedFromServer, lobbyView,
             &LobbyView::returnToMainMenu);
 }
 
-void Controller::on_usernameChanged(const QString &username)
+void Controller::onUsernameChanged(const QString &username)
 {
     m_username = username;
 }
@@ -131,14 +131,14 @@ void Controller::startSinglePlayerGame()
     board->showGrid(player->hexagonGrid());
 }
 
-void Controller::on_startMultiplayerGame()
+void Controller::onStartMultiplayerGame()
 {
-    connect(clientService, &ClientService::playersReceived, this, &Controller::on_playersReceived);
-    connect(clientService, &ClientService::gameInitialized, this, &Controller::on_gameInitialized);
-    connect(clientService, &ClientService::moveReceived, this, &Controller::on_moveReceived);
-    connect(clientService, &ClientService::tokensChanged, this, &Controller::on_tokensChanged);
+    connect(clientService, &ClientService::playersReceived, this, &Controller::onPlayersReceived);
+    connect(clientService, &ClientService::gameInitialized, this, &Controller::onGameInitialized);
+    connect(clientService, &ClientService::moveReceived, this, &Controller::onMoveReceived);
+    connect(clientService, &ClientService::tokensChanged, this, &Controller::onTokensChanged);
     connect(clientService, &ClientService::tokenBagReceived, this,
-            &Controller::on_tokenBagReceived);
+            &Controller::onTokenBagReceived);
 
     if (!serverService)
     {
@@ -178,7 +178,7 @@ void Controller::startHostGame()
     board->setCurrentPlayer(m_player);
     mainWindow->setBoard(board);
 
-    connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
+    connect(clientService, &ClientService::messageReceived, board, &Board::onMessageReceived);
     connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
     game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board,
@@ -188,7 +188,7 @@ void Controller::startHostGame()
     auto *gameGui = new GameGui(game);
     gameGui->setupUi();
 
-    connect(game, &Game::turnStart, board, &Board::on_turnStart);
+    connect(game, &Game::turnStart, board, &Board::onTurnStart);
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
     connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
     connect(game, &Game::tokensReplaced, clientService, &ClientService::sendTokens);
@@ -249,7 +249,7 @@ void Controller::startClientGame()
     lobbyView->renderStartGameView();
 }
 
-void Controller::on_playersReceived(QVector<PlayerData> &playerDataList)
+void Controller::onPlayersReceived(QVector<PlayerData> &playerDataList)
 {
     for (const auto &playerData : playerDataList)
     {
@@ -268,7 +268,7 @@ void Controller::on_playersReceived(QVector<PlayerData> &playerDataList)
     emit playersReceived();
 }
 
-void Controller::on_gameInitialized(QVector<Tile> &allTiles, QVector<QString> &allTokens,
+void Controller::onGameInitialized(QVector<Tile> &allTiles, QVector<QString> &allTokens,
                                     QVector<Tile>    &currentTiles,
                                     QVector<QString> &currentTokensNames)
 {
@@ -291,7 +291,7 @@ void Controller::on_gameInitialized(QVector<Tile> &allTiles, QVector<QString> &a
     setCurrentTiles(currentTiles);
     setCurrentTokens(currentTokensNames);
 
-    connect(clientService, &ClientService::messageReceived, board, &Board::on_messageReceived);
+    connect(clientService, &ClientService::messageReceived, board, &Board::onMessageReceived);
     connect(board, &Board::messageEntered, clientService, &ClientService::sendMessageToServer);
 
     QVector<Tile>    m_allTiles  = allTiles;
@@ -304,24 +304,24 @@ void Controller::on_gameInitialized(QVector<Tile> &allTiles, QVector<QString> &a
     auto *gameGui = new GameGui(game);
     gameGui->setupUi();
 
-    connect(game, &Game::turnStart, board, &Board::on_turnStart);
+    connect(game, &Game::turnStart, board, &Board::onTurnStart);
     connect(game, &Game::nextTurn, clientService, &ClientService::sendMove);
     connect(game, &Game::duplicateReplaced, clientService, &ClientService::sendTokens);
     connect(game, &Game::tokensReplaced, clientService, &ClientService::sendTokens);
     connect(game, &Game::tokensShuffled, clientService, &ClientService::sendAllTokens);
 }
 
-void Controller::on_moveReceived(const Turn &turn)
+void Controller::onMoveReceived(const Turn &turn)
 {
     game->processOpponentMove(turn);
 }
 
-void Controller::on_tokensChanged(const QVector<QString> &newTokens)
+void Controller::onTokensChanged(const QVector<QString> &newTokens)
 {
     game->changeTokens(newTokens);
 }
 
-void Controller::on_tokenBagReceived(const QVector<QString> &tokenBag)
+void Controller::onTokenBagReceived(const QVector<QString> &tokenBag)
 {
     game->setAllTokens(tokenBag);
 }

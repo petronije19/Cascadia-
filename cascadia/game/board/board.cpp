@@ -780,7 +780,7 @@ auto Board::createChatBox() -> QGraphicsView *
     return view;
 }
 
-void Board::on_messageReceived(const QString &username, const QString &message)
+void Board::onMessageReceived(const QString &username, const QString &message)
 {
     if (chatBox)
     {
@@ -793,7 +793,7 @@ void Board::on_messageReceived(const QString &username, const QString &message)
     }
 }
 
-void Board::on_turnStart()
+void Board::onTurnStart()
 {
     if (!container || !turnLabel || !flashAnimation)
         return;

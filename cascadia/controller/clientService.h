@@ -38,16 +38,16 @@ class ClientService : public QObject
     void tokenBagReceived(const QVector<QString> &newTokens);
 
   public slots:
-    void on_disconnectedFromServer();
-    void on_clientDisconnected();
+    void onDisconnectedFromServer();
+    void onClientDisconnected();
     void sendPlayersReceived();
     void sendMove(const Turn &turn);
     void sendTokens(const QVector<QString> &newTokens);
     void sendAllTokens(const QVector<QString> &newTokens);
 
   private slots:
-    void on_connectedToServer();
-    void on_messageReceived(const QByteArray &data);
+    void onConnectedToServer();
+    void onMessageReceived(const QByteArray &data);
 
   private:
     Client *client;

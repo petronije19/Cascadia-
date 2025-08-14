@@ -42,15 +42,15 @@ class Controller : public QObject
   public slots:
     void createLobby(const QString &username);
     void joinLobby();
-    void on_usernameChanged(const QString &username);
-    void on_startMultiplayerGame();
+    void onUsernameChanged(const QString &username);
+    void onStartMultiplayerGame();
 
-    void on_playersReceived(QVector<PlayerData> &playerDataList);
-    void on_gameInitialized(QVector<Tile> &allTiles, QVector<QString> &allTokens,
+    void onPlayersReceived(QVector<PlayerData> &playerDataList);
+    void onGameInitialized(QVector<Tile> &allTiles, QVector<QString> &allTokens,
                             QVector<Tile> &currentTiles, QVector<QString> &currentTokensNames);
-    void on_moveReceived(const Turn &turn);
-    void on_tokensChanged(const QVector<QString> &newTokens);
-    void on_tokenBagReceived(const QVector<QString> &newTokens);
+    void onMoveReceived(const Turn &turn);
+    void onTokensChanged(const QVector<QString> &newTokens);
+    void onTokenBagReceived(const QVector<QString> &newTokens);
     void initialize();
 
   private:
