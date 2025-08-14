@@ -7,10 +7,10 @@ Turn::Turn() = default;
 
 Turn::Turn(TileData *tileData, TileData *placedTokenTileData, const QString &placedToken,
            int playerId, TileData *newTile, QString newToken, int selectedTileIndex,
-           int selectedTokenIndex)
+           int selectedTokenIndex, int pinecone)
     : placedTileData(tileData), placedTokenTileData(placedTokenTileData),
       newToken(std::move(newToken)), selectedTileIndex(selectedTileIndex),
-      selectedTokenIndex(selectedTokenIndex)
+      selectedTokenIndex(selectedTokenIndex), pinecone(pinecone)
 {
 }
 
@@ -18,7 +18,7 @@ Turn::Turn(const Turn &other)
     : placedTileData(other.placedTileData), placedTokenTileData(other.placedTokenTileData),
       placedToken(other.placedToken), playerId(other.playerId), newTile(other.newTile),
       newToken(other.newToken), selectedTileIndex(other.selectedTileIndex),
-      selectedTokenIndex(other.selectedTokenIndex)
+      selectedTokenIndex(other.selectedTokenIndex), pinecone(other.pinecone)
 {
 }
 
@@ -55,6 +55,7 @@ auto Turn::toVariant() const -> QVariant
     map.insert("placedToken", placedToken);
     map.insert("newToken", newToken);
     map.insert("selectedTokenIndex", selectedTokenIndex);
+    map.insert("pinecone", pinecone);
 
     return map;
 }
@@ -81,6 +82,7 @@ void Turn::fromVariant(const QVariant &variant)
     placedToken        = map.value("placedToken").toString();
     newToken           = map.value("newToken").toString();
     selectedTokenIndex = map.value("selectedTokenIndex").toInt();
+    pinecone           = map.value("pinecone").toInt();
 }
 
 void Turn::print()
@@ -146,6 +148,11 @@ void Turn::setSelectedTokenIndex(int newSelectedTokenIndex)
     selectedTokenIndex = newSelectedTokenIndex;
 }
 
+void Turn::setPinecone(int newPinecone)
+{
+    pinecone = newPinecone;
+}
+
 auto Turn::getPlacedTileData() const -> TileData *
 {
     return placedTileData;
@@ -184,4 +191,9 @@ auto Turn::getNewToken() const -> QString
 auto Turn::getSelectedTokenIndex() const -> int
 {
     return selectedTokenIndex;
+}
+
+auto Turn::getPinecone() const -> int
+{
+    return pinecone;
 }

@@ -301,6 +301,8 @@ void Game::processTurnEnd()
     m_turn->setSelectedTileIndex(m_currentSelectedTileIndex);
     m_turn->setSelectedTokenIndex(m_currentSelectedTokenIndex);
 
+    m_turn->setPinecone(m_currentPlayer->pineconeNumber());
+
     m_turnsLeft--;
     m_board->getTurnsLeftLabel()->setText("Turns left:  " + QString::number(m_turnsLeft));
 
@@ -396,6 +398,8 @@ void Game::processOpponentMove(const Turn &turn)
 
     tiles[turn.getPlacedTokenTileData()->getRow()][turn.getPlacedTokenTileData()->getCol()]
         ->setTileData(*turn.getPlacedTokenTileData());
+
+    player->setPineconeNumber(turn.getPinecone());
 
     // The last move of the last player
     if (m_turnsLeft == 0 && ((turn.getPlayerId() + 1) % numPlayers) == 0)

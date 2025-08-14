@@ -10,7 +10,7 @@ class Turn : public Serializable
     Turn();
     Turn(TileData *tileData, TileData *placedTokenTileData, const QString &placedToken,
          int playerId, TileData *newTile, QString newToken, int selectedTileIndex,
-         int selectedTokenIndex);
+         int selectedTokenIndex, int pinecone);
     Turn(const Turn &other);
     ~Turn();
 
@@ -38,6 +38,9 @@ class Turn : public Serializable
     QString   getNewToken() const;
     int       getSelectedTokenIndex() const;
 
+    int getPinecone() const;
+    void setPinecone(int newPinecone);
+
   private:
     TileData *placedTileData;
     TileData *placedTokenTileData;
@@ -48,6 +51,7 @@ class Turn : public Serializable
     QString   newToken;
     int       selectedTokenIndex;
     bool      ownsData = false;
+    int       pinecone;
 };
 
 #endif // TURN_H
