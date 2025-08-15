@@ -14,7 +14,7 @@
 - Na kraju igre, boduju se povezane oblasti staništa i pravilno raspoređeni životinjski tokeni. Dodatne poene možete osvojiti za najveće povezane pejzaže ili ispunjavanje specijalnih uslova. Igra se završava kada svi igrači popune svoje table, a pobedu odnosi onaj ko sakupi najviše poena i napravi najuravnoteženiji i najlepši ekosistem. :evergreen_tree: :paw_prints:
 
 ## Demo snimak projekta:
-- link: 
+- link: [Demo snimak](https://www.youtube.com/watch?v=hZ-I51Mk_H0)
 
 ## Okruženje:
 - [![qtCreator](https://img.shields.io/badge/IDE-Qt_Creator-olivia)](https://www.qt.io/download) <br>
