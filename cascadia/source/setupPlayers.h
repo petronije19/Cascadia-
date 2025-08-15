@@ -7,20 +7,20 @@
 #include <QVector>
 #include <map>
 
-class SetupPlayers{
+class SetupPlayers {
 public:
-    SetupPlayers(QVector<Player*>& players);
+  SetupPlayers(QVector<Player *> &players);
 
-    void setupPlayerOrder();
+  void setupPlayerOrder();
 
-    std::map<int, QVector<Tile>> setupStartingTiles();
-    void generateTileData(Player* player, QVector<Tile>& startingTiles);
+  std::map<int, QVector<Tile>> setupStartingTiles();
+  void generateTileData(Player *player, QVector<Tile> &startingTiles);
 
-    QVector<Player*> playerOrder() const;
+  QVector<Player *> playerOrder() const;
 
 private:
-    int m_numOfPlayers;
-    QVector<Player*> m_playerOrder;
+  int m_numOfPlayers;
+  QVector<Player *> m_playerOrder;
 };
 
 #endif // SETUPPLAYERS_H

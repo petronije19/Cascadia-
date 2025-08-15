@@ -1,25 +1,24 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include "controller.h"
 #include "board.h"
+#include "clientservice.h"
+#include "controller.h"
 #include "lobbyView.h"
 #include "serverservice.h"
-#include "clientservice.h"
 #include "settings.h"
 
-#include <QMainWindow>
-#include <QVBoxLayout>
+#include "controller.h"
+#include <QDialog>
+#include <QFileInfo>
 #include <QGraphicsScene>
 #include <QGraphicsView>
-#include <QPushButton>
 #include <QLabel>
-#include <QDialog>
-#include <QVBoxLayout>
+#include <QMainWindow>
 #include <QObject>
-#include <QFileInfo>
+#include <QPushButton>
+#include <QVBoxLayout>
 #include <QVector>
-#include "controller.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -30,48 +29,46 @@ QT_END_NAMESPACE
 class Controller;
 class LobbyView;
 
-class MainWindow : public QMainWindow
-{
-    Q_OBJECT
+class MainWindow : public QMainWindow {
+  Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
-    QString getBackgroundColor() const;
-    QString getButtonStyle() const;
-    Ui::CascadiaGame* getUi() const;
-    Settings *getSettings() const;
-    QString showDialogForUsername();
+  MainWindow(QWidget *parent = nullptr);
+  ~MainWindow();
+  QString getBackgroundColor() const;
+  QString getButtonStyle() const;
+  Ui::CascadiaGame *getUi() const;
+  Settings *getSettings() const;
+  QString showDialogForUsername();
 
-    // quint16 getCurrentPort() const;
-    void setController(Controller *controller);
+  // quint16 getCurrentPort() const;
+  void setController(Controller *controller);
 
-    Board *getBoard() const;
-    void setBoard(Board*);
+  Board *getBoard() const;
+  void setBoard(Board *);
 
 public slots:
-    void backToMainMenu();
-    void onCreateLobbyClicked();
-
+  void backToMainMenu();
+  void onCreateLobbyClicked();
 
 private slots:
-    void singlePlayer();
-    void multiPlayer();
-    void displayRules();
-    void settingsWindow();
-    void exitGame();
+  void singlePlayer();
+  void multiPlayer();
+  void displayRules();
+  void settingsWindow();
+  void exitGame();
 
 private:
-    Ui::CascadiaGame *ui;
-    Settings *settings;
-    Board *board;
-    Controller *controller;
-    QString backgroundColor;
-    QString buttonStyle;
+  Ui::CascadiaGame *ui;
+  Settings *settings;
+  Board *board;
+  Controller *controller;
+  QString backgroundColor;
+  QString buttonStyle;
 
-    void setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& buttons);
-    void connectButtons(QVector<QPushButton*>& buttons);
+  void setupMainMenu(QWidget *currentWidget, QVector<QPushButton *> &buttons);
+  void connectButtons(QVector<QPushButton *> &buttons);
 
-    friend class LobbyView;
+  friend class LobbyView;
 };
 #endif // MAINWINDOW_H

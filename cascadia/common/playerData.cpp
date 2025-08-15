@@ -2,49 +2,46 @@
 
 PlayerData::PlayerData() {}
 
-PlayerData::PlayerData(int id, const QString &name, const QVector<TileData> &tiles)
+PlayerData::PlayerData(int id, const QString &name,
+                       const QVector<TileData> &tiles)
     : playerId(id), playerName(name), centralTiles(tiles) {}
 
-int PlayerData::getPlayerId() const {
-    return playerId;
-}
+int PlayerData::getPlayerId() const { return playerId; }
 
-const QString &PlayerData::getPlayerName() const {
-    return playerName;
-}
+const QString &PlayerData::getPlayerName() const { return playerName; }
 
 const QVector<TileData> &PlayerData::getCentralTiles() const {
-    return centralTiles;
+  return centralTiles;
 }
 
 QVariant PlayerData::toVariant() const {
 
-    QVariantMap map;
-    map["playerId"] = playerId;
-    map["playerName"] = playerName;
+  QVariantMap map;
+  map["playerId"] = playerId;
+  map["playerName"] = playerName;
 
-    QVariantList tilesList;
-    for (const auto& tile : centralTiles) {
-        tilesList.append(tile.toVariant());
-    }
-    map["centralTiles"] = tilesList;
+  QVariantList tilesList;
+  for (const auto &tile : centralTiles) {
+    tilesList.append(tile.toVariant());
+  }
+  map["centralTiles"] = tilesList;
 
-    return map;
+  return map;
 }
 
 void PlayerData::fromVariant(const QVariant &variant) {
 
-    QVariantMap map = variant.toMap();
-    playerId = map["playerId"].toInt();
-    playerName = map["playerName"].toString();
+  QVariantMap map = variant.toMap();
+  playerId = map["playerId"].toInt();
+  playerName = map["playerName"].toString();
 
-    // qDeleteAll(centralTiles);
-    centralTiles.clear();
-    QVariantList centralTilesList = map["centralTiles"].toList();
+  // qDeleteAll(centralTiles);
+  centralTiles.clear();
+  QVariantList centralTilesList = map["centralTiles"].toList();
 
-    for (const QVariant& centralTile : centralTilesList) {
-        TileData tileData;
-        tileData.fromVariant(centralTile);
-        centralTiles.append(tileData);
-    }
+  for (const QVariant &centralTile : centralTilesList) {
+    TileData tileData;
+    tileData.fromVariant(centralTile);
+    centralTiles.append(tileData);
+  }
 }
