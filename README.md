@@ -1,7 +1,7 @@
 # Cascadia++
 
 <br>
-![CASCADIA](cascadia/source/resources/cascadia.jpg)
+![CASCADIA](cascadia/resources/cascadia.jpg)
 <br>
 
 
