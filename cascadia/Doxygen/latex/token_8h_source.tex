@@ -1,0 +1,50 @@
+\doxysection{token.\+h}
+\hypertarget{token_8h_source}{}\label{token_8h_source}\index{source/token.h@{source/token.h}}
+\mbox{\hyperlink{token_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ TOKEN\_H}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ TOKEN\_H}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{serializable_8h}{serializable.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QGraphicsEllipseItem>}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QGraphicsSceneMouseEvent>}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <QPixmap>}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <QStringList>}}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00011}\mbox{\hyperlink{classToken}{00011}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classToken}{Token}}\ :\ \textcolor{keyword}{public}\ QObject,\ \textcolor{keyword}{public}\ QGraphicsEllipseItem,\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classSerializable}{Serializable}}\ \{}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00012}00012\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00013}00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00014}00014\ \ \ \mbox{\hyperlink{classToken_aa3c5868ba4115f3189df6b2ac5b36f39}{Token}}();}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00015}00015\ \ \ \mbox{\hyperlink{classToken_aa3c5868ba4115f3189df6b2ac5b36f39}{Token}}(\textcolor{keywordtype}{int}\ i);}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00017}00017\ \ \ QVariant\ \mbox{\hyperlink{classToken_a54fef150043ce00b47899434fe25c844}{toVariant}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00018}00018\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a4a73bb1ceb42ea6c6ce4ef27df2b76a8}{fromVariant}}(\textcolor{keyword}{const}\ QVariant\ \&variant)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00020}00020\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a9e147fc0257b82eb8c0f350d10a6cc01}{drawToken}}(QGraphicsScene\ *scene);}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00021}00021\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a1269ea73b99420cfaec2560362571c5b}{displayTokenImage}}(\textcolor{keyword}{const}\ QString\ \&\mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{animal}});}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00023}00023\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classToken_a6246adb9e44a086fc004d6bd4d34b3f4}{getIndex}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00025}00025\ \ \ QString\ \mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{animal}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00026}00026\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a9d144d8f58c64a6693b141188220285a}{setAnimal}}(\textcolor{keyword}{const}\ QString\ \&newAnimal);}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00028}00028\ signals:}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00029}\mbox{\hyperlink{classToken_a2d895dbc8bd77dd80dae05185429f6f6}{00029}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a2d895dbc8bd77dd80dae05185429f6f6}{tokenClicked}}(\mbox{\hyperlink{classToken}{Token}}\ *token);}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00031}00031\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00032}00032\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a8223f8019b2947177931e6f7fa27f228}{mousePressEvent}}(QGraphicsSceneMouseEvent\ *event)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00034}00034\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00035}00035\ \ \ \textcolor{keywordtype}{int}\ index;}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00036}00036\ \ \ \textcolor{keywordtype}{float}\ radius;}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00037}00037\ \ \ QPixmap\ currentImage;}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00038}00038\ \ \ QGraphicsPixmapItem\ *pixmapItem;}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00039}00039\ \ \ QString\ m\_animal;}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00041}00041\ \ \ \textcolor{keywordtype}{void}\ initPixmap();}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00042}00042\ \};}
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{token_8h_source_l00044}00044\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ TOKEN\_H}}
+
+\end{DoxyCode}

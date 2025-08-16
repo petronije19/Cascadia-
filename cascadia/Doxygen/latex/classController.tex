@@ -1,0 +1,254 @@
+\doxysection{Controller Class Reference}
+\hypertarget{classController}{}\label{classController}\index{Controller@{Controller}}
+
+
+{\ttfamily \#include $<$controller.\+h$>$}
+
+
+
+Inheritance diagram for Controller\+:
+% FIG 0
+
+
+Collaboration diagram for Controller\+:
+% FIG 1
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classController_a59067e9544c842b51ce25330f4689f90}{create\+Lobby}} (const QString \&username)
+\item 
+void \mbox{\hyperlink{classController_ab2593817a6b83c57320ba60b743aa1b6}{join\+Lobby}} ()
+\item 
+void \mbox{\hyperlink{classController_ac4aad9f80f1f47ab6b1e5173a33465cf}{on\+\_\+username\+Changed}} (const QString \&username)
+\item 
+void \mbox{\hyperlink{classController_a1a6d5a1e38a672885d4564550615d60b}{on\+\_\+start\+Multiplayer\+Game}} ()
+\item 
+void \mbox{\hyperlink{classController_aff0388716bfb09cc677f5d01e917b723}{on\+\_\+players\+Received}} (QVector$<$ \mbox{\hyperlink{classPlayerData}{Player\+Data}} $>$ \&player\+Data\+List)
+\item 
+void \mbox{\hyperlink{classController_a0c1662f6f2e07aa025bc1e33c885662c}{on\+\_\+game\+Initialized}} (QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&all\+Tiles, QVector$<$ QString $>$ \&all\+Tokens, QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&current\+Tiles, QVector$<$ QString $>$ \&current\+Tokens\+Names, QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ \&current\+Tokens)
+\item 
+void \mbox{\hyperlink{classController_a031d682537775e1f293442c79a3592da}{on\+\_\+move\+Received}} (const \mbox{\hyperlink{classTurn}{Turn}} \&turn)
+\item 
+void \mbox{\hyperlink{classController_a6732dbc55743116e0ad4ba745b4a7071}{on\+\_\+tokens\+Changed}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\item 
+void \mbox{\hyperlink{classController_aedfa3454891d158172341933c6094932}{on\+\_\+token\+Bag\+Received}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\item 
+void \mbox{\hyperlink{classController_a28d5755bc8fed07cebd88f857f0f83df}{initialize}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classController_a5f317875ff4d1ce77f9656397b37da35}{players\+Received}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classController_af888a35f7a377692726d81332edf08ab}{Controller}} (QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\mbox{\hyperlink{classController_a0ab87934c4f7a266cfdb86e0f36bc1b5}{\texorpdfstring{$\sim$}{\string~}\+Controller}} ()
+\item 
+void \mbox{\hyperlink{classController_a9137a9b9a2d5aa500c7e11e22ee9a9a3}{start\+Single\+Player\+Game}} ()
+\item 
+void \mbox{\hyperlink{classController_a5c99b296037f4432f173c73b14b490bd}{start\+Host\+Game}} ()
+\item 
+void \mbox{\hyperlink{classController_a31e6bac7593364dfc95c08d8d36183ef}{start\+Client\+Game}} ()
+\item 
+void \mbox{\hyperlink{classController_ae51d0d74c2959217a62b88fb74258e25}{set\+Current\+Tiles}} (const QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&new\+Current\+Tiles)
+\item 
+void \mbox{\hyperlink{classController_a1a7ecb77c66a1bc0921ba26ce679380e}{set\+Current\+Tokens}} (const QVector$<$ QString $>$ \&new\+Current\+Tokens)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{controller_8h_source_l00017}{17}} of file \mbox{\hyperlink{controller_8h_source}{controller.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classController_af888a35f7a377692726d81332edf08ab}\label{classController_af888a35f7a377692726d81332edf08ab} 
+\index{Controller@{Controller}!Controller@{Controller}}
+\index{Controller@{Controller}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{Controller()}{Controller()}}
+{\footnotesize\ttfamily Controller\+::\+Controller (\begin{DoxyParamCaption}\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00004}{4}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a0ab87934c4f7a266cfdb86e0f36bc1b5}\label{classController_a0ab87934c4f7a266cfdb86e0f36bc1b5} 
+\index{Controller@{Controller}!````~Controller@{\texorpdfstring{$\sim$}{\string~}Controller}}
+\index{````~Controller@{\texorpdfstring{$\sim$}{\string~}Controller}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Controller()}{\string~Controller()}}
+{\footnotesize\ttfamily Controller\+::\texorpdfstring{$\sim$}{\string~}\+Controller (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classController_a59067e9544c842b51ce25330f4689f90}\label{classController_a59067e9544c842b51ce25330f4689f90} 
+\index{Controller@{Controller}!createLobby@{createLobby}}
+\index{createLobby@{createLobby}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{createLobby}{createLobby}}
+{\footnotesize\ttfamily void Controller\+::create\+Lobby (\begin{DoxyParamCaption}\item[{const QString \&}]{username }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00032}{32}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a28d5755bc8fed07cebd88f857f0f83df}\label{classController_a28d5755bc8fed07cebd88f857f0f83df} 
+\index{Controller@{Controller}!initialize@{initialize}}
+\index{initialize@{initialize}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{initialize}{initialize}}
+{\footnotesize\ttfamily void Controller\+::initialize (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00221}{221}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_ab2593817a6b83c57320ba60b743aa1b6}\label{classController_ab2593817a6b83c57320ba60b743aa1b6} 
+\index{Controller@{Controller}!joinLobby@{joinLobby}}
+\index{joinLobby@{joinLobby}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{joinLobby}{joinLobby}}
+{\footnotesize\ttfamily void Controller\+::join\+Lobby (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00070}{70}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a0c1662f6f2e07aa025bc1e33c885662c}\label{classController_a0c1662f6f2e07aa025bc1e33c885662c} 
+\index{Controller@{Controller}!on\_gameInitialized@{on\_gameInitialized}}
+\index{on\_gameInitialized@{on\_gameInitialized}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{on\_gameInitialized}{on\_gameInitialized}}
+{\footnotesize\ttfamily void Controller\+::on\+\_\+game\+Initialized (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&}]{all\+Tiles,  }\item[{QVector$<$ QString $>$ \&}]{all\+Tokens,  }\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&}]{current\+Tiles,  }\item[{QVector$<$ QString $>$ \&}]{current\+Tokens\+Names,  }\item[{QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ \&}]{current\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00256}{256}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a031d682537775e1f293442c79a3592da}\label{classController_a031d682537775e1f293442c79a3592da} 
+\index{Controller@{Controller}!on\_moveReceived@{on\_moveReceived}}
+\index{on\_moveReceived@{on\_moveReceived}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{on\_moveReceived}{on\_moveReceived}}
+{\footnotesize\ttfamily void Controller\+::on\+\_\+move\+Received (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTurn}{Turn}} \&}]{turn }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00310}{310}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_aff0388716bfb09cc677f5d01e917b723}\label{classController_aff0388716bfb09cc677f5d01e917b723} 
+\index{Controller@{Controller}!on\_playersReceived@{on\_playersReceived}}
+\index{on\_playersReceived@{on\_playersReceived}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{on\_playersReceived}{on\_playersReceived}}
+{\footnotesize\ttfamily void Controller\+::on\+\_\+players\+Received (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classPlayerData}{Player\+Data}} $>$ \&}]{player\+Data\+List }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00235}{235}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a1a6d5a1e38a672885d4564550615d60b}\label{classController_a1a6d5a1e38a672885d4564550615d60b} 
+\index{Controller@{Controller}!on\_startMultiplayerGame@{on\_startMultiplayerGame}}
+\index{on\_startMultiplayerGame@{on\_startMultiplayerGame}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{on\_startMultiplayerGame}{on\_startMultiplayerGame}}
+{\footnotesize\ttfamily void Controller\+::on\+\_\+start\+Multiplayer\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00125}{125}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_aedfa3454891d158172341933c6094932}\label{classController_aedfa3454891d158172341933c6094932} 
+\index{Controller@{Controller}!on\_tokenBagReceived@{on\_tokenBagReceived}}
+\index{on\_tokenBagReceived@{on\_tokenBagReceived}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{on\_tokenBagReceived}{on\_tokenBagReceived}}
+{\footnotesize\ttfamily void Controller\+::on\+\_\+token\+Bag\+Received (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00322}{322}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a6732dbc55743116e0ad4ba745b4a7071}\label{classController_a6732dbc55743116e0ad4ba745b4a7071} 
+\index{Controller@{Controller}!on\_tokensChanged@{on\_tokensChanged}}
+\index{on\_tokensChanged@{on\_tokensChanged}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{on\_tokensChanged}{on\_tokensChanged}}
+{\footnotesize\ttfamily void Controller\+::on\+\_\+tokens\+Changed (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00316}{316}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_ac4aad9f80f1f47ab6b1e5173a33465cf}\label{classController_ac4aad9f80f1f47ab6b1e5173a33465cf} 
+\index{Controller@{Controller}!on\_usernameChanged@{on\_usernameChanged}}
+\index{on\_usernameChanged@{on\_usernameChanged}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{on\_usernameChanged}{on\_usernameChanged}}
+{\footnotesize\ttfamily void Controller\+::on\+\_\+username\+Changed (\begin{DoxyParamCaption}\item[{const QString \&}]{username }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00093}{93}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a5f317875ff4d1ce77f9656397b37da35}\label{classController_a5f317875ff4d1ce77f9656397b37da35} 
+\index{Controller@{Controller}!playersReceived@{playersReceived}}
+\index{playersReceived@{playersReceived}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{playersReceived}{playersReceived}}
+{\footnotesize\ttfamily void Controller\+::players\+Received (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classController_ae51d0d74c2959217a62b88fb74258e25}\label{classController_ae51d0d74c2959217a62b88fb74258e25} 
+\index{Controller@{Controller}!setCurrentTiles@{setCurrentTiles}}
+\index{setCurrentTiles@{setCurrentTiles}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{setCurrentTiles()}{setCurrentTiles()}}
+{\footnotesize\ttfamily void Controller\+::set\+Current\+Tiles (\begin{DoxyParamCaption}\item[{const QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&}]{new\+Current\+Tiles }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00332}{332}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a1a7ecb77c66a1bc0921ba26ce679380e}\label{classController_a1a7ecb77c66a1bc0921ba26ce679380e} 
+\index{Controller@{Controller}!setCurrentTokens@{setCurrentTokens}}
+\index{setCurrentTokens@{setCurrentTokens}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{setCurrentTokens()}{setCurrentTokens()}}
+{\footnotesize\ttfamily void Controller\+::set\+Current\+Tokens (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Current\+Tokens }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00328}{328}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a31e6bac7593364dfc95c08d8d36183ef}\label{classController_a31e6bac7593364dfc95c08d8d36183ef} 
+\index{Controller@{Controller}!startClientGame@{startClientGame}}
+\index{startClientGame@{startClientGame}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{startClientGame()}{startClientGame()}}
+{\footnotesize\ttfamily void Controller\+::start\+Client\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00233}{233}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a5c99b296037f4432f173c73b14b490bd}\label{classController_a5c99b296037f4432f173c73b14b490bd} 
+\index{Controller@{Controller}!startHostGame@{startHostGame}}
+\index{startHostGame@{startHostGame}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{startHostGame()}{startHostGame()}}
+{\footnotesize\ttfamily void Controller\+::start\+Host\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00145}{145}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+\Hypertarget{classController_a9137a9b9a2d5aa500c7e11e22ee9a9a3}\label{classController_a9137a9b9a2d5aa500c7e11e22ee9a9a3} 
+\index{Controller@{Controller}!startSinglePlayerGame@{startSinglePlayerGame}}
+\index{startSinglePlayerGame@{startSinglePlayerGame}!Controller@{Controller}}
+\doxysubsubsection{\texorpdfstring{startSinglePlayerGame()}{startSinglePlayerGame()}}
+{\footnotesize\ttfamily void Controller\+::start\+Single\+Player\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{controller_8cpp_source_l00097}{97}} of file \mbox{\hyperlink{controller_8cpp_source}{controller.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{controller_8h}{controller.\+h}}\item 
+source/\mbox{\hyperlink{controller_8cpp}{controller.\+cpp}}\end{DoxyCompactItemize}

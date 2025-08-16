@@ -1,0 +1,183 @@
+\doxysection{Token Class Reference}
+\hypertarget{classToken}{}\label{classToken}\index{Token@{Token}}
+
+
+{\ttfamily \#include $<$token.\+h$>$}
+
+
+
+Inheritance diagram for Token\+:
+% FIG 0
+
+
+Collaboration diagram for Token\+:
+% FIG 1
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classToken_a2d895dbc8bd77dd80dae05185429f6f6}{token\+Clicked}} (\mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*}token)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classToken_aa3c5868ba4115f3189df6b2ac5b36f39}{Token}} ()
+\item 
+\mbox{\hyperlink{classToken_a89dfe6e7c27cd80336eebb0c59889c92}{Token}} (int i)
+\item 
+QVariant \mbox{\hyperlink{classToken_a54fef150043ce00b47899434fe25c844}{to\+Variant}} () const override
+\item 
+void \mbox{\hyperlink{classToken_a4a73bb1ceb42ea6c6ce4ef27df2b76a8}{from\+Variant}} (const QVariant \&variant) override
+\item 
+void \mbox{\hyperlink{classToken_a9e147fc0257b82eb8c0f350d10a6cc01}{draw\+Token}} (QGraphics\+Scene \texorpdfstring{$\ast$}{*}scene)
+\item 
+void \mbox{\hyperlink{classToken_a1269ea73b99420cfaec2560362571c5b}{display\+Token\+Image}} (const QString \&\mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{animal}})
+\item 
+int \mbox{\hyperlink{classToken_a6246adb9e44a086fc004d6bd4d34b3f4}{get\+Index}} () const
+\item 
+QString \mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{animal}} () const
+\item 
+void \mbox{\hyperlink{classToken_a9d144d8f58c64a6693b141188220285a}{set\+Animal}} (const QString \&new\+Animal)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classSerializable}{Serializable}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classSerializable_a7a3c66ccf8a2a42ea7fb3c90b64ddda0}{\texorpdfstring{$\sim$}{\string~}\+Serializable}} ()=default
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classToken_a8223f8019b2947177931e6f7fa27f228}{mouse\+Press\+Event}} (QGraphics\+Scene\+Mouse\+Event \texorpdfstring{$\ast$}{*}event) override
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{token_8h_source_l00011}{11}} of file \mbox{\hyperlink{token_8h_source}{token.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classToken_aa3c5868ba4115f3189df6b2ac5b36f39}\label{classToken_aa3c5868ba4115f3189df6b2ac5b36f39} 
+\index{Token@{Token}!Token@{Token}}
+\index{Token@{Token}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{Token()}{Token()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Token\+::\+Token (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00007}{7}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a89dfe6e7c27cd80336eebb0c59889c92}\label{classToken_a89dfe6e7c27cd80336eebb0c59889c92} 
+\index{Token@{Token}!Token@{Token}}
+\index{Token@{Token}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{Token()}{Token()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Token\+::\+Token (\begin{DoxyParamCaption}\item[{int}]{i }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00009}{9}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}\label{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e} 
+\index{Token@{Token}!animal@{animal}}
+\index{animal@{animal}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{animal()}{animal()}}
+{\footnotesize\ttfamily QString Token\+::animal (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00064}{64}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a1269ea73b99420cfaec2560362571c5b}\label{classToken_a1269ea73b99420cfaec2560362571c5b} 
+\index{Token@{Token}!displayTokenImage@{displayTokenImage}}
+\index{displayTokenImage@{displayTokenImage}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{displayTokenImage()}{displayTokenImage()}}
+{\footnotesize\ttfamily void Token\+::display\+Token\+Image (\begin{DoxyParamCaption}\item[{const QString \&}]{animal }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00048}{48}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a9e147fc0257b82eb8c0f350d10a6cc01}\label{classToken_a9e147fc0257b82eb8c0f350d10a6cc01} 
+\index{Token@{Token}!drawToken@{drawToken}}
+\index{drawToken@{drawToken}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{drawToken()}{drawToken()}}
+{\footnotesize\ttfamily void Token\+::draw\+Token (\begin{DoxyParamCaption}\item[{QGraphics\+Scene \texorpdfstring{$\ast$}{*}}]{scene }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00039}{39}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a4a73bb1ceb42ea6c6ce4ef27df2b76a8}\label{classToken_a4a73bb1ceb42ea6c6ce4ef27df2b76a8} 
+\index{Token@{Token}!fromVariant@{fromVariant}}
+\index{fromVariant@{fromVariant}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{fromVariant()}{fromVariant()}}
+{\footnotesize\ttfamily void Token\+::from\+Variant (\begin{DoxyParamCaption}\item[{const QVariant \&}]{variant }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_ad1e7714fe2132e1b68e68761e60ba706}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00029}{29}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a6246adb9e44a086fc004d6bd4d34b3f4}\label{classToken_a6246adb9e44a086fc004d6bd4d34b3f4} 
+\index{Token@{Token}!getIndex@{getIndex}}
+\index{getIndex@{getIndex}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{getIndex()}{getIndex()}}
+{\footnotesize\ttfamily int Token\+::get\+Index (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00068}{68}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a8223f8019b2947177931e6f7fa27f228}\label{classToken_a8223f8019b2947177931e6f7fa27f228} 
+\index{Token@{Token}!mousePressEvent@{mousePressEvent}}
+\index{mousePressEvent@{mousePressEvent}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{mousePressEvent()}{mousePressEvent()}}
+{\footnotesize\ttfamily void Token\+::mouse\+Press\+Event (\begin{DoxyParamCaption}\item[{QGraphics\+Scene\+Mouse\+Event \texorpdfstring{$\ast$}{*}}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00058}{58}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a9d144d8f58c64a6693b141188220285a}\label{classToken_a9d144d8f58c64a6693b141188220285a} 
+\index{Token@{Token}!setAnimal@{setAnimal}}
+\index{setAnimal@{setAnimal}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{setAnimal()}{setAnimal()}}
+{\footnotesize\ttfamily void Token\+::set\+Animal (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Animal }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00066}{66}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+\Hypertarget{classToken_a2d895dbc8bd77dd80dae05185429f6f6}\label{classToken_a2d895dbc8bd77dd80dae05185429f6f6} 
+\index{Token@{Token}!tokenClicked@{tokenClicked}}
+\index{tokenClicked@{tokenClicked}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{tokenClicked}{tokenClicked}}
+{\footnotesize\ttfamily void Token\+::token\+Clicked (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*}}]{token }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classToken_a54fef150043ce00b47899434fe25c844}\label{classToken_a54fef150043ce00b47899434fe25c844} 
+\index{Token@{Token}!toVariant@{toVariant}}
+\index{toVariant@{toVariant}!Token@{Token}}
+\doxysubsubsection{\texorpdfstring{toVariant()}{toVariant()}}
+{\footnotesize\ttfamily QVariant Token\+::to\+Variant (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_a31ba5de4f9fc89876ecc757e4a302062}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{token_8cpp_source_l00019}{19}} of file \mbox{\hyperlink{token_8cpp_source}{token.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{token_8h}{token.\+h}}\item 
+source/\mbox{\hyperlink{token_8cpp}{token.\+cpp}}\end{DoxyCompactItemize}

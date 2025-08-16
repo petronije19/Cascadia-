@@ -1,0 +1,254 @@
+\doxysection{Server Class Reference}
+\hypertarget{classServer}{}\label{classServer}\index{Server@{Server}}
+
+
+{\ttfamily \#include $<$server.\+h$>$}
+
+
+
+Inheritance diagram for Server\+:
+% FIG 0
+
+
+Collaboration diagram for Server\+:
+% FIG 1
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classServer_aaa0a77df8552ba304ee3eaaf95917e66}{on\+\_\+stop\+Server}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classServer_a2bfb8487e16aa831f7d630f1193caae9}{new\+Client\+Connected}} (const QString \&username)
+\item 
+void \mbox{\hyperlink{classServer_a04ab439e72b1a44de6ad80fcf6fbecce}{client\+Disconnect}} ()
+\item 
+void \mbox{\hyperlink{classServer_a330584de3b1314a89ea192b548a7d380}{new\+Message}} (const QString \&type, const QString \&content, const QString \&username, QTcp\+Socket \texorpdfstring{$\ast$}{*}sender)
+\item 
+void \mbox{\hyperlink{classServer_aa47b0ba4994db41974c5f121e8c4d026}{move\+Received}} (const QString \&type, const QVariant\+Map \&, QTcp\+Socket \texorpdfstring{$\ast$}{*}sender)
+\item 
+void \mbox{\hyperlink{classServer_a91ecff12fa80198a0b2ce1fe67f42d49}{tokens\+Received}} (const QString \&type, const QVariant\+List \&, QTcp\+Socket \texorpdfstring{$\ast$}{*}sender)
+\item 
+void \mbox{\hyperlink{classServer_ac436ffd705ffa8039b75666b29bdfc26}{token\+Bag\+Received}} (const QString \&type, const QVariant\+List \&, QTcp\+Socket \texorpdfstring{$\ast$}{*}sender)
+\item 
+void \mbox{\hyperlink{classServer_a31d9bbeeaa6ced18c7096acd0b52c3ae}{stop\+Server}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classServer_a43de765b44f7b758b794a338f5be3c2c}{Server}} (quint16 start\+Port, quint16 end\+Port, QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\mbox{\hyperlink{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6}{\texorpdfstring{$\sim$}{\string~}\+Server}} ()
+\item 
+bool \mbox{\hyperlink{classServer_aa371b90315f9b310f2a868bf4200e578}{is\+Started}} () const
+\item 
+void \mbox{\hyperlink{classServer_a6d7d69f543345a655656d0ddc789fdd0}{print\+Server\+Address}} ()
+\item 
+void \mbox{\hyperlink{classServer_adeb2a5a96f32e60aadc766b7caf9ad62}{send\+Message\+To\+All\+Clients}} (const QString \&message)
+\item 
+void \mbox{\hyperlink{classServer_a9fbd0e07cf18daf9615dcb9036a6b56a}{send\+Message\+To\+All\+Clients\+Except}} (const QString \&message, QTcp\+Socket \texorpdfstring{$\ast$}{*}sender\+Socket)
+\item 
+void \mbox{\hyperlink{classServer_a1ce937952da0d1346cc42418096a7307}{add\+New\+Player}} (\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}player)
+\item 
+quint16 \mbox{\hyperlink{classServer_afeaa184cba874073684801e81a23154a}{get\+Current\+Port}} () const
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classServer_a1b3a60440d353446ba1ccf45074d2793}{get\+Usernames}} () const
+\item 
+QVector$<$ \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classServer_afed9389a5cec15075753cbab362af54d}{get\+Players}} () const
+\item 
+int \mbox{\hyperlink{classServer_a9b7f1576207ce2a95ba397f4a902208c}{get\+Num\+Clients}} () const
+\item 
+QString \mbox{\hyperlink{classServer_a23fef1566eb527560136caffb919912a}{get\+Host\+Address}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{server_8h_source_l00011}{11}} of file \mbox{\hyperlink{server_8h_source}{server.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classServer_a43de765b44f7b758b794a338f5be3c2c}\label{classServer_a43de765b44f7b758b794a338f5be3c2c} 
+\index{Server@{Server}!Server@{Server}}
+\index{Server@{Server}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{Server()}{Server()}}
+{\footnotesize\ttfamily Server\+::\+Server (\begin{DoxyParamCaption}\item[{quint16}]{start\+Port,  }\item[{quint16}]{end\+Port,  }\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00005}{5}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6}\label{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6} 
+\index{Server@{Server}!````~Server@{\texorpdfstring{$\sim$}{\string~}Server}}
+\index{````~Server@{\texorpdfstring{$\sim$}{\string~}Server}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Server()}{\string~Server()}}
+{\footnotesize\ttfamily Server\+::\texorpdfstring{$\sim$}{\string~}\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00108}{108}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classServer_a1ce937952da0d1346cc42418096a7307}\label{classServer_a1ce937952da0d1346cc42418096a7307} 
+\index{Server@{Server}!addNewPlayer@{addNewPlayer}}
+\index{addNewPlayer@{addNewPlayer}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{addNewPlayer()}{addNewPlayer()}}
+{\footnotesize\ttfamily void Server\+::add\+New\+Player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00145}{145}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a04ab439e72b1a44de6ad80fcf6fbecce}\label{classServer_a04ab439e72b1a44de6ad80fcf6fbecce} 
+\index{Server@{Server}!clientDisconnect@{clientDisconnect}}
+\index{clientDisconnect@{clientDisconnect}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{clientDisconnect}{clientDisconnect}}
+{\footnotesize\ttfamily void Server\+::client\+Disconnect (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classServer_afeaa184cba874073684801e81a23154a}\label{classServer_afeaa184cba874073684801e81a23154a} 
+\index{Server@{Server}!getCurrentPort@{getCurrentPort}}
+\index{getCurrentPort@{getCurrentPort}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{getCurrentPort()}{getCurrentPort()}}
+{\footnotesize\ttfamily quint16 Server\+::get\+Current\+Port (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00182}{182}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a23fef1566eb527560136caffb919912a}\label{classServer_a23fef1566eb527560136caffb919912a} 
+\index{Server@{Server}!getHostAddress@{getHostAddress}}
+\index{getHostAddress@{getHostAddress}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{getHostAddress()}{getHostAddress()}}
+{\footnotesize\ttfamily QString Server\+::get\+Host\+Address (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00174}{174}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a9b7f1576207ce2a95ba397f4a902208c}\label{classServer_a9b7f1576207ce2a95ba397f4a902208c} 
+\index{Server@{Server}!getNumClients@{getNumClients}}
+\index{getNumClients@{getNumClients}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{getNumClients()}{getNumClients()}}
+{\footnotesize\ttfamily int Server\+::get\+Num\+Clients (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00176}{176}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_afed9389a5cec15075753cbab362af54d}\label{classServer_afed9389a5cec15075753cbab362af54d} 
+\index{Server@{Server}!getPlayers@{getPlayers}}
+\index{getPlayers@{getPlayers}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{getPlayers()}{getPlayers()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} $>$ Server\+::get\+Players (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00178}{178}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a1b3a60440d353446ba1ccf45074d2793}\label{classServer_a1b3a60440d353446ba1ccf45074d2793} 
+\index{Server@{Server}!getUsernames@{getUsernames}}
+\index{getUsernames@{getUsernames}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{getUsernames()}{getUsernames()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Server\+::get\+Usernames (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00180}{180}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_aa371b90315f9b310f2a868bf4200e578}\label{classServer_aa371b90315f9b310f2a868bf4200e578} 
+\index{Server@{Server}!isStarted@{isStarted}}
+\index{isStarted@{isStarted}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{isStarted()}{isStarted()}}
+{\footnotesize\ttfamily bool Server\+::is\+Started (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00151}{151}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_aa47b0ba4994db41974c5f121e8c4d026}\label{classServer_aa47b0ba4994db41974c5f121e8c4d026} 
+\index{Server@{Server}!moveReceived@{moveReceived}}
+\index{moveReceived@{moveReceived}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{moveReceived}{moveReceived}}
+{\footnotesize\ttfamily void Server\+::move\+Received (\begin{DoxyParamCaption}\item[{const QString \&}]{type,  }\item[{const QVariant\+Map \&}]{,  }\item[{QTcp\+Socket \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classServer_a2bfb8487e16aa831f7d630f1193caae9}\label{classServer_a2bfb8487e16aa831f7d630f1193caae9} 
+\index{Server@{Server}!newClientConnected@{newClientConnected}}
+\index{newClientConnected@{newClientConnected}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{newClientConnected}{newClientConnected}}
+{\footnotesize\ttfamily void Server\+::new\+Client\+Connected (\begin{DoxyParamCaption}\item[{const QString \&}]{username }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classServer_a330584de3b1314a89ea192b548a7d380}\label{classServer_a330584de3b1314a89ea192b548a7d380} 
+\index{Server@{Server}!newMessage@{newMessage}}
+\index{newMessage@{newMessage}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{newMessage}{newMessage}}
+{\footnotesize\ttfamily void Server\+::new\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{type,  }\item[{const QString \&}]{content,  }\item[{const QString \&}]{username,  }\item[{QTcp\+Socket \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classServer_aaa0a77df8552ba304ee3eaaf95917e66}\label{classServer_aaa0a77df8552ba304ee3eaaf95917e66} 
+\index{Server@{Server}!on\_stopServer@{on\_stopServer}}
+\index{on\_stopServer@{on\_stopServer}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{on\_stopServer}{on\_stopServer}}
+{\footnotesize\ttfamily void Server\+::on\+\_\+stop\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00184}{184}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a6d7d69f543345a655656d0ddc789fdd0}\label{classServer_a6d7d69f543345a655656d0ddc789fdd0} 
+\index{Server@{Server}!printServerAddress@{printServerAddress}}
+\index{printServerAddress@{printServerAddress}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{printServerAddress()}{printServerAddress()}}
+{\footnotesize\ttfamily void Server\+::print\+Server\+Address (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00116}{116}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_adeb2a5a96f32e60aadc766b7caf9ad62}\label{classServer_adeb2a5a96f32e60aadc766b7caf9ad62} 
+\index{Server@{Server}!sendMessageToAllClients@{sendMessageToAllClients}}
+\index{sendMessageToAllClients@{sendMessageToAllClients}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{sendMessageToAllClients()}{sendMessageToAllClients()}}
+{\footnotesize\ttfamily void Server\+::send\+Message\+To\+All\+Clients (\begin{DoxyParamCaption}\item[{const QString \&}]{message }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00128}{128}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a9fbd0e07cf18daf9615dcb9036a6b56a}\label{classServer_a9fbd0e07cf18daf9615dcb9036a6b56a} 
+\index{Server@{Server}!sendMessageToAllClientsExcept@{sendMessageToAllClientsExcept}}
+\index{sendMessageToAllClientsExcept@{sendMessageToAllClientsExcept}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{sendMessageToAllClientsExcept()}{sendMessageToAllClientsExcept()}}
+{\footnotesize\ttfamily void Server\+::send\+Message\+To\+All\+Clients\+Except (\begin{DoxyParamCaption}\item[{const QString \&}]{message,  }\item[{QTcp\+Socket \texorpdfstring{$\ast$}{*}}]{sender\+Socket }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{server_8cpp_source_l00135}{135}} of file \mbox{\hyperlink{server_8cpp_source}{server.\+cpp}}.
+
+\Hypertarget{classServer_a31d9bbeeaa6ced18c7096acd0b52c3ae}\label{classServer_a31d9bbeeaa6ced18c7096acd0b52c3ae} 
+\index{Server@{Server}!stopServer@{stopServer}}
+\index{stopServer@{stopServer}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{stopServer}{stopServer}}
+{\footnotesize\ttfamily void Server\+::stop\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classServer_ac436ffd705ffa8039b75666b29bdfc26}\label{classServer_ac436ffd705ffa8039b75666b29bdfc26} 
+\index{Server@{Server}!tokenBagReceived@{tokenBagReceived}}
+\index{tokenBagReceived@{tokenBagReceived}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{tokenBagReceived}{tokenBagReceived}}
+{\footnotesize\ttfamily void Server\+::token\+Bag\+Received (\begin{DoxyParamCaption}\item[{const QString \&}]{type,  }\item[{const QVariant\+List \&}]{,  }\item[{QTcp\+Socket \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classServer_a91ecff12fa80198a0b2ce1fe67f42d49}\label{classServer_a91ecff12fa80198a0b2ce1fe67f42d49} 
+\index{Server@{Server}!tokensReceived@{tokensReceived}}
+\index{tokensReceived@{tokensReceived}!Server@{Server}}
+\doxysubsubsection{\texorpdfstring{tokensReceived}{tokensReceived}}
+{\footnotesize\ttfamily void Server\+::tokens\+Received (\begin{DoxyParamCaption}\item[{const QString \&}]{type,  }\item[{const QVariant\+List \&}]{,  }\item[{QTcp\+Socket \texorpdfstring{$\ast$}{*}}]{sender }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+network/\mbox{\hyperlink{server_8h}{server.\+h}}\item 
+network/\mbox{\hyperlink{server_8cpp}{server.\+cpp}}\end{DoxyCompactItemize}

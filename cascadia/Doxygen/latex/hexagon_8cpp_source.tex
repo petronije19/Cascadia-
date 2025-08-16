@@ -1,0 +1,310 @@
+\doxysection{hexagon.\+cpp}
+\hypertarget{hexagon_8cpp_source}{}\label{hexagon_8cpp_source}\index{source/hexagon.cpp@{source/hexagon.cpp}}
+\mbox{\hyperlink{hexagon_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hexagon_8h}{hexagon.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <QBrush>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <QBuffer>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QGraphicsSceneMouseEvent>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QPainter>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <QPen>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <QPolygonF>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <QRandomGenerator>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <QTransform>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00013}\mbox{\hyperlink{classHexagon_a6b875116a0ff89b7db7dd435eceeeb15}{00013}}\ \mbox{\hyperlink{classHexagon_ab503950412a7f11dab9c697c45b614a2}{Hexagon::Hexagon}}(\textcolor{keywordtype}{bool}\ isOnLeft,\ \textcolor{keywordtype}{float}\ hexagonSize,\ \textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col)}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00014}00014\ \ \ \ \ :\ QGraphicsPolygonItem(),\ hexagonSize(hexagonSize)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00015}00015\ \ \ tileData\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classTileData}{TileData}}(row,\ col);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00016}00016\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_a07f6f6d325aa8eb6133330469d93a0ce}{setIsValid}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00017}00017\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_a4149fc1b67551c6840cc3b0fe45b8d78}{setPlacedTile}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00019}00019\ \ \ hexagonVertices.clear();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00020}00020\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ 6;\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00021}00021\ \ \ \ \ \textcolor{keywordtype}{float}\ angle\ =\ M\_PI\ /\ 3.0\ *\ i\ +\ M\_PI\ /\ 6.0;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00022}00022\ \ \ \ \ \textcolor{keywordtype}{float}\ x\ =\ hexagonSize\ *\ cos(angle);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00023}00023\ \ \ \ \ \textcolor{keywordtype}{float}\ y\ =\ hexagonSize\ *\ sin(angle);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00024}00024\ \ \ \ \ hexagonVertices.append(QPointF(x,\ y));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00025}00025\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00027}00027\ \ \ setPolygon(QPolygonF(hexagonVertices));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00028}00028\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00030}\mbox{\hyperlink{classHexagon_ab503950412a7f11dab9c697c45b614a2}{00030}}\ \mbox{\hyperlink{classHexagon_ab503950412a7f11dab9c697c45b614a2}{Hexagon::Hexagon}}()\ \{\}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00032}\mbox{\hyperlink{classHexagon_aab20e3c861ab3b534db672b40f14f7a0}{00032}}\ \mbox{\hyperlink{classHexagon_ab503950412a7f11dab9c697c45b614a2}{Hexagon::Hexagon}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classHexagon}{Hexagon}}\ \&other)}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00033}00033\ \ \ \ \ :\ QGraphicsPolygonItem(),\ hexagonSize(other.hexagonSize),}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00034}00034\ \ \ \ \ \ \ hexagonVertices(other.hexagonVertices),}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00035}00035\ \ \ \ \ \ \ currentPixmap(other.currentPixmap)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00037}00037\ \ \ \textcolor{keywordflow}{if}\ (other.tileData)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00038}00038\ \ \ \ \ tileData\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classTileData}{TileData}}(}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ *other.tileData);\ \textcolor{comment}{//\ Pretpostavljamo\ da\ TileData\ ima\ copy\ constructor}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00040}00040\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00041}00041\ \ \ \ \ tileData\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00042}00042\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00044}00044\ \ \ setPolygon(QPolygonF(hexagonVertices));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00045}00045\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00047}\mbox{\hyperlink{classHexagon_aaaa69a37657fe47cad3c17d7c3569318}{00047}}\ \mbox{\hyperlink{classHexagon_aaaa69a37657fe47cad3c17d7c3569318}{Hexagon::\string~Hexagon}}()\ \{\ \textcolor{keyword}{delete}\ tileData;\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00049}\mbox{\hyperlink{classHexagon_a47d7dab3f4c371cd685d3b37b45add35}{00049}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_a47d7dab3f4c371cd685d3b37b45add35}{Hexagon::drawHexagon}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col,\ QGraphicsScene\ *scene)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00051}00051\ \ \ \textcolor{keywordtype}{float}\ yOffset\ =\ row\ *\ 1.5\ *\ hexagonSize;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00052}00052\ \ \ \textcolor{keywordtype}{float}\ xOffset\ =\ col\ *\ sqrt(3)\ *\ hexagonSize;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00054}00054\ \ \ \textcolor{keywordflow}{if}\ (row\ \%\ 2\ ==\ 1)}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00055}00055\ \ \ \ \ xOffset\ +=\ sqrt(3)\ /\ 2\ *\ hexagonSize;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00056}00056\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00057}00057\ \ \ QPolygonF\ polygon(hexagonVertices);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00058}00058\ \ \ polygon.translate(xOffset,\ yOffset);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00059}00059\ \ \ setPolygon(polygon);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00060}00060\ \ \ setPen(QPen(Qt::black));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00061}00061\ \ \ setBrush(QBrush(Qt::cyan));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00062}00062\ \ \ this-\/>\mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{getTileData}}()-\/>\mbox{\hyperlink{classTileData_a07f6f6d325aa8eb6133330469d93a0ce}{setIsValid}}(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00064}00064\ \ \ scene-\/>addItem(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00065}00065\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00067}\mbox{\hyperlink{classHexagon_a5c5f467c20a48c71f48929ade7cac3c3}{00067}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_a5c5f467c20a48c71f48929ade7cac3c3}{Hexagon::drawHexagonView}}(\textcolor{keywordtype}{int}\ col,\ QGraphicsScene\ *scene)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00069}00069\ \ \ \mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{getTileData}}()-\/>\mbox{\hyperlink{classTileData_a6fb5d27d121f1931a2c8a9788573bc43}{setId}}(col);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00071}00071\ \ \ \textcolor{keywordtype}{float}\ xOffset\ =\ scene-\/>width()\ /\ 2;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00072}00072\ \ \ \textcolor{keywordtype}{float}\ yOffset\ =\ scene-\/>height()\ /\ 6\ *\ col\ +\ col\ *\ 15;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00074}00074\ \ \ QPolygonF\ polygon(hexagonVertices);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00075}00075\ \ \ polygon.translate(xOffset\ +\ scene-\/>width()\ /\ 5,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00076}00076\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ yOffset\ +\ scene-\/>height()\ /\ 4);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00077}00077\ \ \ setPolygon(polygon);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00079}00079\ \ \ setBrush(QBrush(QColor(138,\ 222,\ 237)));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00080}00080\ \ \ setPen(QPen(Qt::black));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00081}00081\ \ \ this-\/>\mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{getTileData}}()-\/>\mbox{\hyperlink{classTileData_a07f6f6d325aa8eb6133330469d93a0ce}{setIsValid}}(\textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00082}00082\ \ \ scene-\/>addItem(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00083}00083\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00084}00084\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00085}\mbox{\hyperlink{classHexagon_af17b1c222b4a9b2cd06475aebd01910f}{00085}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_af17b1c222b4a9b2cd06475aebd01910f}{Hexagon::setTileData}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{bool}\ placedTile,\ \textcolor{keywordtype}{bool}\ isValid,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00086}00086\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QString\ placedToken,\ QVector<QString>\ animals,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00087}00087\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QVector<QString>\ habitats,\ \textcolor{keywordtype}{int}\ rotation)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00089}00089\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_a6fb5d27d121f1931a2c8a9788573bc43}{setId}}(\textcolor{keywordtype}{id});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00090}00090\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_a4149fc1b67551c6840cc3b0fe45b8d78}{setPlacedTile}}(placedTile);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00091}00091\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_a07f6f6d325aa8eb6133330469d93a0ce}{setIsValid}}(isValid);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00092}00092\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_aaa1d393fc35ee9ffc96c8d05b3ca6663}{setPlacedToken}}(placedToken);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00093}00093\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_ac06022af4e37a781d30f631ce82d8cf4}{setAnimals}}(animals);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00094}00094\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_ace0d1131438eb0943cdcf6a161f1b8f8}{setHabitats}}(habitats);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00095}00095\ \ \ tileData-\/>\mbox{\hyperlink{classTileData_ad701eec1d74c5d49c7ab95389de3b72a}{setRotation}}(rotation);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00097}00097\ \ \ \textcolor{keywordflow}{if}\ (habitats.size()\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00098}00098\ \ \ \ \ QString\ fileName\ =\ habitats[0];}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00099}00099\ \ \ \ \ \textcolor{keywordflow}{if}\ (habitats.size()\ ==\ 2)}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00100}00100\ \ \ \ \ \ \ fileName\ +=\ \textcolor{stringliteral}{"{}+"{}}\ +\ habitats[1];}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00101}00101\ \ \ \ \ currentPixmap\ =\ \mbox{\hyperlink{classHexagon_aa1ef817018a105d10d6747b24e37d184}{generateImage}}(animals,\ habitats,\ rotation,\ placedToken);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00102}00102\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00103}00103\ \ \ \ \ currentPixmap\ =\ QPixmap();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00104}00104\ \ \ \ \ \textcolor{keywordflow}{if}\ (isValid)}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00105}00105\ \ \ \ \ \ \ setBrush(QBrush(QColor(219,\ 224,\ 157)));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00106}00106\ \ \ \ \ \textcolor{keywordflow}{else}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00107}00107\ \ \ \ \ \ \ setBrush(QBrush(Qt::cyan));}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00108}00108\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00110}00110\ \ \ update();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00111}00111\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00113}\mbox{\hyperlink{classHexagon_a288ca03488df80347e7a7efe735d629f}{00113}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_af17b1c222b4a9b2cd06475aebd01910f}{Hexagon::setTileData}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTileData}{TileData}}\ \&tileData)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00114}00114\ \ \ \mbox{\hyperlink{classHexagon_af17b1c222b4a9b2cd06475aebd01910f}{setTileData}}(tileData.\mbox{\hyperlink{classTileData_a2e856167b5386a988c4474030725801e}{getId}}(),\ tileData.\mbox{\hyperlink{classTileData_a18b524040d0612261b57f35f495ca45f}{getPlacedTile}}(),\ tileData.\mbox{\hyperlink{classTileData_adf6992bc92503abfb016422242250806}{getIsValid}}(),}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00115}00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tileData.\mbox{\hyperlink{classTileData_aa5785e72902309eb39dc87a46d76da03}{getPlacedToken}}(),\ tileData.\mbox{\hyperlink{classTileData_af89ec161d589ddcfa5b8ea343e7980c3}{getAnimals}}(),}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00116}00116\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ tileData.\mbox{\hyperlink{classTileData_abb82d29cc7a97db39cb490d72574e2b3}{getHabitats}}(),\ tileData.\mbox{\hyperlink{classTileData_a8f6d6b8a3ff114a5e3d2366b23f00bdb}{getRotation}}());}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00117}00117\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00118}00118\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00119}\mbox{\hyperlink{classHexagon_aa1ef817018a105d10d6747b24e37d184}{00119}}\ QPixmap\ \mbox{\hyperlink{classHexagon_aa1ef817018a105d10d6747b24e37d184}{Hexagon::generateImage}}(QVector<QString>\ animals,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00120}00120\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QVector<QString>\ habitats,\ \textcolor{keywordtype}{int}\ rotation,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00121}00121\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QString\ placedToken)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00123}00123\ \ \ \textcolor{keywordtype}{int}\ tileSize\ =\ 100;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00124}00124\ \ \ \textcolor{keywordtype}{int}\ width\ =\ 88;\ \ \ \textcolor{comment}{//\ BITNO}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00125}00125\ \ \ \textcolor{keywordtype}{int}\ height\ =\ 100;\ \textcolor{comment}{//\ BITNO}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00126}00126\ \ \ \textcolor{keywordtype}{int}\ xCoord\ =\ 6;\ \ \ \textcolor{comment}{//\ JOS\ BITNIJE}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00127}00127\ \ \ \textcolor{keywordtype}{int}\ yCoord\ =\ 0;\ \ \ \textcolor{comment}{//\ JOS\ BITNIJE}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00129}00129\ \ \ \textcolor{keywordtype}{bool}\ placed\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00130}00130\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00131}00131\ \ \ QPixmap\ finalImage(tileSize,\ tileSize);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00132}00132\ \ \ finalImage.fill(Qt::transparent);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00134}00134\ \ \ QPainter\ painter(\&finalImage);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00135}00135\ \ \ painter.setRenderHint(QPainter::Antialiasing,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00137}00137\ \ \ QString\ habitatPath\ =\ \textcolor{stringliteral}{"{}:/resources/tiles/"{}};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00138}00138\ \ \ habitatPath\ +=\ habitats[0];}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00139}00139\ \ \ \textcolor{keywordflow}{if}\ (habitats.size()\ >\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00140}00140\ \ \ \ \ habitatPath\ +=\ \textcolor{stringliteral}{"{}+"{}}\ +\ habitats[1];}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00141}00141\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00142}00142\ \ \ habitatPath\ +=\ \textcolor{stringliteral}{"{}.png"{}};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00144}00144\ \ \ QPixmap\ habitatPixmap(habitatPath);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00145}00145\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00146}00146\ \ \ \textcolor{keywordflow}{if}\ (!habitatPixmap.isNull())\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00147}00147\ \ \ \ \ painter.drawPixmap(xCoord,\ yCoord,\ width,\ height,\ habitatPixmap);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00148}00148\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00149}00149\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Failed\ to\ load\ habitat\ image:"{}}\ <<\ habitatPath;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00150}00150\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00152}00152\ \ \ \textcolor{keywordtype}{int}\ animalSize\ =\ width\ /\ 3;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00153}00153\ \ \ QVector<QPointF>\ positions;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00154}00154\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00155}00155\ \ \ \textcolor{keywordflow}{if}\ (placedToken\ ==\ \textcolor{stringliteral}{"{}"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00156}00156\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00157}00157\ \ \ \ \ \textcolor{keywordflow}{if}\ (animals.size()\ ==\ 3)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00158}00158\ \ \ \ \ \ \ positions\ =\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00159}00159\ \ \ \ \ \ \ \ \ \ \ QPointF(width\ /\ 2\ -\/\ animalSize\ /\ 2\ +\ xCoord,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00160}00160\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\ /\ 4.8),\ \textcolor{comment}{//\ Gornja\ pozicija}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00161}00161\ \ \ \ \ \ \ \ \ \ \ QPointF(width\ /\ 3\ -\/\ animalSize\ /\ 2\ +\ xCoord,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00162}00162\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\ /\ 2.2),\ \textcolor{comment}{//\ Leva\ pozicija}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00163}00163\ \ \ \ \ \ \ \ \ \ \ QPointF(2\ *\ width\ /\ 3\ -\/\ animalSize\ /\ 2\ +\ xCoord,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00164}00164\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\ /\ 2.2)\ \textcolor{comment}{//\ Desna\ pozicija}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00165}00165\ \ \ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00166}00166\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00167}00167\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00168}00168\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (animals.size()\ ==\ 2)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00169}00169\ \ \ \ \ \ \ positions\ =\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00170}00170\ \ \ \ \ \ \ \ \ \ \ QPointF(width\ /\ 3\ -\/\ animalSize\ /\ 3,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00171}00171\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\ /\ 2\ -\/\ animalSize\ /\ 2),\ \textcolor{comment}{//\ Leva\ pozicija}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00172}00172\ \ \ \ \ \ \ \ \ \ \ QPointF(2\ *\ width\ /\ 3\ -\/\ animalSize\ /\ 3,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00173}00173\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\ /\ 2\ -\/\ animalSize\ /\ 2)\ \textcolor{comment}{//\ Desna\ pozicija}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00174}00174\ \ \ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00175}00175\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00176}00176\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00177}00177\ \ \ \ \ \textcolor{keywordflow}{if}\ (animals.size()\ ==\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00178}00178\ \ \ \ \ \ \ positions\ =\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00179}00179\ \ \ \ \ \ \ \ \ \ \ QPointF(width\ /\ 2\ -\/\ animalSize\ /\ 3,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00180}00180\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ height\ /\ 2\ -\/\ animalSize\ /\ 2)\ \textcolor{comment}{//\ \ pozicija}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00181}00181\ \ \ \ \ \ \ \};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00182}00182\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00183}00183\ \ \ \ \ \mbox{\hyperlink{classHexagon_ace4a027d8889d54c489f641edf6b294b}{drawAnimalImages}}(painter,\ positions,\ animals,\ animalSize,\ placed);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00184}00184\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00186}00186\ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00187}00187\ \ \ \ \ placed\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00188}00188\ \ \ \ \ positions\ =\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00189}00189\ \ \ \ \ \ \ \ \ QPointF(width\ /\ 2.5\ -\/\ animalSize\ /\ 3,\ height\ /\ 2.5\ -\/\ animalSize\ /\ 2)\};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00190}00190\ \ \ \ \ animalSize\ =\ width\ /\ 2;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00191}00191\ \ \ \ \ QVector<QString>\ token\ =\ \{placedToken\};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00192}00192\ \ \ \ \ \mbox{\hyperlink{classHexagon_ace4a027d8889d54c489f641edf6b294b}{drawAnimalImages}}(painter,\ positions,\ token,\ animalSize,\ placed);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00193}00193\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00195}00195\ \ \ painter.end();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00196}00196\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00197}00197\ \ \ \textcolor{comment}{//\ Rotiraj\ oko\ definisane\ tačke}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00198}00198\ \ \ QPointF\ rotationPoint\ =\ \mbox{\hyperlink{classHexagon_ab25e91b43bfa0ad33ade66fcd3afcc3b}{getPolygonCenter}}();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00199}00199\ \ \ \textcolor{comment}{//\ qDebug()\ <<\ rotationPoint;}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00200}00200\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00201}00201\ \ \ QTransform\ transform;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00202}00202\ \ \ transform.translate(rotationPoint.x(),}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00203}00203\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rotationPoint.y());\ \textcolor{comment}{//\ Premeštanje\ tačke\ u\ (0,0)}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00204}00204\ \ \ transform.rotate(rotation);\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Rotacija\ za\ zadati\ ugao}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00205}00205\ \ \ transform.translate(-\/rotationPoint.x(),\ -\/rotationPoint.y());\ \textcolor{comment}{//\ Vraćanje\ nazad}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00206}00206\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00207}00207\ \ \ QPixmap\ rotatedImage\ =}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00208}00208\ \ \ \ \ \ \ finalImage.transformed(transform,\ Qt::SmoothTransformation);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00209}00209\ \ \ QPixmap\ croppedImage\ =}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00210}00210\ \ \ \ \ \ \ rotatedImage.copy((rotatedImage.width()\ -\/\ width)\ /\ 2,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00211}00211\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (rotatedImage.height()\ -\/\ height)\ /\ 2,\ width,\ height);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00212}00212\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00213}00213\ \ \ \textcolor{keywordflow}{return}\ croppedImage;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00214}00214\ \ \ ;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00215}00215\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00217}\mbox{\hyperlink{classHexagon_ace4a027d8889d54c489f641edf6b294b}{00217}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_ace4a027d8889d54c489f641edf6b294b}{Hexagon::drawAnimalImages}}(QPainter\ \&painter,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00218}00218\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QVector<QPointF>\ \&positions,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00219}00219\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QVector<QString>\ \&animals,\ \textcolor{keywordtype}{int}\ animalSize,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00220}00220\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ placed)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00221}00221\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00222}00222\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ animals.size()\ \&\&\ i\ <\ positions.size();\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00223}00223\ \ \ \ \ QString\ animalPath;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00224}00224\ \ \ \ \ \textcolor{keywordflow}{if}\ (placed)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00225}00225\ \ \ \ \ \ \ animalPath\ =\ \textcolor{stringliteral}{"{}:/resources/placedTokens/"{}}\ +\ animals[i]\ +\ \textcolor{stringliteral}{"{}.png"{}};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00226}00226\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00227}00227\ \ \ \ \ \ \ animalPath\ =\ \textcolor{stringliteral}{"{}:/resources/tokens/"{}}\ +\ animals[i]\ +\ \textcolor{stringliteral}{"{}.png"{}};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00228}00228\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00229}00229\ \ \ \ \ QPixmap\ animalPixmap(animalPath);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00230}00230\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00231}00231\ \ \ \ \ \textcolor{keywordflow}{if}\ (!animalPixmap.isNull())\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00232}00232\ \ \ \ \ \ \ QRectF\ targetRect(positions[i].x(),\ positions[i].y(),\ animalSize,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00233}00233\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ animalSize);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00234}00234\ \ \ \ \ \ \ QRectF\ sourceRect\ =\ QRectF(animalPixmap.rect());}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00235}00235\ \ \ \ \ \ \ painter.drawPixmap(targetRect,\ animalPixmap,\ sourceRect);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00236}00236\ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00237}00237\ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Failed\ to\ load\ animal\ image:"{}}\ <<\ animalPath;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00238}00238\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00239}00239\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00240}00240\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00241}00241\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00242}\mbox{\hyperlink{classHexagon_ab25e91b43bfa0ad33ade66fcd3afcc3b}{00242}}\ QPointF\ \mbox{\hyperlink{classHexagon_ab25e91b43bfa0ad33ade66fcd3afcc3b}{Hexagon::getPolygonCenter}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00243}00243\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00244}00244\ \ \ QPolygonF\ poly\ =\ polygon();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00245}00245\ \ \ \textcolor{comment}{//\ TODO:\ proveriti\ zasto}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00246}00246\ \ \ \textcolor{keywordflow}{if}\ (poly.isEmpty())\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00247}00247\ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}Polygon\ is\ empty!"{}};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00248}00248\ \ \ \ \ \textcolor{keywordflow}{return}\ QPointF(0,\ 0);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00249}00249\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00250}00250\ \ \ qreal\ centerX\ =\ 0,\ centerY\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00251}00251\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00252}00252\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QPointF\ \&point\ :\ poly)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00253}00253\ \ \ \ \ centerX\ +=\ point.x();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00254}00254\ \ \ \ \ centerY\ +=\ point.y();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00255}00255\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00256}00256\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00257}00257\ \ \ centerX\ /=\ poly.size();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00258}00258\ \ \ centerY\ /=\ poly.size();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00259}00259\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00260}00260\ \ \ \textcolor{keywordflow}{return}\ QPointF(centerX,\ centerY);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00261}00261\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00262}00262\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00263}\mbox{\hyperlink{classHexagon_a1a5d688752b91c2d813990afeaa06c00}{00263}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_a1a5d688752b91c2d813990afeaa06c00}{Hexagon::mousePressEvent}}(QGraphicsSceneMouseEvent\ *event)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00264}00264\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00265}00265\ \ \ QGraphicsPolygonItem::mousePressEvent(event);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00266}00266\ \ \ emit\ \mbox{\hyperlink{classHexagon_a5d630800bc9e0662cbbe39af1c5f84e6}{hexagonClicked}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00267}00267\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00268}00268\ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{getTileData}}()-\/>getIsValid())\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00270}00270\ \ \ \ \ \textcolor{keywordflow}{if}\ (currentPixmap.isNull())\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00271}00271\ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00272}00272\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00273}00273\ \ \ \ \ update();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00274}00274\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00275}00275\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00276}00276\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00277}\mbox{\hyperlink{classHexagon_a777ee65c6cc4326edd32cc158c57709d}{00277}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_a777ee65c6cc4326edd32cc158c57709d}{Hexagon::paint}}(QPainter\ *painter,\ \textcolor{keyword}{const}\ QStyleOptionGraphicsItem\ *option,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00278}00278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QWidget\ *widget)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00279}00279\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00280}00280\ \ \ painter-\/>setPen(pen());}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00281}00281\ \ \ painter-\/>setBrush(brush());}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00282}00282\ \ \ painter-\/>drawPolygon(polygon());}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00283}00283\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00284}00284\ \ \ \textcolor{keywordflow}{if}\ (!currentPixmap.isNull())\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00285}00285\ \ \ \ \ QRectF\ boundingBox\ =\ polygon().boundingRect();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00286}00286\ \ \ \ \ QPainterPath\ hexagonPath;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00287}00287\ \ \ \ \ hexagonPath.addPolygon(polygon());}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00288}00288\ \ \ \ \ painter-\/>setClipPath(hexagonPath);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00289}00289\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00290}00290\ \ \ \ \ QPixmap\ scaledPixmap\ =\ currentPixmap.scaled(boundingBox.size().toSize(),}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00291}00291\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Qt::KeepAspectRatioByExpanding,}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00292}00292\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Qt::SmoothTransformation);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00293}00293\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00294}00294\ \ \ \ \ painter-\/>drawPixmap(boundingBox.topLeft(),\ scaledPixmap);}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00295}00295\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00296}00296\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00297}00297\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00298}\mbox{\hyperlink{classHexagon_aafe55e1b5ff10a96caa981aa897f9645}{00298}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classHexagon_aafe55e1b5ff10a96caa981aa897f9645}{Hexagon::setCurrentPixmap}}(\textcolor{keyword}{const}\ QPixmap\ \&newCurrentPixmap)\ \{}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00299}00299\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00300}00300\ \ \ currentPixmap\ =\ newCurrentPixmap;}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00301}00301\ \ \ update();}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00302}00302\ \}}
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00303}00303\ }
+\DoxyCodeLine{\Hypertarget{hexagon_8cpp_source_l00304}\mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{00304}}\ \mbox{\hyperlink{classTileData}{TileData}}\ *\mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{Hexagon::getTileData}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ tileData;\ \}}
+
+\end{DoxyCode}

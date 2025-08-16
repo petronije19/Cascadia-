@@ -1,0 +1,148 @@
+\doxysection{Hexagon\+Grid Class Reference}
+\hypertarget{classHexagonGrid}{}\label{classHexagonGrid}\index{HexagonGrid@{HexagonGrid}}
+
+
+{\ttfamily \#include $<$hexagongrid.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classHexagonGrid_ae92683a319d2d0c99ac3fa4823671d05}{Hexagon\+Grid}} (int rows, int cols, float hexagon\+Size)
+\item 
+\mbox{\hyperlink{classHexagonGrid_ad7cfc6a16ab243acdf862794c1ae0993}{Hexagon\+Grid}} ()
+\item 
+\mbox{\hyperlink{classHexagonGrid_a952230d6930aed740763173dfa86b480}{\texorpdfstring{$\sim$}{\string~}\+Hexagon\+Grid}} ()
+\item 
+void \mbox{\hyperlink{classHexagonGrid_a81c9e9c45017e1a61c2592faa0c590a8}{draw\+Grid}} (QGraphics\+Scene \texorpdfstring{$\ast$}{*}scene)
+\item 
+void \mbox{\hyperlink{classHexagonGrid_a5c0adc9174803853dcd250aed190a406}{set\+Valid\+Neighbours}} (int row, int col)
+\item 
+QVector$<$ std\+::pair$<$ int, int $>$ $>$ \mbox{\hyperlink{classHexagonGrid_aa8ce94acafe498782c987f5ba381a4b6}{get\+Neighbours}} (int row, int col)
+\item 
+QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \& \mbox{\hyperlink{classHexagonGrid_ac110e70a21a052dcd7d1cb7389594688}{get\+Tiles}} ()
+\item 
+void \mbox{\hyperlink{classHexagonGrid_a9cf98f78a397284e4226d405397d5510}{draw\+Selectable\+Tiles}} ()
+\item 
+int \mbox{\hyperlink{classHexagonGrid_a7a103952fa726d297cc60f27801dc11e}{get\+Rows}} () const
+\item 
+int \mbox{\hyperlink{classHexagonGrid_a6e4f2153858df472ac145fe79544c3eb}{get\+Cols}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8h_source_l00012}{12}} of file \mbox{\hyperlink{hexagongrid_8h_source}{hexagongrid.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classHexagonGrid_ae92683a319d2d0c99ac3fa4823671d05}\label{classHexagonGrid_ae92683a319d2d0c99ac3fa4823671d05} 
+\index{HexagonGrid@{HexagonGrid}!HexagonGrid@{HexagonGrid}}
+\index{HexagonGrid@{HexagonGrid}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{HexagonGrid()}{HexagonGrid()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Hexagon\+Grid\+::\+Hexagon\+Grid (\begin{DoxyParamCaption}\item[{int}]{rows,  }\item[{int}]{cols,  }\item[{float}]{hexagon\+Size }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00004}{4}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_ad7cfc6a16ab243acdf862794c1ae0993}\label{classHexagonGrid_ad7cfc6a16ab243acdf862794c1ae0993} 
+\index{HexagonGrid@{HexagonGrid}!HexagonGrid@{HexagonGrid}}
+\index{HexagonGrid@{HexagonGrid}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{HexagonGrid()}{HexagonGrid()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Hexagon\+Grid\+::\+Hexagon\+Grid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00009}{9}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_a952230d6930aed740763173dfa86b480}\label{classHexagonGrid_a952230d6930aed740763173dfa86b480} 
+\index{HexagonGrid@{HexagonGrid}!````~HexagonGrid@{\texorpdfstring{$\sim$}{\string~}HexagonGrid}}
+\index{````~HexagonGrid@{\texorpdfstring{$\sim$}{\string~}HexagonGrid}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}HexagonGrid()}{\string~HexagonGrid()}}
+{\footnotesize\ttfamily Hexagon\+Grid\+::\texorpdfstring{$\sim$}{\string~}\+Hexagon\+Grid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00011}{11}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classHexagonGrid_a81c9e9c45017e1a61c2592faa0c590a8}\label{classHexagonGrid_a81c9e9c45017e1a61c2592faa0c590a8} 
+\index{HexagonGrid@{HexagonGrid}!drawGrid@{drawGrid}}
+\index{drawGrid@{drawGrid}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{drawGrid()}{drawGrid()}}
+{\footnotesize\ttfamily void Hexagon\+Grid\+::draw\+Grid (\begin{DoxyParamCaption}\item[{QGraphics\+Scene \texorpdfstring{$\ast$}{*}}]{scene }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00041}{41}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_a9cf98f78a397284e4226d405397d5510}\label{classHexagonGrid_a9cf98f78a397284e4226d405397d5510} 
+\index{HexagonGrid@{HexagonGrid}!drawSelectableTiles@{drawSelectableTiles}}
+\index{drawSelectableTiles@{drawSelectableTiles}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{drawSelectableTiles()}{drawSelectableTiles()}}
+{\footnotesize\ttfamily void Hexagon\+Grid\+::draw\+Selectable\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00034}{34}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_a6e4f2153858df472ac145fe79544c3eb}\label{classHexagonGrid_a6e4f2153858df472ac145fe79544c3eb} 
+\index{HexagonGrid@{HexagonGrid}!getCols@{getCols}}
+\index{getCols@{getCols}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{getCols()}{getCols()}}
+{\footnotesize\ttfamily int Hexagon\+Grid\+::get\+Cols (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00104}{104}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_aa8ce94acafe498782c987f5ba381a4b6}\label{classHexagonGrid_aa8ce94acafe498782c987f5ba381a4b6} 
+\index{HexagonGrid@{HexagonGrid}!getNeighbours@{getNeighbours}}
+\index{getNeighbours@{getNeighbours}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{getNeighbours()}{getNeighbours()}}
+{\footnotesize\ttfamily QVector$<$ std\+::pair$<$ int, int $>$ $>$ Hexagon\+Grid\+::get\+Neighbours (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00077}{77}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_a7a103952fa726d297cc60f27801dc11e}\label{classHexagonGrid_a7a103952fa726d297cc60f27801dc11e} 
+\index{HexagonGrid@{HexagonGrid}!getRows@{getRows}}
+\index{getRows@{getRows}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{getRows()}{getRows()}}
+{\footnotesize\ttfamily int Hexagon\+Grid\+::get\+Rows (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00102}{102}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_ac110e70a21a052dcd7d1cb7389594688}\label{classHexagonGrid_ac110e70a21a052dcd7d1cb7389594688} 
+\index{HexagonGrid@{HexagonGrid}!getTiles@{getTiles}}
+\index{getTiles@{getTiles}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{getTiles()}{getTiles()}}
+{\footnotesize\ttfamily QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \& Hexagon\+Grid\+::get\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00100}{100}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+\Hypertarget{classHexagonGrid_a5c0adc9174803853dcd250aed190a406}\label{classHexagonGrid_a5c0adc9174803853dcd250aed190a406} 
+\index{HexagonGrid@{HexagonGrid}!setValidNeighbours@{setValidNeighbours}}
+\index{setValidNeighbours@{setValidNeighbours}!HexagonGrid@{HexagonGrid}}
+\doxysubsubsection{\texorpdfstring{setValidNeighbours()}{setValidNeighbours()}}
+{\footnotesize\ttfamily void Hexagon\+Grid\+::set\+Valid\+Neighbours (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagongrid_8cpp_source_l00048}{48}} of file \mbox{\hyperlink{hexagongrid_8cpp_source}{hexagongrid.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{hexagongrid_8h}{hexagongrid.\+h}}\item 
+source/\mbox{\hyperlink{hexagongrid_8cpp}{hexagongrid.\+cpp}}\end{DoxyCompactItemize}

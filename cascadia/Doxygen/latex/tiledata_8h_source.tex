@@ -1,0 +1,57 @@
+\doxysection{tiledata.\+h}
+\hypertarget{tiledata_8h_source}{}\label{tiledata_8h_source}\index{source/tiledata.h@{source/tiledata.h}}
+\mbox{\hyperlink{tiledata_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ TILEDATA\_H}}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ TILEDATA\_H}}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{serializable_8h}{serializable.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QVector>}}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00008}\mbox{\hyperlink{classTileData}{00008}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTileData}{TileData}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classSerializable}{Serializable}}\ \{}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00009}00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00010}00010\ \ \ \mbox{\hyperlink{classTileData_a8b17a617889361dd4d8f0ff91d5be73c}{TileData}}();}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00011}00011\ \ \ \mbox{\hyperlink{classTileData_a8b17a617889361dd4d8f0ff91d5be73c}{TileData}}(\textcolor{keywordtype}{int}\ row,\ \textcolor{keywordtype}{int}\ col);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00013}00013\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTileData_ae58bcc0ea0892a7ae6de30e8d8b74fc0}{getRow}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00015}00015\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTileData_a742ac72d96b2f9cdef41031f7ce13ba4}{getCol}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00017}00017\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classTileData_a18b524040d0612261b57f35f495ca45f}{getPlacedTile}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00018}00018\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_a4149fc1b67551c6840cc3b0fe45b8d78}{setPlacedTile}}(\textcolor{keywordtype}{bool}\ newPlacedTile);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00020}00020\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classTileData_adf6992bc92503abfb016422242250806}{getIsValid}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00021}00021\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_a07f6f6d325aa8eb6133330469d93a0ce}{setIsValid}}(\textcolor{keywordtype}{bool}\ newIsValid);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00023}00023\ \ \ QString\ \mbox{\hyperlink{classTileData_aa5785e72902309eb39dc87a46d76da03}{getPlacedToken}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00024}00024\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_aaa1d393fc35ee9ffc96c8d05b3ca6663}{setPlacedToken}}(\textcolor{keyword}{const}\ QString\ \&newPlacedToken);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00026}00026\ \ \ QVector<QString>\ \mbox{\hyperlink{classTileData_af89ec161d589ddcfa5b8ea343e7980c3}{getAnimals}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00027}00027\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_ac06022af4e37a781d30f631ce82d8cf4}{setAnimals}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newAnimals);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00028}00028\ \ \ QVector<QString>\ \mbox{\hyperlink{classTileData_abb82d29cc7a97db39cb490d72574e2b3}{getHabitats}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00029}00029\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_ace0d1131438eb0943cdcf6a161f1b8f8}{setHabitats}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newHabitats);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00030}00030\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTileData_a8f6d6b8a3ff114a5e3d2366b23f00bdb}{getRotation}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00031}00031\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_ad701eec1d74c5d49c7ab95389de3b72a}{setRotation}}(\textcolor{keywordtype}{int}\ newRotation);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00033}00033\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTileData_a2e856167b5386a988c4474030725801e}{getId}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00034}00034\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_a6fb5d27d121f1931a2c8a9788573bc43}{setId}}(\textcolor{keywordtype}{int}\ newId);}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00036}00036\ \ \ QVariant\ \mbox{\hyperlink{classTileData_adf94c2684a516e016bfd4004477a858b}{toVariant}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00037}00037\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileData_a7e0861e357f991c0d67963174c1c259a}{fromVariant}}(\textcolor{keyword}{const}\ QVariant\ \&variant)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00039}00039\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00040}00040\ \ \ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00041}00041\ \ \ \textcolor{keywordtype}{int}\ row;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00042}00042\ \ \ \textcolor{keywordtype}{int}\ col;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00043}00043\ \ \ \textcolor{keywordtype}{bool}\ placedTile;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00044}00044\ \ \ \textcolor{keywordtype}{bool}\ isValid;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00045}00045\ \ \ QString\ placedToken;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00046}00046\ \ \ QVector<QString>\ animals;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00047}00047\ \ \ QVector<QString>\ habitats;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00048}00048\ \ \ \textcolor{keywordtype}{int}\ rotation;}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00049}00049\ \};}
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{tiledata_8h_source_l00051}00051\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ TILEDATA\_H}}
+
+\end{DoxyCode}

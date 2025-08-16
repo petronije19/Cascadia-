@@ -1,0 +1,67 @@
+\doxysection{server.\+h}
+\hypertarget{server_8h_source}{}\label{server_8h_source}\index{network/server.h@{network/server.h}}
+\mbox{\hyperlink{server_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00002}00002\ \textcolor{preprocessor}{\#ifndef\ SERVER\_H}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00003}\mbox{\hyperlink{server_8h_a3eae71bb545d70033f826524982ff705}{00003}}\ \textcolor{preprocessor}{\#define\ SERVER\_H}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}../source/player.h"{}}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QNetworkInterface>}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <QTcpServer>}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <QTcpSocket>}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00011}\mbox{\hyperlink{classServer}{00011}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classServer}{Server}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00012}00012\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00014}00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00015}00015\ \ \ \mbox{\hyperlink{classServer}{Server}}(quint16\ startPort,\ quint16\ endPort,\ QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00016}00016\ \ \ \mbox{\hyperlink{classServer_a4b3aa2579cb1c8cd1d069582c14d0fa6}{\string~Server}}();}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00017}00017\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classServer_aa371b90315f9b310f2a868bf4200e578}{isStarted}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00018}00018\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a6d7d69f543345a655656d0ddc789fdd0}{printServerAddress}}();}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00019}00019\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_adeb2a5a96f32e60aadc766b7caf9ad62}{sendMessageToAllClients}}(\textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00020}00020\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a9fbd0e07cf18daf9615dcb9036a6b56a}{sendMessageToAllClientsExcept}}(\textcolor{keyword}{const}\ QString\ \&message,}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00021}00021\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QTcpSocket\ *senderSocket);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00022}00022\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a1ce937952da0d1346cc42418096a7307}{addNewPlayer}}(\mbox{\hyperlink{classPlayer}{Player}}\ *player);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00024}00024\ \ \ quint16\ \mbox{\hyperlink{classServer_afeaa184cba874073684801e81a23154a}{getCurrentPort}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00025}00025\ \ \ QVector<QString>\ \mbox{\hyperlink{classServer_a1b3a60440d353446ba1ccf45074d2793}{getUsernames}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00026}00026\ \ \ QVector<Player\ *>\ \mbox{\hyperlink{classServer_afed9389a5cec15075753cbab362af54d}{getPlayers}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00027}00027\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classServer_a9b7f1576207ce2a95ba397f4a902208c}{getNumClients}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00028}00028\ \ \ QString\ \mbox{\hyperlink{classServer_a23fef1566eb527560136caffb919912a}{getHostAddress}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00030}00030\ signals:}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00031}\mbox{\hyperlink{classServer_a2bfb8487e16aa831f7d630f1193caae9}{00031}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a2bfb8487e16aa831f7d630f1193caae9}{newClientConnected}}(\textcolor{keyword}{const}\ QString\ \&username);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00032}\mbox{\hyperlink{classServer_a04ab439e72b1a44de6ad80fcf6fbecce}{00032}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a04ab439e72b1a44de6ad80fcf6fbecce}{clientDisconnect}}();}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00033}\mbox{\hyperlink{classServer_a330584de3b1314a89ea192b548a7d380}{00033}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a330584de3b1314a89ea192b548a7d380}{newMessage}}(\textcolor{keyword}{const}\ QString\ \&type,\ \textcolor{keyword}{const}\ QString\ \&content,}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ \&username,\ QTcpSocket\ *sender);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00035}\mbox{\hyperlink{classServer_aa47b0ba4994db41974c5f121e8c4d026}{00035}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_aa47b0ba4994db41974c5f121e8c4d026}{moveReceived}}(\textcolor{keyword}{const}\ QString\ \&type,\ \textcolor{keyword}{const}\ QVariantMap\ \&,}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QTcpSocket\ *sender);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00037}\mbox{\hyperlink{classServer_a91ecff12fa80198a0b2ce1fe67f42d49}{00037}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a91ecff12fa80198a0b2ce1fe67f42d49}{tokensReceived}}(\textcolor{keyword}{const}\ QString\ \&type,\ \textcolor{keyword}{const}\ QVariantList\ \&,}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QTcpSocket\ *sender);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00039}\mbox{\hyperlink{classServer_ac436ffd705ffa8039b75666b29bdfc26}{00039}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_ac436ffd705ffa8039b75666b29bdfc26}{tokenBagReceived}}(\textcolor{keyword}{const}\ QString\ \&type,\ \textcolor{keyword}{const}\ QVariantList\ \&,}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00040}00040\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QTcpSocket\ *sender);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00041}\mbox{\hyperlink{classServer_a31d9bbeeaa6ced18c7096acd0b52c3ae}{00041}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_a31d9bbeeaa6ced18c7096acd0b52c3ae}{stopServer}}();}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00043}00043\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00044}00044\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classServer_aaa0a77df8552ba304ee3eaaf95917e66}{on\_stopServer}}();}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00046}00046\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00047}00047\ \ \ \textcolor{keywordtype}{void}\ on\_clientConnecting(\textcolor{keyword}{const}\ QString\ \&username,\ QTcpSocket\ *clientSocket);}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00048}00048\ \ \ \textcolor{keywordtype}{void}\ on\_clientDisconnected();}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00050}00050\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00051}00051\ \ \ QTcpServer\ *server;}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00052}00052\ \ \ QVector<QTcpSocket\ *>\ clients;}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00053}00053\ \ \ QVector<QString>\ usernames;\ \textcolor{comment}{//\ TODO:\ azurirati}}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00054}00054\ \ \ QVector<Player\ *>\ players;}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00055}00055\ \ \ \textcolor{keywordtype}{bool}\ \_isStarted;}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00056}00056\ \ \ \textcolor{keywordtype}{int}\ numClients\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00057}00057\ \ \ quint16\ currentPort\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00058}00058\ \ \ QString\ hostAddress;}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00059}00059\ \};}
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{server_8h_source_l00061}00061\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SERVER\_H}}
+
+\end{DoxyCode}

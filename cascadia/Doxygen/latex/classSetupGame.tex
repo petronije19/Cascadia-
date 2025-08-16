@@ -1,0 +1,211 @@
+\doxysection{Setup\+Game Class Reference}
+\hypertarget{classSetupGame}{}\label{classSetupGame}\index{SetupGame@{SetupGame}}
+
+
+{\ttfamily \#include $<$setup\+Game.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classSetupGame_a5412fe58963ac7a745aa9663cc11195f}{Setup\+Game}} (int \mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{num\+Of\+Players}}, QVector$<$ QString $>$ \&\mbox{\hyperlink{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9}{player\+Names}})
+\item 
+int \mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{num\+Of\+Players}} ()
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9}{player\+Names}} ()
+\item 
+std\+::map$<$ QString, int $>$ \mbox{\hyperlink{classSetupGame_aac4c143fd301b827f90d37bb53d93d03}{token\+Numbers}} ()
+\item 
+QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{all\+Tiles}} () const
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{all\+Tokens}} () const
+\item 
+QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \mbox{\hyperlink{classSetupGame_a787d178e5838c7c1051e6abb52a2b170}{current\+Tiles}} () const
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classSetupGame_a2476b8d70f3a3b15b6e843f014d4a448}{current\+Tokens}} () const
+\item 
+QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \mbox{\hyperlink{classSetupGame_a9ab51e33c49c41b787d5cc0c992b9dea}{setup\+Tiles}} (int \mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{num\+Of\+Players}})
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classSetupGame_a3f943890b2842111ffc8a9b9b63feee3}{setup\+Tokens}} ()
+\item 
+void \mbox{\hyperlink{classSetupGame_ab276017c05591fb50c3625e2c4725170}{shuffle\+Tiles}} (QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&data)
+\item 
+QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \mbox{\hyperlink{classSetupGame_a630aa484caeb0a5ee517dc45869c2388}{setup\+Current\+Tiles}} (QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&\mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{all\+Tiles}})
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classSetupGame_a9806701ce24fd9fe44f798bd60e01a71}{setup\+Current\+Tokens}} (QVector$<$ QString $>$ \&\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{all\+Tokens}})
+\item 
+bool \mbox{\hyperlink{classSetupGame_a6d5b1f8707b0069edafc279a6b28e079}{check\+If\+All\+Tokens\+Are\+Same}} (QVector$<$ QString $>$ \&tokens) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{classSetupGame_a0837250d9ba56466ddd5f9748e82b95f}{shuffle\+Tokens}} (QVector$<$ QString $>$ \&\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{all\+Tokens}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{setupGame_8h_source_l00007}{7}} of file \mbox{\hyperlink{setupGame_8h_source}{setup\+Game.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classSetupGame_a5412fe58963ac7a745aa9663cc11195f}\label{classSetupGame_a5412fe58963ac7a745aa9663cc11195f} 
+\index{SetupGame@{SetupGame}!SetupGame@{SetupGame}}
+\index{SetupGame@{SetupGame}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{SetupGame()}{SetupGame()}}
+{\footnotesize\ttfamily Setup\+Game\+::\+Setup\+Game (\begin{DoxyParamCaption}\item[{int}]{num\+Of\+Players,  }\item[{QVector$<$ QString $>$ \&}]{player\+Names }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00008}{8}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}\label{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5} 
+\index{SetupGame@{SetupGame}!allTiles@{allTiles}}
+\index{allTiles@{allTiles}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{allTiles()}{allTiles()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ Setup\+Game\+::all\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00034}{34}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}\label{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f} 
+\index{SetupGame@{SetupGame}!allTokens@{allTokens}}
+\index{allTokens@{allTokens}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{allTokens()}{allTokens()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Setup\+Game\+::all\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00036}{36}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a6d5b1f8707b0069edafc279a6b28e079}\label{classSetupGame_a6d5b1f8707b0069edafc279a6b28e079} 
+\index{SetupGame@{SetupGame}!checkIfAllTokensAreSame@{checkIfAllTokensAreSame}}
+\index{checkIfAllTokensAreSame@{checkIfAllTokensAreSame}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{checkIfAllTokensAreSame()}{checkIfAllTokensAreSame()}}
+{\footnotesize\ttfamily bool Setup\+Game\+::check\+If\+All\+Tokens\+Are\+Same (\begin{DoxyParamCaption}\item[{QVector$<$ QString $>$ \&}]{tokens }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00150}{150}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a787d178e5838c7c1051e6abb52a2b170}\label{classSetupGame_a787d178e5838c7c1051e6abb52a2b170} 
+\index{SetupGame@{SetupGame}!currentTiles@{currentTiles}}
+\index{currentTiles@{currentTiles}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{currentTiles()}{currentTiles()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ Setup\+Game\+::current\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00038}{38}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a2476b8d70f3a3b15b6e843f014d4a448}\label{classSetupGame_a2476b8d70f3a3b15b6e843f014d4a448} 
+\index{SetupGame@{SetupGame}!currentTokens@{currentTokens}}
+\index{currentTokens@{currentTokens}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{currentTokens()}{currentTokens()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Setup\+Game\+::current\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00040}{40}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}\label{classSetupGame_ac1adf73dfa62b286ba36938acf61e849} 
+\index{SetupGame@{SetupGame}!numOfPlayers@{numOfPlayers}}
+\index{numOfPlayers@{numOfPlayers}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{numOfPlayers()}{numOfPlayers()}}
+{\footnotesize\ttfamily int Setup\+Game\+::num\+Of\+Players (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00016}{16}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9}\label{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9} 
+\index{SetupGame@{SetupGame}!playerNames@{playerNames}}
+\index{playerNames@{playerNames}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{playerNames()}{playerNames()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Setup\+Game\+::player\+Names (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00018}{18}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a630aa484caeb0a5ee517dc45869c2388}\label{classSetupGame_a630aa484caeb0a5ee517dc45869c2388} 
+\index{SetupGame@{SetupGame}!setupCurrentTiles@{setupCurrentTiles}}
+\index{setupCurrentTiles@{setupCurrentTiles}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{setupCurrentTiles()}{setupCurrentTiles()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ Setup\+Game\+::setup\+Current\+Tiles (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&}]{all\+Tiles }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00118}{118}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a9806701ce24fd9fe44f798bd60e01a71}\label{classSetupGame_a9806701ce24fd9fe44f798bd60e01a71} 
+\index{SetupGame@{SetupGame}!setupCurrentTokens@{setupCurrentTokens}}
+\index{setupCurrentTokens@{setupCurrentTokens}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{setupCurrentTokens()}{setupCurrentTokens()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Setup\+Game\+::setup\+Current\+Tokens (\begin{DoxyParamCaption}\item[{QVector$<$ QString $>$ \&}]{all\+Tokens }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00126}{126}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a9ab51e33c49c41b787d5cc0c992b9dea}\label{classSetupGame_a9ab51e33c49c41b787d5cc0c992b9dea} 
+\index{SetupGame@{SetupGame}!setupTiles@{setupTiles}}
+\index{setupTiles@{setupTiles}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{setupTiles()}{setupTiles()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ Setup\+Game\+::setup\+Tiles (\begin{DoxyParamCaption}\item[{int}]{num\+Of\+Players }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00042}{42}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a3f943890b2842111ffc8a9b9b63feee3}\label{classSetupGame_a3f943890b2842111ffc8a9b9b63feee3} 
+\index{SetupGame@{SetupGame}!setupTokens@{setupTokens}}
+\index{setupTokens@{setupTokens}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{setupTokens()}{setupTokens()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Setup\+Game\+::setup\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00077}{77}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_ab276017c05591fb50c3625e2c4725170}\label{classSetupGame_ab276017c05591fb50c3625e2c4725170} 
+\index{SetupGame@{SetupGame}!shuffleTiles@{shuffleTiles}}
+\index{shuffleTiles@{shuffleTiles}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{shuffleTiles()}{shuffleTiles()}}
+{\footnotesize\ttfamily void Setup\+Game\+::shuffle\+Tiles (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&}]{data }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00095}{95}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_a0837250d9ba56466ddd5f9748e82b95f}\label{classSetupGame_a0837250d9ba56466ddd5f9748e82b95f} 
+\index{SetupGame@{SetupGame}!shuffleTokens@{shuffleTokens}}
+\index{shuffleTokens@{shuffleTokens}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{shuffleTokens()}{shuffleTokens()}}
+{\footnotesize\ttfamily void Setup\+Game\+::shuffle\+Tokens (\begin{DoxyParamCaption}\item[{QVector$<$ QString $>$ \&}]{all\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00106}{106}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+\Hypertarget{classSetupGame_aac4c143fd301b827f90d37bb53d93d03}\label{classSetupGame_aac4c143fd301b827f90d37bb53d93d03} 
+\index{SetupGame@{SetupGame}!tokenNumbers@{tokenNumbers}}
+\index{tokenNumbers@{tokenNumbers}!SetupGame@{SetupGame}}
+\doxysubsubsection{\texorpdfstring{tokenNumbers()}{tokenNumbers()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, int $>$ Setup\+Game\+::token\+Numbers (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{setupGame_8cpp_source_l00020}{20}} of file \mbox{\hyperlink{setupGame_8cpp_source}{setup\+Game.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{setupGame_8h}{setup\+Game.\+h}}\item 
+source/\mbox{\hyperlink{setupGame_8cpp}{setup\+Game.\+cpp}}\end{DoxyCompactItemize}

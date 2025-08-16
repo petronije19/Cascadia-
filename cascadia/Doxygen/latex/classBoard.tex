@@ -1,0 +1,814 @@
+\doxysection{Board Class Reference}
+\hypertarget{classBoard}{}\label{classBoard}\index{Board@{Board}}
+
+
+{\ttfamily \#include $<$board.\+h$>$}
+
+
+
+Inheritance diagram for Board\+:
+% FIG 0
+
+
+Collaboration diagram for Board\+:
+% FIG 1
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classBoard_a8a3246c3c9e19d354b76f90ed5ab261b}{on\+\_\+message\+Received}} (const QString \&username, const QString \&message)
+\item 
+void \mbox{\hyperlink{classBoard_a107445ce62ceb78dea7f8ed26c85f477}{on\+\_\+turn\+Start}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classBoard_aa3d7ca0451fd5e7a50fff00ffd4f6382}{message\+Entered}} (const QString \&message)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classBoard_a0d665a0610ccb713286e887ca8815bef}{Board}} (QWidget \texorpdfstring{$\ast$}{*}parent, const QString \&background\+Color, \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}player)
+\item 
+\mbox{\hyperlink{classBoard_af73f45730119a1fd8f6670f53f959e68}{\texorpdfstring{$\sim$}{\string~}\+Board}} ()
+\item 
+void \mbox{\hyperlink{classBoard_a0e47908325a90a4f1d47af0bf8ccf086}{create\+Board}} (int i)
+\item 
+QGraphics\+View \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_aef263251fd68ad3cc4c6e292b3c46208}{create\+Chat\+Box}} ()
+\item 
+void \mbox{\hyperlink{classBoard_a40b3f6fb45c3f53c657579f8ce5976fd}{update\+Current\+Player\+Label}} ()
+\item 
+void \mbox{\hyperlink{classBoard_a67335f054854912fa7016cf7058a48e5}{lock}} ()
+\item 
+void \mbox{\hyperlink{classBoard_a82b51e7c94370d526b5e3847e38dca11}{unlock}} ()
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_ac02a2e7cada9e56ade1c6389d3e8852e}{get\+Replace\+Duplicate\+Button}} () const
+\item 
+QVector$<$ std\+::pair$<$ int, int $>$ $>$ \mbox{\hyperlink{classBoard_a528130ca9c5c899d190150aeeaec18b6}{get\+Central\+Positions}} () const
+\item 
+QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classBoard_a7cf5ad21f6e005a1f051409c408ba4d3}{get\+Current\+Hexagons}} () const
+\item 
+\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a71adff126eb4656c95dc5fe701263184}{get\+Current\+Player}} () const
+\item 
+QGraphics\+Scene \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a71f83b16a0d96d7ba988f6e55a6edef9}{get\+Central\+Scene}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a02b39e973b037c17b73369c43964caa8}{get\+Use\+Pinecone\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a6d7553cc1a03505134845430fc35dc9d}{get\+Cancel\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a5eb2a112dfabf6d945ea481032c4f4ee}{get\+Confirm\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_abafb7efcf767dfad038da9db36bb82ed}{get\+Rotate\+Counter\+Clockwise\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_ab80733f5088d1b573b0573412927b7e5}{get\+Rotate\+Clockwise\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_ad3ab1e65811a931984dda143d64f605e}{get\+Score\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_adaf77f296cee83fea76a455eff6b17a5}{get\+Left\+Arrow\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_ae3573be2ba93a816f8ac5924f315c51c}{get\+Undo\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a8a6bf117db979f25218ee4a4f3606025}{get\+Rules\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_aee097690b8f666728b5e03efd654ae11}{get\+Right\+Arrow\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a7c9edeaf3a30155f831bd93cceefb981}{get\+Force\+End\+Turn}} () const
+\item 
+QLabel \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_aa4c5a649794ea6bd5bec7f7bf1296c44}{get\+Current\+Player\+Label}} () const
+\item 
+QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classBoard_ac2c3bbd0ec7654c1fcd134a768f0402d}{get\+Current\+Tokens}} () const
+\item 
+QLabel \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a2bd4221f08e158908abd6ad1d487de20}{get\+Turns\+Left\+Label}} () const
+\item 
+QLabel \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_ab3b96baf6d026c4bfa4a273f87816f11}{get\+Pinecone\+Text}} () const
+\item 
+bool \mbox{\hyperlink{classBoard_aa6c70019e2786364c0685a4b87e2d283}{get\+Is\+Multiplayer}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a9a8a6c669d15cce179f7d8371f915783}{get\+Free\+Choice\+Button}} () const
+\item 
+QPush\+Button \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_af5ee1718e78aea52f48237eeb26a0642}{get\+Replace\+Tokens\+Button}} () const
+\item 
+QDialog \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a1b50b045848b53619ee1851ccc7071d8}{get\+Pinecone\+Dialog}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a54a89bf603d951a109a1632f932234ad}{set\+Is\+Multiplayer}} (bool new\+Is\+Multiplayer)
+\item 
+void \mbox{\hyperlink{classBoard_a809ba6f6246232987c6c2f2723053a3f}{set\+Current\+Player}} (\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}new\+Current\+Player)
+\item 
+void \mbox{\hyperlink{classBoard_a4c8abfdc2123d5bbf6592a5d98acde73}{set\+Pinecone\+Text}} (QLabel \texorpdfstring{$\ast$}{*}new\+Pinecone\+Text)
+\item 
+void \mbox{\hyperlink{classBoard_aa531e0f88448333d6727bd67bfb9c726}{enable\+Cancel\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a87140932a7210246b33ac5ee30a97e94}{enable\+Confirm\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_aa0de8f0096023e90a60902d0e94fe135}{enable\+Rotate\+Counter\+Clockwise\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_abc9e80ba5d04facc22b5216d38d7acda}{enableget\+Rotate\+Clockwise\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a18abf685a3de0f0ea7f70e733b2224cc}{enable\+Undo\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a1097384d3dd1f38b54240e457e84f3a3}{enable\+Token\+Button}} (int i) const
+\item 
+void \mbox{\hyperlink{classBoard_abdaed817339cd9c6e9e9fbcce8707abc}{enable\+Replace\+Duplicate\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_aa724ed324fe31f6ecaadfafd51521677}{enable\+Pinecone\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a8587f779352008291848606153f18ffd}{enable\+Score\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a650d08fd0f9a1c84c04b4f164bf08bb1}{enable\+Free\+Choice\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_ae23a809135070ec00c2ebbde80ac349d}{enable\+Replace\+Tokens\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_aa5c4afb29075b22571306dd4dbd0c7d4}{enable\+Force\+End\+Turn}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a9c5c8bb99c1c65d8c96da1e742f95103}{disable\+Cancel\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a9b465ab42893d073a307951598cd7cb1}{disable\+Confirm\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_ac3a942b6d7780b562591bd170122ddc3}{disable\+Rotate\+Counter\+Clockwise\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a5cdd2efb7c4efb98168da81ec306ad05}{disableget\+Rotate\+Clockwise\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_aefbd46f664ed77fa25e94bc0882f5f8c}{disable\+Undo\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a0332f1951113747fdaf74e08de833a32}{disable\+Token\+Button}} (int i) const
+\item 
+void \mbox{\hyperlink{classBoard_a95cfe2e6d37f89c74e7d178a646342e7}{disable\+Replace\+Duplicate\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a6630432604af92053d30a90a8b030cba}{disable\+Pinecone\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a1b694aef47811e7a448217997c90b7f8}{disable\+Free\+Choice\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_af64a48d7d2a5d6f07e3393c09c9150ca}{disable\+Replace\+Tokens\+Button}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a1fd7e74964cbac138a8352c66b48f2d7}{disable\+Force\+End\+Turn}} () const
+\item 
+void \mbox{\hyperlink{classBoard_ad838d565252ae2cd41abea239d548c2d}{set\+Current\+Tokens}} (const QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ \&new\+Current\+Tokens)
+\item 
+void \mbox{\hyperlink{classBoard_a22f8323e63f1fc9e118e5d2e94410a32}{set\+Current\+Hexagons}} (const QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ \&new\+Current\+Hexagons)
+\item 
+QWidget \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_a468bae0f9777e30afa4a60e09a889920}{get\+Parent\+Widget}} () const
+\item 
+void \mbox{\hyperlink{classBoard_a0e3ebb4b07fa39a05008b31ac6200f8d}{show\+Grid}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}new\+Grid)
+\item 
+\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classBoard_ad95aa52ee3a24f46956e76df8d384716}{get\+Grid}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{board_8h_source_l00026}{26}} of file \mbox{\hyperlink{board_8h_source}{board.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classBoard_a0d665a0610ccb713286e887ca8815bef}\label{classBoard_a0d665a0610ccb713286e887ca8815bef} 
+\index{Board@{Board}!Board@{Board}}
+\index{Board@{Board}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{Board()}{Board()}}
+{\footnotesize\ttfamily Board\+::\+Board (\begin{DoxyParamCaption}\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent,  }\item[{const QString \&}]{background\+Color,  }\item[{\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}}]{player }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00008}{8}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_af73f45730119a1fd8f6670f53f959e68}\label{classBoard_af73f45730119a1fd8f6670f53f959e68} 
+\index{Board@{Board}!````~Board@{\texorpdfstring{$\sim$}{\string~}Board}}
+\index{````~Board@{\texorpdfstring{$\sim$}{\string~}Board}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Board()}{\string~Board()}}
+{\footnotesize\ttfamily Board\+::\texorpdfstring{$\sim$}{\string~}\+Board (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00015}{15}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classBoard_a0e47908325a90a4f1d47af0bf8ccf086}\label{classBoard_a0e47908325a90a4f1d47af0bf8ccf086} 
+\index{Board@{Board}!createBoard@{createBoard}}
+\index{createBoard@{createBoard}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{createBoard()}{createBoard()}}
+{\footnotesize\ttfamily void Board\+::create\+Board (\begin{DoxyParamCaption}\item[{int}]{i }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00021}{21}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aef263251fd68ad3cc4c6e292b3c46208}\label{classBoard_aef263251fd68ad3cc4c6e292b3c46208} 
+\index{Board@{Board}!createChatBox@{createChatBox}}
+\index{createChatBox@{createChatBox}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{createChatBox()}{createChatBox()}}
+{\footnotesize\ttfamily QGraphics\+View \texorpdfstring{$\ast$}{*} Board\+::create\+Chat\+Box (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00674}{674}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a9c5c8bb99c1c65d8c96da1e742f95103}\label{classBoard_a9c5c8bb99c1c65d8c96da1e742f95103} 
+\index{Board@{Board}!disableCancelButton@{disableCancelButton}}
+\index{disableCancelButton@{disableCancelButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableCancelButton()}{disableCancelButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Cancel\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00154}{154}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a9b465ab42893d073a307951598cd7cb1}\label{classBoard_a9b465ab42893d073a307951598cd7cb1} 
+\index{Board@{Board}!disableConfirmButton@{disableConfirmButton}}
+\index{disableConfirmButton@{disableConfirmButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableConfirmButton()}{disableConfirmButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Confirm\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00160}{160}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a1fd7e74964cbac138a8352c66b48f2d7}\label{classBoard_a1fd7e74964cbac138a8352c66b48f2d7} 
+\index{Board@{Board}!disableForceEndTurn@{disableForceEndTurn}}
+\index{disableForceEndTurn@{disableForceEndTurn}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableForceEndTurn()}{disableForceEndTurn()}}
+{\footnotesize\ttfamily void Board\+::disable\+Force\+End\+Turn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00200}{200}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a1b694aef47811e7a448217997c90b7f8}\label{classBoard_a1b694aef47811e7a448217997c90b7f8} 
+\index{Board@{Board}!disableFreeChoiceButton@{disableFreeChoiceButton}}
+\index{disableFreeChoiceButton@{disableFreeChoiceButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableFreeChoiceButton()}{disableFreeChoiceButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Free\+Choice\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00192}{192}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a5cdd2efb7c4efb98168da81ec306ad05}\label{classBoard_a5cdd2efb7c4efb98168da81ec306ad05} 
+\index{Board@{Board}!disablegetRotateClockwiseButton@{disablegetRotateClockwiseButton}}
+\index{disablegetRotateClockwiseButton@{disablegetRotateClockwiseButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disablegetRotateClockwiseButton()}{disablegetRotateClockwiseButton()}}
+{\footnotesize\ttfamily void Board\+::disableget\+Rotate\+Clockwise\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00172}{172}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a6630432604af92053d30a90a8b030cba}\label{classBoard_a6630432604af92053d30a90a8b030cba} 
+\index{Board@{Board}!disablePineconeButton@{disablePineconeButton}}
+\index{disablePineconeButton@{disablePineconeButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disablePineconeButton()}{disablePineconeButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Pinecone\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00188}{188}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a95cfe2e6d37f89c74e7d178a646342e7}\label{classBoard_a95cfe2e6d37f89c74e7d178a646342e7} 
+\index{Board@{Board}!disableReplaceDuplicateButton@{disableReplaceDuplicateButton}}
+\index{disableReplaceDuplicateButton@{disableReplaceDuplicateButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableReplaceDuplicateButton()}{disableReplaceDuplicateButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Replace\+Duplicate\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00184}{184}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_af64a48d7d2a5d6f07e3393c09c9150ca}\label{classBoard_af64a48d7d2a5d6f07e3393c09c9150ca} 
+\index{Board@{Board}!disableReplaceTokensButton@{disableReplaceTokensButton}}
+\index{disableReplaceTokensButton@{disableReplaceTokensButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableReplaceTokensButton()}{disableReplaceTokensButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Replace\+Tokens\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00196}{196}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ac3a942b6d7780b562591bd170122ddc3}\label{classBoard_ac3a942b6d7780b562591bd170122ddc3} 
+\index{Board@{Board}!disableRotateCounterClockwiseButton@{disableRotateCounterClockwiseButton}}
+\index{disableRotateCounterClockwiseButton@{disableRotateCounterClockwiseButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableRotateCounterClockwiseButton()}{disableRotateCounterClockwiseButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Rotate\+Counter\+Clockwise\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00166}{166}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a0332f1951113747fdaf74e08de833a32}\label{classBoard_a0332f1951113747fdaf74e08de833a32} 
+\index{Board@{Board}!disableTokenButton@{disableTokenButton}}
+\index{disableTokenButton@{disableTokenButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableTokenButton()}{disableTokenButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Token\+Button (\begin{DoxyParamCaption}\item[{int}]{i }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00180}{180}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aefbd46f664ed77fa25e94bc0882f5f8c}\label{classBoard_aefbd46f664ed77fa25e94bc0882f5f8c} 
+\index{Board@{Board}!disableUndoButton@{disableUndoButton}}
+\index{disableUndoButton@{disableUndoButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{disableUndoButton()}{disableUndoButton()}}
+{\footnotesize\ttfamily void Board\+::disable\+Undo\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00178}{178}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aa531e0f88448333d6727bd67bfb9c726}\label{classBoard_aa531e0f88448333d6727bd67bfb9c726} 
+\index{Board@{Board}!enableCancelButton@{enableCancelButton}}
+\index{enableCancelButton@{enableCancelButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableCancelButton()}{enableCancelButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Cancel\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00097}{97}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a87140932a7210246b33ac5ee30a97e94}\label{classBoard_a87140932a7210246b33ac5ee30a97e94} 
+\index{Board@{Board}!enableConfirmButton@{enableConfirmButton}}
+\index{enableConfirmButton@{enableConfirmButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableConfirmButton()}{enableConfirmButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Confirm\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00103}{103}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aa5c4afb29075b22571306dd4dbd0c7d4}\label{classBoard_aa5c4afb29075b22571306dd4dbd0c7d4} 
+\index{Board@{Board}!enableForceEndTurn@{enableForceEndTurn}}
+\index{enableForceEndTurn@{enableForceEndTurn}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableForceEndTurn()}{enableForceEndTurn()}}
+{\footnotesize\ttfamily void Board\+::enable\+Force\+End\+Turn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00152}{152}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a650d08fd0f9a1c84c04b4f164bf08bb1}\label{classBoard_a650d08fd0f9a1c84c04b4f164bf08bb1} 
+\index{Board@{Board}!enableFreeChoiceButton@{enableFreeChoiceButton}}
+\index{enableFreeChoiceButton@{enableFreeChoiceButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableFreeChoiceButton()}{enableFreeChoiceButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Free\+Choice\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00144}{144}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_abc9e80ba5d04facc22b5216d38d7acda}\label{classBoard_abc9e80ba5d04facc22b5216d38d7acda} 
+\index{Board@{Board}!enablegetRotateClockwiseButton@{enablegetRotateClockwiseButton}}
+\index{enablegetRotateClockwiseButton@{enablegetRotateClockwiseButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enablegetRotateClockwiseButton()}{enablegetRotateClockwiseButton()}}
+{\footnotesize\ttfamily void Board\+::enableget\+Rotate\+Clockwise\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00115}{115}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aa724ed324fe31f6ecaadfafd51521677}\label{classBoard_aa724ed324fe31f6ecaadfafd51521677} 
+\index{Board@{Board}!enablePineconeButton@{enablePineconeButton}}
+\index{enablePineconeButton@{enablePineconeButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enablePineconeButton()}{enablePineconeButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Pinecone\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00131}{131}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_abdaed817339cd9c6e9e9fbcce8707abc}\label{classBoard_abdaed817339cd9c6e9e9fbcce8707abc} 
+\index{Board@{Board}!enableReplaceDuplicateButton@{enableReplaceDuplicateButton}}
+\index{enableReplaceDuplicateButton@{enableReplaceDuplicateButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableReplaceDuplicateButton()}{enableReplaceDuplicateButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Replace\+Duplicate\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00127}{127}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ae23a809135070ec00c2ebbde80ac349d}\label{classBoard_ae23a809135070ec00c2ebbde80ac349d} 
+\index{Board@{Board}!enableReplaceTokensButton@{enableReplaceTokensButton}}
+\index{enableReplaceTokensButton@{enableReplaceTokensButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableReplaceTokensButton()}{enableReplaceTokensButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Replace\+Tokens\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00148}{148}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aa0de8f0096023e90a60902d0e94fe135}\label{classBoard_aa0de8f0096023e90a60902d0e94fe135} 
+\index{Board@{Board}!enableRotateCounterClockwiseButton@{enableRotateCounterClockwiseButton}}
+\index{enableRotateCounterClockwiseButton@{enableRotateCounterClockwiseButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableRotateCounterClockwiseButton()}{enableRotateCounterClockwiseButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Rotate\+Counter\+Clockwise\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00109}{109}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a8587f779352008291848606153f18ffd}\label{classBoard_a8587f779352008291848606153f18ffd} 
+\index{Board@{Board}!enableScoreButton@{enableScoreButton}}
+\index{enableScoreButton@{enableScoreButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableScoreButton()}{enableScoreButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Score\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00135}{135}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a1097384d3dd1f38b54240e457e84f3a3}\label{classBoard_a1097384d3dd1f38b54240e457e84f3a3} 
+\index{Board@{Board}!enableTokenButton@{enableTokenButton}}
+\index{enableTokenButton@{enableTokenButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableTokenButton()}{enableTokenButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Token\+Button (\begin{DoxyParamCaption}\item[{int}]{i }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00123}{123}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a18abf685a3de0f0ea7f70e733b2224cc}\label{classBoard_a18abf685a3de0f0ea7f70e733b2224cc} 
+\index{Board@{Board}!enableUndoButton@{enableUndoButton}}
+\index{enableUndoButton@{enableUndoButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{enableUndoButton()}{enableUndoButton()}}
+{\footnotesize\ttfamily void Board\+::enable\+Undo\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00121}{121}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a6d7553cc1a03505134845430fc35dc9d}\label{classBoard_a6d7553cc1a03505134845430fc35dc9d} 
+\index{Board@{Board}!getCancelButton@{getCancelButton}}
+\index{getCancelButton@{getCancelButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getCancelButton()}{getCancelButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Cancel\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00077}{77}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a528130ca9c5c899d190150aeeaec18b6}\label{classBoard_a528130ca9c5c899d190150aeeaec18b6} 
+\index{Board@{Board}!getCentralPositions@{getCentralPositions}}
+\index{getCentralPositions@{getCentralPositions}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getCentralPositions()}{getCentralPositions()}}
+{\footnotesize\ttfamily QVector$<$ std\+::pair$<$ int, int $>$ $>$ Board\+::get\+Central\+Positions (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00089}{89}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a71f83b16a0d96d7ba988f6e55a6edef9}\label{classBoard_a71f83b16a0d96d7ba988f6e55a6edef9} 
+\index{Board@{Board}!getCentralScene@{getCentralScene}}
+\index{getCentralScene@{getCentralScene}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getCentralScene()}{getCentralScene()}}
+{\footnotesize\ttfamily QGraphics\+Scene \texorpdfstring{$\ast$}{*} Board\+::get\+Central\+Scene (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00219}{219}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a5eb2a112dfabf6d945ea481032c4f4ee}\label{classBoard_a5eb2a112dfabf6d945ea481032c4f4ee} 
+\index{Board@{Board}!getConfirmButton@{getConfirmButton}}
+\index{getConfirmButton@{getConfirmButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getConfirmButton()}{getConfirmButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Confirm\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00079}{79}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a7cf5ad21f6e005a1f051409c408ba4d3}\label{classBoard_a7cf5ad21f6e005a1f051409c408ba4d3} 
+\index{Board@{Board}!getCurrentHexagons@{getCurrentHexagons}}
+\index{getCurrentHexagons@{getCurrentHexagons}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getCurrentHexagons()}{getCurrentHexagons()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ Board\+::get\+Current\+Hexagons (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00093}{93}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a71adff126eb4656c95dc5fe701263184}\label{classBoard_a71adff126eb4656c95dc5fe701263184} 
+\index{Board@{Board}!getCurrentPlayer@{getCurrentPlayer}}
+\index{getCurrentPlayer@{getCurrentPlayer}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getCurrentPlayer()}{getCurrentPlayer()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} Board\+::get\+Current\+Player (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00217}{217}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aa4c5a649794ea6bd5bec7f7bf1296c44}\label{classBoard_aa4c5a649794ea6bd5bec7f7bf1296c44} 
+\index{Board@{Board}!getCurrentPlayerLabel@{getCurrentPlayerLabel}}
+\index{getCurrentPlayerLabel@{getCurrentPlayerLabel}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getCurrentPlayerLabel()}{getCurrentPlayerLabel()}}
+{\footnotesize\ttfamily QLabel \texorpdfstring{$\ast$}{*} Board\+::get\+Current\+Player\+Label (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00211}{211}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ac2c3bbd0ec7654c1fcd134a768f0402d}\label{classBoard_ac2c3bbd0ec7654c1fcd134a768f0402d} 
+\index{Board@{Board}!getCurrentTokens@{getCurrentTokens}}
+\index{getCurrentTokens@{getCurrentTokens}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getCurrentTokens()}{getCurrentTokens()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ Board\+::get\+Current\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00215}{215}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a7c9edeaf3a30155f831bd93cceefb981}\label{classBoard_a7c9edeaf3a30155f831bd93cceefb981} 
+\index{Board@{Board}!getForceEndTurn@{getForceEndTurn}}
+\index{getForceEndTurn@{getForceEndTurn}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getForceEndTurn()}{getForceEndTurn()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Force\+End\+Turn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00793}{793}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a9a8a6c669d15cce179f7d8371f915783}\label{classBoard_a9a8a6c669d15cce179f7d8371f915783} 
+\index{Board@{Board}!getFreeChoiceButton@{getFreeChoiceButton}}
+\index{getFreeChoiceButton@{getFreeChoiceButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getFreeChoiceButton()}{getFreeChoiceButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Free\+Choice\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00831}{831}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ad95aa52ee3a24f46956e76df8d384716}\label{classBoard_ad95aa52ee3a24f46956e76df8d384716} 
+\index{Board@{Board}!getGrid@{getGrid}}
+\index{getGrid@{getGrid}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getGrid()}{getGrid()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*} Board\+::get\+Grid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00751}{751}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aa6c70019e2786364c0685a4b87e2d283}\label{classBoard_aa6c70019e2786364c0685a4b87e2d283} 
+\index{Board@{Board}!getIsMultiplayer@{getIsMultiplayer}}
+\index{getIsMultiplayer@{getIsMultiplayer}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getIsMultiplayer()}{getIsMultiplayer()}}
+{\footnotesize\ttfamily bool Board\+::get\+Is\+Multiplayer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00095}{95}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_adaf77f296cee83fea76a455eff6b17a5}\label{classBoard_adaf77f296cee83fea76a455eff6b17a5} 
+\index{Board@{Board}!getLeftArrowButton@{getLeftArrowButton}}
+\index{getLeftArrowButton@{getLeftArrowButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getLeftArrowButton()}{getLeftArrowButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Left\+Arrow\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00823}{823}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a468bae0f9777e30afa4a60e09a889920}\label{classBoard_a468bae0f9777e30afa4a60e09a889920} 
+\index{Board@{Board}!getParentWidget@{getParentWidget}}
+\index{getParentWidget@{getParentWidget}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getParentWidget()}{getParentWidget()}}
+{\footnotesize\ttfamily QWidget \texorpdfstring{$\ast$}{*} Board\+::get\+Parent\+Widget (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00753}{753}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a1b50b045848b53619ee1851ccc7071d8}\label{classBoard_a1b50b045848b53619ee1851ccc7071d8} 
+\index{Board@{Board}!getPineconeDialog@{getPineconeDialog}}
+\index{getPineconeDialog@{getPineconeDialog}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getPineconeDialog()}{getPineconeDialog()}}
+{\footnotesize\ttfamily QDialog \texorpdfstring{$\ast$}{*} Board\+::get\+Pinecone\+Dialog (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00795}{795}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ab3b96baf6d026c4bfa4a273f87816f11}\label{classBoard_ab3b96baf6d026c4bfa4a273f87816f11} 
+\index{Board@{Board}!getPineconeText@{getPineconeText}}
+\index{getPineconeText@{getPineconeText}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getPineconeText()}{getPineconeText()}}
+{\footnotesize\ttfamily QLabel \texorpdfstring{$\ast$}{*} Board\+::get\+Pinecone\+Text (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00228}{228}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ac02a2e7cada9e56ade1c6389d3e8852e}\label{classBoard_ac02a2e7cada9e56ade1c6389d3e8852e} 
+\index{Board@{Board}!getReplaceDuplicateButton@{getReplaceDuplicateButton}}
+\index{getReplaceDuplicateButton@{getReplaceDuplicateButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getReplaceDuplicateButton()}{getReplaceDuplicateButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Replace\+Duplicate\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00073}{73}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_af5ee1718e78aea52f48237eeb26a0642}\label{classBoard_af5ee1718e78aea52f48237eeb26a0642} 
+\index{Board@{Board}!getReplaceTokensButton@{getReplaceTokensButton}}
+\index{getReplaceTokensButton@{getReplaceTokensButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getReplaceTokensButton()}{getReplaceTokensButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Replace\+Tokens\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00833}{833}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aee097690b8f666728b5e03efd654ae11}\label{classBoard_aee097690b8f666728b5e03efd654ae11} 
+\index{Board@{Board}!getRightArrowButton@{getRightArrowButton}}
+\index{getRightArrowButton@{getRightArrowButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getRightArrowButton()}{getRightArrowButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Right\+Arrow\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00829}{829}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ab80733f5088d1b573b0573412927b7e5}\label{classBoard_ab80733f5088d1b573b0573412927b7e5} 
+\index{Board@{Board}!getRotateClockwiseButton@{getRotateClockwiseButton}}
+\index{getRotateClockwiseButton@{getRotateClockwiseButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getRotateClockwiseButton()}{getRotateClockwiseButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Rotate\+Clockwise\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00085}{85}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_abafb7efcf767dfad038da9db36bb82ed}\label{classBoard_abafb7efcf767dfad038da9db36bb82ed} 
+\index{Board@{Board}!getRotateCounterClockwiseButton@{getRotateCounterClockwiseButton}}
+\index{getRotateCounterClockwiseButton@{getRotateCounterClockwiseButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getRotateCounterClockwiseButton()}{getRotateCounterClockwiseButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Rotate\+Counter\+Clockwise\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00081}{81}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a8a6bf117db979f25218ee4a4f3606025}\label{classBoard_a8a6bf117db979f25218ee4a4f3606025} 
+\index{Board@{Board}!getRulesButton@{getRulesButton}}
+\index{getRulesButton@{getRulesButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getRulesButton()}{getRulesButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Rules\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00827}{827}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ad3ab1e65811a931984dda143d64f605e}\label{classBoard_ad3ab1e65811a931984dda143d64f605e} 
+\index{Board@{Board}!getScoreButton@{getScoreButton}}
+\index{getScoreButton@{getScoreButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getScoreButton()}{getScoreButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Score\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00791}{791}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a2bd4221f08e158908abd6ad1d487de20}\label{classBoard_a2bd4221f08e158908abd6ad1d487de20} 
+\index{Board@{Board}!getTurnsLeftLabel@{getTurnsLeftLabel}}
+\index{getTurnsLeftLabel@{getTurnsLeftLabel}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getTurnsLeftLabel()}{getTurnsLeftLabel()}}
+{\footnotesize\ttfamily QLabel \texorpdfstring{$\ast$}{*} Board\+::get\+Turns\+Left\+Label (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00226}{226}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ae3573be2ba93a816f8ac5924f315c51c}\label{classBoard_ae3573be2ba93a816f8ac5924f315c51c} 
+\index{Board@{Board}!getUndoButton@{getUndoButton}}
+\index{getUndoButton@{getUndoButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getUndoButton()}{getUndoButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Undo\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00825}{825}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a02b39e973b037c17b73369c43964caa8}\label{classBoard_a02b39e973b037c17b73369c43964caa8} 
+\index{Board@{Board}!getUsePineconeButton@{getUsePineconeButton}}
+\index{getUsePineconeButton@{getUsePineconeButton}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{getUsePineconeButton()}{getUsePineconeButton()}}
+{\footnotesize\ttfamily QPush\+Button \texorpdfstring{$\ast$}{*} Board\+::get\+Use\+Pinecone\+Button (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00213}{213}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a67335f054854912fa7016cf7058a48e5}\label{classBoard_a67335f054854912fa7016cf7058a48e5} 
+\index{Board@{Board}!lock@{lock}}
+\index{lock@{lock}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{lock()}{lock()}}
+{\footnotesize\ttfamily void Board\+::lock (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00771}{771}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_aa3d7ca0451fd5e7a50fff00ffd4f6382}\label{classBoard_aa3d7ca0451fd5e7a50fff00ffd4f6382} 
+\index{Board@{Board}!messageEntered@{messageEntered}}
+\index{messageEntered@{messageEntered}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{messageEntered}{messageEntered}}
+{\footnotesize\ttfamily void Board\+::message\+Entered (\begin{DoxyParamCaption}\item[{const QString \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classBoard_a8a3246c3c9e19d354b76f90ed5ab261b}\label{classBoard_a8a3246c3c9e19d354b76f90ed5ab261b} 
+\index{Board@{Board}!on\_messageReceived@{on\_messageReceived}}
+\index{on\_messageReceived@{on\_messageReceived}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{on\_messageReceived}{on\_messageReceived}}
+{\footnotesize\ttfamily void Board\+::on\+\_\+message\+Received (\begin{DoxyParamCaption}\item[{const QString \&}]{username,  }\item[{const QString \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00727}{727}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a107445ce62ceb78dea7f8ed26c85f477}\label{classBoard_a107445ce62ceb78dea7f8ed26c85f477} 
+\index{Board@{Board}!on\_turnStart@{on\_turnStart}}
+\index{on\_turnStart@{on\_turnStart}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{on\_turnStart}{on\_turnStart}}
+{\footnotesize\ttfamily void Board\+::on\+\_\+turn\+Start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00740}{740}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a22f8323e63f1fc9e118e5d2e94410a32}\label{classBoard_a22f8323e63f1fc9e118e5d2e94410a32} 
+\index{Board@{Board}!setCurrentHexagons@{setCurrentHexagons}}
+\index{setCurrentHexagons@{setCurrentHexagons}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{setCurrentHexagons()}{setCurrentHexagons()}}
+{\footnotesize\ttfamily void Board\+::set\+Current\+Hexagons (\begin{DoxyParamCaption}\item[{const QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ \&}]{new\+Current\+Hexagons }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00763}{763}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a809ba6f6246232987c6c2f2723053a3f}\label{classBoard_a809ba6f6246232987c6c2f2723053a3f} 
+\index{Board@{Board}!setCurrentPlayer@{setCurrentPlayer}}
+\index{setCurrentPlayer@{setCurrentPlayer}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{setCurrentPlayer()}{setCurrentPlayer()}}
+{\footnotesize\ttfamily void Board\+::set\+Current\+Player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}}]{new\+Current\+Player }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00206}{206}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_ad838d565252ae2cd41abea239d548c2d}\label{classBoard_ad838d565252ae2cd41abea239d548c2d} 
+\index{Board@{Board}!setCurrentTokens@{setCurrentTokens}}
+\index{setCurrentTokens@{setCurrentTokens}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{setCurrentTokens()}{setCurrentTokens()}}
+{\footnotesize\ttfamily void Board\+::set\+Current\+Tokens (\begin{DoxyParamCaption}\item[{const QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ \&}]{new\+Current\+Tokens }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00767}{767}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a54a89bf603d951a109a1632f932234ad}\label{classBoard_a54a89bf603d951a109a1632f932234ad} 
+\index{Board@{Board}!setIsMultiplayer@{setIsMultiplayer}}
+\index{setIsMultiplayer@{setIsMultiplayer}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{setIsMultiplayer()}{setIsMultiplayer()}}
+{\footnotesize\ttfamily void Board\+::set\+Is\+Multiplayer (\begin{DoxyParamCaption}\item[{bool}]{new\+Is\+Multiplayer }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00202}{202}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a4c8abfdc2123d5bbf6592a5d98acde73}\label{classBoard_a4c8abfdc2123d5bbf6592a5d98acde73} 
+\index{Board@{Board}!setPineconeText@{setPineconeText}}
+\index{setPineconeText@{setPineconeText}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{setPineconeText()}{setPineconeText()}}
+{\footnotesize\ttfamily void Board\+::set\+Pinecone\+Text (\begin{DoxyParamCaption}\item[{QLabel \texorpdfstring{$\ast$}{*}}]{new\+Pinecone\+Text }\end{DoxyParamCaption})}
+
+\Hypertarget{classBoard_a0e3ebb4b07fa39a05008b31ac6200f8d}\label{classBoard_a0e3ebb4b07fa39a05008b31ac6200f8d} 
+\index{Board@{Board}!showGrid@{showGrid}}
+\index{showGrid@{showGrid}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{showGrid()}{showGrid()}}
+{\footnotesize\ttfamily void Board\+::show\+Grid (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{new\+Grid }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00755}{755}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a82b51e7c94370d526b5e3847e38dca11}\label{classBoard_a82b51e7c94370d526b5e3847e38dca11} 
+\index{Board@{Board}!unlock@{unlock}}
+\index{unlock@{unlock}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{unlock()}{unlock()}}
+{\footnotesize\ttfamily void Board\+::unlock (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00781}{781}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+\Hypertarget{classBoard_a40b3f6fb45c3f53c657579f8ce5976fd}\label{classBoard_a40b3f6fb45c3f53c657579f8ce5976fd} 
+\index{Board@{Board}!updateCurrentPlayerLabel@{updateCurrentPlayerLabel}}
+\index{updateCurrentPlayerLabel@{updateCurrentPlayerLabel}!Board@{Board}}
+\doxysubsubsection{\texorpdfstring{updateCurrentPlayerLabel()}{updateCurrentPlayerLabel()}}
+{\footnotesize\ttfamily void Board\+::update\+Current\+Player\+Label (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{board_8cpp_source_l00221}{221}} of file \mbox{\hyperlink{board_8cpp_source}{board.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{board_8h}{board.\+h}}\item 
+source/\mbox{\hyperlink{board_8cpp}{board.\+cpp}}\end{DoxyCompactItemize}

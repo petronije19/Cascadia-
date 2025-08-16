@@ -1,0 +1,36 @@
+\doxysection{player\+Data.\+h}
+\hypertarget{playerData_8h_source}{}\label{playerData_8h_source}\index{common/playerData.h@{common/playerData.h}}
+\mbox{\hyperlink{playerData_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ PLAYERDATA\_H}}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ PLAYERDATA\_H}}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QVariant>}}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QVector>}}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}../source/serializable.h"{}}}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}../source/tiledata.h"{}}}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00011}\mbox{\hyperlink{classPlayerData}{00011}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classPlayerData}{PlayerData}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classSerializable}{Serializable}}\ \{}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00013}00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00014}00014\ \ \ \mbox{\hyperlink{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19}{PlayerData}}();}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00015}00015\ \ \ \mbox{\hyperlink{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19}{PlayerData}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ QString\ \&name,\ \textcolor{keyword}{const}\ QVector<TileData>\ \&tiles);}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00017}00017\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPlayerData_a7455bb216ca79b2fcdaa82e3f358c1a7}{getPlayerId}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00018}00018\ \ \ \textcolor{keyword}{const}\ QString\ \&\mbox{\hyperlink{classPlayerData_aeeff1e940a133fc5595d2ca9f3f4c1af}{getPlayerName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00019}00019\ \ \ \textcolor{keyword}{const}\ QVector<TileData>\ \&\mbox{\hyperlink{classPlayerData_a1cdfede15b3ecdb3317791d6faa21b0b}{getCentralTiles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00021}00021\ \ \ QVariant\ \mbox{\hyperlink{classPlayerData_af4fd1cce73f358c140aae25a688bc689}{toVariant}}()\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00022}00022\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayerData_a4d75cf3b92a930f8da0d77997843543b}{fromVariant}}(\textcolor{keyword}{const}\ QVariant\ \&variant)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00024}00024\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00025}00025\ \ \ \textcolor{keywordtype}{int}\ playerId;}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00026}00026\ \ \ QString\ playerName;}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00027}00027\ \ \ QVector<TileData>\ centralTiles;}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00028}00028\ \};}
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{playerData_8h_source_l00030}00030\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ PLAYERDATA\_H}}
+
+\end{DoxyCode}

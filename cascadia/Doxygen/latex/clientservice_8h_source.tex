@@ -1,0 +1,62 @@
+\doxysection{clientservice.\+h}
+\hypertarget{clientservice_8h_source}{}\label{clientservice_8h_source}\index{source/clientservice.h@{source/clientservice.h}}
+\mbox{\hyperlink{clientservice_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00002}00002\ \textcolor{preprocessor}{\#ifndef\ CLIENTSERVICE\_H}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00003}\mbox{\hyperlink{clientservice_8h_a5b238614f7d662ddb3124802a2e5644a}{00003}}\ \textcolor{preprocessor}{\#define\ CLIENTSERVICE\_H}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}../common/playerData.h"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}../network/client.h"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hexagon_8h}{hexagon.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player_8h}{player.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile_8h}{tile.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{token_8h}{token.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{turn_8h}{turn.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00014}\mbox{\hyperlink{classClientService}{00014}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classClientService}{ClientService}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00015}00015\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00017}00017\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00018}00018\ \ \ \mbox{\hyperlink{classClientService_adbf6a2fcc9680df7e4c8d64f9c2eef80}{ClientService}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00019}00019\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a0d80a301b176ed5e7643349bd7d46599}{connectToServer}}(\textcolor{keyword}{const}\ QString\ \&hostAddress,\ quint16\ port,}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00020}00020\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ \&username);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00021}00021\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a7848348686fda26066fdeff501a4f097}{sendMessageToServer}}(\textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00022}00022\ \ \ QString\ \mbox{\hyperlink{classClientService_ac3df6d92bb48e389501cc4d11e2de95b}{getUsername}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00023}00023\ \ \ \mbox{\hyperlink{classClient}{Client}}\ *\mbox{\hyperlink{classClientService_a231ee6ad52efe2a7f9af90fa09f2663f}{getClient}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00025}00025\ signals:}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00026}\mbox{\hyperlink{classClientService_a0e952bc248d802cb649b67194557275c}{00026}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a0e952bc248d802cb649b67194557275c}{connectedToServer}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00027}\mbox{\hyperlink{classClientService_aa16ec001f672f7caef48daf3db08723f}{00027}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_aa16ec001f672f7caef48daf3db08723f}{disconnectedFromServer}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00029}\mbox{\hyperlink{classClientService_a9ebd20a23e7f04a66890146ad9b5ee81}{00029}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a9ebd20a23e7f04a66890146ad9b5ee81}{startGame}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00030}\mbox{\hyperlink{classClientService_a70acb1e134b845898d18b07fcc13ab50}{00030}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a70acb1e134b845898d18b07fcc13ab50}{messageReceived}}(\textcolor{keyword}{const}\ QString\ \&username,\ \textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00031}\mbox{\hyperlink{classClientService_a7415243bee5ecff92487c4844f3e7a5e}{00031}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a7415243bee5ecff92487c4844f3e7a5e}{playersReceived}}(QVector<PlayerData>\ \&playerDataList);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00032}\mbox{\hyperlink{classClientService_a5a09fc8c36fcd7c9da93e9ff50ab31be}{00032}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a5a09fc8c36fcd7c9da93e9ff50ab31be}{gameInitialized}}(QVector<Tile>\ \&allTiles,\ QVector<QString>\ \&allTokens,}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00033}00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QVector<Tile>\ \&currentTiles,}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QVector<QString>\ \&currentTokensNames,}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QVector<Token\ *>\ \&currentTokens);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00036}\mbox{\hyperlink{classClientService_a41a66ba99eafb0640d7a914542cddecd}{00036}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a41a66ba99eafb0640d7a914542cddecd}{moveReceived}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTurn}{Turn}}\ \&turn);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00037}\mbox{\hyperlink{classClientService_a020498b1249350f683341351e6dd59bf}{00037}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a020498b1249350f683341351e6dd59bf}{tokensChanged}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00038}\mbox{\hyperlink{classClientService_a0a49a8e1e4d61a404ee48af1d7a0aac4}{00038}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a0a49a8e1e4d61a404ee48af1d7a0aac4}{tokenBagReceived}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00040}00040\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00041}00041\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_ae7f08327452591cb56edebbed9470120}{on\_disconnectedFromServer}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00042}00042\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a42e663725474f2bf9bdb1bbefabb713f}{on\_clientDisconnected}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00043}00043\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_abe2efdf66e0cdd5ce7646c5f876eeb5d}{sendPlayersReceived}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00044}00044\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a927c5e16a34f84562d75bbe231d10ae6}{sendMove}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTurn}{Turn}}\ \&turn);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00045}00045\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_aa5ce156d0cda3e7794d7306a2b188799}{sendTokens}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00046}00046\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_ac935d71b9ebd2ebaa5f989f81928e03d}{sendAllTokens}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00048}00048\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00049}00049\ \ \ \textcolor{keywordtype}{void}\ on\_connectedToServer();}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00050}00050\ \ \ \textcolor{keywordtype}{void}\ on\_messageReceived(\textcolor{keyword}{const}\ QByteArray\ \&data);}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00052}00052\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00053}00053\ \ \ \mbox{\hyperlink{classClient}{Client}}\ *client;}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00054}00054\ \};}
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8h_source_l00056}00056\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ CLIENTSERVICE\_H}}
+
+\end{DoxyCode}

@@ -1,0 +1,30 @@
+\doxysection{game\+Gui.\+h}
+\hypertarget{gameGui_8h_source}{}\label{gameGui_8h_source}\index{source/gameGui.h@{source/gameGui.h}}
+\mbox{\hyperlink{gameGui_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ GAMEGUI\_H}}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ GAMEGUI\_H}}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QPushButton>}}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00007}00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBoard}{Board}};}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00008}00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGame}{Game}};}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00010}\mbox{\hyperlink{classGameGui}{00010}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGameGui}{GameGui}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00011}00011\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00013}00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00014}00014\ \ \ \textcolor{keyword}{explicit}\ \mbox{\hyperlink{classGameGui}{GameGui}}(\mbox{\hyperlink{classGame}{Game}}\ *game,\ QObject\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00015}00015\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGameGui_ad4f17e23dd942fa2d19cf1ee99971877}{setupUi}}();}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00017}00017\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGameGui_a06a088f173fde8f388fcad90a8ce584f}{drawTiles}}();}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00018}00018\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGameGui_a9b29b3e590030a8701f3623a67ee2455}{drawTokens}}();}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00020}00020\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00021}00021\ \ \ \mbox{\hyperlink{classGame}{Game}}\ *m\_game;}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00022}00022\ \};}
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{gameGui_8h_source_l00024}00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GAMEGUI\_H}}
+
+\end{DoxyCode}

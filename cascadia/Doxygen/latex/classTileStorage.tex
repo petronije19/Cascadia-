@@ -1,0 +1,88 @@
+\doxysection{Tile\+Storage Class Reference}
+\hypertarget{classTileStorage}{}\label{classTileStorage}\index{TileStorage@{TileStorage}}
+
+
+{\ttfamily \#include $<$tile\+Storage.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classTileStorage_aa53561cf9c9ce1ba343de50fd9b1e2e3}{Tile\+Storage}} (const QString \&json\+File\+Path, const QString \&parse\+Type)
+\item 
+const QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \& \mbox{\hyperlink{classTileStorage_ad3363ddd04bf7a85eb56d34d73a17697}{all\+Tiles}} () const
+\item 
+const QVector$<$ QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ $>$ \& \mbox{\hyperlink{classTileStorage_a78c52e76a219c4a95b15aeb7cb943a89}{starting\+Tiles}} () const
+\item 
+void \mbox{\hyperlink{classTileStorage_a17af0ae1b399290b8c41db0ed80f92a4}{parse\+All\+Tiles\+From\+Json}} (const QString \&json\+File\+Path)
+\item 
+void \mbox{\hyperlink{classTileStorage_ac0e1bf3ffd3639bdcae1760d078151d3}{parse\+Starting\+Tiles\+From\+Json}} (const QString \&json\+File\+Path)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{tileStorage_8h_source_l00008}{8}} of file \mbox{\hyperlink{tileStorage_8h_source}{tile\+Storage.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classTileStorage_aa53561cf9c9ce1ba343de50fd9b1e2e3}\label{classTileStorage_aa53561cf9c9ce1ba343de50fd9b1e2e3} 
+\index{TileStorage@{TileStorage}!TileStorage@{TileStorage}}
+\index{TileStorage@{TileStorage}!TileStorage@{TileStorage}}
+\doxysubsubsection{\texorpdfstring{TileStorage()}{TileStorage()}}
+{\footnotesize\ttfamily Tile\+Storage\+::\+Tile\+Storage (\begin{DoxyParamCaption}\item[{const QString \&}]{json\+File\+Path,  }\item[{const QString \&}]{parse\+Type }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tileStorage_8cpp_source_l00010}{10}} of file \mbox{\hyperlink{tileStorage_8cpp_source}{tile\+Storage.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTileStorage_ad3363ddd04bf7a85eb56d34d73a17697}\label{classTileStorage_ad3363ddd04bf7a85eb56d34d73a17697} 
+\index{TileStorage@{TileStorage}!allTiles@{allTiles}}
+\index{allTiles@{allTiles}!TileStorage@{TileStorage}}
+\doxysubsubsection{\texorpdfstring{allTiles()}{allTiles()}}
+{\footnotesize\ttfamily const QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \& Tile\+Storage\+::all\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{tileStorage_8cpp_source_l00111}{111}} of file \mbox{\hyperlink{tileStorage_8cpp_source}{tile\+Storage.\+cpp}}.
+
+\Hypertarget{classTileStorage_a17af0ae1b399290b8c41db0ed80f92a4}\label{classTileStorage_a17af0ae1b399290b8c41db0ed80f92a4} 
+\index{TileStorage@{TileStorage}!parseAllTilesFromJson@{parseAllTilesFromJson}}
+\index{parseAllTilesFromJson@{parseAllTilesFromJson}!TileStorage@{TileStorage}}
+\doxysubsubsection{\texorpdfstring{parseAllTilesFromJson()}{parseAllTilesFromJson()}}
+{\footnotesize\ttfamily void Tile\+Storage\+::parse\+All\+Tiles\+From\+Json (\begin{DoxyParamCaption}\item[{const QString \&}]{json\+File\+Path }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tileStorage_8cpp_source_l00020}{20}} of file \mbox{\hyperlink{tileStorage_8cpp_source}{tile\+Storage.\+cpp}}.
+
+\Hypertarget{classTileStorage_ac0e1bf3ffd3639bdcae1760d078151d3}\label{classTileStorage_ac0e1bf3ffd3639bdcae1760d078151d3} 
+\index{TileStorage@{TileStorage}!parseStartingTilesFromJson@{parseStartingTilesFromJson}}
+\index{parseStartingTilesFromJson@{parseStartingTilesFromJson}!TileStorage@{TileStorage}}
+\doxysubsubsection{\texorpdfstring{parseStartingTilesFromJson()}{parseStartingTilesFromJson()}}
+{\footnotesize\ttfamily void Tile\+Storage\+::parse\+Starting\+Tiles\+From\+Json (\begin{DoxyParamCaption}\item[{const QString \&}]{json\+File\+Path }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tileStorage_8cpp_source_l00063}{63}} of file \mbox{\hyperlink{tileStorage_8cpp_source}{tile\+Storage.\+cpp}}.
+
+\Hypertarget{classTileStorage_a78c52e76a219c4a95b15aeb7cb943a89}\label{classTileStorage_a78c52e76a219c4a95b15aeb7cb943a89} 
+\index{TileStorage@{TileStorage}!startingTiles@{startingTiles}}
+\index{startingTiles@{startingTiles}!TileStorage@{TileStorage}}
+\doxysubsubsection{\texorpdfstring{startingTiles()}{startingTiles()}}
+{\footnotesize\ttfamily const QVector$<$ QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ $>$ \& Tile\+Storage\+::starting\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{tileStorage_8cpp_source_l00113}{113}} of file \mbox{\hyperlink{tileStorage_8cpp_source}{tile\+Storage.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{tileStorage_8h}{tile\+Storage.\+h}}\item 
+source/\mbox{\hyperlink{tileStorage_8cpp}{tile\+Storage.\+cpp}}\end{DoxyCompactItemize}

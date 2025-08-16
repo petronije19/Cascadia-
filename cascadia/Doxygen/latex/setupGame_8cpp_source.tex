@@ -1,0 +1,171 @@
+\doxysection{setup\+Game.\+cpp}
+\hypertarget{setupGame_8cpp_source}{}\label{setupGame_8cpp_source}\index{source/setupGame.cpp@{source/setupGame.cpp}}
+\mbox{\hyperlink{setupGame_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{setupGame_8h}{setupGame.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tileStorage_8h}{tileStorage.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QVector>}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <ctime>}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00008}\mbox{\hyperlink{classSetupGame_a5412fe58963ac7a745aa9663cc11195f}{00008}}\ \mbox{\hyperlink{classSetupGame_a5412fe58963ac7a745aa9663cc11195f}{SetupGame::SetupGame}}(\textcolor{keywordtype}{int}\ numOfPlayers,\ QVector<QString>\ \&playerNames)}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00009}00009\ \ \ \ \ :\ m\_numOfPlayers(numOfPlayers),\ m\_playerNames(playerNames)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00010}00010\ \ \ m\_allTiles\ =\ \mbox{\hyperlink{classSetupGame_a9ab51e33c49c41b787d5cc0c992b9dea}{setupTiles}}(m\_numOfPlayers);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00011}00011\ \ \ m\_allTokens\ =\ \mbox{\hyperlink{classSetupGame_a3f943890b2842111ffc8a9b9b63feee3}{setupTokens}}();}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00012}00012\ \ \ m\_currentTiles\ =\ \mbox{\hyperlink{classSetupGame_a630aa484caeb0a5ee517dc45869c2388}{setupCurrentTiles}}(m\_allTiles);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00013}00013\ \ \ m\_currentTokens\ =\ \mbox{\hyperlink{classSetupGame_a9806701ce24fd9fe44f798bd60e01a71}{setupCurrentTokens}}(m\_allTokens);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00014}00014\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00016}\mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{00016}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{SetupGame::numOfPlayers}}()\ \{\ \textcolor{keywordflow}{return}\ m\_numOfPlayers;\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00018}\mbox{\hyperlink{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9}{00018}}\ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9}{SetupGame::playerNames}}()\ \{\ \textcolor{keywordflow}{return}\ m\_playerNames;\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00020}\mbox{\hyperlink{classSetupGame_aac4c143fd301b827f90d37bb53d93d03}{00020}}\ std::map<QString,\ int>\ \mbox{\hyperlink{classSetupGame_aac4c143fd301b827f90d37bb53d93d03}{SetupGame::tokenNumbers}}()\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00022}00022\ \ \ std::map<QString,\ int>\ mapToken;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00024}00024\ \ \ \textcolor{comment}{//\ change\ numbers\ to\ customize\ game}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00025}00025\ \ \ mapToken[\textcolor{stringliteral}{"{}bear"{}}]\ =\ 20;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00026}00026\ \ \ mapToken[\textcolor{stringliteral}{"{}fox"{}}]\ =\ 20;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00027}00027\ \ \ mapToken[\textcolor{stringliteral}{"{}salmon"{}}]\ =\ 20;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00028}00028\ \ \ mapToken[\textcolor{stringliteral}{"{}hawk"{}}]\ =\ 20;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00029}00029\ \ \ mapToken[\textcolor{stringliteral}{"{}elk"{}}]\ =\ 20;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00031}00031\ \ \ \textcolor{keywordflow}{return}\ mapToken;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00032}00032\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00034}\mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{00034}}\ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{SetupGame::allTiles}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_allTiles;\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00036}\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{00036}}\ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{SetupGame::allTokens}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_allTokens;\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00038}\mbox{\hyperlink{classSetupGame_a787d178e5838c7c1051e6abb52a2b170}{00038}}\ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a787d178e5838c7c1051e6abb52a2b170}{SetupGame::currentTiles}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_currentTiles;\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00040}\mbox{\hyperlink{classSetupGame_a2476b8d70f3a3b15b6e843f014d4a448}{00040}}\ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a2476b8d70f3a3b15b6e843f014d4a448}{SetupGame::currentTokens}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_currentTokens;\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00042}\mbox{\hyperlink{classSetupGame_a9ab51e33c49c41b787d5cc0c992b9dea}{00042}}\ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a9ab51e33c49c41b787d5cc0c992b9dea}{SetupGame::setupTiles}}(\textcolor{keywordtype}{int}\ numOfPlayers)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00044}00044\ \ \ \mbox{\hyperlink{classTileStorage}{TileStorage}}\ tileStorage(\textcolor{stringliteral}{"{}://resources/storage.json"{}},\ \textcolor{stringliteral}{"{}allTiles"{}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00046}00046\ \ \ QVector<Tile>\ tiles\ =\ tileStorage.\mbox{\hyperlink{classTileStorage_ad3363ddd04bf7a85eb56d34d73a17697}{allTiles}}();}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00048}00048\ \ \ \textcolor{keywordflow}{if}\ (tiles.empty())\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00049}00049\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Error:\ No\ tiles\ loaded\ from\ storage!"{}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00050}00050\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00051}00051\ \ \ \mbox{\hyperlink{classSetupGame_ab276017c05591fb50c3625e2c4725170}{shuffleTiles}}(tiles);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00052}00052\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00053}00053\ \ \ \textcolor{keywordtype}{int}\ tilesToDraw\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00054}00054\ \ \ \textcolor{keywordflow}{switch}\ (\mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{numOfPlayers}})\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00055}00055\ \ \ \textcolor{keywordflow}{case}\ 1:}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00056}00056\ \ \ \textcolor{keywordflow}{case}\ 2:}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00057}00057\ \ \ \ \ tilesToDraw\ =\ 43;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00058}00058\ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00059}00059\ \ \ \textcolor{keywordflow}{case}\ 3:}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00060}00060\ \ \ \ \ tilesToDraw\ =\ 63;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00061}00061\ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00062}00062\ \ \ \textcolor{keywordflow}{case}\ 4:}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00063}00063\ \ \ \ \ tilesToDraw\ =\ 83;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00064}00064\ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00065}00065\ \ \ \textcolor{keywordflow}{default}:}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00066}00066\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::invalid\_argument(\textcolor{stringliteral}{"{}Invalid\ number\ of\ players!"{}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00067}00067\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00069}00069\ \ \ \textcolor{keywordflow}{if}\ (tilesToDraw\ >\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(tiles.size()))\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00070}00070\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Error:\ Not\ enough\ tiles\ available!"{}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00071}00071\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00073}00073\ \ \ QVector<Tile>\ selectedTiles(tiles.begin(),\ tiles.begin()\ +\ tilesToDraw);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00074}00074\ \ \ \textcolor{keywordflow}{return}\ selectedTiles;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00075}00075\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00077}\mbox{\hyperlink{classSetupGame_a3f943890b2842111ffc8a9b9b63feee3}{00077}}\ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a3f943890b2842111ffc8a9b9b63feee3}{SetupGame::setupTokens}}()\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00079}00079\ \ \ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00080}00080\ \ \ std::map<QString,\ int>\ tokens\ =\ \mbox{\hyperlink{classSetupGame_aac4c143fd301b827f90d37bb53d93d03}{tokenNumbers}}();}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00081}00081\ \ \ std::map<QString,\ int>::iterator\ it\ =\ tokens.begin();}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00082}00082\ \ \ \textcolor{keywordflow}{while}\ (it\ !=\ tokens.end())\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00083}00083\ \ \ \ \ \textcolor{keywordflow}{while}\ (it-\/>second\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00084}00084\ \ \ \ \ \ \ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}.push\_back(it-\/>first);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00085}00085\ \ \ \ \ \ \ it-\/>second-\/-\/;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00086}00086\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00087}00087\ \ \ \ \ it++;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00088}00088\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00090}00090\ \ \ \mbox{\hyperlink{classSetupGame_a0837250d9ba56466ddd5f9748e82b95f}{shuffleTokens}}(\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00092}00092\ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00093}00093\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00095}\mbox{\hyperlink{classSetupGame_ab276017c05591fb50c3625e2c4725170}{00095}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSetupGame_ab276017c05591fb50c3625e2c4725170}{SetupGame::shuffleTiles}}(QVector<Tile>\ \&data)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00096}00096\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00097}00097\ \ \ \textcolor{keywordtype}{int}\ n\ =\ data.size();}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00098}00098\ \ \ std::srand(std::time(0));}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00099}00099\ \ \ \textcolor{keywordflow}{while}\ (n\ >\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00100}00100\ \ \ \ \ \textcolor{keywordtype}{int}\ randomIndex\ =\ std::rand()\ \%\ n;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00101}00101\ \ \ \ \ -\/-\/n;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00102}00102\ \ \ \ \ std::swap(data[n],\ data[randomIndex]);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00103}00103\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00104}00104\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00106}\mbox{\hyperlink{classSetupGame_a0837250d9ba56466ddd5f9748e82b95f}{00106}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSetupGame_a0837250d9ba56466ddd5f9748e82b95f}{SetupGame::shuffleTokens}}(QVector<QString>\ \&allTokens)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00108}00108\ \ \ \textcolor{keywordtype}{int}\ n\ =\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}.size();}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00109}00109\ \ \ std::srand(std::time(0));}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00111}00111\ \ \ \textcolor{keywordflow}{while}\ (n\ >\ 1)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00112}00112\ \ \ \ \ \textcolor{keywordtype}{int}\ randomIndex\ =\ std::rand()\ \%\ n;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00113}00113\ \ \ \ \ -\/-\/n;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00114}00114\ \ \ \ \ std::swap(\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}[n],\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}[randomIndex]);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00115}00115\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00116}00116\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00118}\mbox{\hyperlink{classSetupGame_a630aa484caeb0a5ee517dc45869c2388}{00118}}\ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a630aa484caeb0a5ee517dc45869c2388}{SetupGame::setupCurrentTiles}}(QVector<Tile>\ \&allTiles)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00120}00120\ \ \ QVector<Tile>\ tmpTiles(\mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{allTiles}}.begin(),\ \mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{allTiles}}.begin()\ +\ 4);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00121}00121\ \ \ \mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{allTiles}}.erase(\mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{allTiles}}.begin(),\ \mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{allTiles}}.begin()\ +\ 4);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00123}00123\ \ \ \textcolor{keywordflow}{return}\ tmpTiles;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00124}00124\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00125}00125\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00126}\mbox{\hyperlink{classSetupGame_a9806701ce24fd9fe44f798bd60e01a71}{00126}}\ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a9806701ce24fd9fe44f798bd60e01a71}{SetupGame::setupCurrentTokens}}(QVector<QString>\ \&allTokens)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00128}00128\ \ \ \textcolor{comment}{//\ QVector<QString>tmpTokens(allTokens.begin(),\ allTokens.begin()+4);}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00129}00129\ \ \ \textcolor{comment}{//\ while(checkIfAllTokensAreSame(tmpTokens))\{}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00130}00130\ \ \ \textcolor{comment}{//\ \ \ \ \ shuffleTokens(allTokens);}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00131}00131\ \ \ \textcolor{comment}{//\ \ \ \ \ tmpTokens.assign(allTokens.begin(),\ allTokens.begin()+4);}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00132}00132\ \ \ \textcolor{comment}{//\ \}}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00134}00134\ \ \ \textcolor{comment}{//\ allTokens.erase(allTokens.begin(),\ allTokens.begin()+4);}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00135}00135\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00136}00136\ \ \ \textcolor{comment}{//\ return\ tmpTokens;}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00137}00137\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00138}00138\ \ \ \textcolor{comment}{//\ hardcode\ for\ Change\ Duplicate\ button\ debug}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00139}00139\ \ \ QVector<QString>\ tmpTokens;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00140}00140\ \ \ tmpTokens\ <<\ \textcolor{stringliteral}{"{}bear"{}}\ <<\ \textcolor{stringliteral}{"{}bear"{}}\ <<\ \textcolor{stringliteral}{"{}bear"{}}\ <<\ \textcolor{stringliteral}{"{}elk"{}};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00141}00141\ \ \ \textcolor{comment}{//\ Remove\ these\ tokens\ from\ allTokens\ to\ avoid\ duplicates}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00142}00142\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&t\ :\ tmpTokens)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00143}00143\ \ \ \ \ \textcolor{keyword}{auto}\ it\ =\ std::find(\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}.begin(),\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}.end(),\ t);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00144}00144\ \ \ \ \ \textcolor{keywordflow}{if}\ (it\ !=\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}.end())}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00145}00145\ \ \ \ \ \ \ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}.erase(it);}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00146}00146\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00147}00147\ \ \ \textcolor{keywordflow}{return}\ tmpTokens;}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00148}00148\ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00150}\mbox{\hyperlink{classSetupGame_a6d5b1f8707b0069edafc279a6b28e079}{00150}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSetupGame_a6d5b1f8707b0069edafc279a6b28e079}{SetupGame::checkIfAllTokensAreSame}}(QVector<QString>\ \&tokens)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00152}00152\ \ \ \textcolor{keywordflow}{if}\ (tokens.empty())\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00153}00153\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00154}00154\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00156}00156\ \ \ \textcolor{keyword}{const}\ QString\ \&firstToken\ =\ tokens[0];}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00157}00157\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00158}00158\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&token\ :\ tokens)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00159}00159\ \ \ \ \ \textcolor{keywordflow}{if}\ (token\ !=\ firstToken)\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00160}00160\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00161}00161\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00162}00162\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00163}00163\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00164}00164\ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{\Hypertarget{setupGame_8cpp_source_l00165}00165\ \}}
+
+\end{DoxyCode}

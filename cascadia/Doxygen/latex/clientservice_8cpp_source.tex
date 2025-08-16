@@ -1,0 +1,308 @@
+\doxysection{clientservice.\+cpp}
+\hypertarget{clientservice_8cpp_source}{}\label{clientservice_8cpp_source}\index{source/clientservice.cpp@{source/clientservice.cpp}}
+\mbox{\hyperlink{clientservice_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{clientservice_8h}{clientservice.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <QJsonDocument>}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QJsonObject>}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00006}\mbox{\hyperlink{classClientService_adbf6a2fcc9680df7e4c8d64f9c2eef80}{00006}}\ \mbox{\hyperlink{classClientService_adbf6a2fcc9680df7e4c8d64f9c2eef80}{ClientService::ClientService}}()\ :\ client\{nullptr\}\ \{\}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00008}\mbox{\hyperlink{classClientService_a0d80a301b176ed5e7643349bd7d46599}{00008}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a0d80a301b176ed5e7643349bd7d46599}{ClientService::connectToServer}}(\textcolor{keyword}{const}\ QString\ \&hostAddress,\ quint16\ port,}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00009}00009\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ \&username)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00011}00011\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Connect\ to\ server\ user\ "{}}\ <<\ username;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00013}00013\ \ \ \textcolor{keywordflow}{if}\ (client\ ==\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00014}00014\ \ \ \ \ client\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classClient}{Client}}(hostAddress,\ port,\ username);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00016}00016\ \ \ \ \ connect(client,\ \&\mbox{\hyperlink{classClient_a9ce3a42731df631923c830cad7fdd3a9}{Client::clientConnected}},\ \textcolor{keyword}{this},}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ \ \ \ \ \&ClientService::on\_connectedToServer);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00018}00018\ \ \ \ \ connect(client,\ \&\mbox{\hyperlink{classClient_ad72fed0d7b7c7e0695186decaa191c7c}{Client::clientDisconnected}},\ \textcolor{keyword}{this},}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00019}00019\ \ \ \ \ \ \ \ \ \ \ \ \ \&\mbox{\hyperlink{classClientService_ae7f08327452591cb56edebbed9470120}{ClientService::on\_disconnectedFromServer}});}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00020}00020\ \ \ \ \ connect(client,\ \&\mbox{\hyperlink{classClient_af7c36a0583fe7e886278ef369bd8b19e}{Client::messageReceived}},\ \textcolor{keyword}{this},}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00021}00021\ \ \ \ \ \ \ \ \ \ \ \ \ \&ClientService::on\_messageReceived);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00022}00022\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00023}00023\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00025}\mbox{\hyperlink{classClientService_a7848348686fda26066fdeff501a4f097}{00025}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a7848348686fda26066fdeff501a4f097}{ClientService::sendMessageToServer}}(\textcolor{keyword}{const}\ QString\ \&message)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00027}00027\ \ \ QVariantMap\ messageData;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00028}00028\ \ \ messageData[\textcolor{stringliteral}{"{}type"{}}]\ =\ \textcolor{stringliteral}{"{}message"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00029}00029\ \ \ messageData[\textcolor{stringliteral}{"{}username"{}}]\ =\ client-\/>\mbox{\hyperlink{classClient_a1cfea2e8c84b4029d34ed2e451e91b3b}{getUsername}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00030}00030\ \ \ messageData[\textcolor{stringliteral}{"{}content"{}}]\ =\ message;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00032}00032\ \ \ \textcolor{comment}{//\ Konvertujemo\ QVariantMap\ u\ JSON}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00033}00033\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromVariant(messageData);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00034}00034\ \ \ QString\ jsonString\ =\ QString::fromUtf8(doc.toJson(QJsonDocument::Compact));}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00036}00036\ \ \ \textcolor{comment}{//\ Saljemo\ JSON\ string\ serveru}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00037}00037\ \ \ client-\/>\mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{sendMessage}}(jsonString);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00038}00038\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00040}\mbox{\hyperlink{classClientService_ac3df6d92bb48e389501cc4d11e2de95b}{00040}}\ QString\ \mbox{\hyperlink{classClientService_ac3df6d92bb48e389501cc4d11e2de95b}{ClientService::getUsername}}()\ \{\ \textcolor{keywordflow}{return}\ client-\/>\mbox{\hyperlink{classClient_a1cfea2e8c84b4029d34ed2e451e91b3b}{getUsername}}();\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00042}\mbox{\hyperlink{classClientService_a231ee6ad52efe2a7f9af90fa09f2663f}{00042}}\ \mbox{\hyperlink{classClient}{Client}}\ *\mbox{\hyperlink{classClientService_a231ee6ad52efe2a7f9af90fa09f2663f}{ClientService::getClient}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ client;\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00044}00044\ \textcolor{keywordtype}{void}\ ClientService::on\_connectedToServer()\ \{\ emit\ \mbox{\hyperlink{classClientService_a0e952bc248d802cb649b67194557275c}{connectedToServer}}();\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00046}\mbox{\hyperlink{classClientService_ae7f08327452591cb56edebbed9470120}{00046}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_ae7f08327452591cb56edebbed9470120}{ClientService::on\_disconnectedFromServer}}()\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00048}00048\ \ \ emit\ \mbox{\hyperlink{classClientService_aa16ec001f672f7caef48daf3db08723f}{disconnectedFromServer}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00049}00049\ \ \ client\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00050}00050\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00052}\mbox{\hyperlink{classClientService_a42e663725474f2bf9bdb1bbefabb713f}{00052}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a42e663725474f2bf9bdb1bbefabb713f}{ClientService::on\_clientDisconnected}}()\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00054}00054\ \ \ client-\/>\mbox{\hyperlink{classClient_ab6cf1b1ae0bd8afafa019c0702b917fe}{on\_disconnectClient}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00055}00055\ \ \ client\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00056}00056\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00058}\mbox{\hyperlink{classClientService_abe2efdf66e0cdd5ce7646c5f876eeb5d}{00058}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_abe2efdf66e0cdd5ce7646c5f876eeb5d}{ClientService::sendPlayersReceived}}()\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00060}00060\ \ \ QVariantMap\ messageData;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00061}00061\ \ \ messageData[\textcolor{stringliteral}{"{}type"{}}]\ =\ \textcolor{stringliteral}{"{}playersReceived"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00063}00063\ \ \ \textcolor{comment}{//\ Konvertujemo\ QVariantMap\ u\ JSON}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00064}00064\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromVariant(messageData);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00065}00065\ \ \ QString\ jsonString\ =\ QString::fromUtf8(doc.toJson(QJsonDocument::Compact));}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00067}00067\ \ \ \textcolor{comment}{//\ Saljemo\ JSON\ string\ serveru}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00068}00068\ \ \ client-\/>\mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{sendMessage}}(jsonString);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00069}00069\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00071}\mbox{\hyperlink{classClientService_a927c5e16a34f84562d75bbe231d10ae6}{00071}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_a927c5e16a34f84562d75bbe231d10ae6}{ClientService::sendMove}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTurn}{Turn}}\ \&turn)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00072}00072\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00073}00073\ \ \ \textcolor{comment}{//\ Konvertujemo\ Turn\ u\ QVariantMap\ koristeći\ toVariant()}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00074}00074\ \ \ QVariantMap\ moveData;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00075}00075\ \ \ moveData[\textcolor{stringliteral}{"{}type"{}}]\ =\ \textcolor{stringliteral}{"{}move"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00076}00076\ \ \ moveData[\textcolor{stringliteral}{"{}content"{}}]\ =\ turn.\mbox{\hyperlink{classTurn_ac5cfd6f21c6cabb871b8605919737c81}{toVariant}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00078}00078\ \ \ \textcolor{comment}{//\ Konverzija\ u\ JSON\ format}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00079}00079\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromVariant(moveData);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00080}00080\ \ \ QString\ jsonString\ =\ QString::fromUtf8(doc.toJson(QJsonDocument::Compact));}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00082}00082\ \ \ \textcolor{comment}{//\ Slanje\ JSON\ stringa\ serveru}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00083}00083\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ move\ sent!"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00084}00084\ \ \ \textcolor{comment}{//\ qDebug()\ <<\ jsonString;}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00085}00085\ \ \ client-\/>\mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{sendMessage}}(jsonString);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00086}00086\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00088}\mbox{\hyperlink{classClientService_aa5ce156d0cda3e7794d7306a2b188799}{00088}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_aa5ce156d0cda3e7794d7306a2b188799}{ClientService::sendTokens}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00090}00090\ \ \ QVariantMap\ map;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00091}00091\ \ \ map[\textcolor{stringliteral}{"{}type"{}}]\ =\ \textcolor{stringliteral}{"{}tokens"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00093}00093\ \ \ QVariantList\ tokenList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00094}00094\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&token\ :\ newTokens)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00095}00095\ \ \ \ \ tokenList.append(token);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00096}00096\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00097}00097\ \ \ map.insert(\textcolor{stringliteral}{"{}content"{}},\ tokenList);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00098}00098\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00099}00099\ \ \ \textcolor{comment}{//\ Konverzija\ u\ JSON\ format}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00100}00100\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromVariant(map);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00101}00101\ \ \ QString\ jsonString\ =\ QString::fromUtf8(doc.toJson(QJsonDocument::Compact));}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00102}00102\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00103}00103\ \ \ \textcolor{comment}{//\ Slanje\ JSON\ stringa\ serveru}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00104}00104\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ tokens\ sent!"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00105}00105\ \ \ qDebug()\ <<\ jsonString;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00106}00106\ \ \ client-\/>\mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{sendMessage}}(jsonString);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00107}00107\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00109}\mbox{\hyperlink{classClientService_ac935d71b9ebd2ebaa5f989f81928e03d}{00109}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClientService_ac935d71b9ebd2ebaa5f989f81928e03d}{ClientService::sendAllTokens}}(\textcolor{keyword}{const}\ QVector<QString>\ \&tokenBag)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00111}00111\ \ \ QVariantMap\ map;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00112}00112\ \ \ map[\textcolor{stringliteral}{"{}type"{}}]\ =\ \textcolor{stringliteral}{"{}bag"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00114}00114\ \ \ QVariantList\ tokenList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00115}00115\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&token\ :\ tokenBag)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00116}00116\ \ \ \ \ tokenList.append(token);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00117}00117\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00118}00118\ \ \ map.insert(\textcolor{stringliteral}{"{}content"{}},\ tokenList);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00120}00120\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromVariant(map);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00121}00121\ \ \ QString\ jsonString\ =\ QString::fromUtf8(doc.toJson(QJsonDocument::Compact));}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00122}00122\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00123}00123\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ bag\ sent!"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00124}00124\ \ \ qDebug()\ <<\ jsonString;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00125}00125\ \ \ client-\/>\mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{sendMessage}}(jsonString);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00126}00126\ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00127}00127\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00128}00128\ \textcolor{keywordtype}{void}\ ClientService::on\_messageReceived(\textcolor{keyword}{const}\ QByteArray\ \&data)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00129}00129\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00130}00130\ \ \ \textcolor{comment}{//\ Parsiranje\ JSON\ poruke\ u\ QVariant}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00131}00131\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromJson(data);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00132}00132\ \ \ \textcolor{keywordflow}{if}\ (!doc.isObject())\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00133}00133\ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Invalid\ JSON\ received"{}}\ <<\ data;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00134}00134\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00135}00135\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00137}00137\ \ \ QVariantMap\ json\ =\ doc.toVariant().toMap();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00138}00138\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00139}00139\ \ \ \textcolor{keywordflow}{if}\ (!json.contains(\textcolor{stringliteral}{"{}type"{}}))\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00140}00140\ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Malformed\ JSON\ message:"{}}\ <<\ data;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00141}00141\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00142}00142\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00143}00143\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00144}00144\ \ \ QString\ type\ =\ json[\textcolor{stringliteral}{"{}type"{}}].toString();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00145}00145\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00146}00146\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Message\ received:\ "{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00147}00147\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}[type]:\ "{}}\ <<\ type;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00149}00149\ \ \ \textcolor{comment}{//\ Ako\ postoje\ kompresovani\ podaci,\ dekompresujemo\ ih}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00150}00150\ \ \ \textcolor{keywordflow}{if}\ (json.contains(\textcolor{stringliteral}{"{}compressed"{}})\ \&\&\ json[\textcolor{stringliteral}{"{}compressed"{}}].toBool())\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00151}00151\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00152}00152\ \ \ \ \ QByteArray\ compressedData\ =}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00153}00153\ \ \ \ \ \ \ \ \ QByteArray::fromBase64(json[\textcolor{stringliteral}{"{}data"{}}].toString().toUtf8());}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00154}00154\ \ \ \ \ QByteArray\ decompressedData\ =\ qUncompress(compressedData);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00156}00156\ \ \ \ \ \textcolor{keywordflow}{if}\ (decompressedData.isEmpty())\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00157}00157\ \ \ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Failed\ to\ decompress\ data!\ Invalid\ format?"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00158}00158\ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00159}00159\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00160}00160\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00161}00161\ \ \ \ \ \textcolor{comment}{//\ Pretvaramo\ dekompresovane\ podatke\ nazad\ u\ JSON}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00162}00162\ \ \ \ \ QJsonDocument\ decompressedDoc\ =\ QJsonDocument::fromJson(decompressedData);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00163}00163\ \ \ \ \ json\ =\ decompressedDoc.toVariant().toMap();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00164}00164\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00166}00166\ \ \ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}disconnect"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00167}00167\ \ \ \ \ client-\/>\mbox{\hyperlink{classClient_aac1e8c55bff50e973041b4fab0bfd55f}{on\_disconnectedFromServer}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00168}00168\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00169}00169\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00170}00170\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}message"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00171}00171\ \ \ \ \ QString\ username\ =\ json[\textcolor{stringliteral}{"{}username"{}}].toString();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00172}00172\ \ \ \ \ QString\ content\ =\ json[\textcolor{stringliteral}{"{}content"{}}].toString();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00173}00173\ \ \ \ \ emit\ \mbox{\hyperlink{classClientService_a70acb1e134b845898d18b07fcc13ab50}{messageReceived}}(username,\ content);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00174}00174\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00176}00176\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}newClient"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00177}00177\ \ \ \ \ \textcolor{keywordflow}{if}\ (!json.contains(\textcolor{stringliteral}{"{}content"{}})\ ||}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00178}00178\ \ \ \ \ \ \ \ \ json[\textcolor{stringliteral}{"{}content"{}}].type()\ !=\ QVariant::String)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00179}00179\ \ \ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Invalid\ newClient\ message\ format:"{}}\ <<\ data;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00180}00180\ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00181}00181\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00182}00182\ \ \ \ \ QString\ username\ =\ json[\textcolor{stringliteral}{"{}content"{}}].toString();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00183}00183\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ New\ client\ connected:"{}}\ <<\ username;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00184}00184\ \ \ \ \ \textcolor{comment}{//\ emit\ clientConnected(username);}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00185}00185\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00187}00187\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}players"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00188}00188\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00189}00189\ \ \ \ \ QVariantList\ allPlayersData\ =\ json[\textcolor{stringliteral}{"{}playerDataList"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00190}00190\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00191}00191\ \ \ \ \ QVector<PlayerData>\ playerDataList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00192}00192\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&player\ :\ allPlayersData)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00193}00193\ \ \ \ \ \ \ \mbox{\hyperlink{classPlayerData}{PlayerData}}\ playerData;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00194}00194\ \ \ \ \ \ \ playerData.\mbox{\hyperlink{classPlayerData_a4d75cf3b92a930f8da0d77997843543b}{fromVariant}}(player);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00195}00195\ \ \ \ \ \ \ playerDataList.append(playerData);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00196}00196\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00197}00197\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00198}00198\ \ \ \ \ emit\ \mbox{\hyperlink{classClientService_a7415243bee5ecff92487c4844f3e7a5e}{playersReceived}}(playerDataList);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00199}00199\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00200}00200\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00201}00201\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}initializedGame"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00202}00202\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00203}00203\ \ \ \ \ \textcolor{comment}{//\ qDebug()\ <<\ "{}initializedGame"{}\ <<\ json;}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00204}00204\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00205}00205\ \ \ \ \ QVariantList\ allTiles\ =\ json[\textcolor{stringliteral}{"{}allTiles"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00206}00206\ \ \ \ \ QVariantList\ allTokens\ =\ json[\textcolor{stringliteral}{"{}allTokens"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00207}00207\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00208}00208\ \ \ \ \ QVector<Tile>\ allTilesList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00209}00209\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&var\ :\ allTiles)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00210}00210\ \ \ \ \ \ \ QVariantMap\ tileMap\ =\ var.toMap();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00211}00211\ \ \ \ \ \ \ \mbox{\hyperlink{classTile}{Tile}}\ tile;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00212}00212\ \ \ \ \ \ \ tile.\mbox{\hyperlink{classTile_abb71cfc804e528df753b55a80ace8017}{fromVariant}}(tileMap);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00213}00213\ \ \ \ \ \ \ allTilesList.append(tile);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00214}00214\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00215}00215\ \ \ \ \ QVector<QString>\ allTokensList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00216}00216\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&var\ :\ allTokens)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00217}00217\ \ \ \ \ \ \ allTokensList.append(var.toString());}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00218}00218\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00219}00219\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00220}00220\ \ \ \ \ QVariantList\ currentTiles\ =\ json[\textcolor{stringliteral}{"{}currentTiles"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00221}00221\ \ \ \ \ QVariantList\ currentTokensNames\ =\ json[\textcolor{stringliteral}{"{}currentTokensNames"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00222}00222\ \ \ \ \ QVariantList\ currentTokens\ =\ json[\textcolor{stringliteral}{"{}currentTokens"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00223}00223\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00224}00224\ \ \ \ \ QVector<Tile>\ currentTilesList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00225}00225\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&var\ :\ currentTiles)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00226}00226\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!var.isValid()\ ||\ !var.canConvert(QMetaType::QVariantMap))\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00227}00227\ \ \ \ \ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Invalid\ Hexagon\ QVariant"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00228}00228\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00229}00229\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00230}00230\ \ \ \ \ \ \ \mbox{\hyperlink{classTile}{Tile}}\ tile;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00231}00231\ \ \ \ \ \ \ tile.\mbox{\hyperlink{classTile_abb71cfc804e528df753b55a80ace8017}{fromVariant}}(var);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00232}00232\ \ \ \ \ \ \ currentTilesList.append(tile);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00233}00233\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00234}00234\ \ \ \ \ QVector<QString>\ currentTokensNamesList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00235}00235\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&var\ :\ currentTokensNames)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00236}00236\ \ \ \ \ \ \ currentTokensNamesList.append(var.toString());}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00237}00237\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00238}00238\ \ \ \ \ QVector<Token\ *>\ currentTokensList;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00239}00239\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&var\ :\ currentTokens)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00240}00240\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!var.isValid()\ ||\ !var.canConvert(QMetaType::QVariantMap))\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00241}00241\ \ \ \ \ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Invalid\ Token\ QVariant"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00242}00242\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{continue};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00243}00243\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00244}00244\ \ \ \ \ \ \ \textcolor{comment}{//\ currentTokensList\ nestaje\ kad\ izadjemo\ iz\ bloka}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00245}00245\ \ \ \ \ \ \ \textcolor{comment}{//\ ali\ se\ pokazivaci\ kopiraju\ i\ nastavljaju\ da\ zive\ u\ drugoj\ funkciji}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00246}00246\ \ \ \ \ \ \ \mbox{\hyperlink{classToken}{Token}}\ *token\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classToken}{Token}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00247}00247\ \ \ \ \ \ \ token-\/>\mbox{\hyperlink{classToken_a4a73bb1ceb42ea6c6ce4ef27df2b76a8}{fromVariant}}(var);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00248}00248\ \ \ \ \ \ \ currentTokensList.append(token);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00249}00249\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00250}00250\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00251}00251\ \ \ \ \ \textcolor{comment}{//\ Odgovornost\ za\ dealokaciju\ sada\ prelazi\ na\ novu\ funkciju\ koja\ je\ primila}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00252}00252\ \ \ \ \ \textcolor{comment}{//\ listu!!!}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00253}00253\ \ \ \ \ emit\ \mbox{\hyperlink{classClientService_a5a09fc8c36fcd7c9da93e9ff50ab31be}{gameInitialized}}(allTilesList,\ allTokensList,\ currentTilesList,}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00254}00254\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ currentTokensNamesList,\ currentTokensList);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00255}00255\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00256}00256\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00257}00257\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}move"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00258}00258\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00259}00259\ \ \ \ \ \textcolor{comment}{//\ qDebug()\ <<\ "{}ClientService:\ Received\ message\ of\ type:"{}\ <<\ type;}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00260}00260\ \ \ \ \ QVariantMap\ contentMap\ =\ json[\textcolor{stringliteral}{"{}content"{}}].toMap();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00261}00261\ \ \ \ \ \textcolor{comment}{//\ qDebug()\ <<\ "{}ClientService:\ Content:\ "{}\ <<\ contentMap;}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00262}00262\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00263}00263\ \ \ \ \ \mbox{\hyperlink{classTurn}{Turn}}\ turn;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00264}00264\ \ \ \ \ turn.\mbox{\hyperlink{classTurn_a807367d034a034ea00ec92a43cc8bda9}{fromVariant}}(contentMap);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00265}00265\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00266}00266\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Turn:\ "{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00267}00267\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Placed\ Token:\ "{}}\ <<\ turn.\mbox{\hyperlink{classTurn_afdadf10d782f948a0026a93f4dc8fd6e}{getPlacedToken}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00268}00268\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Token\ Index:\ "{}}\ <<\ turn.\mbox{\hyperlink{classTurn_ab75a795e6cba64e5dd0afe61d300863c}{getSelectedTokenIndex}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00269}00269\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00270}00270\ \ \ \ \ emit\ \mbox{\hyperlink{classClientService_a41a66ba99eafb0640d7a914542cddecd}{moveReceived}}(turn);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00271}00271\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00272}00272\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00273}00273\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}tokens"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00274}00274\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Tokens\ received"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00275}00275\ \ \ \ \ QVariantList\ tokenList\ =\ json[\textcolor{stringliteral}{"{}content"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00276}00276\ \ \ \ \ QVector<QString>\ tokens;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00277}00277\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ tokenList.size();\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00278}00278\ \ \ \ \ \ \ tokens.append(tokenList[i].toString());}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00279}00279\ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}\ \ \ token:\ "{}}\ +\ tokenList[i].toString();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00280}00280\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00281}00281\ \ \ \ \ emit\ \mbox{\hyperlink{classClientService_a020498b1249350f683341351e6dd59bf}{tokensChanged}}(tokens);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00282}00282\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00283}00283\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00284}00284\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}bag"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00285}00285\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Token\ bag\ received"{}};}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00286}00286\ \ \ \ \ QVariantList\ tokenList\ =\ json[\textcolor{stringliteral}{"{}content"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00287}00287\ \ \ \ \ QVector<QString>\ tokens;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00288}00288\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ tokenList.size();\ i++)\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00289}00289\ \ \ \ \ \ \ tokens.append(tokenList[i].toString());}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00290}00290\ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}\ \ \ token:\ "{}}\ +\ tokenList[i].toString();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00291}00291\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00292}00292\ \ \ \ \ emit\ \mbox{\hyperlink{classClientService_a0a49a8e1e4d61a404ee48af1d7a0aac4}{tokenBagReceived}}(tokens);}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00293}00293\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00294}00294\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00295}00295\ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (type\ ==\ \textcolor{stringliteral}{"{}startGame"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00296}00296\ \ \ \ \ emit\ \mbox{\hyperlink{classClientService_a9ebd20a23e7f04a66890146ad9b5ee81}{startGame}}();}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00297}00297\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00298}00298\ }
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00299}00299\ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00300}00300\ \ \ \ \ qWarning()\ <<\ \textcolor{stringliteral}{"{}ClientService:\ Unknown\ message\ type\ received:"{}}\ <<\ type;}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00301}00301\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{clientservice_8cpp_source_l00302}00302\ \}}
+
+\end{DoxyCode}

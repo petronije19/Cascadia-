@@ -1,0 +1,67 @@
+\doxysection{lobby\+View.\+h}
+\hypertarget{lobbyView_8h_source}{}\label{lobbyView_8h_source}\index{source/lobbyView.h@{source/lobbyView.h}}
+\mbox{\hyperlink{lobbyView_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00002}00002\ \textcolor{preprocessor}{\#ifndef\ LobbyView\_H}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00003}\mbox{\hyperlink{lobbyView_8h_a9743e5158d8ab8ac72dd25be86d21e19}{00003}}\ \textcolor{preprocessor}{\#define\ LobbyView\_H}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QHBoxLayout>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QLabel>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <QLineEdit>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <QListWidget>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <QMainWindow>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <QMessageBox>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <QMovie>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <QPushButton>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <QStackedWidget>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <QVBoxLayout>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <QWidget>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00017}\mbox{\hyperlink{classLobbyView}{00017}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classLobbyView}{LobbyView}}\ :\ \textcolor{keyword}{public}\ QWidget\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00018}00018\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00020}00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00021}00021\ \ \ \mbox{\hyperlink{classLobbyView}{LobbyView}}(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00022}00022\ \ \ \mbox{\hyperlink{classLobbyView_a864ed0ad8861b580663b6179f88b894e}{\string~LobbyView}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00024}00024\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_aa671e753827db2bdad7bcf3c2f39554d}{renderHostView}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00025}00025\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_ae9e2b8ef33d2beff0ce11eb86b6f072b}{renderConnectToHostView}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00026}00026\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a969d93226d4b534ca49c5a2f6a1b3998}{renderStartGameView}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00028}00028\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a6922b754e2c40d6c4340dd07b1cddf90}{setPort}}(quint16\ port);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00029}00029\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_abfd63a8039bcbfc9b1ec56d0e87cbe86}{setIpAddress}}(\textcolor{keyword}{const}\ QString\ \&newIpAddress);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00031}00031\ signals:}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00032}\mbox{\hyperlink{classLobbyView_a41c74338aefdd21a99fba99088a92fde}{00032}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a41c74338aefdd21a99fba99088a92fde}{stopServer}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00033}\mbox{\hyperlink{classLobbyView_a827b933a3760a2307b3cd597374ee933}{00033}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a827b933a3760a2307b3cd597374ee933}{connectToServer}}(\textcolor{keyword}{const}\ QString\ \&hostAddress,\ quint16\ port,}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00034}00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ \&username);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00035}\mbox{\hyperlink{classLobbyView_a56a3d2a53956df5cded41590494c18e3}{00035}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a56a3d2a53956df5cded41590494c18e3}{cancelWaiting}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00036}\mbox{\hyperlink{classLobbyView_a4c4f2f80b98a2e211c9983b61eb85806}{00036}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a4c4f2f80b98a2e211c9983b61eb85806}{messageEntered}}(\textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00037}\mbox{\hyperlink{classLobbyView_aeae7ec765db9243d0238dd5ae6168a23}{00037}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_aeae7ec765db9243d0238dd5ae6168a23}{usernameChanged}}(\textcolor{keyword}{const}\ QString\ \&username);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00038}\mbox{\hyperlink{classLobbyView_af16dc5a283925ea60621475f0199408a}{00038}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_af16dc5a283925ea60621475f0199408a}{startMultiplayerGame}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00040}00040\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00041}00041\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_acfb7a85be29802de18b9f9af8aa82123}{addClientToList}}(\textcolor{keyword}{const}\ QString\ \&username);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00042}00042\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_afde624afd11e5d09736cee68273f67a8}{removeClient}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00043}00043\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a3fce805ccb6af5c2202c9fb097d1d18b}{notifyHost}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00044}00044\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a968ccbeb920fd70fbc3b335bbcdd3b87}{renderClientWaitingView}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00045}00045\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a49e08b80601df68c0974902128927121}{returnToMainMenu}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00046}00046\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a01a28612ddf8f5700fe3e8265ccb722d}{stopServerRequested}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00048}00048\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00049}00049\ \ \ QWidget\ *parentWidget;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00050}00050\ \ \ QListWidget\ *clientListWidget;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00051}00051\ \ \ quint16\ port;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00052}00052\ \ \ QString\ m\_ipAddress;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00054}00054\ \ \ \textcolor{comment}{//\ TODO:\ premestiti\ u\ drugu\ klasu}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00055}00055\ \ \ QListWidget\ *chatBox;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00056}00056\ \ \ QLineEdit\ *messageInput;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00057}00057\ \ \ QPushButton\ *sendButton;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00058}00058\ \ \ QPushButton\ *backButton;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00059}00059\ \};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8h_source_l00061}00061\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ LobbyView\_H}}
+
+\end{DoxyCode}

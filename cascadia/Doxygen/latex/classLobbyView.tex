@@ -1,0 +1,246 @@
+\doxysection{Lobby\+View Class Reference}
+\hypertarget{classLobbyView}{}\label{classLobbyView}\index{LobbyView@{LobbyView}}
+
+
+{\ttfamily \#include $<$lobby\+View.\+h$>$}
+
+
+
+Inheritance diagram for Lobby\+View\+:
+% FIG 0
+
+
+Collaboration diagram for Lobby\+View\+:
+% FIG 1
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classLobbyView_acfb7a85be29802de18b9f9af8aa82123}{add\+Client\+To\+List}} (const QString \&username)
+\item 
+void \mbox{\hyperlink{classLobbyView_afde624afd11e5d09736cee68273f67a8}{remove\+Client}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a3fce805ccb6af5c2202c9fb097d1d18b}{notify\+Host}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a968ccbeb920fd70fbc3b335bbcdd3b87}{render\+Client\+Waiting\+View}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a49e08b80601df68c0974902128927121}{return\+To\+Main\+Menu}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a01a28612ddf8f5700fe3e8265ccb722d}{stop\+Server\+Requested}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classLobbyView_a41c74338aefdd21a99fba99088a92fde}{stop\+Server}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a827b933a3760a2307b3cd597374ee933}{connect\+To\+Server}} (const QString \&host\+Address, quint16 port, const QString \&username)
+\item 
+void \mbox{\hyperlink{classLobbyView_a56a3d2a53956df5cded41590494c18e3}{cancel\+Waiting}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a4c4f2f80b98a2e211c9983b61eb85806}{message\+Entered}} (const QString \&message)
+\item 
+void \mbox{\hyperlink{classLobbyView_aeae7ec765db9243d0238dd5ae6168a23}{username\+Changed}} (const QString \&username)
+\item 
+void \mbox{\hyperlink{classLobbyView_af16dc5a283925ea60621475f0199408a}{start\+Multiplayer\+Game}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLobbyView_a60b8f9b4f07003f63d8ecc025229fc12}{Lobby\+View}} (QWidget \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\mbox{\hyperlink{classLobbyView_a864ed0ad8861b580663b6179f88b894e}{\texorpdfstring{$\sim$}{\string~}\+Lobby\+View}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_aa671e753827db2bdad7bcf3c2f39554d}{render\+Host\+View}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_ae9e2b8ef33d2beff0ce11eb86b6f072b}{render\+Connect\+To\+Host\+View}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a969d93226d4b534ca49c5a2f6a1b3998}{render\+Start\+Game\+View}} ()
+\item 
+void \mbox{\hyperlink{classLobbyView_a6922b754e2c40d6c4340dd07b1cddf90}{set\+Port}} (quint16 port)
+\item 
+void \mbox{\hyperlink{classLobbyView_abfd63a8039bcbfc9b1ec56d0e87cbe86}{set\+Ip\+Address}} (const QString \&new\+Ip\+Address)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8h_source_l00017}{17}} of file \mbox{\hyperlink{lobbyView_8h_source}{lobby\+View.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classLobbyView_a60b8f9b4f07003f63d8ecc025229fc12}\label{classLobbyView_a60b8f9b4f07003f63d8ecc025229fc12} 
+\index{LobbyView@{LobbyView}!LobbyView@{LobbyView}}
+\index{LobbyView@{LobbyView}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{LobbyView()}{LobbyView()}}
+{\footnotesize\ttfamily Lobby\+View\+::\+Lobby\+View (\begin{DoxyParamCaption}\item[{QWidget \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00005}{5}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_a864ed0ad8861b580663b6179f88b894e}\label{classLobbyView_a864ed0ad8861b580663b6179f88b894e} 
+\index{LobbyView@{LobbyView}!````~LobbyView@{\texorpdfstring{$\sim$}{\string~}LobbyView}}
+\index{````~LobbyView@{\texorpdfstring{$\sim$}{\string~}LobbyView}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}LobbyView()}{\string~LobbyView()}}
+{\footnotesize\ttfamily Lobby\+View\+::\texorpdfstring{$\sim$}{\string~}\+Lobby\+View (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00008}{8}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLobbyView_acfb7a85be29802de18b9f9af8aa82123}\label{classLobbyView_acfb7a85be29802de18b9f9af8aa82123} 
+\index{LobbyView@{LobbyView}!addClientToList@{addClientToList}}
+\index{addClientToList@{addClientToList}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{addClientToList}{addClientToList}}
+{\footnotesize\ttfamily void Lobby\+View\+::add\+Client\+To\+List (\begin{DoxyParamCaption}\item[{const QString \&}]{username }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00259}{259}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_a56a3d2a53956df5cded41590494c18e3}\label{classLobbyView_a56a3d2a53956df5cded41590494c18e3} 
+\index{LobbyView@{LobbyView}!cancelWaiting@{cancelWaiting}}
+\index{cancelWaiting@{cancelWaiting}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{cancelWaiting}{cancelWaiting}}
+{\footnotesize\ttfamily void Lobby\+View\+::cancel\+Waiting (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classLobbyView_a827b933a3760a2307b3cd597374ee933}\label{classLobbyView_a827b933a3760a2307b3cd597374ee933} 
+\index{LobbyView@{LobbyView}!connectToServer@{connectToServer}}
+\index{connectToServer@{connectToServer}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{connectToServer}{connectToServer}}
+{\footnotesize\ttfamily void Lobby\+View\+::connect\+To\+Server (\begin{DoxyParamCaption}\item[{const QString \&}]{host\+Address,  }\item[{quint16}]{port,  }\item[{const QString \&}]{username }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classLobbyView_a4c4f2f80b98a2e211c9983b61eb85806}\label{classLobbyView_a4c4f2f80b98a2e211c9983b61eb85806} 
+\index{LobbyView@{LobbyView}!messageEntered@{messageEntered}}
+\index{messageEntered@{messageEntered}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{messageEntered}{messageEntered}}
+{\footnotesize\ttfamily void Lobby\+View\+::message\+Entered (\begin{DoxyParamCaption}\item[{const QString \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classLobbyView_a3fce805ccb6af5c2202c9fb097d1d18b}\label{classLobbyView_a3fce805ccb6af5c2202c9fb097d1d18b} 
+\index{LobbyView@{LobbyView}!notifyHost@{notifyHost}}
+\index{notifyHost@{notifyHost}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{notifyHost}{notifyHost}}
+{\footnotesize\ttfamily void Lobby\+View\+::notify\+Host (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00330}{330}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_afde624afd11e5d09736cee68273f67a8}\label{classLobbyView_afde624afd11e5d09736cee68273f67a8} 
+\index{LobbyView@{LobbyView}!removeClient@{removeClient}}
+\index{removeClient@{removeClient}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{removeClient}{removeClient}}
+{\footnotesize\ttfamily void Lobby\+View\+::remove\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00326}{326}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_a968ccbeb920fd70fbc3b335bbcdd3b87}\label{classLobbyView_a968ccbeb920fd70fbc3b335bbcdd3b87} 
+\index{LobbyView@{LobbyView}!renderClientWaitingView@{renderClientWaitingView}}
+\index{renderClientWaitingView@{renderClientWaitingView}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{renderClientWaitingView}{renderClientWaitingView}}
+{\footnotesize\ttfamily void Lobby\+View\+::render\+Client\+Waiting\+View (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00263}{263}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_ae9e2b8ef33d2beff0ce11eb86b6f072b}\label{classLobbyView_ae9e2b8ef33d2beff0ce11eb86b6f072b} 
+\index{LobbyView@{LobbyView}!renderConnectToHostView@{renderConnectToHostView}}
+\index{renderConnectToHostView@{renderConnectToHostView}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{renderConnectToHostView()}{renderConnectToHostView()}}
+{\footnotesize\ttfamily void Lobby\+View\+::render\+Connect\+To\+Host\+View (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00161}{161}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_aa671e753827db2bdad7bcf3c2f39554d}\label{classLobbyView_aa671e753827db2bdad7bcf3c2f39554d} 
+\index{LobbyView@{LobbyView}!renderHostView@{renderHostView}}
+\index{renderHostView@{renderHostView}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{renderHostView()}{renderHostView()}}
+{\footnotesize\ttfamily void Lobby\+View\+::render\+Host\+View (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00010}{10}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_a969d93226d4b534ca49c5a2f6a1b3998}\label{classLobbyView_a969d93226d4b534ca49c5a2f6a1b3998} 
+\index{LobbyView@{LobbyView}!renderStartGameView@{renderStartGameView}}
+\index{renderStartGameView@{renderStartGameView}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{renderStartGameView()}{renderStartGameView()}}
+{\footnotesize\ttfamily void Lobby\+View\+::render\+Start\+Game\+View (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00120}{120}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_a49e08b80601df68c0974902128927121}\label{classLobbyView_a49e08b80601df68c0974902128927121} 
+\index{LobbyView@{LobbyView}!returnToMainMenu@{returnToMainMenu}}
+\index{returnToMainMenu@{returnToMainMenu}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{returnToMainMenu}{returnToMainMenu}}
+{\footnotesize\ttfamily void Lobby\+View\+::return\+To\+Main\+Menu (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00332}{332}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_abfd63a8039bcbfc9b1ec56d0e87cbe86}\label{classLobbyView_abfd63a8039bcbfc9b1ec56d0e87cbe86} 
+\index{LobbyView@{LobbyView}!setIpAddress@{setIpAddress}}
+\index{setIpAddress@{setIpAddress}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{setIpAddress()}{setIpAddress()}}
+{\footnotesize\ttfamily void Lobby\+View\+::set\+Ip\+Address (\begin{DoxyParamCaption}\item[{const QString \&}]{new\+Ip\+Address }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00116}{116}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_a6922b754e2c40d6c4340dd07b1cddf90}\label{classLobbyView_a6922b754e2c40d6c4340dd07b1cddf90} 
+\index{LobbyView@{LobbyView}!setPort@{setPort}}
+\index{setPort@{setPort}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{setPort()}{setPort()}}
+{\footnotesize\ttfamily void Lobby\+View\+::set\+Port (\begin{DoxyParamCaption}\item[{quint16}]{port }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00159}{159}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_af16dc5a283925ea60621475f0199408a}\label{classLobbyView_af16dc5a283925ea60621475f0199408a} 
+\index{LobbyView@{LobbyView}!startMultiplayerGame@{startMultiplayerGame}}
+\index{startMultiplayerGame@{startMultiplayerGame}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{startMultiplayerGame}{startMultiplayerGame}}
+{\footnotesize\ttfamily void Lobby\+View\+::start\+Multiplayer\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classLobbyView_a41c74338aefdd21a99fba99088a92fde}\label{classLobbyView_a41c74338aefdd21a99fba99088a92fde} 
+\index{LobbyView@{LobbyView}!stopServer@{stopServer}}
+\index{stopServer@{stopServer}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{stopServer}{stopServer}}
+{\footnotesize\ttfamily void Lobby\+View\+::stop\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classLobbyView_a01a28612ddf8f5700fe3e8265ccb722d}\label{classLobbyView_a01a28612ddf8f5700fe3e8265ccb722d} 
+\index{LobbyView@{LobbyView}!stopServerRequested@{stopServerRequested}}
+\index{stopServerRequested@{stopServerRequested}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{stopServerRequested}{stopServerRequested}}
+{\footnotesize\ttfamily void Lobby\+View\+::stop\+Server\+Requested (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{lobbyView_8cpp_source_l00108}{108}} of file \mbox{\hyperlink{lobbyView_8cpp_source}{lobby\+View.\+cpp}}.
+
+\Hypertarget{classLobbyView_aeae7ec765db9243d0238dd5ae6168a23}\label{classLobbyView_aeae7ec765db9243d0238dd5ae6168a23} 
+\index{LobbyView@{LobbyView}!usernameChanged@{usernameChanged}}
+\index{usernameChanged@{usernameChanged}!LobbyView@{LobbyView}}
+\doxysubsubsection{\texorpdfstring{usernameChanged}{usernameChanged}}
+{\footnotesize\ttfamily void Lobby\+View\+::username\+Changed (\begin{DoxyParamCaption}\item[{const QString \&}]{username }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{lobbyView_8h}{lobby\+View.\+h}}\item 
+source/\mbox{\hyperlink{lobbyView_8cpp}{lobby\+View.\+cpp}}\end{DoxyCompactItemize}

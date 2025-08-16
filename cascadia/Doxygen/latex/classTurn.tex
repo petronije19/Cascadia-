@@ -1,0 +1,313 @@
+\doxysection{Turn Class Reference}
+\hypertarget{classTurn}{}\label{classTurn}\index{Turn@{Turn}}
+
+
+{\ttfamily \#include $<$turn.\+h$>$}
+
+
+
+Inheritance diagram for Turn\+:
+% FIG 0
+
+
+Collaboration diagram for Turn\+:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classTurn_a9f8a86cd31dde341e19f0311a4b32524}{Turn}} ()
+\item 
+\mbox{\hyperlink{classTurn_af7bc63cd1ceb4c66874a127ed130ad09}{Turn}} (\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}tile\+Data, \mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}placed\+Token\+Tile\+Data, const QString \&placed\+Token, int player\+Id, \mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}new\+Tile, const QString \&new\+Token, int selected\+Tile\+Index, int selected\+Token\+Index)
+\item 
+\mbox{\hyperlink{classTurn_ab272aeabae5c5453a5f78ce3ed67de57}{Turn}} (const \mbox{\hyperlink{classTurn}{Turn}} \&other)
+\item 
+QVariant \mbox{\hyperlink{classTurn_ac5cfd6f21c6cabb871b8605919737c81}{to\+Variant}} () const override
+\item 
+void \mbox{\hyperlink{classTurn_a807367d034a034ea00ec92a43cc8bda9}{from\+Variant}} (const QVariant \&variant) override
+\item 
+void \mbox{\hyperlink{classTurn_a4a9f5382e39ca10c991a977295724153}{print}} ()
+\item 
+void \mbox{\hyperlink{classTurn_a589803aba954ce6442a447ceedf9bfbf}{set\+Placed\+Tile\+Data}} (\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}new\+Placed\+Tile\+Data)
+\item 
+void \mbox{\hyperlink{classTurn_aa89f31a489c40b3f1dd7ec499b2fc17f}{set\+Placed\+Token\+Tile\+Data}} (\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}new\+Placed\+Token\+Tile\+Data)
+\item 
+void \mbox{\hyperlink{classTurn_acc11b4cdaf21a5990158431b2c4f680c}{set\+Selected\+Tile\+Index}} (int new\+Selected\+Tile\+Index)
+\item 
+void \mbox{\hyperlink{classTurn_ad0d923d82fb10bc821225a6262955cf4}{set\+New\+Tile}} (\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}new\+New\+Tile)
+\item 
+void \mbox{\hyperlink{classTurn_aaa4c547f2b02e28406d884ef2d192027}{set\+Player\+Id}} (int new\+Player\+Id)
+\item 
+void \mbox{\hyperlink{classTurn_a6fed0db3ae8cb6ed327941d6b37076a4}{set\+Placed\+Token}} (QString new\+Placed\+Token)
+\item 
+void \mbox{\hyperlink{classTurn_a6e2cd54a4c2b8fe9ac965c4d0b5e438b}{set\+New\+Token}} (QString new\+New\+Token)
+\item 
+void \mbox{\hyperlink{classTurn_acf6cd697ba210241d66427332e4ac44a}{set\+Selected\+Token\+Index}} (int new\+Selected\+Token\+Index)
+\item 
+\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classTurn_a79c538ef393ac4ebdcd59a681346950b}{get\+Placed\+Tile\+Data}} () const
+\item 
+\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classTurn_a88c36509e854d6102bb18c145a998e83}{get\+Placed\+Token\+Tile\+Data}} () const
+\item 
+int \mbox{\hyperlink{classTurn_ae12233386ee0aa04ba009fe3dbf9b0e7}{get\+Selected\+Tile\+Index}} () const
+\item 
+\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classTurn_ad8914a8d3cda7fed87bf26b6a73a0be7}{get\+New\+Tile}} () const
+\item 
+int \mbox{\hyperlink{classTurn_a50e4716db67ec7383bcac66cf08158e6}{get\+Player\+Id}} () const
+\item 
+QString \mbox{\hyperlink{classTurn_afdadf10d782f948a0026a93f4dc8fd6e}{get\+Placed\+Token}} () const
+\item 
+QString \mbox{\hyperlink{classTurn_ac141056d282477095f0179e105c4db62}{get\+New\+Token}} () const
+\item 
+int \mbox{\hyperlink{classTurn_ab75a795e6cba64e5dd0afe61d300863c}{get\+Selected\+Token\+Index}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classSerializable}{Serializable}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classSerializable_a7a3c66ccf8a2a42ea7fb3c90b64ddda0}{\texorpdfstring{$\sim$}{\string~}\+Serializable}} ()=default
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{turn_8h_source_l00007}{7}} of file \mbox{\hyperlink{turn_8h_source}{turn.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classTurn_a9f8a86cd31dde341e19f0311a4b32524}\label{classTurn_a9f8a86cd31dde341e19f0311a4b32524} 
+\index{Turn@{Turn}!Turn@{Turn}}
+\index{Turn@{Turn}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{Turn()}{Turn()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily Turn\+::\+Turn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00004}{4}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_af7bc63cd1ceb4c66874a127ed130ad09}\label{classTurn_af7bc63cd1ceb4c66874a127ed130ad09} 
+\index{Turn@{Turn}!Turn@{Turn}}
+\index{Turn@{Turn}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{Turn()}{Turn()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily Turn\+::\+Turn (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}}]{tile\+Data,  }\item[{\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}}]{placed\+Token\+Tile\+Data,  }\item[{const QString \&}]{placed\+Token,  }\item[{int}]{player\+Id,  }\item[{\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}}]{new\+Tile,  }\item[{const QString \&}]{new\+Token,  }\item[{int}]{selected\+Tile\+Index,  }\item[{int}]{selected\+Token\+Index }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00006}{6}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_ab272aeabae5c5453a5f78ce3ed67de57}\label{classTurn_ab272aeabae5c5453a5f78ce3ed67de57} 
+\index{Turn@{Turn}!Turn@{Turn}}
+\index{Turn@{Turn}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{Turn()}{Turn()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily Turn\+::\+Turn (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTurn}{Turn}} \&}]{other }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00019}{19}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTurn_a807367d034a034ea00ec92a43cc8bda9}\label{classTurn_a807367d034a034ea00ec92a43cc8bda9} 
+\index{Turn@{Turn}!fromVariant@{fromVariant}}
+\index{fromVariant@{fromVariant}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{fromVariant()}{fromVariant()}}
+{\footnotesize\ttfamily void Turn\+::from\+Variant (\begin{DoxyParamCaption}\item[{const QVariant \&}]{variant }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_ad1e7714fe2132e1b68e68761e60ba706}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00042}{42}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_ad8914a8d3cda7fed87bf26b6a73a0be7}\label{classTurn_ad8914a8d3cda7fed87bf26b6a73a0be7} 
+\index{Turn@{Turn}!getNewTile@{getNewTile}}
+\index{getNewTile@{getNewTile}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getNewTile()}{getNewTile()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} Turn\+::get\+New\+Tile (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00112}{112}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_ac141056d282477095f0179e105c4db62}\label{classTurn_ac141056d282477095f0179e105c4db62} 
+\index{Turn@{Turn}!getNewToken@{getNewToken}}
+\index{getNewToken@{getNewToken}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getNewToken()}{getNewToken()}}
+{\footnotesize\ttfamily QString Turn\+::get\+New\+Token (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00118}{118}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_a79c538ef393ac4ebdcd59a681346950b}\label{classTurn_a79c538ef393ac4ebdcd59a681346950b} 
+\index{Turn@{Turn}!getPlacedTileData@{getPlacedTileData}}
+\index{getPlacedTileData@{getPlacedTileData}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getPlacedTileData()}{getPlacedTileData()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} Turn\+::get\+Placed\+Tile\+Data (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00106}{106}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_afdadf10d782f948a0026a93f4dc8fd6e}\label{classTurn_afdadf10d782f948a0026a93f4dc8fd6e} 
+\index{Turn@{Turn}!getPlacedToken@{getPlacedToken}}
+\index{getPlacedToken@{getPlacedToken}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getPlacedToken()}{getPlacedToken()}}
+{\footnotesize\ttfamily QString Turn\+::get\+Placed\+Token (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00116}{116}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_a88c36509e854d6102bb18c145a998e83}\label{classTurn_a88c36509e854d6102bb18c145a998e83} 
+\index{Turn@{Turn}!getPlacedTokenTileData@{getPlacedTokenTileData}}
+\index{getPlacedTokenTileData@{getPlacedTokenTileData}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getPlacedTokenTileData()}{getPlacedTokenTileData()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} Turn\+::get\+Placed\+Token\+Tile\+Data (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00108}{108}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_a50e4716db67ec7383bcac66cf08158e6}\label{classTurn_a50e4716db67ec7383bcac66cf08158e6} 
+\index{Turn@{Turn}!getPlayerId@{getPlayerId}}
+\index{getPlayerId@{getPlayerId}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getPlayerId()}{getPlayerId()}}
+{\footnotesize\ttfamily int Turn\+::get\+Player\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00114}{114}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_ae12233386ee0aa04ba009fe3dbf9b0e7}\label{classTurn_ae12233386ee0aa04ba009fe3dbf9b0e7} 
+\index{Turn@{Turn}!getSelectedTileIndex@{getSelectedTileIndex}}
+\index{getSelectedTileIndex@{getSelectedTileIndex}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getSelectedTileIndex()}{getSelectedTileIndex()}}
+{\footnotesize\ttfamily int Turn\+::get\+Selected\+Tile\+Index (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00110}{110}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_ab75a795e6cba64e5dd0afe61d300863c}\label{classTurn_ab75a795e6cba64e5dd0afe61d300863c} 
+\index{Turn@{Turn}!getSelectedTokenIndex@{getSelectedTokenIndex}}
+\index{getSelectedTokenIndex@{getSelectedTokenIndex}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{getSelectedTokenIndex()}{getSelectedTokenIndex()}}
+{\footnotesize\ttfamily int Turn\+::get\+Selected\+Token\+Index (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00120}{120}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_a4a9f5382e39ca10c991a977295724153}\label{classTurn_a4a9f5382e39ca10c991a977295724153} 
+\index{Turn@{Turn}!print@{print}}
+\index{print@{print}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{print()}{print()}}
+{\footnotesize\ttfamily void Turn\+::print (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00064}{64}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_ad0d923d82fb10bc821225a6262955cf4}\label{classTurn_ad0d923d82fb10bc821225a6262955cf4} 
+\index{Turn@{Turn}!setNewTile@{setNewTile}}
+\index{setNewTile@{setNewTile}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setNewTile()}{setNewTile()}}
+{\footnotesize\ttfamily void Turn\+::set\+New\+Tile (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}}]{new\+New\+Tile }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00092}{92}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_a6e2cd54a4c2b8fe9ac965c4d0b5e438b}\label{classTurn_a6e2cd54a4c2b8fe9ac965c4d0b5e438b} 
+\index{Turn@{Turn}!setNewToken@{setNewToken}}
+\index{setNewToken@{setNewToken}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setNewToken()}{setNewToken()}}
+{\footnotesize\ttfamily void Turn\+::set\+New\+Token (\begin{DoxyParamCaption}\item[{QString}]{new\+New\+Token }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00100}{100}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_a589803aba954ce6442a447ceedf9bfbf}\label{classTurn_a589803aba954ce6442a447ceedf9bfbf} 
+\index{Turn@{Turn}!setPlacedTileData@{setPlacedTileData}}
+\index{setPlacedTileData@{setPlacedTileData}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setPlacedTileData()}{setPlacedTileData()}}
+{\footnotesize\ttfamily void Turn\+::set\+Placed\+Tile\+Data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}}]{new\+Placed\+Tile\+Data }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00072}{72}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_a6fed0db3ae8cb6ed327941d6b37076a4}\label{classTurn_a6fed0db3ae8cb6ed327941d6b37076a4} 
+\index{Turn@{Turn}!setPlacedToken@{setPlacedToken}}
+\index{setPlacedToken@{setPlacedToken}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setPlacedToken()}{setPlacedToken()}}
+{\footnotesize\ttfamily void Turn\+::set\+Placed\+Token (\begin{DoxyParamCaption}\item[{QString}]{new\+Placed\+Token }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00096}{96}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_aa89f31a489c40b3f1dd7ec499b2fc17f}\label{classTurn_aa89f31a489c40b3f1dd7ec499b2fc17f} 
+\index{Turn@{Turn}!setPlacedTokenTileData@{setPlacedTokenTileData}}
+\index{setPlacedTokenTileData@{setPlacedTokenTileData}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setPlacedTokenTileData()}{setPlacedTokenTileData()}}
+{\footnotesize\ttfamily void Turn\+::set\+Placed\+Token\+Tile\+Data (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*}}]{new\+Placed\+Token\+Tile\+Data }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00080}{80}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_aaa4c547f2b02e28406d884ef2d192027}\label{classTurn_aaa4c547f2b02e28406d884ef2d192027} 
+\index{Turn@{Turn}!setPlayerId@{setPlayerId}}
+\index{setPlayerId@{setPlayerId}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setPlayerId()}{setPlayerId()}}
+{\footnotesize\ttfamily void Turn\+::set\+Player\+Id (\begin{DoxyParamCaption}\item[{int}]{new\+Player\+Id }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00094}{94}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_acc11b4cdaf21a5990158431b2c4f680c}\label{classTurn_acc11b4cdaf21a5990158431b2c4f680c} 
+\index{Turn@{Turn}!setSelectedTileIndex@{setSelectedTileIndex}}
+\index{setSelectedTileIndex@{setSelectedTileIndex}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setSelectedTileIndex()}{setSelectedTileIndex()}}
+{\footnotesize\ttfamily void Turn\+::set\+Selected\+Tile\+Index (\begin{DoxyParamCaption}\item[{int}]{new\+Selected\+Tile\+Index }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00088}{88}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_acf6cd697ba210241d66427332e4ac44a}\label{classTurn_acf6cd697ba210241d66427332e4ac44a} 
+\index{Turn@{Turn}!setSelectedTokenIndex@{setSelectedTokenIndex}}
+\index{setSelectedTokenIndex@{setSelectedTokenIndex}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{setSelectedTokenIndex()}{setSelectedTokenIndex()}}
+{\footnotesize\ttfamily void Turn\+::set\+Selected\+Token\+Index (\begin{DoxyParamCaption}\item[{int}]{new\+Selected\+Token\+Index }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00102}{102}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+\Hypertarget{classTurn_ac5cfd6f21c6cabb871b8605919737c81}\label{classTurn_ac5cfd6f21c6cabb871b8605919737c81} 
+\index{Turn@{Turn}!toVariant@{toVariant}}
+\index{toVariant@{toVariant}!Turn@{Turn}}
+\doxysubsubsection{\texorpdfstring{toVariant()}{toVariant()}}
+{\footnotesize\ttfamily QVariant Turn\+::to\+Variant (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_a31ba5de4f9fc89876ecc757e4a302062}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{turn_8cpp_source_l00027}{27}} of file \mbox{\hyperlink{turn_8cpp_source}{turn.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{turn_8h}{turn.\+h}}\item 
+source/\mbox{\hyperlink{turn_8cpp}{turn.\+cpp}}\end{DoxyCompactItemize}

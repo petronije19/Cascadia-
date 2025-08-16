@@ -1,0 +1,107 @@
+\doxysection{tile.\+cpp}
+\hypertarget{tile_8cpp_source}{}\label{tile_8cpp_source}\index{source/tile.cpp@{source/tile.cpp}}
+\mbox{\hyperlink{tile_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile_8h}{tile.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <numeric>}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00004}\mbox{\hyperlink{classTile_aeeb5593bb6b75aae2edfcccbc84ab378}{00004}}\ \mbox{\hyperlink{classTile_aeeb5593bb6b75aae2edfcccbc84ab378}{Tile::Tile}}()\ :\ m\_tileNumber(0),\ m\_rotation(0)\ \{\}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00005}00005\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00006}\mbox{\hyperlink{classTile_a7c40502258b9a2cf0fb55fa0758ddfd1}{00006}}\ \mbox{\hyperlink{classTile_aeeb5593bb6b75aae2edfcccbc84ab378}{Tile::Tile}}(\textcolor{keywordtype}{int}\ tileNumber,\ \textcolor{keyword}{const}\ QVector<QString>\ \&habitats,}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00007}00007\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QVector<QString>\ \&animals,\ \textcolor{keywordtype}{int}\ rotation)}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00008}00008\ \ \ \ \ :\ m\_tileNumber(tileNumber),\ m\_habitats(habitats),\ m\_animals(animals),}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00009}00009\ \ \ \ \ \ \ m\_rotation(rotation)\ \{\}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00011}\mbox{\hyperlink{classTile_a93ab38151eb252cdae179d13345c6d9b}{00011}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTile_a93ab38151eb252cdae179d13345c6d9b}{Tile::tileNumber}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_tileNumber;\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00013}\mbox{\hyperlink{classTile_ae28f75c8e46d0d832d2fea51ce76f241}{00013}}\ QVector<QString>\ \mbox{\hyperlink{classTile_ae28f75c8e46d0d832d2fea51ce76f241}{Tile::habitats}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00015}00015\ \ \ QVector<QString>\ tmp;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00016}00016\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&str\ :\ m\_habitats)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00017}00017\ \ \ \ \ tmp.append(str);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00018}00018\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00019}00019\ \ \ \textcolor{keywordflow}{return}\ tmp;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00020}00020\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00022}\mbox{\hyperlink{classTile_a33a55a086ec34d2d7e7d55cf28090e79}{00022}}\ QVector<QString>\ \mbox{\hyperlink{classTile_a33a55a086ec34d2d7e7d55cf28090e79}{Tile::animals}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00024}00024\ \ \ QVector<QString>\ tmp;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00025}00025\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&str\ :\ m\_animals)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00026}00026\ \ \ \ \ tmp.append(str);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00027}00027\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00028}00028\ \ \ \textcolor{keywordflow}{return}\ tmp;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00029}00029\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00031}\mbox{\hyperlink{classTile_a527ce2bf4774027e5876a428a9989bb5}{00031}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classTile_a527ce2bf4774027e5876a428a9989bb5}{Tile::rotation}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_rotation;\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00033}\mbox{\hyperlink{classTile_ae9c2899375929b9f0740ba7a23ea8d7d}{00033}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTile_ae9c2899375929b9f0740ba7a23ea8d7d}{Tile::setRotation}}(\textcolor{keywordtype}{int}\ rotation)\ \{\ m\_rotation\ =\ \mbox{\hyperlink{classTile_a527ce2bf4774027e5876a428a9989bb5}{rotation}};\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00035}\mbox{\hyperlink{classTile_a9037de4812f4c86105063afcab5468bc}{00035}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTile_a9037de4812f4c86105063afcab5468bc}{Tile::rotateClockwise}}()\ \{\ m\_rotation\ =\ (m\_rotation\ +\ 60)\ \%\ 360;\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00037}\mbox{\hyperlink{classTile_ace492ba1df65a0844102caf0c0e5ede1}{00037}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTile_ace492ba1df65a0844102caf0c0e5ede1}{Tile::rotateCounterClockwise}}()\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00038}00038\ \ \ m\_rotation\ =\ (m\_rotation\ -\/\ 60\ +\ 360)\ \%\ 360;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00039}00039\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00041}\mbox{\hyperlink{classTile_a3ab36feb8da549b831fca68797ea326f}{00041}}\ QString\ \mbox{\hyperlink{classTile_a3ab36feb8da549b831fca68797ea326f}{Tile::type}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00043}00043\ \ \ QString\ habitatList\ =}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00044}00044\ \ \ \ \ \ \ std::accumulate(m\_habitats.begin(),\ m\_habitats.end(),\ QString(),}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00045}00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [](\textcolor{keyword}{const}\ QString\ \&a,\ \textcolor{keyword}{const}\ QString\ \&b)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00046}00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ a.isEmpty()\ ?\ b\ :\ a\ +\ \textcolor{stringliteral}{"{},\ "{}}\ +\ b;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00047}00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00049}00049\ \ \ QString\ animalList\ =}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00050}00050\ \ \ \ \ \ \ std::accumulate(m\_animals.begin(),\ m\_animals.end(),\ QString(),}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00051}00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [](\textcolor{keyword}{const}\ QString\ \&a,\ \textcolor{keyword}{const}\ QString\ \&b)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00052}00052\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ a.isEmpty()\ ?\ b\ :\ a\ +\ \textcolor{stringliteral}{"{},\ "{}}\ +\ b;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00053}00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00054}00054\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00055}00055\ \ \ \textcolor{keywordflow}{return}\ QString(\textcolor{stringliteral}{"{}Tile\ \%1:\ Habitats\ [\%2],\ Animals\ [\%3],\ Rotation:\ \%4"{}})}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00056}00056\ \ \ \ \ \ \ .arg(m\_tileNumber)}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00057}00057\ \ \ \ \ \ \ .arg(habitatList,\ animalList,\ QString::number(m\_rotation));}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00058}00058\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00060}\mbox{\hyperlink{classTile_a5712af8f1e0c7b3ab206dea273495cfc}{00060}}\ QVariant\ \mbox{\hyperlink{classTile_a5712af8f1e0c7b3ab206dea273495cfc}{Tile::toVariant}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00062}00062\ \ \ QVariantMap\ map;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00063}00063\ \ \ map.insert(\textcolor{stringliteral}{"{}m\_tileNumber"{}},\ m\_tileNumber);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00065}00065\ \ \ QVariantList\ listHabitats;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00066}00066\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&habitat\ :\ m\_habitats)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00067}00067\ \ \ \ \ listHabitats.append(habitat);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00068}00068\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00069}00069\ \ \ map.insert(\textcolor{stringliteral}{"{}m\_habitats"{}},\ listHabitats);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00071}00071\ \ \ QVariantList\ listAnimals;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00072}00072\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&animal\ :\ m\_animals)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00073}00073\ \ \ \ \ listAnimals.append(animal);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00074}00074\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00075}00075\ \ \ map.insert(\textcolor{stringliteral}{"{}m\_animals"{}},\ listAnimals);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00076}00076\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00077}00077\ \ \ map.insert(\textcolor{stringliteral}{"{}m\_rotation"{}},\ m\_rotation);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00078}00078\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00079}00079\ \ \ \textcolor{keywordflow}{return}\ map;}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00080}00080\ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00081}00081\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00082}\mbox{\hyperlink{classTile_abb71cfc804e528df753b55a80ace8017}{00082}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTile_abb71cfc804e528df753b55a80ace8017}{Tile::fromVariant}}(\textcolor{keyword}{const}\ QVariant\ \&variant)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00084}00084\ \ \ QVariantMap\ map\ =\ variant.toMap();}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00086}00086\ \ \ m\_tileNumber\ =\ map.value(\textcolor{stringliteral}{"{}m\_tileNumber"{}}).toInt();}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00088}00088\ \ \ m\_habitats.clear();}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00089}00089\ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ listHabitats\ =\ map.value(\textcolor{stringliteral}{"{}m\_habitats"{}}).toList();}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00090}00090\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&variant\ :\ listHabitats)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00091}00091\ \ \ \ \ QString\ *newHabitat\ =\ \textcolor{keyword}{new}\ QString(variant.toString());}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00092}00092\ \ \ \ \ m\_habitats.push\_back(*newHabitat);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00093}00093\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00095}00095\ \ \ m\_animals.clear();}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00096}00096\ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ listAnimals\ =\ map.value(\textcolor{stringliteral}{"{}m\_animals"{}}).toList();}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00097}00097\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&variant\ :\ listAnimals)\ \{}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00098}00098\ \ \ \ \ QString\ *newAnimal\ =\ \textcolor{keyword}{new}\ QString(variant.toString());}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00099}00099\ \ \ \ \ m\_animals.push\_back(*newAnimal);}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00100}00100\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tile_8cpp_source_l00101}00101\ \}}
+
+\end{DoxyCode}

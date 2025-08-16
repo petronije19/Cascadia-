@@ -1,0 +1,193 @@
+\doxysection{Tile Class Reference}
+\hypertarget{classTile}{}\label{classTile}\index{Tile@{Tile}}
+
+
+{\ttfamily \#include $<$tile.\+h$>$}
+
+
+
+Inheritance diagram for Tile\+:
+% FIG 0
+
+
+Collaboration diagram for Tile\+:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classTile_aeeb5593bb6b75aae2edfcccbc84ab378}{Tile}} ()
+\item 
+\mbox{\hyperlink{classTile_a7c40502258b9a2cf0fb55fa0758ddfd1}{Tile}} (int \mbox{\hyperlink{classTile_a93ab38151eb252cdae179d13345c6d9b}{tile\+Number}}, const QVector$<$ QString $>$ \&\mbox{\hyperlink{classTile_ae28f75c8e46d0d832d2fea51ce76f241}{habitats}}, const QVector$<$ QString $>$ \&\mbox{\hyperlink{classTile_a33a55a086ec34d2d7e7d55cf28090e79}{animals}}, int \mbox{\hyperlink{classTile_a527ce2bf4774027e5876a428a9989bb5}{rotation}})
+\item 
+int \mbox{\hyperlink{classTile_a93ab38151eb252cdae179d13345c6d9b}{tile\+Number}} () const
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classTile_ae28f75c8e46d0d832d2fea51ce76f241}{habitats}} () const
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classTile_a33a55a086ec34d2d7e7d55cf28090e79}{animals}} () const
+\item 
+int \mbox{\hyperlink{classTile_a527ce2bf4774027e5876a428a9989bb5}{rotation}} () const
+\item 
+void \mbox{\hyperlink{classTile_ae9c2899375929b9f0740ba7a23ea8d7d}{set\+Rotation}} (int \mbox{\hyperlink{classTile_a527ce2bf4774027e5876a428a9989bb5}{rotation}})
+\item 
+void \mbox{\hyperlink{classTile_a9037de4812f4c86105063afcab5468bc}{rotate\+Clockwise}} ()
+\item 
+void \mbox{\hyperlink{classTile_ace492ba1df65a0844102caf0c0e5ede1}{rotate\+Counter\+Clockwise}} ()
+\item 
+QString \mbox{\hyperlink{classTile_a3ab36feb8da549b831fca68797ea326f}{type}} () const
+\item 
+QVariant \mbox{\hyperlink{classTile_a5712af8f1e0c7b3ab206dea273495cfc}{to\+Variant}} () const override
+\item 
+void \mbox{\hyperlink{classTile_abb71cfc804e528df753b55a80ace8017}{from\+Variant}} (const QVariant \&variant) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classSerializable}{Serializable}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classSerializable_a7a3c66ccf8a2a42ea7fb3c90b64ddda0}{\texorpdfstring{$\sim$}{\string~}\+Serializable}} ()=default
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{tile_8h_source_l00008}{8}} of file \mbox{\hyperlink{tile_8h_source}{tile.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classTile_aeeb5593bb6b75aae2edfcccbc84ab378}\label{classTile_aeeb5593bb6b75aae2edfcccbc84ab378} 
+\index{Tile@{Tile}!Tile@{Tile}}
+\index{Tile@{Tile}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{Tile()}{Tile()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Tile\+::\+Tile (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00004}{4}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_a7c40502258b9a2cf0fb55fa0758ddfd1}\label{classTile_a7c40502258b9a2cf0fb55fa0758ddfd1} 
+\index{Tile@{Tile}!Tile@{Tile}}
+\index{Tile@{Tile}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{Tile()}{Tile()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Tile\+::\+Tile (\begin{DoxyParamCaption}\item[{int}]{tile\+Number,  }\item[{const QVector$<$ QString $>$ \&}]{habitats,  }\item[{const QVector$<$ QString $>$ \&}]{animals,  }\item[{int}]{rotation }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00006}{6}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classTile_a33a55a086ec34d2d7e7d55cf28090e79}\label{classTile_a33a55a086ec34d2d7e7d55cf28090e79} 
+\index{Tile@{Tile}!animals@{animals}}
+\index{animals@{animals}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{animals()}{animals()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Tile\+::animals (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00022}{22}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_abb71cfc804e528df753b55a80ace8017}\label{classTile_abb71cfc804e528df753b55a80ace8017} 
+\index{Tile@{Tile}!fromVariant@{fromVariant}}
+\index{fromVariant@{fromVariant}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{fromVariant()}{fromVariant()}}
+{\footnotesize\ttfamily void Tile\+::from\+Variant (\begin{DoxyParamCaption}\item[{const QVariant \&}]{variant }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_ad1e7714fe2132e1b68e68761e60ba706}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00082}{82}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_ae28f75c8e46d0d832d2fea51ce76f241}\label{classTile_ae28f75c8e46d0d832d2fea51ce76f241} 
+\index{Tile@{Tile}!habitats@{habitats}}
+\index{habitats@{habitats}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{habitats()}{habitats()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Tile\+::habitats (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00013}{13}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_a9037de4812f4c86105063afcab5468bc}\label{classTile_a9037de4812f4c86105063afcab5468bc} 
+\index{Tile@{Tile}!rotateClockwise@{rotateClockwise}}
+\index{rotateClockwise@{rotateClockwise}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{rotateClockwise()}{rotateClockwise()}}
+{\footnotesize\ttfamily void Tile\+::rotate\+Clockwise (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00035}{35}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_ace492ba1df65a0844102caf0c0e5ede1}\label{classTile_ace492ba1df65a0844102caf0c0e5ede1} 
+\index{Tile@{Tile}!rotateCounterClockwise@{rotateCounterClockwise}}
+\index{rotateCounterClockwise@{rotateCounterClockwise}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{rotateCounterClockwise()}{rotateCounterClockwise()}}
+{\footnotesize\ttfamily void Tile\+::rotate\+Counter\+Clockwise (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00037}{37}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_a527ce2bf4774027e5876a428a9989bb5}\label{classTile_a527ce2bf4774027e5876a428a9989bb5} 
+\index{Tile@{Tile}!rotation@{rotation}}
+\index{rotation@{rotation}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{rotation()}{rotation()}}
+{\footnotesize\ttfamily int Tile\+::rotation (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00031}{31}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_ae9c2899375929b9f0740ba7a23ea8d7d}\label{classTile_ae9c2899375929b9f0740ba7a23ea8d7d} 
+\index{Tile@{Tile}!setRotation@{setRotation}}
+\index{setRotation@{setRotation}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{setRotation()}{setRotation()}}
+{\footnotesize\ttfamily void Tile\+::set\+Rotation (\begin{DoxyParamCaption}\item[{int}]{rotation }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00033}{33}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_a93ab38151eb252cdae179d13345c6d9b}\label{classTile_a93ab38151eb252cdae179d13345c6d9b} 
+\index{Tile@{Tile}!tileNumber@{tileNumber}}
+\index{tileNumber@{tileNumber}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{tileNumber()}{tileNumber()}}
+{\footnotesize\ttfamily int Tile\+::tile\+Number (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00011}{11}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_a5712af8f1e0c7b3ab206dea273495cfc}\label{classTile_a5712af8f1e0c7b3ab206dea273495cfc} 
+\index{Tile@{Tile}!toVariant@{toVariant}}
+\index{toVariant@{toVariant}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{toVariant()}{toVariant()}}
+{\footnotesize\ttfamily QVariant Tile\+::to\+Variant (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_a31ba5de4f9fc89876ecc757e4a302062}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00060}{60}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+\Hypertarget{classTile_a3ab36feb8da549b831fca68797ea326f}\label{classTile_a3ab36feb8da549b831fca68797ea326f} 
+\index{Tile@{Tile}!type@{type}}
+\index{type@{type}!Tile@{Tile}}
+\doxysubsubsection{\texorpdfstring{type()}{type()}}
+{\footnotesize\ttfamily QString Tile\+::type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{tile_8cpp_source_l00041}{41}} of file \mbox{\hyperlink{tile_8cpp_source}{tile.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{tile_8h}{tile.\+h}}\item 
+source/\mbox{\hyperlink{tile_8cpp}{tile.\+cpp}}\end{DoxyCompactItemize}

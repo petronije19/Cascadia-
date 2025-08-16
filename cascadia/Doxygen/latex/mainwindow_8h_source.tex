@@ -1,0 +1,80 @@
+\doxysection{mainwindow.\+h}
+\hypertarget{mainwindow_8h_source}{}\label{mainwindow_8h_source}\index{source/mainwindow.h@{source/mainwindow.h}}
+\mbox{\hyperlink{mainwindow_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ MAINWINDOW\_H}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ MAINWINDOW\_H}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{board_8h}{board.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{clientservice_8h}{clientservice.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{controller_8h}{controller.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{lobbyView_8h}{lobbyView.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{serverservice_8h}{serverservice.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{settings_8h}{settings.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{controller_8h}{controller.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <QDialog>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <QFileInfo>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <QGraphicsScene>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <QGraphicsView>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <QLabel>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00017}00017\ \textcolor{preprocessor}{\#include\ <QMainWindow>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00018}00018\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <QPushButton>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <QVBoxLayout>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <QVector>}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00023}00023\ QT\_BEGIN\_NAMESPACE}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00024}\mbox{\hyperlink{namespaceUi}{00024}}\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespaceUi}{Ui}}\ \{}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00025}00025\ \textcolor{keyword}{class\ }CascadiaGame;}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00026}00026\ \}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00027}00027\ QT\_END\_NAMESPACE}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00029}00029\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classController}{Controller}};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00030}00030\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classLobbyView}{LobbyView}};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00032}\mbox{\hyperlink{classMainWindow}{00032}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classMainWindow}{MainWindow}}\ :\ \textcolor{keyword}{public}\ QMainWindow\ \{}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00033}00033\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00035}00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00036}00036\ \ \ \mbox{\hyperlink{classMainWindow}{MainWindow}}(QWidget\ *parent\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00037}00037\ \ \ \mbox{\hyperlink{classMainWindow_ae98d00a93bc118200eeef9f9bba1dba7}{\string~MainWindow}}();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00038}00038\ \ \ QString\ \mbox{\hyperlink{classMainWindow_af72699a7083b5b3c415becda24fc37f8}{getBackgroundColor}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00039}00039\ \ \ QString\ \mbox{\hyperlink{classMainWindow_ab0a99a4b1645f1187bd4a92547312de2}{getButtonStyle}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00040}00040\ \ \ Ui::CascadiaGame\ *\mbox{\hyperlink{classMainWindow_a524fcc0d35b43a9cd1affa5250cadf20}{getUi}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00041}00041\ \ \ \mbox{\hyperlink{classSettings}{Settings}}\ *\mbox{\hyperlink{classMainWindow_a864975c432e1937b588dd12682ca4e2d}{getSettings}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00042}00042\ \ \ QString\ \mbox{\hyperlink{classMainWindow_a480786b7e231347319d0f8675c561ac6}{showDialogForUsername}}();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00044}00044\ \ \ \textcolor{comment}{//\ quint16\ getCurrentPort()\ const;}}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00045}00045\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMainWindow_ac27e5728a5ab3432150750bf6232a5a6}{setController}}(\mbox{\hyperlink{classController}{Controller}}\ *controller);}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00046}00046\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00047}00047\ \ \ \mbox{\hyperlink{classBoard}{Board}}\ *\mbox{\hyperlink{classMainWindow_afc731fbdd077840f3aae58333ad0e664}{getBoard}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00048}00048\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMainWindow_afe8b2f6c02d35975e0405657f71e7c14}{setBoard}}(\mbox{\hyperlink{classBoard}{Board}}\ *);}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00050}00050\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00051}00051\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMainWindow_acfdcbca480a7afa01cf11cbbe235101e}{backToMainMenu}}();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00052}00052\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classMainWindow_ad60a97abaa681c5a695e29629dd33c8a}{onCreateLobbyClicked}}();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00054}00054\ \textcolor{keyword}{private}\ slots:}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00055}00055\ \ \ \textcolor{keywordtype}{void}\ singlePlayer();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00056}00056\ \ \ \textcolor{keywordtype}{void}\ multiPlayer();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00057}00057\ \ \ \textcolor{keywordtype}{void}\ displayRules();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00058}00058\ \ \ \textcolor{keywordtype}{void}\ settingsWindow();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00059}00059\ \ \ \textcolor{keywordtype}{void}\ exitGame();}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00060}00060\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00061}00061\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00062}00062\ \ \ Ui::CascadiaGame\ *ui;}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00063}00063\ \ \ \mbox{\hyperlink{classSettings}{Settings}}\ *settings;}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00064}00064\ \ \ \mbox{\hyperlink{classBoard}{Board}}\ *board;}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00065}00065\ \ \ \mbox{\hyperlink{classController}{Controller}}\ *controller;}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00066}00066\ \ \ QString\ backgroundColor;}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00067}00067\ \ \ QString\ buttonStyle;}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00069}00069\ \ \ \textcolor{keywordtype}{void}\ setupMainMenu(QWidget\ *currentWidget,\ QVector<QPushButton\ *>\ \&buttons);}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00070}00070\ \ \ \textcolor{keywordtype}{void}\ connectButtons(QVector<QPushButton\ *>\ \&buttons);}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00071}00071\ }
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00072}\mbox{\hyperlink{classMainWindow_a76a5b635906cbcfe921af42a44c5eac1}{00072}}\ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classLobbyView}{LobbyView}};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00073}00073\ \};}
+\DoxyCodeLine{\Hypertarget{mainwindow_8h_source_l00074}00074\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ MAINWINDOW\_H}}
+
+\end{DoxyCode}

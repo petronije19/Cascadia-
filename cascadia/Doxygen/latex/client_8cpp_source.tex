@@ -1,0 +1,124 @@
+\doxysection{client.\+cpp}
+\hypertarget{client_8cpp_source}{}\label{client_8cpp_source}\index{network/client.cpp@{network/client.cpp}}
+\mbox{\hyperlink{client_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{client_8h}{client.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <QHostAddress>}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QJsonDocument>}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QVariantMap>}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00007}\mbox{\hyperlink{classClient_a44a86c4ae01fab2e6c5d136bafc74717}{00007}}\ \mbox{\hyperlink{classClient_a44a86c4ae01fab2e6c5d136bafc74717}{Client::Client}}(QString\ ipAddress,\ quint16\ port,\ QString\ username,}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00008}00008\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QObject\ *parent)}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00009}00009\ \ \ \ \ :\ QObject(parent),\ m\_socket(new\ QTcpSocket(this)),\ m\_username(username)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00011}00011\ \ \ connect(m\_socket,\ \&QTcpSocket::connected,\ \textcolor{keyword}{this},\ \&\mbox{\hyperlink{classClient_a67f1b92bf585b42250b6429a38804084}{Client::on\_connectClient}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00012}00012\ \ \ connect(m\_socket,\ \&QTcpSocket::disconnected,\ \textcolor{keyword}{this},}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00013}00013\ \ \ \ \ \ \ \ \ \ \ \&\mbox{\hyperlink{classClient_aac1e8c55bff50e973041b4fab0bfd55f}{Client::on\_disconnectedFromServer}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00014}00014\ \ \ connect(m\_socket,\ \&QTcpSocket::readyRead,\ \textcolor{keyword}{this},\ \&\mbox{\hyperlink{classClient_a20a08acad1e9908c38e3ea09a5be6d1f}{Client::on\_readyRead}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00016}00016\ \ \ m\_socket-\/>connectToHost(QHostAddress(ipAddress),\ port);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00017}00017\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ New\ client\ connected..."{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00018}00018\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00020}\mbox{\hyperlink{classClient_a840e519ca781888cbd54181572ebe3a7}{00020}}\ \mbox{\hyperlink{classClient_a840e519ca781888cbd54181572ebe3a7}{Client::\string~Client}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00021}00021\ \ \ \textcolor{keywordflow}{if}\ (m\_socket-\/>isOpen())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00022}00022\ \ \ \ \ m\_socket-\/>close();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00023}00023\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00024}00024\ \ \ \textcolor{keyword}{delete}\ m\_socket;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00025}00025\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00027}\mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{00027}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{Client::sendMessage}}(\textcolor{keyword}{const}\ QString\ \&jsonString)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00028}00028\ \ \ \textcolor{keywordflow}{if}\ (!m\_socket\ ||\ !m\_socket-\/>isOpen())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00029}00029\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ Socket\ is\ not\ open.\ Cannot\ send\ message."{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00030}00030\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00031}00031\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00033}00033\ \ \ QByteArray\ messageData\ =\ jsonString.toUtf8();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00035}00035\ \ \ m\_socket-\/>write(messageData\ +\ \textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00036}00036\ \ \ m\_socket-\/>flush();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00038}00038\ \ \ \textcolor{comment}{//\ qDebug()\ <<\ "{}Client:\ JSON\ message\ sent\ to\ server:\ "{}\ <<\ jsonString;}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00039}00039\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00041}\mbox{\hyperlink{classClient_abd313c6193f2193c431bbf4363aff390}{00041}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClient_abd313c6193f2193c431bbf4363aff390}{Client::setUsername}}(\textcolor{keyword}{const}\ QString\ \&username)\ \{\ m\_username\ =\ username;\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00042}00042\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00043}\mbox{\hyperlink{classClient_a67f1b92bf585b42250b6429a38804084}{00043}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClient_a67f1b92bf585b42250b6429a38804084}{Client::on\_connectClient}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00044}00044\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00045}00045\ \ \ \textcolor{keywordflow}{if}\ (m\_socket-\/>waitForConnected(5000))\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00046}00046\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ Successfully\ connected\ to\ server!"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00048}00048\ \ \ \ \ \textcolor{comment}{//\ Serijalizacija\ username-\/a\ pre\ nego\ sto\ se\ prosledi}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00049}00049\ \ \ \ \ QVariantMap\ map;}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00050}00050\ \ \ \ \ map.insert(\textcolor{stringliteral}{"{}type"{}},\ \textcolor{stringliteral}{"{}newClient"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00051}00051\ \ \ \ \ map.insert(\textcolor{stringliteral}{"{}content"{}},\ m\_username);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00052}00052\ \ \ \ \ QJsonDocument\ jsonDoc\ =\ QJsonDocument::fromVariant(map);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00053}00053\ \ \ \ \ QString\ jsonString\ =}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00056}00056\ \ \ \ \ \mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{sendMessage}}(jsonString);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00057}00057\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ Username\ sent\ to\ server!"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00058}00058\ \ \ \ \ emit\ \mbox{\hyperlink{classClient_a9ce3a42731df631923c830cad7fdd3a9}{clientConnected}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00060}00060\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00061}00061\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ Connection\ failed:\ "{}}\ <<\ m\_socket-\/>errorString();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00062}00062\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00063}00063\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00064}\mbox{\hyperlink{classClient_a20a08acad1e9908c38e3ea09a5be6d1f}{00064}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClient_a20a08acad1e9908c38e3ea09a5be6d1f}{Client::on\_readyRead}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00066}00066\ \ \ \textcolor{keywordflow}{if}\ (!m\_socket)}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00067}00067\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00068}00068\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00069}00069\ \ \ m\_buffer.append(m\_socket-\/>readAll());}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00071}00071\ \ \ \textcolor{keywordflow}{while}\ (\textcolor{keyword}{true})\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00072}00072\ \ \ \ \ \textcolor{keywordtype}{int}\ index\ =\ m\_buffer.indexOf(\textcolor{stringliteral}{"{}\(\backslash\)n"{}});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00073}00073\ \ \ \ \ \textcolor{keywordflow}{if}\ (index\ ==\ -\/1)}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00074}00074\ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00075}00075\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00076}00076\ \ \ \ \ QByteArray\ messageData\ =\ m\_buffer.left(index);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00077}00077\ \ \ \ \ m\_buffer.remove(0,\ index\ +\ 1);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00078}00078\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ Sent\ QByteArray\ to\ ClientService"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00079}00079\ \ \ \ \ emit\ \mbox{\hyperlink{classClient_af7c36a0583fe7e886278ef369bd8b19e}{messageReceived}}(messageData);}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00080}00080\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00081}00081\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00083}00083\ \textcolor{comment}{//\ kada\ klijent\ prekine\ vezu\ (iz\ GUI)}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00084}\mbox{\hyperlink{classClient_ab6cf1b1ae0bd8afafa019c0702b917fe}{00084}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClient_ab6cf1b1ae0bd8afafa019c0702b917fe}{Client::on\_disconnectClient}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00086}00086\ \ \ \textcolor{keywordflow}{if}\ (m\_socket)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00088}00088\ \ \ \ \ \textcolor{comment}{//\ sve\ signal-\/slot\ veze\ koje\ su\ rucno\ definisane}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00089}00089\ \ \ \ \ \textcolor{comment}{//\ ne\ utice\ na\ interne,\ ugradjene\ veze\ sa\ serverom\ (preko\ QTcpSocket-\/a)}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00090}00090\ \ \ \ \ disconnect(m\_socket,\ \textcolor{keyword}{nullptr},\ \textcolor{keyword}{nullptr},\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00091}00091\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00092}00092\ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_socket-\/>isOpen())\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00093}00093\ \ \ \ \ \ \ m\_socket-\/>disconnectFromHost();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00094}00094\ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ Disconnected\ from\ server."{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00096}00096\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (m\_socket-\/>state()\ !=\ QAbstractSocket::UnconnectedState)\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00097}00097\ \ \ \ \ \ \ \ \ m\_socket-\/>waitForDisconnected();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00098}00098\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00099}00099\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00100}00100\ \ \ \ \ m\_socket-\/>deleteLater();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00101}00101\ \ \ \ \ m\_socket\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00102}00102\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00103}00103\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00104}00104\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00105}00105\ \textcolor{comment}{//\ kada\ server\ prekine\ vezu}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00106}\mbox{\hyperlink{classClient_aac1e8c55bff50e973041b4fab0bfd55f}{00106}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classClient_aac1e8c55bff50e973041b4fab0bfd55f}{Client::on\_disconnectedFromServer}}()\ \{}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00107}00107\ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Client:\ Disconnected\ from\ server!"{}};}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00108}00108\ \ \ emit\ \mbox{\hyperlink{classClient_ad72fed0d7b7c7e0695186decaa191c7c}{clientDisconnected}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00110}00110\ \ \ \textcolor{comment}{//\ oslobodi\ resurse\ koje\ server\ nije\ kad\ se\ zatvorio}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00111}00111\ \ \ \mbox{\hyperlink{classClient_ab6cf1b1ae0bd8afafa019c0702b917fe}{on\_disconnectClient}}();}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00112}00112\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00113}00113\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00114}\mbox{\hyperlink{classClient_aec6c15beb2e577fe25bd6340cc9ceba5}{00114}}\ QTcpSocket\ *\mbox{\hyperlink{classClient_aec6c15beb2e577fe25bd6340cc9ceba5}{Client::getSocket}}()\ \{\ \textcolor{keywordflow}{return}\ m\_socket;\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00116}\mbox{\hyperlink{classClient_a1cfea2e8c84b4029d34ed2e451e91b3b}{00116}}\ QString\ \mbox{\hyperlink{classClient_a1cfea2e8c84b4029d34ed2e451e91b3b}{Client::getUsername}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_username;\ \}}
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{client_8cpp_source_l00118}\mbox{\hyperlink{classClient_adb70f8af5f71b5e09c4a0a8f6da3912c}{00118}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classClient_adb70f8af5f71b5e09c4a0a8f6da3912c}{Client::isConnected}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_connected;\ \}}
+
+\end{DoxyCode}

@@ -1,0 +1,53 @@
+\doxysection{player\+Data.\+cpp}
+\hypertarget{playerData_8cpp_source}{}\label{playerData_8cpp_source}\index{common/playerData.cpp@{common/playerData.cpp}}
+\mbox{\hyperlink{playerData_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{playerData_8h}{playerData.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00003}\mbox{\hyperlink{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19}{00003}}\ \mbox{\hyperlink{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19}{PlayerData::PlayerData}}()\ \{\}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00005}\mbox{\hyperlink{classPlayerData_a8007ec955f6a5692db5d1fd7818aba48}{00005}}\ \mbox{\hyperlink{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19}{PlayerData::PlayerData}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ QString\ \&name,}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00006}00006\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QVector<TileData>\ \&tiles)}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00007}00007\ \ \ \ \ :\ playerId(id),\ playerName(name),\ centralTiles(tiles)\ \{\}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00009}\mbox{\hyperlink{classPlayerData_a7455bb216ca79b2fcdaa82e3f358c1a7}{00009}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPlayerData_a7455bb216ca79b2fcdaa82e3f358c1a7}{PlayerData::getPlayerId}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ playerId;\ \}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00011}\mbox{\hyperlink{classPlayerData_aeeff1e940a133fc5595d2ca9f3f4c1af}{00011}}\ \textcolor{keyword}{const}\ QString\ \&\mbox{\hyperlink{classPlayerData_aeeff1e940a133fc5595d2ca9f3f4c1af}{PlayerData::getPlayerName}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ playerName;\ \}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00013}\mbox{\hyperlink{classPlayerData_a1cdfede15b3ecdb3317791d6faa21b0b}{00013}}\ \textcolor{keyword}{const}\ QVector<TileData>\ \&\mbox{\hyperlink{classPlayerData_a1cdfede15b3ecdb3317791d6faa21b0b}{PlayerData::getCentralTiles}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00014}00014\ \ \ \textcolor{keywordflow}{return}\ centralTiles;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00015}00015\ \}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00016}00016\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00017}\mbox{\hyperlink{classPlayerData_af4fd1cce73f358c140aae25a688bc689}{00017}}\ QVariant\ \mbox{\hyperlink{classPlayerData_af4fd1cce73f358c140aae25a688bc689}{PlayerData::toVariant}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00019}00019\ \ \ QVariantMap\ map;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00020}00020\ \ \ map[\textcolor{stringliteral}{"{}playerId"{}}]\ =\ playerId;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00021}00021\ \ \ map[\textcolor{stringliteral}{"{}playerName"{}}]\ =\ playerName;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00023}00023\ \ \ QVariantList\ tilesList;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00024}00024\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \textcolor{keyword}{auto}\ \&tile\ :\ centralTiles)\ \{}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00025}00025\ \ \ \ \ tilesList.append(tile.toVariant());}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00026}00026\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00027}00027\ \ \ map[\textcolor{stringliteral}{"{}centralTiles"{}}]\ =\ tilesList;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00029}00029\ \ \ \textcolor{keywordflow}{return}\ map;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00030}00030\ \}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00032}\mbox{\hyperlink{classPlayerData_a4d75cf3b92a930f8da0d77997843543b}{00032}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayerData_a4d75cf3b92a930f8da0d77997843543b}{PlayerData::fromVariant}}(\textcolor{keyword}{const}\ QVariant\ \&variant)\ \{}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00034}00034\ \ \ QVariantMap\ map\ =\ variant.toMap();}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00035}00035\ \ \ playerId\ =\ map[\textcolor{stringliteral}{"{}playerId"{}}].toInt();}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00036}00036\ \ \ playerName\ =\ map[\textcolor{stringliteral}{"{}playerName"{}}].toString();}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00038}00038\ \ \ \textcolor{comment}{//\ qDeleteAll(centralTiles);}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00039}00039\ \ \ centralTiles.clear();}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00040}00040\ \ \ QVariantList\ centralTilesList\ =\ map[\textcolor{stringliteral}{"{}centralTiles"{}}].toList();}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00042}00042\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QVariant\ \&centralTile\ :\ centralTilesList)\ \{}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00043}00043\ \ \ \ \ \mbox{\hyperlink{classTileData}{TileData}}\ tileData;}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00044}00044\ \ \ \ \ tileData.\mbox{\hyperlink{classTileData_a7e0861e357f991c0d67963174c1c259a}{fromVariant}}(centralTile);}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00045}00045\ \ \ \ \ centralTiles.append(tileData);}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00046}00046\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{playerData_8cpp_source_l00047}00047\ \}}
+
+\end{DoxyCode}

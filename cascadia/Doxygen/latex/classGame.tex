@@ -1,0 +1,490 @@
+\doxysection{Game Class Reference}
+\hypertarget{classGame}{}\label{classGame}\index{Game@{Game}}
+
+
+{\ttfamily \#include $<$game.\+h$>$}
+
+
+
+Inheritance diagram for Game\+:
+% FIG 0
+
+
+Collaboration diagram for Game\+:
+% FIG 1
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classGame_a44966c648255addd8fd98c346efa6b91}{on\+Replace\+Duplicate\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a65afbb896982878f1df9d7e618880c44}{on\+Cancel\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a631e583eb6c074f2b26358b076aaee9d}{on\+Confirm\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a279b4bc5aa38e138b6dac3373779fc79}{on\+Rotate\+Counter\+Clockwise\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a4ba1eca9659294adb5b25f3bfdba240e}{on\+Rotate\+Clockwise\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_aa2fbe6b86fbd8f24b1ee569be751e3ee}{on\+Score\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a21f9e3b08626cbaaf7536c6df016fd59}{on\+Left\+Arrow\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a43dfd9b64b5ee60abc0465f7b435b3dd}{on\+Undo\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_aef3fb64fb2ea1b55a87d036a89f891af}{on\+Rules\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_adf0500be260b30fa45caac61755b36f9}{on\+Right\+Arrow\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a0d401adb2fd2fdc89d421a89190458b1}{on\+Force\+End\+Turn\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_a699cc07b5338b6e258fb0afb4d890831}{on\+Hexagon\+Clicked}} (\mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*}hexagon)
+\item 
+void \mbox{\hyperlink{classGame_a41cdb37faca9291e39025ca559135b26}{on\+Current\+Hexagon\+Clicked}} (\mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*}hexagon)
+\item 
+void \mbox{\hyperlink{classGame_a3db2b4440c35df4386b4aed762f31be8}{on\+Current\+Token\+Clicked}} (\mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*}token)
+\item 
+void \mbox{\hyperlink{classGame_aec32195c919989ffa3b84d2877a4fe20}{on\+Free\+Choice\+Button\+Clicked}} ()
+\item 
+void \mbox{\hyperlink{classGame_ad1dedcb5fdf64379b61c00e83a60f07f}{on\+Replace\+Tokens\+Button\+Clicked}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classGame_aa71d73342c8259b9a856b3ba14ce0a75}{next\+Turn}} (const \mbox{\hyperlink{classTurn}{Turn}} \&turn)
+\item 
+void \mbox{\hyperlink{classGame_a5228af40b08a69410ee4df4d8e099591}{duplicate\+Replaced}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\item 
+void \mbox{\hyperlink{classGame_aee1b47f3e682ce1769cc8e4af3382f92}{tokens\+Replaced}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\item 
+void \mbox{\hyperlink{classGame_ae614964f6c027ea8b3d01bb7f4bda340}{tokens\+Shuffled}} (const QVector$<$ QString $>$ \&all\+Tokens)
+\item 
+void \mbox{\hyperlink{classGame_a9abf5ea3ad176fffc1e9a430212e4edb}{turn\+Start}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGame_a6ca14710b34dcd31a70555d0ab68ccf0}{Game}} (QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \mbox{\hyperlink{classGame_aa6892a615118b8b87852f92ac2acc6c6}{current\+Tiles}}, QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ all\+Tiles, QVector$<$ QString $>$ \mbox{\hyperlink{classGame_a0eaf771eefb2e3db408b5f77807a7330}{current\+Tokens}}, QVector$<$ QString $>$ all\+Tokens, \mbox{\hyperlink{classBoard}{Board}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classGame_ad14e5573c5c75dd9dc98a84cd8994457}{board}}, QVector$<$ \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} $>$ all\+Players)
+\item 
+void \mbox{\hyperlink{classGame_a81ae92aa0cdc6305a86218cdd6f63e75}{process\+Turn\+Start}} ()
+\item 
+void \mbox{\hyperlink{classGame_a768e1b0bd328fd63ce02d1519d2b30c2}{check\+Duplicate\+Tokens}} ()
+\item 
+void \mbox{\hyperlink{classGame_a41f630ffae8ba8ba6ff94a2c3c26e8bf}{clear\+All\+Tokens}} ()
+\item 
+void \mbox{\hyperlink{classGame_a890a95b78ddfba2adb0ae1503a819abd}{remove\+Solo\+Tiles\+And\+Tokens}} ()
+\item 
+void \mbox{\hyperlink{classGame_a38af246673715a8204abdfa7a7329cf1}{show\+Results}} ()
+\item 
+void \mbox{\hyperlink{classGame_adeb59e6d6ff413939ccdf7e847ca5ae2}{draw\+New\+Tile}} ()
+\item 
+void \mbox{\hyperlink{classGame_a72ff984a798d06207e93c9fafc1ed713}{draw\+New\+Token}} ()
+\item 
+void \mbox{\hyperlink{classGame_a1187935d88d63bb411fad9d24bd4a3e6}{process\+Turn\+End}} ()
+\item 
+void \mbox{\hyperlink{classGame_ae24c83c817ea298627e71aa2a5508302}{calculate\+Score}} ()
+\item 
+void \mbox{\hyperlink{classGame_a10aac134b18d40aaacb5eb991e4c9b57}{process\+Opponent\+Move}} (const \mbox{\hyperlink{classTurn}{Turn}} \&turn)
+\item 
+void \mbox{\hyperlink{classGame_a8186ffefa70f7191bd4c5f4acef786ad}{change\+Tokens}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\item 
+QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \mbox{\hyperlink{classGame_aa6892a615118b8b87852f92ac2acc6c6}{current\+Tiles}} () const
+\item 
+\mbox{\hyperlink{classBoard}{Board}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classGame_ad14e5573c5c75dd9dc98a84cd8994457}{board}} () const
+\item 
+QVector$<$ QString $>$ \mbox{\hyperlink{classGame_a0eaf771eefb2e3db408b5f77807a7330}{current\+Tokens}} () const
+\item 
+QVector$<$ \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{classGame_a303fe051f6ad4767158356efdd3eca2d}{player\+Order}} () const
+\item 
+void \mbox{\hyperlink{classGame_a70ca92062db49dc76c0a6741251f2ffc}{set\+Current\+Player}} (\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}new\+Current\+Player)
+\item 
+void \mbox{\hyperlink{classGame_a35a74f9bf2feebbcdd8ffcc632ddb797}{set\+All\+Tokens}} (const QVector$<$ QString $>$ \&new\+All\+Tokens)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{game_8h_source_l00011}{11}} of file \mbox{\hyperlink{game_8h_source}{game.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classGame_a6ca14710b34dcd31a70555d0ab68ccf0}\label{classGame_a6ca14710b34dcd31a70555d0ab68ccf0} 
+\index{Game@{Game}!Game@{Game}}
+\index{Game@{Game}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{Game()}{Game()}}
+{\footnotesize\ttfamily Game\+::\+Game (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$}]{current\+Tiles,  }\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$}]{all\+Tiles,  }\item[{QVector$<$ QString $>$}]{current\+Tokens,  }\item[{QVector$<$ QString $>$}]{all\+Tokens,  }\item[{\mbox{\hyperlink{classBoard}{Board}} \texorpdfstring{$\ast$}{*}}]{board,  }\item[{QVector$<$ \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} $>$}]{all\+Players }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00010}{10}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classGame_ad14e5573c5c75dd9dc98a84cd8994457}\label{classGame_ad14e5573c5c75dd9dc98a84cd8994457} 
+\index{Game@{Game}!board@{board}}
+\index{board@{board}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{board()}{board()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classBoard}{Board}} \texorpdfstring{$\ast$}{*} Game\+::board (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00764}{764}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_ae24c83c817ea298627e71aa2a5508302}\label{classGame_ae24c83c817ea298627e71aa2a5508302} 
+\index{Game@{Game}!calculateScore@{calculateScore}}
+\index{calculateScore@{calculateScore}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{calculateScore()}{calculateScore()}}
+{\footnotesize\ttfamily void Game\+::calculate\+Score (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00347}{347}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a8186ffefa70f7191bd4c5f4acef786ad}\label{classGame_a8186ffefa70f7191bd4c5f4acef786ad} 
+\index{Game@{Game}!changeTokens@{changeTokens}}
+\index{changeTokens@{changeTokens}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{changeTokens()}{changeTokens()}}
+{\footnotesize\ttfamily void Game\+::change\+Tokens (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00392}{392}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a768e1b0bd328fd63ce02d1519d2b30c2}\label{classGame_a768e1b0bd328fd63ce02d1519d2b30c2} 
+\index{Game@{Game}!checkDuplicateTokens@{checkDuplicateTokens}}
+\index{checkDuplicateTokens@{checkDuplicateTokens}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{checkDuplicateTokens()}{checkDuplicateTokens()}}
+{\footnotesize\ttfamily void Game\+::check\+Duplicate\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00055}{55}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a41f630ffae8ba8ba6ff94a2c3c26e8bf}\label{classGame_a41f630ffae8ba8ba6ff94a2c3c26e8bf} 
+\index{Game@{Game}!clearAllTokens@{clearAllTokens}}
+\index{clearAllTokens@{clearAllTokens}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{clearAllTokens()}{clearAllTokens()}}
+{\footnotesize\ttfamily void Game\+::clear\+All\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00102}{102}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_aa6892a615118b8b87852f92ac2acc6c6}\label{classGame_aa6892a615118b8b87852f92ac2acc6c6} 
+\index{Game@{Game}!currentTiles@{currentTiles}}
+\index{currentTiles@{currentTiles}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{currentTiles()}{currentTiles()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ Game\+::current\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00766}{766}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a0eaf771eefb2e3db408b5f77807a7330}\label{classGame_a0eaf771eefb2e3db408b5f77807a7330} 
+\index{Game@{Game}!currentTokens@{currentTokens}}
+\index{currentTokens@{currentTokens}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{currentTokens()}{currentTokens()}}
+{\footnotesize\ttfamily QVector$<$ QString $>$ Game\+::current\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00462}{462}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_adeb59e6d6ff413939ccdf7e847ca5ae2}\label{classGame_adeb59e6d6ff413939ccdf7e847ca5ae2} 
+\index{Game@{Game}!drawNewTile@{drawNewTile}}
+\index{drawNewTile@{drawNewTile}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{drawNewTile()}{drawNewTile()}}
+{\footnotesize\ttfamily void Game\+::draw\+New\+Tile (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00170}{170}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a72ff984a798d06207e93c9fafc1ed713}\label{classGame_a72ff984a798d06207e93c9fafc1ed713} 
+\index{Game@{Game}!drawNewToken@{drawNewToken}}
+\index{drawNewToken@{drawNewToken}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{drawNewToken()}{drawNewToken()}}
+{\footnotesize\ttfamily void Game\+::draw\+New\+Token (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00186}{186}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a5228af40b08a69410ee4df4d8e099591}\label{classGame_a5228af40b08a69410ee4df4d8e099591} 
+\index{Game@{Game}!duplicateReplaced@{duplicateReplaced}}
+\index{duplicateReplaced@{duplicateReplaced}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{duplicateReplaced}{duplicateReplaced}}
+{\footnotesize\ttfamily void Game\+::duplicate\+Replaced (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classGame_aa71d73342c8259b9a856b3ba14ce0a75}\label{classGame_aa71d73342c8259b9a856b3ba14ce0a75} 
+\index{Game@{Game}!nextTurn@{nextTurn}}
+\index{nextTurn@{nextTurn}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{nextTurn}{nextTurn}}
+{\footnotesize\ttfamily void Game\+::next\+Turn (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTurn}{Turn}} \&}]{turn }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classGame_a65afbb896982878f1df9d7e618880c44}\label{classGame_a65afbb896982878f1df9d7e618880c44} 
+\index{Game@{Game}!onCancelButtonClicked@{onCancelButtonClicked}}
+\index{onCancelButtonClicked@{onCancelButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onCancelButtonClicked}{onCancelButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Cancel\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00464}{464}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a631e583eb6c074f2b26358b076aaee9d}\label{classGame_a631e583eb6c074f2b26358b076aaee9d} 
+\index{Game@{Game}!onConfirmButtonClicked@{onConfirmButtonClicked}}
+\index{onConfirmButtonClicked@{onConfirmButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onConfirmButtonClicked}{onConfirmButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Confirm\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00484}{484}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a41cdb37faca9291e39025ca559135b26}\label{classGame_a41cdb37faca9291e39025ca559135b26} 
+\index{Game@{Game}!onCurrentHexagonClicked@{onCurrentHexagonClicked}}
+\index{onCurrentHexagonClicked@{onCurrentHexagonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onCurrentHexagonClicked}{onCurrentHexagonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Current\+Hexagon\+Clicked (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*}}]{hexagon }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00687}{687}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a3db2b4440c35df4386b4aed762f31be8}\label{classGame_a3db2b4440c35df4386b4aed762f31be8} 
+\index{Game@{Game}!onCurrentTokenClicked@{onCurrentTokenClicked}}
+\index{onCurrentTokenClicked@{onCurrentTokenClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onCurrentTokenClicked}{onCurrentTokenClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Current\+Token\+Clicked (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*}}]{token }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00703}{703}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a0d401adb2fd2fdc89d421a89190458b1}\label{classGame_a0d401adb2fd2fdc89d421a89190458b1} 
+\index{Game@{Game}!onForceEndTurnButtonClicked@{onForceEndTurnButtonClicked}}
+\index{onForceEndTurnButtonClicked@{onForceEndTurnButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onForceEndTurnButtonClicked}{onForceEndTurnButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Force\+End\+Turn\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00604}{604}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_aec32195c919989ffa3b84d2877a4fe20}\label{classGame_aec32195c919989ffa3b84d2877a4fe20} 
+\index{Game@{Game}!onFreeChoiceButtonClicked@{onFreeChoiceButtonClicked}}
+\index{onFreeChoiceButtonClicked@{onFreeChoiceButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onFreeChoiceButtonClicked}{onFreeChoiceButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Free\+Choice\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00714}{714}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a699cc07b5338b6e258fb0afb4d890831}\label{classGame_a699cc07b5338b6e258fb0afb4d890831} 
+\index{Game@{Game}!onHexagonClicked@{onHexagonClicked}}
+\index{onHexagonClicked@{onHexagonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onHexagonClicked}{onHexagonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Hexagon\+Clicked (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*}}]{hexagon }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00617}{617}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a21f9e3b08626cbaaf7536c6df016fd59}\label{classGame_a21f9e3b08626cbaaf7536c6df016fd59} 
+\index{Game@{Game}!onLeftArrowButtonClicked@{onLeftArrowButtonClicked}}
+\index{onLeftArrowButtonClicked@{onLeftArrowButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onLeftArrowButtonClicked}{onLeftArrowButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Left\+Arrow\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00583}{583}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a44966c648255addd8fd98c346efa6b91}\label{classGame_a44966c648255addd8fd98c346efa6b91} 
+\index{Game@{Game}!onReplaceDuplicateButtonClicked@{onReplaceDuplicateButtonClicked}}
+\index{onReplaceDuplicateButtonClicked@{onReplaceDuplicateButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onReplaceDuplicateButtonClicked}{onReplaceDuplicateButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Replace\+Duplicate\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00404}{404}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_ad1dedcb5fdf64379b61c00e83a60f07f}\label{classGame_ad1dedcb5fdf64379b61c00e83a60f07f} 
+\index{Game@{Game}!onReplaceTokensButtonClicked@{onReplaceTokensButtonClicked}}
+\index{onReplaceTokensButtonClicked@{onReplaceTokensButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onReplaceTokensButtonClicked}{onReplaceTokensButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Replace\+Tokens\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00730}{730}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_adf0500be260b30fa45caac61755b36f9}\label{classGame_adf0500be260b30fa45caac61755b36f9} 
+\index{Game@{Game}!onRightArrowButtonClicked@{onRightArrowButtonClicked}}
+\index{onRightArrowButtonClicked@{onRightArrowButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onRightArrowButtonClicked}{onRightArrowButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Right\+Arrow\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00576}{576}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a4ba1eca9659294adb5b25f3bfdba240e}\label{classGame_a4ba1eca9659294adb5b25f3bfdba240e} 
+\index{Game@{Game}!onRotateClockwiseButtonClicked@{onRotateClockwiseButtonClicked}}
+\index{onRotateClockwiseButtonClicked@{onRotateClockwiseButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onRotateClockwiseButtonClicked}{onRotateClockwiseButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Rotate\+Clockwise\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00522}{522}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a279b4bc5aa38e138b6dac3373779fc79}\label{classGame_a279b4bc5aa38e138b6dac3373779fc79} 
+\index{Game@{Game}!onRotateCounterClockwiseButtonClicked@{onRotateCounterClockwiseButtonClicked}}
+\index{onRotateCounterClockwiseButtonClicked@{onRotateCounterClockwiseButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onRotateCounterClockwiseButtonClicked}{onRotateCounterClockwiseButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Rotate\+Counter\+Clockwise\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00504}{504}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_aef3fb64fb2ea1b55a87d036a89f891af}\label{classGame_aef3fb64fb2ea1b55a87d036a89f891af} 
+\index{Game@{Game}!onRulesButtonClicked@{onRulesButtonClicked}}
+\index{onRulesButtonClicked@{onRulesButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onRulesButtonClicked}{onRulesButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Rules\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00568}{568}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_aa2fbe6b86fbd8f24b1ee569be751e3ee}\label{classGame_aa2fbe6b86fbd8f24b1ee569be751e3ee} 
+\index{Game@{Game}!onScoreButtonClicked@{onScoreButtonClicked}}
+\index{onScoreButtonClicked@{onScoreButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onScoreButtonClicked}{onScoreButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Score\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00539}{539}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a43dfd9b64b5ee60abc0465f7b435b3dd}\label{classGame_a43dfd9b64b5ee60abc0465f7b435b3dd} 
+\index{Game@{Game}!onUndoButtonClicked@{onUndoButtonClicked}}
+\index{onUndoButtonClicked@{onUndoButtonClicked}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{onUndoButtonClicked}{onUndoButtonClicked}}
+{\footnotesize\ttfamily void Game\+::on\+Undo\+Button\+Clicked (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00541}{541}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a303fe051f6ad4767158356efdd3eca2d}\label{classGame_a303fe051f6ad4767158356efdd3eca2d} 
+\index{Game@{Game}!playerOrder@{playerOrder}}
+\index{playerOrder@{playerOrder}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{playerOrder()}{playerOrder()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*} $>$ Game\+::player\+Order (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00762}{762}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a10aac134b18d40aaacb5eb991e4c9b57}\label{classGame_a10aac134b18d40aaacb5eb991e4c9b57} 
+\index{Game@{Game}!processOpponentMove@{processOpponentMove}}
+\index{processOpponentMove@{processOpponentMove}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{processOpponentMove()}{processOpponentMove()}}
+{\footnotesize\ttfamily void Game\+::process\+Opponent\+Move (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTurn}{Turn}} \&}]{turn }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00358}{358}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a1187935d88d63bb411fad9d24bd4a3e6}\label{classGame_a1187935d88d63bb411fad9d24bd4a3e6} 
+\index{Game@{Game}!processTurnEnd@{processTurnEnd}}
+\index{processTurnEnd@{processTurnEnd}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{processTurnEnd()}{processTurnEnd()}}
+{\footnotesize\ttfamily void Game\+::process\+Turn\+End (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00203}{203}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a81ae92aa0cdc6305a86218cdd6f63e75}\label{classGame_a81ae92aa0cdc6305a86218cdd6f63e75} 
+\index{Game@{Game}!processTurnStart@{processTurnStart}}
+\index{processTurnStart@{processTurnStart}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{processTurnStart()}{processTurnStart()}}
+{\footnotesize\ttfamily void Game\+::process\+Turn\+Start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00038}{38}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a890a95b78ddfba2adb0ae1503a819abd}\label{classGame_a890a95b78ddfba2adb0ae1503a819abd} 
+\index{Game@{Game}!removeSoloTilesAndTokens@{removeSoloTilesAndTokens}}
+\index{removeSoloTilesAndTokens@{removeSoloTilesAndTokens}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{removeSoloTilesAndTokens()}{removeSoloTilesAndTokens()}}
+{\footnotesize\ttfamily void Game\+::remove\+Solo\+Tiles\+And\+Tokens (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00140}{140}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a35a74f9bf2feebbcdd8ffcc632ddb797}\label{classGame_a35a74f9bf2feebbcdd8ffcc632ddb797} 
+\index{Game@{Game}!setAllTokens@{setAllTokens}}
+\index{setAllTokens@{setAllTokens}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{setAllTokens()}{setAllTokens()}}
+{\footnotesize\ttfamily void Game\+::set\+All\+Tokens (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+All\+Tokens }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00753}{753}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a70ca92062db49dc76c0a6741251f2ffc}\label{classGame_a70ca92062db49dc76c0a6741251f2ffc} 
+\index{Game@{Game}!setCurrentPlayer@{setCurrentPlayer}}
+\index{setCurrentPlayer@{setCurrentPlayer}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{setCurrentPlayer()}{setCurrentPlayer()}}
+{\footnotesize\ttfamily void Game\+::set\+Current\+Player (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPlayer}{Player}} \texorpdfstring{$\ast$}{*}}]{new\+Current\+Player }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00758}{758}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_a38af246673715a8204abdfa7a7329cf1}\label{classGame_a38af246673715a8204abdfa7a7329cf1} 
+\index{Game@{Game}!showResults@{showResults}}
+\index{showResults@{showResults}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{showResults()}{showResults()}}
+{\footnotesize\ttfamily void Game\+::show\+Results (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{game_8cpp_source_l00325}{325}} of file \mbox{\hyperlink{game_8cpp_source}{game.\+cpp}}.
+
+\Hypertarget{classGame_aee1b47f3e682ce1769cc8e4af3382f92}\label{classGame_aee1b47f3e682ce1769cc8e4af3382f92} 
+\index{Game@{Game}!tokensReplaced@{tokensReplaced}}
+\index{tokensReplaced@{tokensReplaced}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{tokensReplaced}{tokensReplaced}}
+{\footnotesize\ttfamily void Game\+::tokens\+Replaced (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classGame_ae614964f6c027ea8b3d01bb7f4bda340}\label{classGame_ae614964f6c027ea8b3d01bb7f4bda340} 
+\index{Game@{Game}!tokensShuffled@{tokensShuffled}}
+\index{tokensShuffled@{tokensShuffled}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{tokensShuffled}{tokensShuffled}}
+{\footnotesize\ttfamily void Game\+::tokens\+Shuffled (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{all\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classGame_a9abf5ea3ad176fffc1e9a430212e4edb}\label{classGame_a9abf5ea3ad176fffc1e9a430212e4edb} 
+\index{Game@{Game}!turnStart@{turnStart}}
+\index{turnStart@{turnStart}!Game@{Game}}
+\doxysubsubsection{\texorpdfstring{turnStart}{turnStart}}
+{\footnotesize\ttfamily void Game\+::turn\+Start (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{game_8h}{game.\+h}}\item 
+source/\mbox{\hyperlink{game_8cpp}{game.\+cpp}}\end{DoxyCompactItemize}

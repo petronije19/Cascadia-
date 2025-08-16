@@ -1,0 +1,196 @@
+\doxysection{game.\+h}
+\hypertarget{game_8h_source}{}\label{game_8h_source}\index{source/game.h@{source/game.h}}
+\mbox{\hyperlink{game_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00001}00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00002}00002\ \textcolor{preprocessor}{\#ifndef\ GAME\_H}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00003}\mbox{\hyperlink{game_8h_a57ea2f3b1bafe4de806492ca9ce85116}{00003}}\ \textcolor{preprocessor}{\#define\ GAME\_H}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{board_8h}{board.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gameGui_8h}{gameGui.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player_8h}{player.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile_8h}{tile.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{turn_8h}{turn.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00011}\mbox{\hyperlink{classGame}{00011}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classGame}{Game}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00012}00012\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00013}00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00014}00014\ \ \ \mbox{\hyperlink{classGame}{Game}}(QVector<Tile>\ \mbox{\hyperlink{classGame_aa6892a615118b8b87852f92ac2acc6c6}{currentTiles}},\ QVector<Tile>\ allTiles,}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00015}00015\ \ \ \ \ \ \ \ QVector<QString>\ \mbox{\hyperlink{classGame_a0eaf771eefb2e3db408b5f77807a7330}{currentTokens}},\ QVector<QString>\ allTokens,\ \mbox{\hyperlink{classBoard}{Board}}\ *\mbox{\hyperlink{classGame_ad14e5573c5c75dd9dc98a84cd8994457}{board}},}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00016}00016\ \ \ \ \ \ \ \ QVector<Player\ *>\ allPlayers);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00018}00018\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a81ae92aa0cdc6305a86218cdd6f63e75}{processTurnStart}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00020}00020\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a768e1b0bd328fd63ce02d1519d2b30c2}{checkDuplicateTokens}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00021}00021\ \ \ \textcolor{comment}{//\ void\ clearDuplicateTokens();}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00022}00022\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a41f630ffae8ba8ba6ff94a2c3c26e8bf}{clearAllTokens}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00024}00024\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a890a95b78ddfba2adb0ae1503a819abd}{removeSoloTilesAndTokens}}();\ \textcolor{comment}{//\ singleplayer}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00025}00025\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a38af246673715a8204abdfa7a7329cf1}{showResults}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00026}00026\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00027}00027\ \ \ \textcolor{comment}{/*\ Buttons}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00028}00028\ \textcolor{comment}{\ \ \ *\ click\ one\ of\ currentTiles\ -\/>\ check\ if\ lastPlacedTile\ is\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00029}00029\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ update\ currentSelectedTile}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00030}00030\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ update\ currentSelectedTileIndex}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00031}00031\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00032}00032\ \textcolor{comment}{\ \ \ *\ click\ one\ of\ hexgrid\ space\ -\/>\ check\ if\ currentSelectedTile\ is\ not\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00033}00033\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ if\ space\ is\ empty}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00034}00034\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ isValid\ Flag}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00035}00035\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ place}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00036}00036\ \textcolor{comment}{\ \ \ *\ currentSelectedTile\ on\ that\ hexgrid\ space}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00037}00037\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ update\ lastPlacedTile}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00038}00038\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ enable\ confirm\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00039}00039\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ enable\ rotateClockwise}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00040}00040\ \textcolor{comment}{\ \ \ *\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00041}00041\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ enable}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00042}00042\ \textcolor{comment}{\ \ \ *\ rotateCounterClockwise\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00043}00043\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ set\ currentSelectedTile}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00044}00044\ \textcolor{comment}{\ \ \ *\ to\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00045}00045\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00046}00046\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ else\ if\ lastPlacedTile\ is\ not\ None\ and}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00047}00047\ \textcolor{comment}{\ \ \ *\ currentSelectedToken\ is\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00048}00048\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ if\ space\ is\ empty}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00049}00049\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ isValid\ Flag}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00050}00050\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ move\ lastPlacedTile\ to}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00051}00051\ \textcolor{comment}{\ \ \ *\ clicked\ hexgrid\ space}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00052}00052\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ update\ lastPlacedTile}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00053}00053\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00054}00054\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ else\ if\ currentSelectedToken\ is\ not\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00055}00055\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ if\ space\ is\ not\ empty}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00056}00056\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ if\ space\ doesn't\ have}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00057}00057\ \textcolor{comment}{\ \ \ *\ token}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00058}00058\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ if\ space}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00059}00059\ \textcolor{comment}{\ \ \ *\ allowes\ currentSelectedToken\ to\ be\ placed}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00060}00060\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ place}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00061}00061\ \textcolor{comment}{\ \ \ *\ currentSelectedToken\ on\ that\ hexgrid\ space}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00062}00062\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ update}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00063}00063\ \textcolor{comment}{\ \ \ *\ placedTokenTile}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00064}00064\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ disable}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00065}00065\ \textcolor{comment}{\ \ \ *\ undo\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00066}00066\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ set}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00067}00067\ \textcolor{comment}{\ \ \ *\ lastPlacedTile\ to\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00068}00068\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ set}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00069}00069\ \textcolor{comment}{\ \ \ *\ currentSelectedToken\ to\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00070}00070\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00071}00071\ \textcolor{comment}{\ \ \ *\ processEndTurn()}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00072}00072\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00073}00073\ \textcolor{comment}{\ \ \ *\ click\ one\ of\ currentTokens\ -\/>\ check\ if\ unlocked}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00074}00074\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ update\ currentSelectedToken}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00075}00075\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00076}00076\ \textcolor{comment}{\ \ \ *\ click\ confirm\ button\ -\/>\ enable\ undo\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00077}00077\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ disable\ confirm\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00078}00078\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ disable\ rotateClockwise\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00079}00079\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ disable\ rotateCounterClockwise\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00080}00080\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ check\ currentPlayerUsedPineconeChooseAny}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00081}00081\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ unlock\ appropriate\ token\ button(enable\ click)}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00082}00082\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00083}00083\ \textcolor{comment}{\ \ \ *\ click\ undo\ -\/>\ remove\ lastPlacedTile\ from\ the\ board}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00084}00084\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ -\/>\ lastPlacedTile\ =\ None}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00085}00085\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ -\/>\ lock\ appropriate\ token\ button(disable\ click)}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00086}00086\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ -\/>\ disable\ undo}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00087}00087\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00088}00088\ \textcolor{comment}{\ \ \ *\ click\ rules\ -\/>\ open\ rules.pdf}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00089}00089\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00090}00090\ \textcolor{comment}{\ \ \ *\ click\ left\ -\/>\ display\ left\ players\ screen}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00091}00091\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00092}00092\ \textcolor{comment}{\ \ \ *\ click\ right\ -\/>\ display\ right\ players\ screen}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00093}00093\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00094}00094\ \textcolor{comment}{\ \ \ *\ click\ Use\ Pinecone\ -\/>\ check\ current\ player\ pinecone\ number\ >\ 0}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00095}00095\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ display\ 2\ new\ buttons\ (Clear\ All\ Tokens,\ Choose}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00096}00096\ \textcolor{comment}{\ \ \ *\ Any\ Tokens)}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00097}00097\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00098}00098\ \textcolor{comment}{\ \ \ *\ click\ Clear\ All\ Tokens\ -\/>\ if\ currentPlayerUsedPineconeClearAllTokens\ ==}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00099}00099\ \textcolor{comment}{\ \ \ *\ false}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00100}00100\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ clearAllTokens()}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00101}00101\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ currentPlayerUsedPineconeClearAllTokens\ =}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00102}00102\ \textcolor{comment}{\ \ \ *\ true}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00103}00103\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ current\ player\ pinecone\ number\ -\/\ 1}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00104}00104\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ display\ change}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00105}00105\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00106}00106\ \textcolor{comment}{\ \ \ *\ click\ Choose\ Any\ Token\ -\/>\ if\ currentPlayerUsedPineconeChooseAny\ ==\ false}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00107}00107\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ currentPlayerUsedPineconeChooseAny\ =\ true}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00108}00108\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ current\ player\ pinecone\ number\ -\/\ 1}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00109}00109\ \textcolor{comment}{\ \ \ *}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00110}00110\ \textcolor{comment}{\ \ \ *\ click\ Replace\ Duplicate\ -\/>\ clearDuplicateTokens()}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00111}00111\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ display\ change}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00112}00112\ \textcolor{comment}{\ \ \ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ -\/>\ disable\ Replace\ Duplicate\ button}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00113}00113\ \textcolor{comment}{\ \ \ */}}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00114}00114\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00115}00115\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_adeb59e6d6ff413939ccdf7e847ca5ae2}{drawNewTile}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00116}00116\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a72ff984a798d06207e93c9fafc1ed713}{drawNewToken}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00117}00117\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00118}00118\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a1187935d88d63bb411fad9d24bd4a3e6}{processTurnEnd}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00119}00119\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_ae24c83c817ea298627e71aa2a5508302}{calculateScore}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00120}00120\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00121}00121\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a10aac134b18d40aaacb5eb991e4c9b57}{processOpponentMove}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTurn}{Turn}}\ \&turn);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00122}00122\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a8186ffefa70f7191bd4c5f4acef786ad}{changeTokens}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00123}00123\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00124}00124\ \ \ QVector<Tile>\ \mbox{\hyperlink{classGame_aa6892a615118b8b87852f92ac2acc6c6}{currentTiles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00125}00125\ \ \ \mbox{\hyperlink{classBoard}{Board}}\ *\mbox{\hyperlink{classGame_ad14e5573c5c75dd9dc98a84cd8994457}{board}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00126}00126\ \ \ QVector<QString>\ \mbox{\hyperlink{classGame_a0eaf771eefb2e3db408b5f77807a7330}{currentTokens}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00127}00127\ \ \ QVector<Player\ *>\ \mbox{\hyperlink{classGame_a303fe051f6ad4767158356efdd3eca2d}{playerOrder}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00129}00129\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a70ca92062db49dc76c0a6741251f2ffc}{setCurrentPlayer}}(\mbox{\hyperlink{classPlayer}{Player}}\ *newCurrentPlayer);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00130}00130\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a35a74f9bf2feebbcdd8ffcc632ddb797}{setAllTokens}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newAllTokens);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00131}00131\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00132}00132\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00133}00133\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a44966c648255addd8fd98c346efa6b91}{onReplaceDuplicateButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00134}00134\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a65afbb896982878f1df9d7e618880c44}{onCancelButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00135}00135\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a631e583eb6c074f2b26358b076aaee9d}{onConfirmButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00136}00136\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a279b4bc5aa38e138b6dac3373779fc79}{onRotateCounterClockwiseButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00137}00137\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a4ba1eca9659294adb5b25f3bfdba240e}{onRotateClockwiseButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00138}00138\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_aa2fbe6b86fbd8f24b1ee569be751e3ee}{onScoreButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00139}00139\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a21f9e3b08626cbaaf7536c6df016fd59}{onLeftArrowButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00140}00140\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a43dfd9b64b5ee60abc0465f7b435b3dd}{onUndoButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00141}00141\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_aef3fb64fb2ea1b55a87d036a89f891af}{onRulesButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00142}00142\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_adf0500be260b30fa45caac61755b36f9}{onRightArrowButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00143}00143\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a0d401adb2fd2fdc89d421a89190458b1}{onForceEndTurnButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00144}00144\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a699cc07b5338b6e258fb0afb4d890831}{onHexagonClicked}}(\mbox{\hyperlink{classHexagon}{Hexagon}}\ *hexagon);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00145}00145\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a41cdb37faca9291e39025ca559135b26}{onCurrentHexagonClicked}}(\mbox{\hyperlink{classHexagon}{Hexagon}}\ *hexagon);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00146}00146\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a3db2b4440c35df4386b4aed762f31be8}{onCurrentTokenClicked}}(\mbox{\hyperlink{classToken}{Token}}\ *token);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00147}00147\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_aec32195c919989ffa3b84d2877a4fe20}{onFreeChoiceButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00148}00148\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_ad1dedcb5fdf64379b61c00e83a60f07f}{onReplaceTokensButtonClicked}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00149}00149\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00150}00150\ signals:}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00151}\mbox{\hyperlink{classGame_aa71d73342c8259b9a856b3ba14ce0a75}{00151}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_aa71d73342c8259b9a856b3ba14ce0a75}{nextTurn}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classTurn}{Turn}}\ \&turn);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00152}\mbox{\hyperlink{classGame_a5228af40b08a69410ee4df4d8e099591}{00152}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a5228af40b08a69410ee4df4d8e099591}{duplicateReplaced}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00153}\mbox{\hyperlink{classGame_aee1b47f3e682ce1769cc8e4af3382f92}{00153}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_aee1b47f3e682ce1769cc8e4af3382f92}{tokensReplaced}}(\textcolor{keyword}{const}\ QVector<QString>\ \&newTokens);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00154}\mbox{\hyperlink{classGame_ae614964f6c027ea8b3d01bb7f4bda340}{00154}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_ae614964f6c027ea8b3d01bb7f4bda340}{tokensShuffled}}(\textcolor{keyword}{const}\ QVector<QString>\ \&allTokens);}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00155}\mbox{\hyperlink{classGame_a9abf5ea3ad176fffc1e9a430212e4edb}{00155}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classGame_a9abf5ea3ad176fffc1e9a430212e4edb}{turnStart}}();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00156}00156\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00157}00157\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00158}00158\ \ \ \mbox{\hyperlink{classBoard}{Board}}\ *m\_board;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00159}00159\ \ \ \textcolor{keywordtype}{int}\ m\_turnsLeft;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00160}00160\ \ \ QVector<Player\ *>\ m\_playerOrder;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00161}00161\ \ \ \textcolor{keywordtype}{int}\ numPlayers;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00162}00162\ \ \ \mbox{\hyperlink{classPlayer}{Player}}\ *m\_currentPlayer;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00163}00163\ \ \ QVector<Tile>\ m\_currentTiles;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00164}00164\ \ \ QVector<Tile>\ m\_allTiles;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00165}00165\ \ \ QVector<QString>\ m\_currentTokens;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00166}00166\ \ \ QVector<QString>\ m\_allTokens;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00167}00167\ \ \ QVector<Hexagon\ *>\ m\_currentHexagons;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00168}00168\ \ \ QVector<Token\ *>\ m\_currentBoardTokens;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00169}00169\ \ \ \mbox{\hyperlink{classTileData}{TileData}}\ *m\_lastPlacedTile;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00170}00170\ \ \ \mbox{\hyperlink{classTileData}{TileData}}\ *m\_currentSelectedTile;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00171}00171\ \ \ \textcolor{keywordtype}{int}\ m\_currentSelectedTileIndex;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00172}00172\ \ \ QString\ m\_currentSelectedToken;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00173}00173\ \ \ \textcolor{keywordtype}{int}\ m\_currentSelectedTokenIndex;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00174}00174\ \ \ \mbox{\hyperlink{classHexagon}{Hexagon}}\ *m\_placedTokenTile;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00175}00175\ \ \ \mbox{\hyperlink{classHexagon}{Hexagon}}\ *m\_lastPlacedHexagon;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00176}00176\ \ \ QString\ m\_threeTokensSame;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00177}00177\ \ \ \textcolor{keywordtype}{bool}\ m\_singleplayer;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00178}00178\ \ \ \textcolor{keywordtype}{bool}\ m\_confirmButtonClicked;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00179}00179\ \ \ \textcolor{keywordtype}{bool}\ m\_threeTokensSameChanged;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00180}00180\ \ \ \textcolor{keywordtype}{bool}\ m\_currentPlayerUsedPineconeChooseAny;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00181}00181\ \ \ \textcolor{keywordtype}{bool}\ m\_currentPlayerUsedPineconeClearAllTokens;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00182}00182\ \ \ QVector<TileData\ *>\ m\_allPlacedTiles;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00183}00183\ \ \ QVector<QString>\ m\_allPlacedTokens;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00184}00184\ \ \ \mbox{\hyperlink{classTurn}{Turn}}\ *m\_turn;}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00185}00185\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00186}00186\ \ \ \textcolor{keywordtype}{void}\ removeSelectedBorders();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00187}00187\ \ \ \textcolor{keywordtype}{void}\ processArrowClick();}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00188}00188\ \};}
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00189}00189\ }
+\DoxyCodeLine{\Hypertarget{game_8h_source_l00190}00190\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GAME\_H}}
+
+\end{DoxyCode}

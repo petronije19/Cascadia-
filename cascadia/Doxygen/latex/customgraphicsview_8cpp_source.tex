@@ -1,0 +1,52 @@
+\doxysection{customgraphicsview.\+cpp}
+\hypertarget{customgraphicsview_8cpp_source}{}\label{customgraphicsview_8cpp_source}\index{source/customgraphicsview.cpp@{source/customgraphicsview.cpp}}
+\mbox{\hyperlink{customgraphicsview_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{customgraphicsview_8h}{customgraphicsview.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00002}00002\ }
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00003}\mbox{\hyperlink{classCustomGraphicsView_aad087f8ef1c4ebaa20228e54a0d52031}{00003}}\ \mbox{\hyperlink{classCustomGraphicsView_aad087f8ef1c4ebaa20228e54a0d52031}{CustomGraphicsView::CustomGraphicsView}}(QWidget\ *parent)}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00004}00004\ \ \ \ \ :\ QGraphicsView(parent),\ zoomFactor(1.0)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00005}00005\ \ \ setDragMode(QGraphicsView::ScrollHandDrag);}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00006}00006\ \ \ setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00007}00007\ \ \ setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00008}00008\ \}}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00010}\mbox{\hyperlink{classCustomGraphicsView_a27b41d46d032a4eed70ec86534e680de}{00010}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCustomGraphicsView_a27b41d46d032a4eed70ec86534e680de}{CustomGraphicsView::wheelEvent}}(QWheelEvent\ *event)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00012}00012\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ zoomStep\ =\ 1.1;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00013}00013\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ minZoom\ =\ 0.8;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00014}00014\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ maxZoom\ =\ 2;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00016}00016\ \ \ \textcolor{keywordflow}{if}\ (event-\/>angleDelta().y()\ >\ 0\ \&\&\ zoomFactor\ <\ maxZoom)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00017}00017\ \ \ \ \ scale(zoomStep,\ zoomStep);}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00018}00018\ \ \ \ \ zoomFactor\ *=\ zoomStep;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00019}00019\ \ \ \ \ \textcolor{keywordflow}{if}\ (zoomFactor\ >\ maxZoom)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00020}00020\ \ \ \ \ \ \ zoomFactor\ =\ maxZoom;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00021}00021\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00022}00022\ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (event-\/>angleDelta().y()\ <\ 0\ \&\&\ zoomFactor\ >\ minZoom)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00023}00023\ \ \ \ \ scale(1.0\ /\ zoomStep,\ 1.0\ /\ zoomStep);}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00024}00024\ \ \ \ \ zoomFactor\ /=\ zoomStep;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{if}\ (zoomFactor\ <\ minZoom)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00026}00026\ \ \ \ \ \ \ zoomFactor\ =\ minZoom;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00027}00027\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00028}00028\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00029}00029\ \}}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00031}\mbox{\hyperlink{classCustomGraphicsView_abd751a66662ff3dd5d8f34780d01698c}{00031}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classCustomGraphicsView_abd751a66662ff3dd5d8f34780d01698c}{CustomGraphicsView::keyPressEvent}}(QKeyEvent\ *event)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00033}00033\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ moveStep\ =\ 20;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00034}00034\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ moveX\ =\ (\textcolor{keyword}{event}-\/>key()\ ==\ Qt::Key\_Right)\ \ ?\ moveStep}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00035}00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ (\textcolor{keyword}{event}-\/>key()\ ==\ Qt::Key\_Left)\ ?\ -\/moveStep}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00036}00036\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ 0;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00037}00037\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{int}\ moveY\ =\ (\textcolor{keyword}{event}-\/>key()\ ==\ Qt::Key\_Up)\ \ \ \ \ ?\ -\/moveStep}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00038}00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ (\textcolor{keyword}{event}-\/>key()\ ==\ Qt::Key\_Down)\ ?\ moveStep}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00039}00039\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ :\ 0;}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00041}00041\ \ \ \textcolor{keywordflow}{if}\ (moveX\ !=\ 0\ ||\ moveY\ !=\ 0)\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00042}00042\ \ \ \ \ centerOn(mapToScene(width()\ /\ 2,\ height()\ /\ 2)\ +\ QPointF(moveX,\ moveY));}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00043}00043\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00044}00044\ \ \ \ \ QGraphicsView::keyPressEvent(event);}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00045}00045\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{customgraphicsview_8cpp_source_l00046}00046\ \}}
+
+\end{DoxyCode}

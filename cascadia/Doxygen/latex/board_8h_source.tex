@@ -1,0 +1,162 @@
+\doxysection{board.\+h}
+\hypertarget{board_8h_source}{}\label{board_8h_source}\index{source/board.h@{source/board.h}}
+\mbox{\hyperlink{board_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ BOARD\_H}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ BOARD\_H}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{gameGui_8h}{gameGui.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player_8h}{player.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{token_8h}{token.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <QDialog>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00009}00009\ \textcolor{preprocessor}{\#include\ <QFileInfo>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00010}00010\ \textcolor{preprocessor}{\#include\ <QGraphicsPixmapItem>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00011}00011\ \textcolor{preprocessor}{\#include\ <QGraphicsProxyWidget>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00012}00012\ \textcolor{preprocessor}{\#include\ <QGraphicsScene>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00013}00013\ \textcolor{preprocessor}{\#include\ <QGraphicsView>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00014}00014\ \textcolor{preprocessor}{\#include\ <QHBoxLayout>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00015}00015\ \textcolor{preprocessor}{\#include\ <QLabel>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00016}00016\ \textcolor{preprocessor}{\#include\ <QLineEdit>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00017}00017\ \textcolor{preprocessor}{\#include\ <QListWidget>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00018}00018\ \textcolor{preprocessor}{\#include\ <QMainWindow>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00019}00019\ \textcolor{preprocessor}{\#include\ <QMessageBox>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00020}00020\ \textcolor{preprocessor}{\#include\ <QObject>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00021}00021\ \textcolor{preprocessor}{\#include\ <QPropertyAnimation>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00022}00022\ \textcolor{preprocessor}{\#include\ <QPushButton>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00023}00023\ \textcolor{preprocessor}{\#include\ <QStackedWidget>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00024}00024\ \textcolor{preprocessor}{\#include\ <QVBoxLayout>}}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00026}\mbox{\hyperlink{classBoard}{00026}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBoard}{Board}}\ :\ \textcolor{keyword}{public}\ QObject\ \{}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00027}00027\ \ \ Q\_OBJECT}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00028}00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00029}00029\ \ \ \mbox{\hyperlink{classBoard}{Board}}(QWidget\ *parent,\ \textcolor{keyword}{const}\ QString\ \&backgroundColor,\ \mbox{\hyperlink{classPlayer}{Player}}\ *player);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00030}00030\ \ \ \mbox{\hyperlink{classBoard_af73f45730119a1fd8f6670f53f959e68}{\string~Board}}();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00032}00032\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a0e47908325a90a4f1d47af0bf8ccf086}{createBoard}}(\textcolor{keywordtype}{int}\ i);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00033}00033\ \ \ QGraphicsView\ *\mbox{\hyperlink{classBoard_aef263251fd68ad3cc4c6e292b3c46208}{createChatBox}}();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00034}00034\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a40b3f6fb45c3f53c657579f8ce5976fd}{updateCurrentPlayerLabel}}();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00036}00036\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a67335f054854912fa7016cf7058a48e5}{lock}}();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00037}00037\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a82b51e7c94370d526b5e3847e38dca11}{unlock}}();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00039}00039\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_ac02a2e7cada9e56ade1c6389d3e8852e}{getReplaceDuplicateButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00040}00040\ \ \ QVector<std::pair<int,\ int>>\ \mbox{\hyperlink{classBoard_a528130ca9c5c899d190150aeeaec18b6}{getCentralPositions}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00041}00041\ \ \ QVector<Hexagon\ *>\ \mbox{\hyperlink{classBoard_a7cf5ad21f6e005a1f051409c408ba4d3}{getCurrentHexagons}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00042}00042\ \ \ \mbox{\hyperlink{classPlayer}{Player}}\ *\mbox{\hyperlink{classBoard_a71adff126eb4656c95dc5fe701263184}{getCurrentPlayer}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00043}00043\ \ \ QGraphicsScene\ *\mbox{\hyperlink{classBoard_a71f83b16a0d96d7ba988f6e55a6edef9}{getCentralScene}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00044}00044\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_a02b39e973b037c17b73369c43964caa8}{getUsePineconeButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00045}00045\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_a6d7553cc1a03505134845430fc35dc9d}{getCancelButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00046}00046\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_a5eb2a112dfabf6d945ea481032c4f4ee}{getConfirmButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00047}00047\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_abafb7efcf767dfad038da9db36bb82ed}{getRotateCounterClockwiseButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00048}00048\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_ab80733f5088d1b573b0573412927b7e5}{getRotateClockwiseButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00049}00049\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_ad3ab1e65811a931984dda143d64f605e}{getScoreButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00050}00050\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_adaf77f296cee83fea76a455eff6b17a5}{getLeftArrowButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00051}00051\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_ae3573be2ba93a816f8ac5924f315c51c}{getUndoButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00052}00052\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_a8a6bf117db979f25218ee4a4f3606025}{getRulesButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00053}00053\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_aee097690b8f666728b5e03efd654ae11}{getRightArrowButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00054}00054\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_a7c9edeaf3a30155f831bd93cceefb981}{getForceEndTurn}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00055}00055\ \ \ QLabel\ *\mbox{\hyperlink{classBoard_aa4c5a649794ea6bd5bec7f7bf1296c44}{getCurrentPlayerLabel}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00056}00056\ \ \ QVector<Token\ *>\ \mbox{\hyperlink{classBoard_ac2c3bbd0ec7654c1fcd134a768f0402d}{getCurrentTokens}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00057}00057\ \ \ QLabel\ *\mbox{\hyperlink{classBoard_a2bd4221f08e158908abd6ad1d487de20}{getTurnsLeftLabel}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00058}00058\ \ \ QLabel\ *\mbox{\hyperlink{classBoard_ab3b96baf6d026c4bfa4a273f87816f11}{getPineconeText}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00059}00059\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classBoard_aa6c70019e2786364c0685a4b87e2d283}{getIsMultiplayer}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00060}00060\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_a9a8a6c669d15cce179f7d8371f915783}{getFreeChoiceButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00061}00061\ \ \ QPushButton\ *\mbox{\hyperlink{classBoard_af5ee1718e78aea52f48237eeb26a0642}{getReplaceTokensButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00062}00062\ \ \ QDialog\ *\mbox{\hyperlink{classBoard_a1b50b045848b53619ee1851ccc7071d8}{getPineconeDialog}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00064}00064\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a54a89bf603d951a109a1632f932234ad}{setIsMultiplayer}}(\textcolor{keywordtype}{bool}\ newIsMultiplayer);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00065}00065\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a809ba6f6246232987c6c2f2723053a3f}{setCurrentPlayer}}(\mbox{\hyperlink{classPlayer}{Player}}\ *newCurrentPlayer);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00066}\mbox{\hyperlink{classBoard_a4c8abfdc2123d5bbf6592a5d98acde73}{00066}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a4c8abfdc2123d5bbf6592a5d98acde73}{setPineconeText}}(QLabel\ *newPineconeText);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00068}00068\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_aa531e0f88448333d6727bd67bfb9c726}{enableCancelButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00069}00069\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a87140932a7210246b33ac5ee30a97e94}{enableConfirmButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00070}00070\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_aa0de8f0096023e90a60902d0e94fe135}{enableRotateCounterClockwiseButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00071}00071\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_abc9e80ba5d04facc22b5216d38d7acda}{enablegetRotateClockwiseButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00072}00072\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a18abf685a3de0f0ea7f70e733b2224cc}{enableUndoButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00073}00073\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a1097384d3dd1f38b54240e457e84f3a3}{enableTokenButton}}(\textcolor{keywordtype}{int}\ i)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00074}00074\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_abdaed817339cd9c6e9e9fbcce8707abc}{enableReplaceDuplicateButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00075}00075\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_aa724ed324fe31f6ecaadfafd51521677}{enablePineconeButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00076}00076\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a8587f779352008291848606153f18ffd}{enableScoreButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00077}00077\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a650d08fd0f9a1c84c04b4f164bf08bb1}{enableFreeChoiceButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00078}00078\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_ae23a809135070ec00c2ebbde80ac349d}{enableReplaceTokensButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00079}00079\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_aa5c4afb29075b22571306dd4dbd0c7d4}{enableForceEndTurn}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00081}00081\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a9c5c8bb99c1c65d8c96da1e742f95103}{disableCancelButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00082}00082\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a9b465ab42893d073a307951598cd7cb1}{disableConfirmButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00083}00083\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_ac3a942b6d7780b562591bd170122ddc3}{disableRotateCounterClockwiseButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00084}00084\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a5cdd2efb7c4efb98168da81ec306ad05}{disablegetRotateClockwiseButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00085}00085\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_aefbd46f664ed77fa25e94bc0882f5f8c}{disableUndoButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00086}00086\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a0332f1951113747fdaf74e08de833a32}{disableTokenButton}}(\textcolor{keywordtype}{int}\ i)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00087}00087\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a95cfe2e6d37f89c74e7d178a646342e7}{disableReplaceDuplicateButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00088}00088\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a6630432604af92053d30a90a8b030cba}{disablePineconeButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00089}00089\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a1b694aef47811e7a448217997c90b7f8}{disableFreeChoiceButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00090}00090\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_af64a48d7d2a5d6f07e3393c09c9150ca}{disableReplaceTokensButton}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00091}00091\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a1fd7e74964cbac138a8352c66b48f2d7}{disableForceEndTurn}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00093}00093\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_ad838d565252ae2cd41abea239d548c2d}{setCurrentTokens}}(\textcolor{keyword}{const}\ QVector<Token\ *>\ \&newCurrentTokens);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00094}00094\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a22f8323e63f1fc9e118e5d2e94410a32}{setCurrentHexagons}}(\textcolor{keyword}{const}\ QVector<Hexagon\ *>\ \&newCurrentHexagons);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00095}00095\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00096}00096\ \ \ QWidget\ *\mbox{\hyperlink{classBoard_a468bae0f9777e30afa4a60e09a889920}{getParentWidget}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00098}00098\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a0e3ebb4b07fa39a05008b31ac6200f8d}{showGrid}}(\mbox{\hyperlink{classHexagonGrid}{HexagonGrid}}\ *newGrid);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00100}00100\ \ \ \mbox{\hyperlink{classHexagonGrid}{HexagonGrid}}\ *\mbox{\hyperlink{classBoard_ad95aa52ee3a24f46956e76df8d384716}{getGrid}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00102}00102\ \textcolor{keyword}{public}\ slots:}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00103}00103\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a8a3246c3c9e19d354b76f90ed5ab261b}{on\_messageReceived}}(\textcolor{keyword}{const}\ QString\ \&username,\ \textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00104}00104\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_a107445ce62ceb78dea7f8ed26c85f477}{on\_turnStart}}();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00105}00105\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00106}00106\ signals:}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00107}\mbox{\hyperlink{classBoard_aa3d7ca0451fd5e7a50fff00ffd4f6382}{00107}}\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBoard_aa3d7ca0451fd5e7a50fff00ffd4f6382}{messageEntered}}(\textcolor{keyword}{const}\ QString\ \&message);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00108}00108\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00109}00109\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00110}00110\ \ \ QWidget\ *parentWidget;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00111}00111\ \ \ \mbox{\hyperlink{classHexagonGrid}{HexagonGrid}}\ *grid;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00112}00112\ \ \ QString\ backgroundColor;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00113}00113\ \ \ QPushButton\ *replaceDuplicateButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00114}00114\ \ \ QPushButton\ *usePineconeButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00115}00115\ \ \ QPushButton\ *scoreButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00116}00116\ \ \ QVector<QGraphicsView\ *>\ views;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00117}00117\ \ \ QVector<std::pair<int,\ int>>\ centralPositions;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00118}00118\ \ \ QVector<Hexagon\ *>\ currentHexagons;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00119}00119\ \ \ QVector<Token\ *>\ currentTokens;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00120}00120\ \ \ QListWidget\ *chatBox;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00121}00121\ \ \ QLineEdit\ *messageInput;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00122}00122\ \ \ \mbox{\hyperlink{classPlayer}{Player}}\ *currentPlayer;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00123}00123\ \ \ QGraphicsScene\ *centralScene;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00124}00124\ \ \ QLabel\ *pineconeText;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00125}00125\ \ \ QPushButton\ *cancelButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00126}00126\ \ \ QPushButton\ *confirmButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00127}00127\ \ \ QPushButton\ *rotateCounterClockwiseButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00128}00128\ \ \ QPushButton\ *rotateClockwiseButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00129}00129\ \ \ QLabel\ *turnsLeftLabel;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00130}00130\ \ \ QLabel\ *currentPlayerLabel;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00131}00131\ \ \ QPushButton\ *leftArrowButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00132}00132\ \ \ QPushButton\ *undoButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00133}00133\ \ \ QPushButton\ *rulesButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00134}00134\ \ \ QPushButton\ *rightArrowButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00135}00135\ \ \ QPushButton\ *forceEndTurn;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00136}00136\ \ \ QPushButton\ *freeChoiceButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00137}00137\ \ \ QPushButton\ *replaceTokensButton;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00138}00138\ \ \ QDialog\ *pineconeDialog;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00139}00139\ \ \ \textcolor{keywordtype}{bool}\ isMultiplayer;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00140}00140\ \ \ \textcolor{keywordtype}{bool}\ m\_locked;}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00141}00141\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00142}00142\ \ \ QWidget\ *container\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00143}00143\ \ \ QLabel\ *turnLabel\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00144}00144\ \ \ QLabel\ *gifLabel\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00145}00145\ \ \ QPropertyAnimation\ *flashAnimation\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00146}00146\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00147}00147\ \ \ QGraphicsView\ *createTopView();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00148}00148\ \ \ QGraphicsView\ *createCentralView();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00149}00149\ \ \ QGraphicsView\ *createBottomView();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00150}00150\ \ \ QGraphicsView\ *createRightSideView();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00151}00151\ \ \ QGraphicsView\ *createLeftSideView();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00152}00152\ \ \ \textcolor{keywordtype}{void}\ showEnlargedImage(\textcolor{keyword}{const}\ QString\ \&imagePath);}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00153}00153\ \ \ \textcolor{keywordtype}{void}\ showSettingsWindow();}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00154}00154\ \};}
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00155}00155\ }
+\DoxyCodeLine{\Hypertarget{board_8h_source_l00156}00156\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ BOARD\_H}}
+
+\end{DoxyCode}

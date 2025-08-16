@@ -1,0 +1,246 @@
+\doxysection{Client\+Service Class Reference}
+\hypertarget{classClientService}{}\label{classClientService}\index{ClientService@{ClientService}}
+
+
+{\ttfamily \#include $<$clientservice.\+h$>$}
+
+
+
+Inheritance diagram for Client\+Service\+:
+% FIG 0
+
+
+Collaboration diagram for Client\+Service\+:
+% FIG 1
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classClientService_ae7f08327452591cb56edebbed9470120}{on\+\_\+disconnected\+From\+Server}} ()
+\item 
+void \mbox{\hyperlink{classClientService_a42e663725474f2bf9bdb1bbefabb713f}{on\+\_\+client\+Disconnected}} ()
+\item 
+void \mbox{\hyperlink{classClientService_abe2efdf66e0cdd5ce7646c5f876eeb5d}{send\+Players\+Received}} ()
+\item 
+void \mbox{\hyperlink{classClientService_a927c5e16a34f84562d75bbe231d10ae6}{send\+Move}} (const \mbox{\hyperlink{classTurn}{Turn}} \&turn)
+\item 
+void \mbox{\hyperlink{classClientService_aa5ce156d0cda3e7794d7306a2b188799}{send\+Tokens}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\item 
+void \mbox{\hyperlink{classClientService_ac935d71b9ebd2ebaa5f989f81928e03d}{send\+All\+Tokens}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classClientService_a0e952bc248d802cb649b67194557275c}{connected\+To\+Server}} ()
+\item 
+void \mbox{\hyperlink{classClientService_aa16ec001f672f7caef48daf3db08723f}{disconnected\+From\+Server}} ()
+\item 
+void \mbox{\hyperlink{classClientService_a9ebd20a23e7f04a66890146ad9b5ee81}{start\+Game}} ()
+\item 
+void \mbox{\hyperlink{classClientService_a70acb1e134b845898d18b07fcc13ab50}{message\+Received}} (const QString \&username, const QString \&message)
+\item 
+void \mbox{\hyperlink{classClientService_a7415243bee5ecff92487c4844f3e7a5e}{players\+Received}} (QVector$<$ \mbox{\hyperlink{classPlayerData}{Player\+Data}} $>$ \&player\+Data\+List)
+\item 
+void \mbox{\hyperlink{classClientService_a5a09fc8c36fcd7c9da93e9ff50ab31be}{game\+Initialized}} (QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&all\+Tiles, QVector$<$ QString $>$ \&all\+Tokens, QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&current\+Tiles, QVector$<$ QString $>$ \&current\+Tokens\+Names, QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ \&current\+Tokens)
+\item 
+void \mbox{\hyperlink{classClientService_a41a66ba99eafb0640d7a914542cddecd}{move\+Received}} (const \mbox{\hyperlink{classTurn}{Turn}} \&turn)
+\item 
+void \mbox{\hyperlink{classClientService_a020498b1249350f683341351e6dd59bf}{tokens\+Changed}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\item 
+void \mbox{\hyperlink{classClientService_a0a49a8e1e4d61a404ee48af1d7a0aac4}{token\+Bag\+Received}} (const QVector$<$ QString $>$ \&new\+Tokens)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classClientService_adbf6a2fcc9680df7e4c8d64f9c2eef80}{Client\+Service}} ()
+\item 
+void \mbox{\hyperlink{classClientService_a0d80a301b176ed5e7643349bd7d46599}{connect\+To\+Server}} (const QString \&host\+Address, quint16 port, const QString \&username)
+\item 
+void \mbox{\hyperlink{classClientService_a7848348686fda26066fdeff501a4f097}{send\+Message\+To\+Server}} (const QString \&message)
+\item 
+QString \mbox{\hyperlink{classClientService_ac3df6d92bb48e389501cc4d11e2de95b}{get\+Username}} ()
+\item 
+\mbox{\hyperlink{classClient}{Client}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classClientService_a231ee6ad52efe2a7f9af90fa09f2663f}{get\+Client}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{clientservice_8h_source_l00014}{14}} of file \mbox{\hyperlink{clientservice_8h_source}{clientservice.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classClientService_adbf6a2fcc9680df7e4c8d64f9c2eef80}\label{classClientService_adbf6a2fcc9680df7e4c8d64f9c2eef80} 
+\index{ClientService@{ClientService}!ClientService@{ClientService}}
+\index{ClientService@{ClientService}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{ClientService()}{ClientService()}}
+{\footnotesize\ttfamily Client\+Service\+::\+Client\+Service (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00006}{6}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classClientService_a0e952bc248d802cb649b67194557275c}\label{classClientService_a0e952bc248d802cb649b67194557275c} 
+\index{ClientService@{ClientService}!connectedToServer@{connectedToServer}}
+\index{connectedToServer@{connectedToServer}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{connectedToServer}{connectedToServer}}
+{\footnotesize\ttfamily void Client\+Service\+::connected\+To\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_a0d80a301b176ed5e7643349bd7d46599}\label{classClientService_a0d80a301b176ed5e7643349bd7d46599} 
+\index{ClientService@{ClientService}!connectToServer@{connectToServer}}
+\index{connectToServer@{connectToServer}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{connectToServer()}{connectToServer()}}
+{\footnotesize\ttfamily void Client\+Service\+::connect\+To\+Server (\begin{DoxyParamCaption}\item[{const QString \&}]{host\+Address,  }\item[{quint16}]{port,  }\item[{const QString \&}]{username }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00008}{8}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_aa16ec001f672f7caef48daf3db08723f}\label{classClientService_aa16ec001f672f7caef48daf3db08723f} 
+\index{ClientService@{ClientService}!disconnectedFromServer@{disconnectedFromServer}}
+\index{disconnectedFromServer@{disconnectedFromServer}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{disconnectedFromServer}{disconnectedFromServer}}
+{\footnotesize\ttfamily void Client\+Service\+::disconnected\+From\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_a5a09fc8c36fcd7c9da93e9ff50ab31be}\label{classClientService_a5a09fc8c36fcd7c9da93e9ff50ab31be} 
+\index{ClientService@{ClientService}!gameInitialized@{gameInitialized}}
+\index{gameInitialized@{gameInitialized}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{gameInitialized}{gameInitialized}}
+{\footnotesize\ttfamily void Client\+Service\+::game\+Initialized (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&}]{all\+Tiles,  }\item[{QVector$<$ QString $>$ \&}]{all\+Tokens,  }\item[{QVector$<$ \mbox{\hyperlink{classTile}{Tile}} $>$ \&}]{current\+Tiles,  }\item[{QVector$<$ QString $>$ \&}]{current\+Tokens\+Names,  }\item[{QVector$<$ \mbox{\hyperlink{classToken}{Token}} \texorpdfstring{$\ast$}{*} $>$ \&}]{current\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_a231ee6ad52efe2a7f9af90fa09f2663f}\label{classClientService_a231ee6ad52efe2a7f9af90fa09f2663f} 
+\index{ClientService@{ClientService}!getClient@{getClient}}
+\index{getClient@{getClient}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{getClient()}{getClient()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classClient}{Client}} \texorpdfstring{$\ast$}{*} Client\+Service\+::get\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00042}{42}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_ac3df6d92bb48e389501cc4d11e2de95b}\label{classClientService_ac3df6d92bb48e389501cc4d11e2de95b} 
+\index{ClientService@{ClientService}!getUsername@{getUsername}}
+\index{getUsername@{getUsername}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{getUsername()}{getUsername()}}
+{\footnotesize\ttfamily QString Client\+Service\+::get\+Username (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00040}{40}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_a70acb1e134b845898d18b07fcc13ab50}\label{classClientService_a70acb1e134b845898d18b07fcc13ab50} 
+\index{ClientService@{ClientService}!messageReceived@{messageReceived}}
+\index{messageReceived@{messageReceived}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{messageReceived}{messageReceived}}
+{\footnotesize\ttfamily void Client\+Service\+::message\+Received (\begin{DoxyParamCaption}\item[{const QString \&}]{username,  }\item[{const QString \&}]{message }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_a41a66ba99eafb0640d7a914542cddecd}\label{classClientService_a41a66ba99eafb0640d7a914542cddecd} 
+\index{ClientService@{ClientService}!moveReceived@{moveReceived}}
+\index{moveReceived@{moveReceived}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{moveReceived}{moveReceived}}
+{\footnotesize\ttfamily void Client\+Service\+::move\+Received (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTurn}{Turn}} \&}]{turn }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_a42e663725474f2bf9bdb1bbefabb713f}\label{classClientService_a42e663725474f2bf9bdb1bbefabb713f} 
+\index{ClientService@{ClientService}!on\_clientDisconnected@{on\_clientDisconnected}}
+\index{on\_clientDisconnected@{on\_clientDisconnected}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{on\_clientDisconnected}{on\_clientDisconnected}}
+{\footnotesize\ttfamily void Client\+Service\+::on\+\_\+client\+Disconnected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00052}{52}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_ae7f08327452591cb56edebbed9470120}\label{classClientService_ae7f08327452591cb56edebbed9470120} 
+\index{ClientService@{ClientService}!on\_disconnectedFromServer@{on\_disconnectedFromServer}}
+\index{on\_disconnectedFromServer@{on\_disconnectedFromServer}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{on\_disconnectedFromServer}{on\_disconnectedFromServer}}
+{\footnotesize\ttfamily void Client\+Service\+::on\+\_\+disconnected\+From\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00046}{46}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_a7415243bee5ecff92487c4844f3e7a5e}\label{classClientService_a7415243bee5ecff92487c4844f3e7a5e} 
+\index{ClientService@{ClientService}!playersReceived@{playersReceived}}
+\index{playersReceived@{playersReceived}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{playersReceived}{playersReceived}}
+{\footnotesize\ttfamily void Client\+Service\+::players\+Received (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classPlayerData}{Player\+Data}} $>$ \&}]{player\+Data\+List }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_ac935d71b9ebd2ebaa5f989f81928e03d}\label{classClientService_ac935d71b9ebd2ebaa5f989f81928e03d} 
+\index{ClientService@{ClientService}!sendAllTokens@{sendAllTokens}}
+\index{sendAllTokens@{sendAllTokens}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{sendAllTokens}{sendAllTokens}}
+{\footnotesize\ttfamily void Client\+Service\+::send\+All\+Tokens (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00109}{109}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_a7848348686fda26066fdeff501a4f097}\label{classClientService_a7848348686fda26066fdeff501a4f097} 
+\index{ClientService@{ClientService}!sendMessageToServer@{sendMessageToServer}}
+\index{sendMessageToServer@{sendMessageToServer}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{sendMessageToServer()}{sendMessageToServer()}}
+{\footnotesize\ttfamily void Client\+Service\+::send\+Message\+To\+Server (\begin{DoxyParamCaption}\item[{const QString \&}]{message }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00025}{25}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_a927c5e16a34f84562d75bbe231d10ae6}\label{classClientService_a927c5e16a34f84562d75bbe231d10ae6} 
+\index{ClientService@{ClientService}!sendMove@{sendMove}}
+\index{sendMove@{sendMove}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{sendMove}{sendMove}}
+{\footnotesize\ttfamily void Client\+Service\+::send\+Move (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTurn}{Turn}} \&}]{turn }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00071}{71}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_abe2efdf66e0cdd5ce7646c5f876eeb5d}\label{classClientService_abe2efdf66e0cdd5ce7646c5f876eeb5d} 
+\index{ClientService@{ClientService}!sendPlayersReceived@{sendPlayersReceived}}
+\index{sendPlayersReceived@{sendPlayersReceived}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{sendPlayersReceived}{sendPlayersReceived}}
+{\footnotesize\ttfamily void Client\+Service\+::send\+Players\+Received (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00058}{58}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_aa5ce156d0cda3e7794d7306a2b188799}\label{classClientService_aa5ce156d0cda3e7794d7306a2b188799} 
+\index{ClientService@{ClientService}!sendTokens@{sendTokens}}
+\index{sendTokens@{sendTokens}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{sendTokens}{sendTokens}}
+{\footnotesize\ttfamily void Client\+Service\+::send\+Tokens (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{clientservice_8cpp_source_l00088}{88}} of file \mbox{\hyperlink{clientservice_8cpp_source}{clientservice.\+cpp}}.
+
+\Hypertarget{classClientService_a9ebd20a23e7f04a66890146ad9b5ee81}\label{classClientService_a9ebd20a23e7f04a66890146ad9b5ee81} 
+\index{ClientService@{ClientService}!startGame@{startGame}}
+\index{startGame@{startGame}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{startGame}{startGame}}
+{\footnotesize\ttfamily void Client\+Service\+::start\+Game (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_a0a49a8e1e4d61a404ee48af1d7a0aac4}\label{classClientService_a0a49a8e1e4d61a404ee48af1d7a0aac4} 
+\index{ClientService@{ClientService}!tokenBagReceived@{tokenBagReceived}}
+\index{tokenBagReceived@{tokenBagReceived}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{tokenBagReceived}{tokenBagReceived}}
+{\footnotesize\ttfamily void Client\+Service\+::token\+Bag\+Received (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClientService_a020498b1249350f683341351e6dd59bf}\label{classClientService_a020498b1249350f683341351e6dd59bf} 
+\index{ClientService@{ClientService}!tokensChanged@{tokensChanged}}
+\index{tokensChanged@{tokensChanged}!ClientService@{ClientService}}
+\doxysubsubsection{\texorpdfstring{tokensChanged}{tokensChanged}}
+{\footnotesize\ttfamily void Client\+Service\+::tokens\+Changed (\begin{DoxyParamCaption}\item[{const QVector$<$ QString $>$ \&}]{new\+Tokens }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{clientservice_8h}{clientservice.\+h}}\item 
+source/\mbox{\hyperlink{clientservice_8cpp}{clientservice.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,121 @@
+\doxysection{tile\+Storage.\+cpp}
+\hypertarget{tileStorage_8cpp_source}{}\label{tileStorage_8cpp_source}\index{source/tileStorage.cpp@{source/tileStorage.cpp}}
+\mbox{\hyperlink{tileStorage_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tileStorage_8h}{tileStorage.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <QFile>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QJsonArray>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QJsonDocument>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QJsonObject>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <QStringList>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <stdexcept>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00010}\mbox{\hyperlink{classTileStorage_aa53561cf9c9ce1ba343de50fd9b1e2e3}{00010}}\ \mbox{\hyperlink{classTileStorage_aa53561cf9c9ce1ba343de50fd9b1e2e3}{TileStorage::TileStorage}}(\textcolor{keyword}{const}\ QString\ \&jsonFilePath,}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00011}00011\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ QString\ \&parseType)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00013}00013\ \ \ \textcolor{keywordflow}{if}\ (parseType\ ==\ \textcolor{stringliteral}{"{}allTiles"{}})\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00014}00014\ \ \ \ \ \mbox{\hyperlink{classTileStorage_a17af0ae1b399290b8c41db0ed80f92a4}{parseAllTilesFromJson}}(jsonFilePath);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00015}00015\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00016}00016\ \ \ \ \ \mbox{\hyperlink{classTileStorage_ac0e1bf3ffd3639bdcae1760d078151d3}{parseStartingTilesFromJson}}(jsonFilePath);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00017}00017\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00018}00018\ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00019}00019\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00020}\mbox{\hyperlink{classTileStorage_a17af0ae1b399290b8c41db0ed80f92a4}{00020}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileStorage_a17af0ae1b399290b8c41db0ed80f92a4}{TileStorage::parseAllTilesFromJson}}(\textcolor{keyword}{const}\ QString\ \&jsonFilePath)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00022}00022\ \ \ QFile\ file(jsonFilePath);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00024}00024\ \ \ \textcolor{keywordflow}{if}\ (!file.open(QIODevice::ReadOnly\ |\ QIODevice::Text))\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00025}00025\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Error:\ Could\ not\ open\ JSON\ file!"{}});}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00026}00026\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00028}00028\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromJson(file.readAll());}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00029}00029\ \ \ file.close();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00031}00031\ \ \ \textcolor{keywordflow}{if}\ (!doc.isObject())\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00032}00032\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Error:\ JSON\ file\ format\ is\ invalid!"{}});}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00033}00033\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00034}00034\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00035}00035\ \ \ QJsonObject\ root\ =\ doc.object();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00037}00037\ \ \ QJsonArray\ allTilesArray\ =\ root.value(\textcolor{stringliteral}{"{}allTiles"{}}).toArray();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00038}00038\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QJsonValue\ \&tileValue\ :\ allTilesArray)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00039}00039\ \ \ \ \ QJsonObject\ tileObj\ =\ tileValue.toObject();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00040}00040\ \ \ \ \ \textcolor{keywordtype}{int}\ tileNumber\ =\ tileObj.value(\textcolor{stringliteral}{"{}tileNum"{}}).toString().toInt();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00042}00042\ \ \ \ \ QStringList\ habitatsList\ =}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00043}00043\ \ \ \ \ \ \ \ \ tileObj.value(\textcolor{stringliteral}{"{}habitats"{}}).toVariant().toStringList();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00044}00044\ \ \ \ \ QVector<QString>\ habitats;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00045}00045\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&habitat\ :\ habitatsList)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00046}00046\ \ \ \ \ \ \ habitats.push\_back(habitat);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00047}00047\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00048}00048\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00049}00049\ \ \ \ \ QStringList\ wildlifeList\ =}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00050}00050\ \ \ \ \ \ \ \ \ tileObj.value(\textcolor{stringliteral}{"{}wildlife"{}}).toVariant().toStringList();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00051}00051\ \ \ \ \ QVector<QString>\ wildlife;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00052}00052\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&animal\ :\ wildlifeList)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00053}00053\ \ \ \ \ \ \ wildlife.push\_back(animal);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00054}00054\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00056}00056\ \ \ \ \ \textcolor{keywordtype}{int}\ rotation\ =\ tileObj.value(\textcolor{stringliteral}{"{}rotation"{}}).toInt();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00058}00058\ \ \ \ \ \mbox{\hyperlink{classTile}{Tile}}\ tile(tileNumber,\ habitats,\ wildlife,\ rotation);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00059}00059\ \ \ \ \ m\_allTiles.push\_back(tile);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00060}00060\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00061}00061\ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00063}\mbox{\hyperlink{classTileStorage_ac0e1bf3ffd3639bdcae1760d078151d3}{00063}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileStorage_ac0e1bf3ffd3639bdcae1760d078151d3}{TileStorage::parseStartingTilesFromJson}}(\textcolor{keyword}{const}\ QString\ \&jsonFilePath)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00064}00064\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00065}00065\ \ \ QFile\ file(jsonFilePath);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00066}00066\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00067}00067\ \ \ \textcolor{keywordflow}{if}\ (!file.open(QIODevice::ReadOnly\ |\ QIODevice::Text))\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00068}00068\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Error:\ Could\ not\ open\ JSON\ file!"{}});}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00069}00069\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00070}00070\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00071}00071\ \ \ QJsonDocument\ doc\ =\ QJsonDocument::fromJson(file.readAll());}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00072}00072\ \ \ file.close();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00073}00073\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00074}00074\ \ \ \textcolor{keywordflow}{if}\ (!doc.isObject())\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00075}00075\ \ \ \ \ \textcolor{keywordflow}{throw}\ std::runtime\_error(\textcolor{stringliteral}{"{}Error:\ JSON\ file\ format\ is\ invalid!"{}});}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00076}00076\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00078}00078\ \ \ QJsonObject\ root\ =\ doc.object();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00080}00080\ \ \ QJsonArray\ startingTilesArray\ =\ root.value(\textcolor{stringliteral}{"{}startingTiles"{}}).toArray();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00081}00081\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QJsonValue\ \&rowValue\ :\ startingTilesArray)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00082}00082\ \ \ \ \ QVector<Tile>\ row;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00083}00083\ \ \ \ \ QJsonArray\ rowArray\ =\ rowValue.toArray();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00084}00084\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QJsonValue\ \&tileValue\ :\ rowArray)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00085}00085\ \ \ \ \ \ \ QJsonObject\ tileObj\ =\ tileValue.toObject();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00086}00086\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ tileNumber\ =\ tileObj.value(\textcolor{stringliteral}{"{}tileNum"{}}).toString().toInt();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00087}00087\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00088}00088\ \ \ \ \ \ \ QStringList\ habitatsList\ =}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00089}00089\ \ \ \ \ \ \ \ \ \ \ tileObj.value(\textcolor{stringliteral}{"{}habitats"{}}).toVariant().toStringList();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00090}00090\ \ \ \ \ \ \ QVector<QString>\ habitats;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00091}00091\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&habitat\ :\ habitatsList)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00092}00092\ \ \ \ \ \ \ \ \ habitats.push\_back(habitat);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00093}00093\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00095}00095\ \ \ \ \ \ \ QStringList\ wildlifeList\ =}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00096}00096\ \ \ \ \ \ \ \ \ \ \ tileObj.value(\textcolor{stringliteral}{"{}wildlife"{}}).toVariant().toStringList();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00097}00097\ \ \ \ \ \ \ QVector<QString>\ wildlife;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00098}00098\ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&animal\ :\ wildlifeList)\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00099}00099\ \ \ \ \ \ \ \ \ wildlife.push\_back(animal);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00100}00100\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00102}00102\ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ rotation\ =\ tileObj.value(\textcolor{stringliteral}{"{}rotation"{}}).toInt();}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00103}00103\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00104}00104\ \ \ \ \ \ \ \mbox{\hyperlink{classTile}{Tile}}\ tile(tileNumber,\ habitats,\ wildlife,\ rotation);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00105}00105\ \ \ \ \ \ \ row.push\_back(tile);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00106}00106\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00107}00107\ \ \ \ \ m\_startingTiles.push\_back(row);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00108}00108\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00109}00109\ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00110}00110\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00111}\mbox{\hyperlink{classTileStorage_ad3363ddd04bf7a85eb56d34d73a17697}{00111}}\ \textcolor{keyword}{const}\ QVector<Tile>\ \&\mbox{\hyperlink{classTileStorage_ad3363ddd04bf7a85eb56d34d73a17697}{TileStorage::allTiles}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_allTiles;\ \}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00112}00112\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00113}\mbox{\hyperlink{classTileStorage_a78c52e76a219c4a95b15aeb7cb943a89}{00113}}\ \textcolor{keyword}{const}\ QVector<QVector<Tile>>\ \&\mbox{\hyperlink{classTileStorage_a78c52e76a219c4a95b15aeb7cb943a89}{TileStorage::startingTiles}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00114}00114\ \ \ \textcolor{keywordflow}{return}\ m\_startingTiles;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8cpp_source_l00115}00115\ \}}
+
+\end{DoxyCode}

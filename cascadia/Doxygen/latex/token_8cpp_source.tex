@@ -1,0 +1,74 @@
+\doxysection{token.\+cpp}
+\hypertarget{token_8cpp_source}{}\label{token_8cpp_source}\index{source/token.cpp@{source/token.cpp}}
+\mbox{\hyperlink{token_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{token_8h}{token.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ <QBuffer>}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00004}00004\ \textcolor{preprocessor}{\#include\ <QGraphicsScene>}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QGraphicsSceneMouseEvent>}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00007}\mbox{\hyperlink{classToken_aa3c5868ba4115f3189df6b2ac5b36f39}{00007}}\ \mbox{\hyperlink{classToken_aa3c5868ba4115f3189df6b2ac5b36f39}{Token::Token}}()\ \{\}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00008}00008\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00009}\mbox{\hyperlink{classToken_a89dfe6e7c27cd80336eebb0c59889c92}{00009}}\ \mbox{\hyperlink{classToken_aa3c5868ba4115f3189df6b2ac5b36f39}{Token::Token}}(\textcolor{keywordtype}{int}\ i)\ :\ index(i)\ \{}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00011}00011\ \ \ radius\ =\ 25.0f;}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00012}00012\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00013}00013\ \ \ setRect(-\/radius,\ -\/radius,\ 2\ *\ radius,\ 2\ *\ radius);}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00014}00014\ \ \ setPen(QPen(Qt::black));}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00016}00016\ \ \ initPixmap();}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00017}00017\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00019}\mbox{\hyperlink{classToken_a54fef150043ce00b47899434fe25c844}{00019}}\ QVariant\ \mbox{\hyperlink{classToken_a54fef150043ce00b47899434fe25c844}{Token::toVariant}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00021}00021\ \ \ QVariantMap\ map;}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00023}00023\ \ \ map.insert(\textcolor{stringliteral}{"{}index"{}},\ index);}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00024}00024\ \ \ map.insert(\textcolor{stringliteral}{"{}radius"{}},\ radius);}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00026}00026\ \ \ \textcolor{keywordflow}{return}\ map;}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00027}00027\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00028}00028\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00029}\mbox{\hyperlink{classToken_a4a73bb1ceb42ea6c6ce4ef27df2b76a8}{00029}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a4a73bb1ceb42ea6c6ce4ef27df2b76a8}{Token::fromVariant}}(\textcolor{keyword}{const}\ QVariant\ \&variant)\ \{}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00031}00031\ \ \ QVariantMap\ map\ =\ variant.toMap();}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00032}00032\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00033}00033\ \ \ index\ =\ map.value(\textcolor{stringliteral}{"{}index"{}}).toInt();}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00034}00034\ \ \ radius\ =\ map.value(\textcolor{stringliteral}{"{}radius"{}}).toDouble();}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00035}00035\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00036}00036\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00037}00037\ \textcolor{keywordtype}{void}\ Token::initPixmap()\ \{\ pixmapItem\ =\ \textcolor{keyword}{new}\ QGraphicsPixmapItem(\textcolor{keyword}{this});\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00039}\mbox{\hyperlink{classToken_a9e147fc0257b82eb8c0f350d10a6cc01}{00039}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a9e147fc0257b82eb8c0f350d10a6cc01}{Token::drawToken}}(QGraphicsScene\ *scene)\ \{}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00040}00040\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00041}00041\ \ \ \textcolor{keywordtype}{float}\ xOffset\ =\ scene-\/>width()\ /\ 2\ +\ scene-\/>width()\ /\ 5\ -\/\ 100;}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00042}00042\ \ \ \textcolor{keywordtype}{float}\ yOffset\ =\ scene-\/>height()\ /\ 6\ *\ index\ +\ scene-\/>height()\ /\ 4;}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00044}00044\ \ \ setPos(xOffset,\ yOffset);}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00045}00045\ \ \ scene-\/>addItem(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00046}00046\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00048}\mbox{\hyperlink{classToken_a1269ea73b99420cfaec2560362571c5b}{00048}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a1269ea73b99420cfaec2560362571c5b}{Token::displayTokenImage}}(\textcolor{keyword}{const}\ QString\ \&animal)\ \{}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00049}00049\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00050}00050\ \ \ QString\ fileName\ =\ \mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{animal}}\ +\ \textcolor{stringliteral}{"{}.png"{}};}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00051}00051\ \ \ \mbox{\hyperlink{classToken_a9d144d8f58c64a6693b141188220285a}{setAnimal}}(\mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{animal}});}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00052}00052\ \ \ currentImage\ =\ QPixmap(\textcolor{stringliteral}{"{}:/resources/tokens/"{}}\ +\ fileName);}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00053}00053\ \ \ pixmapItem-\/>setPixmap(currentImage.scaled(2\ *\ radius,\ 2\ *\ radius));}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00054}00054\ \ \ pixmapItem-\/>setPos(-\/radius,\ -\/radius);}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00055}00055\ \ \ update();}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00056}00056\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00058}\mbox{\hyperlink{classToken_a8223f8019b2947177931e6f7fa27f228}{00058}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a8223f8019b2947177931e6f7fa27f228}{Token::mousePressEvent}}(QGraphicsSceneMouseEvent\ *event)\ \{}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00060}00060\ \ \ QGraphicsEllipseItem::mousePressEvent(event);}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00061}00061\ \ \ emit\ \mbox{\hyperlink{classToken_a2d895dbc8bd77dd80dae05185429f6f6}{tokenClicked}}(\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00062}00062\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00063}00063\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00064}\mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{00064}}\ QString\ \mbox{\hyperlink{classToken_ab4d2271d666a7dc3e6b8def70a96cf1e}{Token::animal}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_animal;\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00066}\mbox{\hyperlink{classToken_a9d144d8f58c64a6693b141188220285a}{00066}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classToken_a9d144d8f58c64a6693b141188220285a}{Token::setAnimal}}(\textcolor{keyword}{const}\ QString\ \&newAnimal)\ \{\ m\_animal\ =\ newAnimal;\ \}}
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00067}00067\ }
+\DoxyCodeLine{\Hypertarget{token_8cpp_source_l00068}\mbox{\hyperlink{classToken_a6246adb9e44a086fc004d6bd4d34b3f4}{00068}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classToken_a6246adb9e44a086fc004d6bd4d34b3f4}{Token::getIndex}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ index;\ \}}
+
+\end{DoxyCode}

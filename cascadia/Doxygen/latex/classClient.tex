@@ -1,0 +1,198 @@
+\doxysection{Client Class Reference}
+\hypertarget{classClient}{}\label{classClient}\index{Client@{Client}}
+
+
+{\ttfamily \#include $<$client.\+h$>$}
+
+
+
+Inheritance diagram for Client\+:
+% FIG 0
+
+
+Collaboration diagram for Client\+:
+% FIG 1
+\doxysubsubsection*{Public Slots}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classClient_a67f1b92bf585b42250b6429a38804084}{on\+\_\+connect\+Client}} ()
+\item 
+void \mbox{\hyperlink{classClient_ab6cf1b1ae0bd8afafa019c0702b917fe}{on\+\_\+disconnect\+Client}} ()
+\item 
+void \mbox{\hyperlink{classClient_aac1e8c55bff50e973041b4fab0bfd55f}{on\+\_\+disconnected\+From\+Server}} ()
+\item 
+void \mbox{\hyperlink{classClient_a20a08acad1e9908c38e3ea09a5be6d1f}{on\+\_\+ready\+Read}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classClient_a9ce3a42731df631923c830cad7fdd3a9}{client\+Connected}} ()
+\item 
+void \mbox{\hyperlink{classClient_ad72fed0d7b7c7e0695186decaa191c7c}{client\+Disconnected}} ()
+\item 
+void \mbox{\hyperlink{classClient_af7c36a0583fe7e886278ef369bd8b19e}{message\+Received}} (QByte\+Array data)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classClient_a44a86c4ae01fab2e6c5d136bafc74717}{Client}} (QString ip\+Address, quint16 port, QString username, QObject \texorpdfstring{$\ast$}{*}parent=nullptr)
+\item 
+\mbox{\hyperlink{classClient_a840e519ca781888cbd54181572ebe3a7}{\texorpdfstring{$\sim$}{\string~}\+Client}} ()
+\item 
+void \mbox{\hyperlink{classClient_a288256d4752a558bbaeb5923b5764f31}{send\+Message}} (const QString \&message)
+\item 
+void \mbox{\hyperlink{classClient_abd313c6193f2193c431bbf4363aff390}{set\+Username}} (const QString \&username)
+\item 
+QTcp\+Socket \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classClient_aec6c15beb2e577fe25bd6340cc9ceba5}{get\+Socket}} ()
+\item 
+QString \mbox{\hyperlink{classClient_a1cfea2e8c84b4029d34ed2e451e91b3b}{get\+Username}} () const
+\item 
+bool \mbox{\hyperlink{classClient_adb70f8af5f71b5e09c4a0a8f6da3912c}{is\+Connected}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{client_8h_source_l00008}{8}} of file \mbox{\hyperlink{client_8h_source}{client.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classClient_a44a86c4ae01fab2e6c5d136bafc74717}\label{classClient_a44a86c4ae01fab2e6c5d136bafc74717} 
+\index{Client@{Client}!Client@{Client}}
+\index{Client@{Client}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{Client()}{Client()}}
+{\footnotesize\ttfamily Client\+::\+Client (\begin{DoxyParamCaption}\item[{QString}]{ip\+Address,  }\item[{quint16}]{port,  }\item[{QString}]{username,  }\item[{QObject \texorpdfstring{$\ast$}{*}}]{parent = {\ttfamily nullptr} }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00007}{7}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_a840e519ca781888cbd54181572ebe3a7}\label{classClient_a840e519ca781888cbd54181572ebe3a7} 
+\index{Client@{Client}!````~Client@{\texorpdfstring{$\sim$}{\string~}Client}}
+\index{````~Client@{\texorpdfstring{$\sim$}{\string~}Client}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Client()}{\string~Client()}}
+{\footnotesize\ttfamily Client\+::\texorpdfstring{$\sim$}{\string~}\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00020}{20}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classClient_a9ce3a42731df631923c830cad7fdd3a9}\label{classClient_a9ce3a42731df631923c830cad7fdd3a9} 
+\index{Client@{Client}!clientConnected@{clientConnected}}
+\index{clientConnected@{clientConnected}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{clientConnected}{clientConnected}}
+{\footnotesize\ttfamily void Client\+::client\+Connected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClient_ad72fed0d7b7c7e0695186decaa191c7c}\label{classClient_ad72fed0d7b7c7e0695186decaa191c7c} 
+\index{Client@{Client}!clientDisconnected@{clientDisconnected}}
+\index{clientDisconnected@{clientDisconnected}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{clientDisconnected}{clientDisconnected}}
+{\footnotesize\ttfamily void Client\+::client\+Disconnected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClient_aec6c15beb2e577fe25bd6340cc9ceba5}\label{classClient_aec6c15beb2e577fe25bd6340cc9ceba5} 
+\index{Client@{Client}!getSocket@{getSocket}}
+\index{getSocket@{getSocket}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{getSocket()}{getSocket()}}
+{\footnotesize\ttfamily QTcp\+Socket \texorpdfstring{$\ast$}{*} Client\+::get\+Socket (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00114}{114}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_a1cfea2e8c84b4029d34ed2e451e91b3b}\label{classClient_a1cfea2e8c84b4029d34ed2e451e91b3b} 
+\index{Client@{Client}!getUsername@{getUsername}}
+\index{getUsername@{getUsername}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{getUsername()}{getUsername()}}
+{\footnotesize\ttfamily QString Client\+::get\+Username (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00116}{116}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_adb70f8af5f71b5e09c4a0a8f6da3912c}\label{classClient_adb70f8af5f71b5e09c4a0a8f6da3912c} 
+\index{Client@{Client}!isConnected@{isConnected}}
+\index{isConnected@{isConnected}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{isConnected()}{isConnected()}}
+{\footnotesize\ttfamily bool Client\+::is\+Connected (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00118}{118}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_af7c36a0583fe7e886278ef369bd8b19e}\label{classClient_af7c36a0583fe7e886278ef369bd8b19e} 
+\index{Client@{Client}!messageReceived@{messageReceived}}
+\index{messageReceived@{messageReceived}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{messageReceived}{messageReceived}}
+{\footnotesize\ttfamily void Client\+::message\+Received (\begin{DoxyParamCaption}\item[{QByte\+Array}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classClient_a67f1b92bf585b42250b6429a38804084}\label{classClient_a67f1b92bf585b42250b6429a38804084} 
+\index{Client@{Client}!on\_connectClient@{on\_connectClient}}
+\index{on\_connectClient@{on\_connectClient}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{on\_connectClient}{on\_connectClient}}
+{\footnotesize\ttfamily void Client\+::on\+\_\+connect\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00043}{43}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_ab6cf1b1ae0bd8afafa019c0702b917fe}\label{classClient_ab6cf1b1ae0bd8afafa019c0702b917fe} 
+\index{Client@{Client}!on\_disconnectClient@{on\_disconnectClient}}
+\index{on\_disconnectClient@{on\_disconnectClient}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{on\_disconnectClient}{on\_disconnectClient}}
+{\footnotesize\ttfamily void Client\+::on\+\_\+disconnect\+Client (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00084}{84}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_aac1e8c55bff50e973041b4fab0bfd55f}\label{classClient_aac1e8c55bff50e973041b4fab0bfd55f} 
+\index{Client@{Client}!on\_disconnectedFromServer@{on\_disconnectedFromServer}}
+\index{on\_disconnectedFromServer@{on\_disconnectedFromServer}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{on\_disconnectedFromServer}{on\_disconnectedFromServer}}
+{\footnotesize\ttfamily void Client\+::on\+\_\+disconnected\+From\+Server (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00106}{106}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_a20a08acad1e9908c38e3ea09a5be6d1f}\label{classClient_a20a08acad1e9908c38e3ea09a5be6d1f} 
+\index{Client@{Client}!on\_readyRead@{on\_readyRead}}
+\index{on\_readyRead@{on\_readyRead}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{on\_readyRead}{on\_readyRead}}
+{\footnotesize\ttfamily void Client\+::on\+\_\+ready\+Read (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [slot]}}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00064}{64}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_a288256d4752a558bbaeb5923b5764f31}\label{classClient_a288256d4752a558bbaeb5923b5764f31} 
+\index{Client@{Client}!sendMessage@{sendMessage}}
+\index{sendMessage@{sendMessage}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{sendMessage()}{sendMessage()}}
+{\footnotesize\ttfamily void Client\+::send\+Message (\begin{DoxyParamCaption}\item[{const QString \&}]{message }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00027}{27}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+\Hypertarget{classClient_abd313c6193f2193c431bbf4363aff390}\label{classClient_abd313c6193f2193c431bbf4363aff390} 
+\index{Client@{Client}!setUsername@{setUsername}}
+\index{setUsername@{setUsername}!Client@{Client}}
+\doxysubsubsection{\texorpdfstring{setUsername()}{setUsername()}}
+{\footnotesize\ttfamily void Client\+::set\+Username (\begin{DoxyParamCaption}\item[{const QString \&}]{username }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{client_8cpp_source_l00041}{41}} of file \mbox{\hyperlink{client_8cpp_source}{client.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+network/\mbox{\hyperlink{client_8h}{client.\+h}}\item 
+network/\mbox{\hyperlink{client_8cpp}{client.\+cpp}}\end{DoxyCompactItemize}

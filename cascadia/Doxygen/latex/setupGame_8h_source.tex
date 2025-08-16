@@ -1,0 +1,45 @@
+\doxysection{setup\+Game.\+h}
+\hypertarget{setupGame_8h_source}{}\label{setupGame_8h_source}\index{source/setupGame.h@{source/setupGame.h}}
+\mbox{\hyperlink{setupGame_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ SETUPGAME\_H}}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ SETUPGAME\_H}}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile_8h}{tile.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00007}\mbox{\hyperlink{classSetupGame}{00007}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSetupGame}{SetupGame}}\ \{}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00008}00008\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00009}00009\ \ \ \mbox{\hyperlink{classSetupGame}{SetupGame}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{numOfPlayers}},\ QVector<QString>\ \&\mbox{\hyperlink{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9}{playerNames}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00010}00010\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00011}00011\ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{numOfPlayers}}();}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00012}00012\ \ \ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a055b13a0c02af5c4d195ac2b7cd4fae9}{playerNames}}();}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00013}00013\ \ \ std::map<QString,\ int>\ \mbox{\hyperlink{classSetupGame_aac4c143fd301b827f90d37bb53d93d03}{tokenNumbers}}();}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00014}00014\ \ \ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{allTiles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00015}00015\ \ \ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00016}00016\ \ \ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a787d178e5838c7c1051e6abb52a2b170}{currentTiles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00017}00017\ \ \ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a2476b8d70f3a3b15b6e843f014d4a448}{currentTokens}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00019}00019\ \ \ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a9ab51e33c49c41b787d5cc0c992b9dea}{setupTiles}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{classSetupGame_ac1adf73dfa62b286ba36938acf61e849}{numOfPlayers}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00020}00020\ \ \ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a3f943890b2842111ffc8a9b9b63feee3}{setupTokens}}();}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00022}00022\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSetupGame_ab276017c05591fb50c3625e2c4725170}{shuffleTiles}}(QVector<Tile>\ \&data);}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00023}00023\ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSetupGame_a0837250d9ba56466ddd5f9748e82b95f}{shuffleTokens}}(QVector<QString>\ \&\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00024}00024\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00025}00025\ \ \ QVector<Tile>\ \mbox{\hyperlink{classSetupGame_a630aa484caeb0a5ee517dc45869c2388}{setupCurrentTiles}}(QVector<Tile>\ \&\mbox{\hyperlink{classSetupGame_a886b9aa263a46ef6b1735ab50d399ac5}{allTiles}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00026}00026\ \ \ QVector<QString>\ \mbox{\hyperlink{classSetupGame_a9806701ce24fd9fe44f798bd60e01a71}{setupCurrentTokens}}(QVector<QString>\ \&\mbox{\hyperlink{classSetupGame_a4e899e0ff44461c157f8bf78ce3bd99f}{allTokens}});}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00028}00028\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classSetupGame_a6d5b1f8707b0069edafc279a6b28e079}{checkIfAllTokensAreSame}}(QVector<QString>\ \&tokens)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00029}00029\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00030}00030\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00031}00031\ \ \ \textcolor{keywordtype}{int}\ m\_numOfPlayers;}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00032}00032\ \ \ QVector<QString>\ m\_playerNames;}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00033}00033\ \ \ QVector<Tile>\ m\_allTiles;}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00034}00034\ \ \ QVector<QString>\ m\_allTokens;}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00035}00035\ \ \ QVector<Tile>\ m\_currentTiles;}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00036}00036\ \ \ QVector<QString>\ m\_currentTokens;}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00037}00037\ \};}
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{setupGame_8h_source_l00039}00039\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SETUPGAME\_H}}
+
+\end{DoxyCode}

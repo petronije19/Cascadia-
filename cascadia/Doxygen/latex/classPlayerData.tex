@@ -1,0 +1,133 @@
+\doxysection{Player\+Data Class Reference}
+\hypertarget{classPlayerData}{}\label{classPlayerData}\index{PlayerData@{PlayerData}}
+
+
+{\ttfamily \#include $<$player\+Data.\+h$>$}
+
+
+
+Inheritance diagram for Player\+Data\+:
+% FIG 0
+
+
+Collaboration diagram for Player\+Data\+:
+% FIG 1
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19}{Player\+Data}} ()
+\item 
+\mbox{\hyperlink{classPlayerData_a8007ec955f6a5692db5d1fd7818aba48}{Player\+Data}} (int id, const QString \&name, const QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \&tiles)
+\item 
+int \mbox{\hyperlink{classPlayerData_a7455bb216ca79b2fcdaa82e3f358c1a7}{get\+Player\+Id}} () const
+\item 
+const QString \& \mbox{\hyperlink{classPlayerData_aeeff1e940a133fc5595d2ca9f3f4c1af}{get\+Player\+Name}} () const
+\item 
+const QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \& \mbox{\hyperlink{classPlayerData_a1cdfede15b3ecdb3317791d6faa21b0b}{get\+Central\+Tiles}} () const
+\item 
+QVariant \mbox{\hyperlink{classPlayerData_af4fd1cce73f358c140aae25a688bc689}{to\+Variant}} () const override
+\item 
+void \mbox{\hyperlink{classPlayerData_a4d75cf3b92a930f8da0d77997843543b}{from\+Variant}} (const QVariant \&variant) override
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classSerializable}{Serializable}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual \mbox{\hyperlink{classSerializable_a7a3c66ccf8a2a42ea7fb3c90b64ddda0}{\texorpdfstring{$\sim$}{\string~}\+Serializable}} ()=default
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{playerData_8h_source_l00011}{11}} of file \mbox{\hyperlink{playerData_8h_source}{player\+Data.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19}\label{classPlayerData_aaf3e4cbb80f8eb74f946fd858df68f19} 
+\index{PlayerData@{PlayerData}!PlayerData@{PlayerData}}
+\index{PlayerData@{PlayerData}!PlayerData@{PlayerData}}
+\doxysubsubsection{\texorpdfstring{PlayerData()}{PlayerData()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Player\+Data\+::\+Player\+Data (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{playerData_8cpp_source_l00003}{3}} of file \mbox{\hyperlink{playerData_8cpp_source}{player\+Data.\+cpp}}.
+
+\Hypertarget{classPlayerData_a8007ec955f6a5692db5d1fd7818aba48}\label{classPlayerData_a8007ec955f6a5692db5d1fd7818aba48} 
+\index{PlayerData@{PlayerData}!PlayerData@{PlayerData}}
+\index{PlayerData@{PlayerData}!PlayerData@{PlayerData}}
+\doxysubsubsection{\texorpdfstring{PlayerData()}{PlayerData()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Player\+Data\+::\+Player\+Data (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{const QString \&}]{name,  }\item[{const QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \&}]{tiles }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{playerData_8cpp_source_l00005}{5}} of file \mbox{\hyperlink{playerData_8cpp_source}{player\+Data.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPlayerData_a4d75cf3b92a930f8da0d77997843543b}\label{classPlayerData_a4d75cf3b92a930f8da0d77997843543b} 
+\index{PlayerData@{PlayerData}!fromVariant@{fromVariant}}
+\index{fromVariant@{fromVariant}!PlayerData@{PlayerData}}
+\doxysubsubsection{\texorpdfstring{fromVariant()}{fromVariant()}}
+{\footnotesize\ttfamily void Player\+Data\+::from\+Variant (\begin{DoxyParamCaption}\item[{const QVariant \&}]{variant }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_ad1e7714fe2132e1b68e68761e60ba706}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{playerData_8cpp_source_l00032}{32}} of file \mbox{\hyperlink{playerData_8cpp_source}{player\+Data.\+cpp}}.
+
+\Hypertarget{classPlayerData_a1cdfede15b3ecdb3317791d6faa21b0b}\label{classPlayerData_a1cdfede15b3ecdb3317791d6faa21b0b} 
+\index{PlayerData@{PlayerData}!getCentralTiles@{getCentralTiles}}
+\index{getCentralTiles@{getCentralTiles}!PlayerData@{PlayerData}}
+\doxysubsubsection{\texorpdfstring{getCentralTiles()}{getCentralTiles()}}
+{\footnotesize\ttfamily const QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \& Player\+Data\+::get\+Central\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{playerData_8cpp_source_l00013}{13}} of file \mbox{\hyperlink{playerData_8cpp_source}{player\+Data.\+cpp}}.
+
+\Hypertarget{classPlayerData_a7455bb216ca79b2fcdaa82e3f358c1a7}\label{classPlayerData_a7455bb216ca79b2fcdaa82e3f358c1a7} 
+\index{PlayerData@{PlayerData}!getPlayerId@{getPlayerId}}
+\index{getPlayerId@{getPlayerId}!PlayerData@{PlayerData}}
+\doxysubsubsection{\texorpdfstring{getPlayerId()}{getPlayerId()}}
+{\footnotesize\ttfamily int Player\+Data\+::get\+Player\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{playerData_8cpp_source_l00009}{9}} of file \mbox{\hyperlink{playerData_8cpp_source}{player\+Data.\+cpp}}.
+
+\Hypertarget{classPlayerData_aeeff1e940a133fc5595d2ca9f3f4c1af}\label{classPlayerData_aeeff1e940a133fc5595d2ca9f3f4c1af} 
+\index{PlayerData@{PlayerData}!getPlayerName@{getPlayerName}}
+\index{getPlayerName@{getPlayerName}!PlayerData@{PlayerData}}
+\doxysubsubsection{\texorpdfstring{getPlayerName()}{getPlayerName()}}
+{\footnotesize\ttfamily const QString \& Player\+Data\+::get\+Player\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{playerData_8cpp_source_l00011}{11}} of file \mbox{\hyperlink{playerData_8cpp_source}{player\+Data.\+cpp}}.
+
+\Hypertarget{classPlayerData_af4fd1cce73f358c140aae25a688bc689}\label{classPlayerData_af4fd1cce73f358c140aae25a688bc689} 
+\index{PlayerData@{PlayerData}!toVariant@{toVariant}}
+\index{toVariant@{toVariant}!PlayerData@{PlayerData}}
+\doxysubsubsection{\texorpdfstring{toVariant()}{toVariant()}}
+{\footnotesize\ttfamily QVariant Player\+Data\+::to\+Variant (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classSerializable_a31ba5de4f9fc89876ecc757e4a302062}{Serializable}}.
+
+
+
+Definition at line \mbox{\hyperlink{playerData_8cpp_source_l00017}{17}} of file \mbox{\hyperlink{playerData_8cpp_source}{player\+Data.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+common/\mbox{\hyperlink{playerData_8h}{player\+Data.\+h}}\item 
+common/\mbox{\hyperlink{playerData_8cpp}{player\+Data.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,280 @@
+\doxysection{Player Class Reference}
+\hypertarget{classPlayer}{}\label{classPlayer}\index{Player@{Player}}
+
+
+{\ttfamily \#include $<$player.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8}{Player}} ()
+\item 
+\mbox{\hyperlink{classPlayer_a4a8b7f689e924b15a9e6f9888983fb43}{Player}} (const \mbox{\hyperlink{classPlayer}{Player}} \&other)
+\item 
+\mbox{\hyperlink{classPlayer_a0e977931d11f68f5006f3a23f40d20fd}{Player}} (QString \mbox{\hyperlink{classPlayer_aec4d0f6273eee944f1bae9f8fb4317d6}{player\+Name}})
+\item 
+\mbox{\hyperlink{classPlayer_a0297bc436e53968853b233c779e77398}{Player}} (int id, const QString \&username, QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \&central\+Tiles\+List)
+\item 
+int \mbox{\hyperlink{classPlayer_a9e7b92477549465177f4c754b53aea73}{player\+Id}} () const
+\item 
+\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classPlayer_a149592f6358db5f9629970e81239168d}{hexagon\+Grid}} () const
+\item 
+QString \mbox{\hyperlink{classPlayer_aec4d0f6273eee944f1bae9f8fb4317d6}{player\+Name}} () const
+\item 
+int \mbox{\hyperlink{classPlayer_a408281844186b869c4d24c0e8b45044e}{pinecone\+Number}} () const
+\item 
+void \mbox{\hyperlink{classPlayer_a3623fae108f918534302e61f809f4503}{set\+Pinecone\+Number}} (int new\+Pinecone\+Number)
+\item 
+bool \mbox{\hyperlink{classPlayer_a2f7a68ad4b51b07ca50f8b073f3c2458}{pinecone\+Button\+Activated}} () const
+\item 
+void \mbox{\hyperlink{classPlayer_a121698c68035e818ebaa45d970778b15}{set\+Pinecone\+Button\+Activated}} (bool new\+Pinecone\+Button\+Activated)
+\item 
+std\+::map$<$ QString, int $>$ \mbox{\hyperlink{classPlayer_a525fdbb73d3633cc85de0d42d710813c}{animal\+Points}} () const
+\item 
+std\+::map$<$ QString, int $>$ \mbox{\hyperlink{classPlayer_ad5cce8831175fd91e05a88a2f91f8c3b}{habitat\+Scores}} () const
+\item 
+bool \mbox{\hyperlink{classPlayer_afdde41184efd4aa636d24fee31b22ce8}{my\+Turn}} () const
+\item 
+void \mbox{\hyperlink{classPlayer_a1a4a956abd8901874695a52ee7e89e42}{set\+My\+Turn}} (bool new\+My\+Turn)
+\item 
+QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \mbox{\hyperlink{classPlayer_a46fbbfc6853e14c785c725ccd81b8abc}{get\+Central\+Tiles}} ()
+\item 
+void \mbox{\hyperlink{classPlayer_acfcfaff39b3ff01df90107893968899d}{set\+Central\+Tiles}} (QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \&central\+Tiles\+List)
+\item 
+void \mbox{\hyperlink{classPlayer_a4ab26cc6c14944ce3cfe96c2f5c7358a}{set\+Hexagon\+Grid}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}new\+Hexagon\+Grid)
+\item 
+void \mbox{\hyperlink{classPlayer_aaf9dd937d7d95cfe222bda676add24aa}{calculate\+Score}} ()
+\item 
+void \mbox{\hyperlink{classPlayer_a10b22849178417b3c772ae449cf7c880}{set\+Player\+Id}} (int new\+Player\+Id)
+\item 
+int \mbox{\hyperlink{classPlayer_aa7089e8f004f302ddc1dfa19d1e5e661}{get\+Player\+Id}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{player_8h_source_l00009}{9}} of file \mbox{\hyperlink{player_8h_source}{player.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8}\label{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8} 
+\index{Player@{Player}!Player@{Player}}
+\index{Player@{Player}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{Player()}{Player()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily Player\+::\+Player (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00005}{5}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a4a8b7f689e924b15a9e6f9888983fb43}\label{classPlayer_a4a8b7f689e924b15a9e6f9888983fb43} 
+\index{Player@{Player}!Player@{Player}}
+\index{Player@{Player}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{Player()}{Player()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily Player\+::\+Player (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classPlayer}{Player}} \&}]{other }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00026}{26}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a0e977931d11f68f5006f3a23f40d20fd}\label{classPlayer_a0e977931d11f68f5006f3a23f40d20fd} 
+\index{Player@{Player}!Player@{Player}}
+\index{Player@{Player}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{Player()}{Player()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily Player\+::\+Player (\begin{DoxyParamCaption}\item[{QString}]{player\+Name }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00007}{7}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a0297bc436e53968853b233c779e77398}\label{classPlayer_a0297bc436e53968853b233c779e77398} 
+\index{Player@{Player}!Player@{Player}}
+\index{Player@{Player}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{Player()}{Player()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily Player\+::\+Player (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{const QString \&}]{username,  }\item[{QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \&}]{central\+Tiles\+List }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00014}{14}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classPlayer_a525fdbb73d3633cc85de0d42d710813c}\label{classPlayer_a525fdbb73d3633cc85de0d42d710813c} 
+\index{Player@{Player}!animalPoints@{animalPoints}}
+\index{animalPoints@{animalPoints}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{animalPoints()}{animalPoints()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, int $>$ Player\+::animal\+Points (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00052}{52}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_aaf9dd937d7d95cfe222bda676add24aa}\label{classPlayer_aaf9dd937d7d95cfe222bda676add24aa} 
+\index{Player@{Player}!calculateScore@{calculateScore}}
+\index{calculateScore@{calculateScore}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{calculateScore()}{calculateScore()}}
+{\footnotesize\ttfamily void Player\+::calculate\+Score (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00093}{93}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a46fbbfc6853e14c785c725ccd81b8abc}\label{classPlayer_a46fbbfc6853e14c785c725ccd81b8abc} 
+\index{Player@{Player}!getCentralTiles@{getCentralTiles}}
+\index{getCentralTiles@{getCentralTiles}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{getCentralTiles()}{getCentralTiles()}}
+{\footnotesize\ttfamily QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ Player\+::get\+Central\+Tiles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00060}{60}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_aa7089e8f004f302ddc1dfa19d1e5e661}\label{classPlayer_aa7089e8f004f302ddc1dfa19d1e5e661} 
+\index{Player@{Player}!getPlayerId@{getPlayerId}}
+\index{getPlayerId@{getPlayerId}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{getPlayerId()}{getPlayerId()}}
+{\footnotesize\ttfamily int Player\+::get\+Player\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00102}{102}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_ad5cce8831175fd91e05a88a2f91f8c3b}\label{classPlayer_ad5cce8831175fd91e05a88a2f91f8c3b} 
+\index{Player@{Player}!habitatScores@{habitatScores}}
+\index{habitatScores@{habitatScores}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{habitatScores()}{habitatScores()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, int $>$ Player\+::habitat\+Scores (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00054}{54}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a149592f6358db5f9629970e81239168d}\label{classPlayer_a149592f6358db5f9629970e81239168d} 
+\index{Player@{Player}!hexagonGrid@{hexagonGrid}}
+\index{hexagonGrid@{hexagonGrid}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{hexagonGrid()}{hexagonGrid()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*} Player\+::hexagon\+Grid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00034}{34}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_afdde41184efd4aa636d24fee31b22ce8}\label{classPlayer_afdde41184efd4aa636d24fee31b22ce8} 
+\index{Player@{Player}!myTurn@{myTurn}}
+\index{myTurn@{myTurn}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{myTurn()}{myTurn()}}
+{\footnotesize\ttfamily bool Player\+::my\+Turn (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00056}{56}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a2f7a68ad4b51b07ca50f8b073f3c2458}\label{classPlayer_a2f7a68ad4b51b07ca50f8b073f3c2458} 
+\index{Player@{Player}!pineconeButtonActivated@{pineconeButtonActivated}}
+\index{pineconeButtonActivated@{pineconeButtonActivated}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{pineconeButtonActivated()}{pineconeButtonActivated()}}
+{\footnotesize\ttfamily bool Player\+::pinecone\+Button\+Activated (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00044}{44}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a408281844186b869c4d24c0e8b45044e}\label{classPlayer_a408281844186b869c4d24c0e8b45044e} 
+\index{Player@{Player}!pineconeNumber@{pineconeNumber}}
+\index{pineconeNumber@{pineconeNumber}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{pineconeNumber()}{pineconeNumber()}}
+{\footnotesize\ttfamily int Player\+::pinecone\+Number (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00038}{38}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a9e7b92477549465177f4c754b53aea73}\label{classPlayer_a9e7b92477549465177f4c754b53aea73} 
+\index{Player@{Player}!playerId@{playerId}}
+\index{playerId@{playerId}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{playerId()}{playerId()}}
+{\footnotesize\ttfamily int Player\+::player\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00032}{32}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_aec4d0f6273eee944f1bae9f8fb4317d6}\label{classPlayer_aec4d0f6273eee944f1bae9f8fb4317d6} 
+\index{Player@{Player}!playerName@{playerName}}
+\index{playerName@{playerName}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{playerName()}{playerName()}}
+{\footnotesize\ttfamily QString Player\+::player\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00036}{36}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_acfcfaff39b3ff01df90107893968899d}\label{classPlayer_acfcfaff39b3ff01df90107893968899d} 
+\index{Player@{Player}!setCentralTiles@{setCentralTiles}}
+\index{setCentralTiles@{setCentralTiles}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{setCentralTiles()}{setCentralTiles()}}
+{\footnotesize\ttfamily void Player\+::set\+Central\+Tiles (\begin{DoxyParamCaption}\item[{QVector$<$ \mbox{\hyperlink{classTileData}{Tile\+Data}} $>$ \&}]{central\+Tiles\+List }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00078}{78}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a4ab26cc6c14944ce3cfe96c2f5c7358a}\label{classPlayer_a4ab26cc6c14944ce3cfe96c2f5c7358a} 
+\index{Player@{Player}!setHexagonGrid@{setHexagonGrid}}
+\index{setHexagonGrid@{setHexagonGrid}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{setHexagonGrid()}{setHexagonGrid()}}
+{\footnotesize\ttfamily void Player\+::set\+Hexagon\+Grid (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{new\+Hexagon\+Grid }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00089}{89}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a1a4a956abd8901874695a52ee7e89e42}\label{classPlayer_a1a4a956abd8901874695a52ee7e89e42} 
+\index{Player@{Player}!setMyTurn@{setMyTurn}}
+\index{setMyTurn@{setMyTurn}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{setMyTurn()}{setMyTurn()}}
+{\footnotesize\ttfamily void Player\+::set\+My\+Turn (\begin{DoxyParamCaption}\item[{bool}]{new\+My\+Turn }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00058}{58}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a121698c68035e818ebaa45d970778b15}\label{classPlayer_a121698c68035e818ebaa45d970778b15} 
+\index{Player@{Player}!setPineconeButtonActivated@{setPineconeButtonActivated}}
+\index{setPineconeButtonActivated@{setPineconeButtonActivated}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{setPineconeButtonActivated()}{setPineconeButtonActivated()}}
+{\footnotesize\ttfamily void Player\+::set\+Pinecone\+Button\+Activated (\begin{DoxyParamCaption}\item[{bool}]{new\+Pinecone\+Button\+Activated }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00048}{48}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a3623fae108f918534302e61f809f4503}\label{classPlayer_a3623fae108f918534302e61f809f4503} 
+\index{Player@{Player}!setPineconeNumber@{setPineconeNumber}}
+\index{setPineconeNumber@{setPineconeNumber}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{setPineconeNumber()}{setPineconeNumber()}}
+{\footnotesize\ttfamily void Player\+::set\+Pinecone\+Number (\begin{DoxyParamCaption}\item[{int}]{new\+Pinecone\+Number }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00040}{40}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+\Hypertarget{classPlayer_a10b22849178417b3c772ae449cf7c880}\label{classPlayer_a10b22849178417b3c772ae449cf7c880} 
+\index{Player@{Player}!setPlayerId@{setPlayerId}}
+\index{setPlayerId@{setPlayerId}!Player@{Player}}
+\doxysubsubsection{\texorpdfstring{setPlayerId()}{setPlayerId()}}
+{\footnotesize\ttfamily void Player\+::set\+Player\+Id (\begin{DoxyParamCaption}\item[{int}]{new\+Player\+Id }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{player_8cpp_source_l00100}{100}} of file \mbox{\hyperlink{player_8cpp_source}{player.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{player_8h}{player.\+h}}\item 
+source/\mbox{\hyperlink{player_8cpp}{player.\+cpp}}\end{DoxyCompactItemize}

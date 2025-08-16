@@ -1,0 +1,392 @@
+\doxysection{lobby\+View.\+cpp}
+\hypertarget{lobbyView_8cpp_source}{}\label{lobbyView_8cpp_source}\index{source/lobbyView.cpp@{source/lobbyView.cpp}}
+\mbox{\hyperlink{lobbyView_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{lobbyView_8h}{lobbyView.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{mainwindow_8h}{mainwindow.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ <QDebug>}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00005}\mbox{\hyperlink{classLobbyView_a60b8f9b4f07003f63d8ecc025229fc12}{00005}}\ \mbox{\hyperlink{classLobbyView_a60b8f9b4f07003f63d8ecc025229fc12}{LobbyView::LobbyView}}(QWidget\ *parent)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00006}00006\ \ \ \ \ :\ parentWidget(dynamic\_cast<QWidget\ *>(parent))\ \{\}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00008}\mbox{\hyperlink{classLobbyView_a864ed0ad8861b580663b6179f88b894e}{00008}}\ \mbox{\hyperlink{classLobbyView_a864ed0ad8861b580663b6179f88b894e}{LobbyView::\string~LobbyView}}()\ \{\}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00010}\mbox{\hyperlink{classLobbyView_aa671e753827db2bdad7bcf3c2f39554d}{00010}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_aa671e753827db2bdad7bcf3c2f39554d}{LobbyView::renderHostView}}()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00012}00012\ \ \ \textcolor{keywordflow}{if}\ (!parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00013}00013\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00014}00014\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00015}00015\ \ \ QStackedWidget\ *currentWidget\ =\ \textcolor{keyword}{dynamic\_cast<}QStackedWidget\ *\textcolor{keyword}{>}(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00016}00016\ \ \ \ \ \ \ \textcolor{keyword}{dynamic\_cast<}QMainWindow\ *\textcolor{keyword}{>}(parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00017}00017\ \ \ \ \ \ \ \ \ \ \ -\/>findChild<QStackedWidget\ *>(\textcolor{stringliteral}{"{}stackedWidget"{}}));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00019}00019\ \ \ \textcolor{keywordflow}{if}\ (!currentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00020}00020\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00021}00021\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00022}00022\ \ \ currentWidget-\/>setCurrentIndex(3);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00024}00024\ \ \ QWidget\ *page\ =\ currentWidget-\/>widget(3);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00025}00025\ \ \ \textcolor{keywordflow}{if}\ (!page)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00026}00026\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00027}00027\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00028}00028\ \ \ \textcolor{keywordflow}{if}\ (page-\/>layout())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00029}00029\ \ \ \ \ QLayout\ *oldLayout\ =\ page-\/>layout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00030}00030\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00031}00031\ \ \ \ \ QLayoutItem\ *item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00032}00032\ \ \ \ \ \textcolor{keywordflow}{while}\ ((item\ =\ oldLayout-\/>takeAt(0))\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00033}00033\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (item-\/>widget())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00034}00034\ \ \ \ \ \ \ \ \ item-\/>widget()-\/>setParent(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00035}00035\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00036}00036\ \ \ \ \ \ \ \textcolor{keyword}{delete}\ item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00037}00037\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00038}00038\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00039}00039\ \ \ \ \ \textcolor{keyword}{delete}\ oldLayout;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00040}00040\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00041}00041\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00042}00042\ \ \ QVBoxLayout\ *VBLayout\ =\ \textcolor{keyword}{new}\ QVBoxLayout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00043}00043\ \ \ VBLayout-\/>setSpacing(7);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00044}00044\ \ \ VBLayout-\/>setContentsMargins(10,\ 10,\ 10,\ 10);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00045}00045\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00046}00046\ \ \ clientListWidget\ =\ \textcolor{keyword}{new}\ QListWidget();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00047}00047\ \ \ clientListWidget-\/>setSizePolicy(QSizePolicy::Expanding,}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00048}00048\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QSizePolicy::Expanding);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00049}00049\ \ \ clientListWidget-\/>setFixedSize(300,\ 250);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00050}00050\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00051}00051\ \ \ QColor\ color(QString(\textcolor{stringliteral}{"{}\#b05e27"{}}));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00052}00052\ \ \ \textcolor{comment}{//\ color\ =\ color.darker(120);}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00053}00053\ \ \ QString\ style\ =\ QString(\textcolor{stringliteral}{"{}QListWidget\ \{"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00054}00054\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ background-\/color:\ \%1;"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00055}00055\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ border:\ 4px\ solid\ \#333333;"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00056}00056\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ color:\ white;"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00057}00057\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ font-\/size:\ 16px;"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00058}00058\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\ \ \ font-\/weight:\ bold;"{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00059}00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}\}"{}})}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00060}00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ .arg(color.name());}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00061}00061\ \ \ clientListWidget-\/>setStyleSheet(style);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00062}00062\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00063}00063\ \ \ QHBoxLayout\ *HBLayout\ =\ \textcolor{keyword}{new}\ QHBoxLayout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00064}00064\ \ \ HBLayout-\/>addSpacerItem(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00065}00065\ \ \ \ \ \ \ \textcolor{keyword}{new}\ QSpacerItem(0,\ 0,\ QSizePolicy::Expanding,\ QSizePolicy::Minimum));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00066}00066\ \ \ HBLayout-\/>addWidget(clientListWidget);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00067}00067\ \ \ HBLayout-\/>addSpacerItem(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00068}00068\ \ \ \ \ \ \ \textcolor{keyword}{new}\ QSpacerItem(0,\ 0,\ QSizePolicy::Expanding,\ QSizePolicy::Minimum));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00069}00069\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00070}00070\ \ \ QLineEdit\ *ipField\ =}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00071}00071\ \ \ \ \ \ \ \textcolor{keyword}{new}\ QLineEdit(QString(\textcolor{stringliteral}{"{}IP\ Address:\ \%1"{}}).arg(m\_ipAddress));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00072}00072\ \ \ ipField-\/>setReadOnly(\textcolor{keyword}{true});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00073}00073\ \ \ ipField-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00074}00074\ \ \ ipField-\/>setStyleSheet(\textcolor{stringliteral}{"{}color:\ white;\ font-\/size:\ 14px;\ font-\/weight:\ bold;\ "{}}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00075}00075\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}background:\ transparent;\ border:\ none;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00076}00076\ \ \ ipField-\/>setContentsMargins(0,\ 0,\ 0,\ 0);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00078}00078\ \ \ VBLayout-\/>addWidget(ipField);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00079}00079\ \ \ VBLayout-\/>addItem(HBLayout);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00080}00080\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00081}00081\ \ \ QVector<QPushButton\ *>\ btns;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00082}00082\ \ \ QStringList\ buttonLabels\ =\ \{\textcolor{stringliteral}{"{}Start\ Game"{}},\ \textcolor{stringliteral}{"{}Back"{}}\};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00083}00083\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00084}00084\ \ \ \mbox{\hyperlink{classMainWindow}{MainWindow}}\ *mainWindow\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classMainWindow}{MainWindow}}\ *\textcolor{keyword}{>}(parentWidget);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00085}00085\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00086}00086\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&label\ :\ buttonLabels)\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00087}00087\ \ \ \ \ QPushButton\ *button\ =\ \textcolor{keyword}{new}\ QPushButton(label);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00088}00088\ \ \ \ \ button-\/>setFixedSize(200,\ 50);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00089}00089\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00090}00090\ \ \ \ \ QString\ buttonStyle\ =\ mainWindow-\/>\mbox{\hyperlink{classMainWindow_ab0a99a4b1645f1187bd4a92547312de2}{getButtonStyle}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00091}00091\ \ \ \ \ button-\/>setStyleSheet(buttonStyle);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00093}00093\ \ \ \ \ btns.append(button);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00094}00094\ \ \ \ \ VBLayout-\/>addWidget(button,\ 0,\ Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00095}00095\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00096}00096\ \ \ page-\/>setLayout(VBLayout);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00097}00097\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00098}00098\ \ \ QObject::connect(btns[0],\ \&QPushButton::clicked,\ \textcolor{keyword}{this},\ [\textcolor{keyword}{this}]()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00099}00099\ \ \ \ \ \mbox{\hyperlink{classLobbyView_a969d93226d4b534ca49c5a2f6a1b3998}{renderStartGameView}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00100}00100\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00101}00101\ \ \ \ \ \textcolor{comment}{//\ poslati\ signal\ controlleru\ da\ zapocne\ igru}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00102}00102\ \ \ \ \ emit\ \mbox{\hyperlink{classLobbyView_af16dc5a283925ea60621475f0199408a}{startMultiplayerGame}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00103}00103\ \ \ \});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00104}00104\ \ \ QObject::connect(btns[1],\ \&QPushButton::clicked,\ \textcolor{keyword}{this},}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00105}00105\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\mbox{\hyperlink{classLobbyView_a01a28612ddf8f5700fe3e8265ccb722d}{LobbyView::stopServerRequested}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00106}00106\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00107}00107\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00108}\mbox{\hyperlink{classLobbyView_a01a28612ddf8f5700fe3e8265ccb722d}{00108}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a01a28612ddf8f5700fe3e8265ccb722d}{LobbyView::stopServerRequested}}()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00109}00109\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00110}00110\ \ \ emit\ \mbox{\hyperlink{classLobbyView_a41c74338aefdd21a99fba99088a92fde}{stopServer}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00111}00111\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00112}00112\ \ \ \mbox{\hyperlink{classMainWindow}{MainWindow}}\ *mainWindow\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classMainWindow}{MainWindow}}\ *\textcolor{keyword}{>}(parentWidget);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00113}00113\ \ \ mainWindow-\/>\mbox{\hyperlink{classMainWindow_acfdcbca480a7afa01cf11cbbe235101e}{backToMainMenu}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00114}00114\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00115}00115\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00116}\mbox{\hyperlink{classLobbyView_abfd63a8039bcbfc9b1ec56d0e87cbe86}{00116}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_abfd63a8039bcbfc9b1ec56d0e87cbe86}{LobbyView::setIpAddress}}(\textcolor{keyword}{const}\ QString\ \&newIpAddress)\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00117}00117\ \ \ m\_ipAddress\ =\ newIpAddress;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00118}00118\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00119}00119\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00120}\mbox{\hyperlink{classLobbyView_a969d93226d4b534ca49c5a2f6a1b3998}{00120}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a969d93226d4b534ca49c5a2f6a1b3998}{LobbyView::renderStartGameView}}()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00121}00121\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00122}00122\ \ \ \textcolor{keywordflow}{if}\ (!parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00123}00123\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00124}00124\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00125}00125\ \ \ QStackedWidget\ *currentWidget\ =\ \textcolor{keyword}{dynamic\_cast<}QStackedWidget\ *\textcolor{keyword}{>}(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00126}00126\ \ \ \ \ \ \ \textcolor{keyword}{dynamic\_cast<}QMainWindow\ *\textcolor{keyword}{>}(parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00127}00127\ \ \ \ \ \ \ \ \ \ \ -\/>findChild<QStackedWidget\ *>(\textcolor{stringliteral}{"{}stackedWidget"{}}));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00128}00128\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00129}00129\ \ \ currentWidget-\/>setCurrentIndex(6);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00130}00130\ \ \ QWidget\ *page\ =\ currentWidget-\/>widget(6);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00131}00131\ \ \ \textcolor{keywordflow}{if}\ (!page)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00132}00132\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00133}00133\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00134}00134\ \ \ \textcolor{keywordflow}{if}\ (page-\/>layout())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00135}00135\ \ \ \ \ QLayout\ *oldLayout\ =\ page-\/>layout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00136}00136\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00137}00137\ \ \ \ \ QLayoutItem\ *item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00138}00138\ \ \ \ \ \textcolor{keywordflow}{while}\ ((item\ =\ oldLayout-\/>takeAt(0))\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00139}00139\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (item-\/>widget())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00140}00140\ \ \ \ \ \ \ \ \ item-\/>widget()-\/>setVisible(\textcolor{keyword}{false});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00141}00141\ \ \ \ \ \ \ \ \ item-\/>widget()-\/>setParent(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00142}00142\ \ \ \ \ \ \ \ \ item-\/>widget()-\/>deleteLater();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00143}00143\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00144}00144\ \ \ \ \ \ \ \textcolor{keyword}{delete}\ item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00145}00145\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00146}00146\ \ \ \ \ \textcolor{comment}{//\ oldLayout-\/>deleteLater();}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00147}00147\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00148}00148\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00149}00149\ \ \ \mbox{\hyperlink{classMainWindow}{MainWindow}}\ *mainWindow\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classMainWindow}{MainWindow}}\ *\textcolor{keyword}{>}(parentWidget);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00150}00150\ \ \ \textcolor{keywordflow}{if}\ (mainWindow)\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00151}00151\ \ \ \ \ \textcolor{keywordflow}{if}\ (mainWindow-\/>board)\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00152}00152\ \ \ \ \ \ \ mainWindow-\/>board\ =\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00153}00153\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00154}00154\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00155}00155\ \ \ \textcolor{comment}{//\ QObject::connect(backButton,\ \&QPushButton::clicked,\ mainWindow,}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00156}00156\ \ \ \textcolor{comment}{//\ \&MainWindow::backToMainMenu);}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00157}00157\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00158}00158\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00159}\mbox{\hyperlink{classLobbyView_a6922b754e2c40d6c4340dd07b1cddf90}{00159}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a6922b754e2c40d6c4340dd07b1cddf90}{LobbyView::setPort}}(quint16\ port)\ \{\ this-\/>port\ =\ port;\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00160}00160\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00161}\mbox{\hyperlink{classLobbyView_ae9e2b8ef33d2beff0ce11eb86b6f072b}{00161}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_ae9e2b8ef33d2beff0ce11eb86b6f072b}{LobbyView::renderConnectToHostView}}()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00162}00162\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00163}00163\ \ \ \textcolor{keywordflow}{if}\ (!parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00164}00164\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00165}00165\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00166}00166\ \ \ QStackedWidget\ *currentWidget\ =\ \textcolor{keyword}{dynamic\_cast<}QStackedWidget\ *\textcolor{keyword}{>}(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00167}00167\ \ \ \ \ \ \ \textcolor{keyword}{dynamic\_cast<}QMainWindow\ *\textcolor{keyword}{>}(parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00168}00168\ \ \ \ \ \ \ \ \ \ \ -\/>findChild<QStackedWidget\ *>(\textcolor{stringliteral}{"{}stackedWidget"{}}));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00169}00169\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00170}00170\ \ \ currentWidget-\/>setCurrentIndex(4);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00171}00171\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00172}00172\ \ \ QWidget\ *page\ =\ currentWidget-\/>widget(4);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00173}00173\ \ \ \textcolor{keywordflow}{if}\ (!page)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00174}00174\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00175}00175\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00176}00176\ \ \ \textcolor{keywordflow}{if}\ (page-\/>layout())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00177}00177\ \ \ \ \ QLayout\ *oldLayout\ =\ page-\/>layout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00178}00178\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00179}00179\ \ \ \ \ QLayoutItem\ *item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00180}00180\ \ \ \ \ \textcolor{keywordflow}{while}\ ((item\ =\ oldLayout-\/>takeAt(0))\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00181}00181\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (item-\/>widget())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00182}00182\ \ \ \ \ \ \ \ \ item-\/>widget()-\/>setParent(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00183}00183\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00184}00184\ \ \ \ \ \ \ \textcolor{keyword}{delete}\ item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00185}00185\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00186}00186\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00187}00187\ \ \ \ \ \textcolor{keyword}{delete}\ oldLayout;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00188}00188\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00189}00189\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00190}00190\ \ \ QVBoxLayout\ *VBLayout\ =\ \textcolor{keyword}{new}\ QVBoxLayout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00191}00191\ \ \ VBLayout-\/>setSpacing(7);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00192}00192\ \ \ VBLayout-\/>setContentsMargins(0,\ 0,\ 0,\ 0);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00193}00193\ \ \ VBLayout-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00194}00194\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00195}00195\ \ \ QLabel\ *usernameLabel\ =\ \textcolor{keyword}{new}\ QLabel(\textcolor{stringliteral}{"{}Enter\ Username:"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00196}00196\ \ \ usernameLabel-\/>setAlignment(Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00197}00197\ \ \ usernameLabel-\/>setStyleSheet(\textcolor{stringliteral}{"{}font-\/size:\ 16px;\ color:\ white;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00198}00198\ \ \ VBLayout-\/>addWidget(usernameLabel,\ 0,\ Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00199}00199\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00200}00200\ \ \ QLineEdit\ *usernameInput\ =\ \textcolor{keyword}{new}\ QLineEdit();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00201}00201\ \ \ usernameInput-\/>setFixedSize(200,\ 30);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00202}00202\ \ \ usernameInput-\/>setStyleSheet(\textcolor{stringliteral}{"{}font-\/size:\ 16px;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00203}00203\ \ \ VBLayout-\/>addWidget(usernameInput,\ 0,\ Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00204}00204\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00205}00205\ \ \ QLabel\ *ipLabel\ =\ \textcolor{keyword}{new}\ QLabel(\textcolor{stringliteral}{"{}Enter\ Server\ IP\ Address:"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00206}00206\ \ \ ipLabel-\/>setAlignment(Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00207}00207\ \ \ ipLabel-\/>setStyleSheet(\textcolor{stringliteral}{"{}font-\/size:\ 16px;\ color:\ white;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00208}00208\ \ \ VBLayout-\/>addWidget(ipLabel,\ 0,\ Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00209}00209\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00210}00210\ \ \ QLineEdit\ *ipInput\ =\ \textcolor{keyword}{new}\ QLineEdit();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00211}00211\ \ \ ipInput-\/>setFixedSize(200,\ 30);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00212}00212\ \ \ ipInput-\/>setText(\textcolor{stringliteral}{"{}192.168.185.1"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00213}00213\ \ \ \textcolor{comment}{//\ ipInput-\/>setPlaceholderText("{}e.g.\ 192.168.185.1"{});}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00214}00214\ \ \ ipInput-\/>setStyleSheet(\textcolor{stringliteral}{"{}font-\/size:\ 16px;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00215}00215\ \ \ VBLayout-\/>addWidget(ipInput,\ 0,\ Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00216}00216\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00217}00217\ \ \ QSpacerItem\ *spacer\ =}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00218}00218\ \ \ \ \ \ \ \textcolor{keyword}{new}\ QSpacerItem(0,\ 20,\ QSizePolicy::Minimum,\ QSizePolicy::Fixed);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00219}00219\ \ \ VBLayout-\/>addSpacerItem(spacer);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00220}00220\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00221}00221\ \ \ QVector<QPushButton\ *>\ btns;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00222}00222\ \ \ QStringList\ buttonLabels\ =\ \{\textcolor{stringliteral}{"{}Join\ Game"{}},\ \textcolor{stringliteral}{"{}Back"{}}\};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00223}00223\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00224}00224\ \ \ \mbox{\hyperlink{classMainWindow}{MainWindow}}\ *mainWindow\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classMainWindow}{MainWindow}}\ *\textcolor{keyword}{>}(parentWidget);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00225}00225\ \ \ QString\ buttonStyle\ =\ mainWindow-\/>\mbox{\hyperlink{classMainWindow_ab0a99a4b1645f1187bd4a92547312de2}{getButtonStyle}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00226}00226\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00227}00227\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ QString\ \&label\ :\ buttonLabels)\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00228}00228\ \ \ \ \ QPushButton\ *button\ =\ \textcolor{keyword}{new}\ QPushButton(label);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00229}00229\ \ \ \ \ button-\/>setFixedSize(200,\ 50);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00230}00230\ \ \ \ \ button-\/>setStyleSheet(buttonStyle);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00231}00231\ \ \ \ \ btns.append(button);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00232}00232\ \ \ \ \ VBLayout-\/>addWidget(button,\ 0,\ Qt::AlignHCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00233}00233\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00234}00234\ \ \ page-\/>setLayout(VBLayout);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00235}00235\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00236}00236\ \ \ QObject::connect(btns[0],\ \&QPushButton::clicked,\ \textcolor{keyword}{this},}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00237}00237\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ [\textcolor{keyword}{this},\ ipInput,\ usernameInput]()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00238}00238\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QString\ serverIp\ =\ ipInput-\/>text();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00239}00239\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QString\ username\ =\ usernameInput-\/>text();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00240}00240\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ emit\ \mbox{\hyperlink{classLobbyView_aeae7ec765db9243d0238dd5ae6168a23}{usernameChanged}}(username);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00241}00241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (serverIp.isEmpty())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00242}00242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Server\ IP\ is\ empty!"{}};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00243}00243\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00244}00244\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00245}00245\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (username.isEmpty())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00246}00246\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Username\ is\ empty!"{}};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00247}00247\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00248}00248\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00249}00249\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Connect\ Join\ Game\ button\ to\ server"{}};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00250}00250\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}Port:\ "{}}\ <<\ port;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00251}00251\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00252}00252\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ emit\ \mbox{\hyperlink{classLobbyView_a827b933a3760a2307b3cd597374ee933}{connectToServer}}(serverIp,\ port,\ username);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00253}00253\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00254}00254\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00255}00255\ \ \ QObject::connect(btns[1],\ \&QPushButton::clicked,\ mainWindow,}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00256}00256\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \&\mbox{\hyperlink{classMainWindow_acfdcbca480a7afa01cf11cbbe235101e}{MainWindow::backToMainMenu}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00257}00257\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00258}00258\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00259}\mbox{\hyperlink{classLobbyView_acfb7a85be29802de18b9f9af8aa82123}{00259}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_acfb7a85be29802de18b9f9af8aa82123}{LobbyView::addClientToList}}(\textcolor{keyword}{const}\ QString\ \&username)\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00260}00260\ \ \ clientListWidget-\/>addItem(username);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00261}00261\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00262}00262\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00263}\mbox{\hyperlink{classLobbyView_a968ccbeb920fd70fbc3b335bbcdd3b87}{00263}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a968ccbeb920fd70fbc3b335bbcdd3b87}{LobbyView::renderClientWaitingView}}()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00264}00264\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00265}00265\ \ \ \textcolor{keywordflow}{if}\ (!parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00266}00266\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00267}00267\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00268}00268\ \ \ QStackedWidget\ *currentWidget\ =\ \textcolor{keyword}{dynamic\_cast<}QStackedWidget\ *\textcolor{keyword}{>}(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00269}00269\ \ \ \ \ \ \ \textcolor{keyword}{dynamic\_cast<}QMainWindow\ *\textcolor{keyword}{>}(parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00270}00270\ \ \ \ \ \ \ \ \ \ \ -\/>findChild<QStackedWidget\ *>(\textcolor{stringliteral}{"{}stackedWidget"{}}));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00271}00271\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00272}00272\ \ \ currentWidget-\/>setCurrentIndex(7);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00273}00273\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00274}00274\ \ \ QWidget\ *page\ =\ currentWidget-\/>widget(7);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00275}00275\ \ \ \textcolor{keywordflow}{if}\ (!page)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00276}00276\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00277}00277\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00278}00278\ \ \ QVBoxLayout\ *VBLayout\ =\ \textcolor{keyword}{new}\ QVBoxLayout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00279}00279\ \ \ VBLayout-\/>setSpacing(10);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00280}00280\ \ \ VBLayout-\/>setContentsMargins(20,\ 20,\ 20,\ 20);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00281}00281\ \ \ VBLayout-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00282}00282\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00283}00283\ \ \ QLabel\ *waitingLabel\ =\ \textcolor{keyword}{new}\ QLabel(\textcolor{stringliteral}{"{}Waiting\ for\ other\ players..."{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00284}00284\ \ \ waitingLabel-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00285}00285\ \ \ waitingLabel-\/>setStyleSheet(\textcolor{stringliteral}{"{}font-\/size:\ 18px;\ color:\ white;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00286}00286\ \ \ VBLayout-\/>addWidget(waitingLabel,\ 0,\ Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00287}00287\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00288}00288\ \ \ QSpacerItem\ *spacer\ =}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00289}00289\ \ \ \ \ \ \ \textcolor{keyword}{new}\ QSpacerItem(0,\ 10,\ QSizePolicy::Minimum,\ QSizePolicy::Fixed);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00290}00290\ \ \ VBLayout-\/>addItem(spacer);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00291}00291\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00292}00292\ \ \ QMovie\ *loadingGif\ =\ \textcolor{keyword}{new}\ QMovie(\textcolor{stringliteral}{"{}://resources/icons\ and\ sound/loading.gif"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00293}00293\ \ \ \textcolor{keywordflow}{if}\ (!loadingGif-\/>isValid())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00294}00294\ \ \ \ \ qDebug()\ <<\ \textcolor{stringliteral}{"{}GIF\ could\ not\ be\ loaded!"{}};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00295}00295\ \ \ \}\ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00296}00296\ \ \ \ \ loadingGif-\/>start();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00297}00297\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00298}00298\ \ \ loadingGif-\/>setScaledSize(QSize(40,\ 40));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00299}00299\ \ \ connect(loadingGif,\ \&QMovie::finished,\ \textcolor{keyword}{this},}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00300}00300\ \ \ \ \ \ \ \ \ \ \ []()\ \{\ qDebug()\ <<\ \textcolor{stringliteral}{"{}GIF\ finished!"{}};\ \});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00301}00301\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00302}00302\ \ \ QLabel\ *loadingLabel\ =\ \textcolor{keyword}{new}\ QLabel();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00303}00303\ \ \ loadingLabel-\/>resize(40,\ 40);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00304}00304\ \ \ loadingLabel-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00305}00305\ \ \ loadingLabel-\/>setMovie(loadingGif);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00306}00306\ \ \ loadingGif-\/>start();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00307}00307\ \ \ VBLayout-\/>addWidget(loadingLabel,\ 0,\ Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00308}00308\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00309}00309\ \ \ VBLayout-\/>addItem(spacer);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00310}00310\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00311}00311\ \ \ QPushButton\ *cancelButton\ =\ \textcolor{keyword}{new}\ QPushButton(\textcolor{stringliteral}{"{}Cancel"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00312}00312\ \ \ cancelButton-\/>setFixedSize(150,\ 40);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00313}00313\ \ \ cancelButton-\/>setStyleSheet(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00314}00314\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}font-\/size:\ 16px;\ background-\/color:\ \#d71b1b;\ color:\ white;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00315}00315\ \ \ VBLayout-\/>addWidget(cancelButton,\ 0,\ Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00316}00316\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00317}00317\ \ \ page-\/>setLayout(VBLayout);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00318}00318\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00319}00319\ \ \ QObject::connect(cancelButton,\ \&QPushButton::clicked,\ \textcolor{keyword}{this},\ [\textcolor{keyword}{this}]()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00320}00320\ \ \ \ \ emit\ \mbox{\hyperlink{classLobbyView_a56a3d2a53956df5cded41590494c18e3}{cancelWaiting}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00321}00321\ \ \ \ \ \mbox{\hyperlink{classMainWindow}{MainWindow}}\ *mainWindow\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classMainWindow}{MainWindow}}\ *\textcolor{keyword}{>}(parentWidget);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00322}00322\ \ \ \ \ mainWindow-\/>\mbox{\hyperlink{classMainWindow_acfdcbca480a7afa01cf11cbbe235101e}{backToMainMenu}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00323}00323\ \ \ \});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00324}00324\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00325}00325\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00326}\mbox{\hyperlink{classLobbyView_afde624afd11e5d09736cee68273f67a8}{00326}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_afde624afd11e5d09736cee68273f67a8}{LobbyView::removeClient}}()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00327}00327\ \ \ clientListWidget-\/>addItem(\textcolor{stringliteral}{"{}client\ disconnected"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00328}00328\ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00329}00329\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00330}\mbox{\hyperlink{classLobbyView_a3fce805ccb6af5c2202c9fb097d1d18b}{00330}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a3fce805ccb6af5c2202c9fb097d1d18b}{LobbyView::notifyHost}}()\ \{\}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00331}00331\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00332}\mbox{\hyperlink{classLobbyView_a49e08b80601df68c0974902128927121}{00332}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classLobbyView_a49e08b80601df68c0974902128927121}{LobbyView::returnToMainMenu}}()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00333}00333\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00334}00334\ \ \ \textcolor{keywordflow}{if}\ (!parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00335}00335\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00336}00336\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00337}00337\ \ \ QStackedWidget\ *currentWidget\ =\ \textcolor{keyword}{dynamic\_cast<}QStackedWidget\ *\textcolor{keyword}{>}(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00338}00338\ \ \ \ \ \ \ \textcolor{keyword}{dynamic\_cast<}QMainWindow\ *\textcolor{keyword}{>}(parentWidget)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00339}00339\ \ \ \ \ \ \ \ \ \ \ -\/>findChild<QStackedWidget\ *>(\textcolor{stringliteral}{"{}stackedWidget"{}}));}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00340}00340\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00341}00341\ \ \ currentWidget-\/>setCurrentIndex(4);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00342}00342\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00343}00343\ \ \ QWidget\ *page\ =\ currentWidget-\/>widget(4);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00344}00344\ \ \ \textcolor{keywordflow}{if}\ (!page)}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00345}00345\ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00346}00346\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00347}00347\ \ \ \textcolor{keywordflow}{if}\ (page-\/>layout())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00348}00348\ \ \ \ \ QLayout\ *oldLayout\ =\ page-\/>layout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00349}00349\ \ \ \ \ QLayoutItem\ *item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00350}00350\ \ \ \ \ \textcolor{keywordflow}{while}\ ((item\ =\ oldLayout-\/>takeAt(0))\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00351}00351\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (item-\/>widget())\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00352}00352\ \ \ \ \ \ \ \ \ item-\/>widget()-\/>setParent(\textcolor{keyword}{nullptr});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00353}00353\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00354}00354\ \ \ \ \ \ \ \textcolor{keyword}{delete}\ item;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00355}00355\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00356}00356\ \ \ \ \ \textcolor{keyword}{delete}\ oldLayout;}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00357}00357\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00358}00358\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00359}00359\ \ \ QVBoxLayout\ *VBLayout\ =\ \textcolor{keyword}{new}\ QVBoxLayout();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00360}00360\ \ \ VBLayout-\/>setSpacing(10);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00361}00361\ \ \ VBLayout-\/>setContentsMargins(20,\ 20,\ 20,\ 20);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00362}00362\ \ \ VBLayout-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00363}00363\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00364}00364\ \ \ QLabel\ *label\ =\ \textcolor{keyword}{new}\ QLabel(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00365}00365\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}The\ server\ has\ been\ shut\ down\ by\ the\ host.\ You\ have\ been\ disconnected."{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00366}00366\ \ \ label-\/>setAlignment(Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00367}00367\ \ \ label-\/>setStyleSheet(\textcolor{stringliteral}{"{}font-\/size:\ 18px;\ color:\ white;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00368}00368\ \ \ VBLayout-\/>addWidget(label,\ 0,\ Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00369}00369\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00370}00370\ \ \ QSpacerItem\ *spacer\ =}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00371}00371\ \ \ \ \ \ \ \textcolor{keyword}{new}\ QSpacerItem(0,\ 10,\ QSizePolicy::Minimum,\ QSizePolicy::Fixed);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00372}00372\ \ \ VBLayout-\/>addItem(spacer);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00373}00373\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00374}00374\ \ \ QPushButton\ *backButton\ =\ \textcolor{keyword}{new}\ QPushButton(\textcolor{stringliteral}{"{}Back"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00375}00375\ \ \ backButton-\/>setFixedSize(150,\ 40);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00376}00376\ \ \ backButton-\/>setStyleSheet(}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00377}00377\ \ \ \ \ \ \ \textcolor{stringliteral}{"{}font-\/size:\ 16px;\ background-\/color:\ \#d71b1b;\ color:\ white;"{}});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00378}00378\ \ \ VBLayout-\/>addWidget(backButton,\ 0,\ Qt::AlignCenter);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00379}00379\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00380}00380\ \ \ page-\/>setLayout(VBLayout);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00381}00381\ }
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00382}00382\ \ \ QObject::connect(backButton,\ \&QPushButton::clicked,\ \textcolor{keyword}{this},\ [\textcolor{keyword}{this}]()\ \{}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00383}00383\ \ \ \ \ \mbox{\hyperlink{classMainWindow}{MainWindow}}\ *mainWindow\ =\ \textcolor{keyword}{dynamic\_cast<}\mbox{\hyperlink{classMainWindow}{MainWindow}}\ *\textcolor{keyword}{>}(parentWidget);}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00384}00384\ \ \ \ \ mainWindow-\/>\mbox{\hyperlink{classMainWindow_acfdcbca480a7afa01cf11cbbe235101e}{backToMainMenu}}();}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00385}00385\ \ \ \});}
+\DoxyCodeLine{\Hypertarget{lobbyView_8cpp_source_l00386}00386\ \}}
+
+\end{DoxyCode}

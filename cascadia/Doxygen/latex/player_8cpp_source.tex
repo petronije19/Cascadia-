@@ -1,0 +1,108 @@
+\doxysection{player.\+cpp}
+\hypertarget{player_8cpp_source}{}\label{player_8cpp_source}\index{source/player.cpp@{source/player.cpp}}
+\mbox{\hyperlink{player_8cpp}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00001}00001\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player_8h}{player.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00002}00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{hexagongrid_8h}{hexagongrid.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00003}00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{scoring_8h}{scoring.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00004}00004\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00005}\mbox{\hyperlink{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8}{00005}}\ \mbox{\hyperlink{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8}{Player::Player}}()\ \{\}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00006}00006\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00007}\mbox{\hyperlink{classPlayer_a0e977931d11f68f5006f3a23f40d20fd}{00007}}\ \mbox{\hyperlink{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8}{Player::Player}}(QString\ playerName)\ :\ m\_playerName(playerName)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00008}00008\ \ \ m\_hexagonGrid\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classHexagonGrid}{HexagonGrid}}(30,\ 30,\ 60);}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00009}00009\ \ \ m\_pineconeNumber\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00010}00010\ \ \ m\_pineconeButtonActivated\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00011}00011\ \ \ m\_myTurn\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00012}00012\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00014}\mbox{\hyperlink{classPlayer_a0297bc436e53968853b233c779e77398}{00014}}\ \mbox{\hyperlink{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8}{Player::Player}}(\textcolor{keywordtype}{int}\ \textcolor{keywordtype}{id},\ \textcolor{keyword}{const}\ QString\ \&username,}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00015}00015\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ QVector<TileData>\ \&centralTilesList)}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00016}00016\ \ \ \ \ :\ m\_playerId(id),\ m\_playerName(username)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00017}00017\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00018}00018\ \ \ m\_hexagonGrid\ =\ \textcolor{keyword}{new}\ \mbox{\hyperlink{classHexagonGrid}{HexagonGrid}}(30,\ 30,\ 60);}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00019}00019\ \ \ m\_pineconeNumber\ =\ 0;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00020}00020\ \ \ m\_pineconeButtonActivated\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00021}00021\ \ \ m\_myTurn\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00022}00022\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00023}00023\ \ \ \mbox{\hyperlink{classPlayer_acfcfaff39b3ff01df90107893968899d}{setCentralTiles}}(centralTilesList);}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00024}00024\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00026}\mbox{\hyperlink{classPlayer_a4a8b7f689e924b15a9e6f9888983fb43}{00026}}\ \mbox{\hyperlink{classPlayer_affe0cc3cb714f6deb4e62f0c0d3f1fd8}{Player::Player}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classPlayer}{Player}}\ \&other)}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00027}00027\ \ \ \ \ :\ m\_playerName(other.m\_playerName),\ m\_hexagonGrid(other.m\_hexagonGrid),}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00028}00028\ \ \ \ \ \ \ m\_pineconeNumber(other.m\_pineconeNumber),}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00029}00029\ \ \ \ \ \ \ m\_pineconeButtonActivated(other.m\_pineconeButtonActivated),}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00030}00030\ \ \ \ \ \ \ m\_myTurn(other.m\_myTurn)\ \{\}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00031}00031\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00032}\mbox{\hyperlink{classPlayer_a9e7b92477549465177f4c754b53aea73}{00032}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPlayer_a9e7b92477549465177f4c754b53aea73}{Player::playerId}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_playerId;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00033}00033\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00034}\mbox{\hyperlink{classPlayer_a149592f6358db5f9629970e81239168d}{00034}}\ \mbox{\hyperlink{classHexagonGrid}{HexagonGrid}}\ *\mbox{\hyperlink{classPlayer_a149592f6358db5f9629970e81239168d}{Player::hexagonGrid}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_hexagonGrid;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00035}00035\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00036}\mbox{\hyperlink{classPlayer_aec4d0f6273eee944f1bae9f8fb4317d6}{00036}}\ QString\ \mbox{\hyperlink{classPlayer_aec4d0f6273eee944f1bae9f8fb4317d6}{Player::playerName}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_playerName;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00037}00037\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00038}\mbox{\hyperlink{classPlayer_a408281844186b869c4d24c0e8b45044e}{00038}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPlayer_a408281844186b869c4d24c0e8b45044e}{Player::pineconeNumber}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_pineconeNumber;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00039}00039\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00040}\mbox{\hyperlink{classPlayer_a3623fae108f918534302e61f809f4503}{00040}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_a3623fae108f918534302e61f809f4503}{Player::setPineconeNumber}}(\textcolor{keywordtype}{int}\ newPineconeNumber)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00041}00041\ \ \ m\_pineconeNumber\ =\ newPineconeNumber;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00042}00042\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00043}00043\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00044}\mbox{\hyperlink{classPlayer_a2f7a68ad4b51b07ca50f8b073f3c2458}{00044}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPlayer_a2f7a68ad4b51b07ca50f8b073f3c2458}{Player::pineconeButtonActivated}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00045}00045\ \ \ \textcolor{keywordflow}{return}\ m\_pineconeButtonActivated;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00046}00046\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00047}00047\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00048}\mbox{\hyperlink{classPlayer_a121698c68035e818ebaa45d970778b15}{00048}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_a121698c68035e818ebaa45d970778b15}{Player::setPineconeButtonActivated}}(\textcolor{keywordtype}{bool}\ newPineconeButtonActivated)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00049}00049\ \ \ m\_pineconeButtonActivated\ =\ newPineconeButtonActivated;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00050}00050\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00051}00051\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00052}\mbox{\hyperlink{classPlayer_a525fdbb73d3633cc85de0d42d710813c}{00052}}\ std::map<QString,\ int>\ \mbox{\hyperlink{classPlayer_a525fdbb73d3633cc85de0d42d710813c}{Player::animalPoints}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_animalPoints;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00053}00053\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00054}\mbox{\hyperlink{classPlayer_ad5cce8831175fd91e05a88a2f91f8c3b}{00054}}\ std::map<QString,\ int>\ \mbox{\hyperlink{classPlayer_ad5cce8831175fd91e05a88a2f91f8c3b}{Player::habitatScores}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_habitatScores;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00055}00055\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00056}\mbox{\hyperlink{classPlayer_afdde41184efd4aa636d24fee31b22ce8}{00056}}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classPlayer_afdde41184efd4aa636d24fee31b22ce8}{Player::myTurn}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ m\_myTurn;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00057}00057\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00058}\mbox{\hyperlink{classPlayer_a1a4a956abd8901874695a52ee7e89e42}{00058}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_a1a4a956abd8901874695a52ee7e89e42}{Player::setMyTurn}}(\textcolor{keywordtype}{bool}\ newMyTurn)\ \{\ m\_myTurn\ =\ newMyTurn;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00059}00059\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00060}\mbox{\hyperlink{classPlayer_a46fbbfc6853e14c785c725ccd81b8abc}{00060}}\ QVector<TileData>\ \mbox{\hyperlink{classPlayer_a46fbbfc6853e14c785c725ccd81b8abc}{Player::getCentralTiles}}()\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00061}00061\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00062}00062\ \ \ QVector<TileData>\ tiles;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00063}00063\ \ \ QVector<QVector<Hexagon\ *>>\ playerTiles\ =\ m\_hexagonGrid-\/>\mbox{\hyperlink{classHexagonGrid_ac110e70a21a052dcd7d1cb7389594688}{getTiles}}();}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00064}00064\ \ \ QVector<std::pair<int,\ int>>\ centralPositions\ =\ \{\{11,\ 9\},\ \{12,\ 9\},\ \{12,\ 10\}\};}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00065}00065\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00066}00066\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ cp\ :\ centralPositions)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00067}00067\ \ \ \ \ \mbox{\hyperlink{classHexagon}{Hexagon}}\ *hexagon\ =\ playerTiles[cp.first][cp.second];}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00068}00068\ \ \ \ \ \textcolor{keywordflow}{if}\ (hexagon)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00069}00069\ \ \ \ \ \ \ \mbox{\hyperlink{classTileData}{TileData}}\ *tileData\ =\ hexagon-\/>\mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{getTileData}}();}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00070}00070\ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (tileData)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00071}00071\ \ \ \ \ \ \ \ \ tiles.append(*tileData);}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00072}00072\ \ \ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00073}00073\ \ \ \ \ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00074}00074\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00075}00075\ \ \ \textcolor{keywordflow}{return}\ tiles;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00076}00076\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00077}00077\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00078}\mbox{\hyperlink{classPlayer_acfcfaff39b3ff01df90107893968899d}{00078}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_acfcfaff39b3ff01df90107893968899d}{Player::setCentralTiles}}(QVector<TileData>\ \&centralTilesList)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00079}00079\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00080}00080\ \ \ QVector<std::pair<int,\ int>>\ centralPositions\ =\ \{\{11,\ 9\},\ \{12,\ 9\},\ \{12,\ 10\}\};}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00081}00081\ \ \ QVector<QVector<Hexagon\ *>>\ boardTiles\ =\ m\_hexagonGrid-\/>\mbox{\hyperlink{classHexagonGrid_ac110e70a21a052dcd7d1cb7389594688}{getTiles}}();}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00082}00082\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00083}00083\ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ centralPositions.size();\ ++i)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00084}00084\ \ \ \ \ boardTiles[centralPositions[i].first][centralPositions[i].second]}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00085}00085\ \ \ \ \ \ \ \ \ -\/>setTileData(centralTilesList[i]);}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00086}00086\ \ \ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00087}00087\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00088}00088\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00089}\mbox{\hyperlink{classPlayer_a4ab26cc6c14944ce3cfe96c2f5c7358a}{00089}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_a4ab26cc6c14944ce3cfe96c2f5c7358a}{Player::setHexagonGrid}}(\mbox{\hyperlink{classHexagonGrid}{HexagonGrid}}\ *newHexagonGrid)\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00090}00090\ \ \ m\_hexagonGrid\ =\ newHexagonGrid;}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00091}00091\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00092}00092\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00093}\mbox{\hyperlink{classPlayer_aaf9dd937d7d95cfe222bda676add24aa}{00093}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_aaf9dd937d7d95cfe222bda676add24aa}{Player::calculateScore}}()\ \{}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00094}00094\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00095}00095\ \ \ \mbox{\hyperlink{classScoring}{Scoring}}\ score(*\textcolor{keyword}{this});}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00096}00096\ \ \ m\_animalPoints\ =\ score.\mbox{\hyperlink{classScoring_a2df34e005acdfc883887c8b26e6cc76a}{playerAnimalScore}}();}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00097}00097\ \ \ m\_habitatScores\ =\ score.\mbox{\hyperlink{classScoring_a3148247170af80021c6d9d3e2adcb380}{playerHabitatScores}}();}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00098}00098\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00099}00099\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00100}\mbox{\hyperlink{classPlayer_a10b22849178417b3c772ae449cf7c880}{00100}}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classPlayer_a10b22849178417b3c772ae449cf7c880}{Player::setPlayerId}}(\textcolor{keywordtype}{int}\ newPlayerId)\ \{\ m\_playerId\ =\ newPlayerId;\ \}}
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00101}00101\ }
+\DoxyCodeLine{\Hypertarget{player_8cpp_source_l00102}\mbox{\hyperlink{classPlayer_aa7089e8f004f302ddc1dfa19d1e5e661}{00102}}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classPlayer_aa7089e8f004f302ddc1dfa19d1e5e661}{Player::getPlayerId}}()\ \{\ \textcolor{keywordflow}{return}\ m\_playerId;\ \}}
+
+\end{DoxyCode}

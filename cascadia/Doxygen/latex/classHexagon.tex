@@ -1,0 +1,238 @@
+\doxysection{Hexagon Class Reference}
+\hypertarget{classHexagon}{}\label{classHexagon}\index{Hexagon@{Hexagon}}
+
+
+{\ttfamily \#include $<$hexagon.\+h$>$}
+
+
+
+Inheritance diagram for Hexagon\+:
+% FIG 0
+
+
+Collaboration diagram for Hexagon\+:
+% FIG 1
+\doxysubsubsection*{Signals}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classHexagon_a5d630800bc9e0662cbbe39af1c5f84e6}{hexagon\+Clicked}} (\mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*}hexagon)
+\item 
+void \mbox{\hyperlink{classHexagon_a1c778546033be1d4c4f1a39f3d8753e9}{tile\+Data\+Set}} (int row, int col)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classHexagon_a6b875116a0ff89b7db7dd435eceeeb15}{Hexagon}} (bool is\+On\+Left, float hexagon\+Size, int row, int col)
+\item 
+\mbox{\hyperlink{classHexagon_ab503950412a7f11dab9c697c45b614a2}{Hexagon}} ()
+\item 
+\mbox{\hyperlink{classHexagon_aab20e3c861ab3b534db672b40f14f7a0}{Hexagon}} (const \mbox{\hyperlink{classHexagon}{Hexagon}} \&other)
+\item 
+\mbox{\hyperlink{classHexagon_aaaa69a37657fe47cad3c17d7c3569318}{\texorpdfstring{$\sim$}{\string~}\+Hexagon}} ()
+\item 
+void \mbox{\hyperlink{classHexagon_a47d7dab3f4c371cd685d3b37b45add35}{draw\+Hexagon}} (int row, int col, QGraphics\+Scene \texorpdfstring{$\ast$}{*}scene)
+\item 
+void \mbox{\hyperlink{classHexagon_a5c5f467c20a48c71f48929ade7cac3c3}{draw\+Hexagon\+View}} (int col, QGraphics\+Scene \texorpdfstring{$\ast$}{*}scene)
+\item 
+\mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}{get\+Tile\+Data}} () const
+\item 
+void \mbox{\hyperlink{classHexagon_af17b1c222b4a9b2cd06475aebd01910f}{set\+Tile\+Data}} (int id, bool placed\+Tile, bool is\+Valid, QString placed\+Token, QVector$<$ QString $>$ animals, QVector$<$ QString $>$ habitats, int rotation)
+\item 
+void \mbox{\hyperlink{classHexagon_a288ca03488df80347e7a7efe735d629f}{set\+Tile\+Data}} (const \mbox{\hyperlink{classTileData}{Tile\+Data}} \&tile\+Data)
+\item 
+void \mbox{\hyperlink{classHexagon_aafe55e1b5ff10a96caa981aa897f9645}{set\+Current\+Pixmap}} (const QPixmap \&new\+Current\+Pixmap)
+\item 
+QPixmap \mbox{\hyperlink{classHexagon_aa1ef817018a105d10d6747b24e37d184}{generate\+Image}} (QVector$<$ QString $>$ animals, QVector$<$ QString $>$ habitats, int rotation, QString placed\+Token)
+\item 
+QPointF \mbox{\hyperlink{classHexagon_ab25e91b43bfa0ad33ade66fcd3afcc3b}{get\+Polygon\+Center}} () const
+\item 
+void \mbox{\hyperlink{classHexagon_ace4a027d8889d54c489f641edf6b294b}{draw\+Animal\+Images}} (QPainter \&painter, const QVector$<$ QPointF $>$ \&positions, const QVector$<$ QString $>$ \&animals, int animal\+Size, bool placed)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classHexagon_a1a5d688752b91c2d813990afeaa06c00}{mouse\+Press\+Event}} (QGraphics\+Scene\+Mouse\+Event \texorpdfstring{$\ast$}{*}event) override
+\item 
+void \mbox{\hyperlink{classHexagon_a777ee65c6cc4326edd32cc158c57709d}{paint}} (QPainter \texorpdfstring{$\ast$}{*}painter, const QStyle\+Option\+Graphics\+Item \texorpdfstring{$\ast$}{*}option, QWidget \texorpdfstring{$\ast$}{*}widget) override
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{hexagon_8h_source_l00013}{13}} of file \mbox{\hyperlink{hexagon_8h_source}{hexagon.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classHexagon_a6b875116a0ff89b7db7dd435eceeeb15}\label{classHexagon_a6b875116a0ff89b7db7dd435eceeeb15} 
+\index{Hexagon@{Hexagon}!Hexagon@{Hexagon}}
+\index{Hexagon@{Hexagon}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{Hexagon()}{Hexagon()}\hspace{0.1cm}{\footnotesize\ttfamily [1/3]}}
+{\footnotesize\ttfamily Hexagon\+::\+Hexagon (\begin{DoxyParamCaption}\item[{bool}]{is\+On\+Left,  }\item[{float}]{hexagon\+Size,  }\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00013}{13}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_ab503950412a7f11dab9c697c45b614a2}\label{classHexagon_ab503950412a7f11dab9c697c45b614a2} 
+\index{Hexagon@{Hexagon}!Hexagon@{Hexagon}}
+\index{Hexagon@{Hexagon}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{Hexagon()}{Hexagon()}\hspace{0.1cm}{\footnotesize\ttfamily [2/3]}}
+{\footnotesize\ttfamily Hexagon\+::\+Hexagon (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00030}{30}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_aab20e3c861ab3b534db672b40f14f7a0}\label{classHexagon_aab20e3c861ab3b534db672b40f14f7a0} 
+\index{Hexagon@{Hexagon}!Hexagon@{Hexagon}}
+\index{Hexagon@{Hexagon}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{Hexagon()}{Hexagon()}\hspace{0.1cm}{\footnotesize\ttfamily [3/3]}}
+{\footnotesize\ttfamily Hexagon\+::\+Hexagon (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classHexagon}{Hexagon}} \&}]{other }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00032}{32}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_aaaa69a37657fe47cad3c17d7c3569318}\label{classHexagon_aaaa69a37657fe47cad3c17d7c3569318} 
+\index{Hexagon@{Hexagon}!````~Hexagon@{\texorpdfstring{$\sim$}{\string~}Hexagon}}
+\index{````~Hexagon@{\texorpdfstring{$\sim$}{\string~}Hexagon}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{\texorpdfstring{$\sim$}{\string~}Hexagon()}{\string~Hexagon()}}
+{\footnotesize\ttfamily Hexagon\+::\texorpdfstring{$\sim$}{\string~}\+Hexagon (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00047}{47}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classHexagon_ace4a027d8889d54c489f641edf6b294b}\label{classHexagon_ace4a027d8889d54c489f641edf6b294b} 
+\index{Hexagon@{Hexagon}!drawAnimalImages@{drawAnimalImages}}
+\index{drawAnimalImages@{drawAnimalImages}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{drawAnimalImages()}{drawAnimalImages()}}
+{\footnotesize\ttfamily void Hexagon\+::draw\+Animal\+Images (\begin{DoxyParamCaption}\item[{QPainter \&}]{painter,  }\item[{const QVector$<$ QPointF $>$ \&}]{positions,  }\item[{const QVector$<$ QString $>$ \&}]{animals,  }\item[{int}]{animal\+Size,  }\item[{bool}]{placed }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00217}{217}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_a47d7dab3f4c371cd685d3b37b45add35}\label{classHexagon_a47d7dab3f4c371cd685d3b37b45add35} 
+\index{Hexagon@{Hexagon}!drawHexagon@{drawHexagon}}
+\index{drawHexagon@{drawHexagon}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{drawHexagon()}{drawHexagon()}}
+{\footnotesize\ttfamily void Hexagon\+::draw\+Hexagon (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col,  }\item[{QGraphics\+Scene \texorpdfstring{$\ast$}{*}}]{scene }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00049}{49}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_a5c5f467c20a48c71f48929ade7cac3c3}\label{classHexagon_a5c5f467c20a48c71f48929ade7cac3c3} 
+\index{Hexagon@{Hexagon}!drawHexagonView@{drawHexagonView}}
+\index{drawHexagonView@{drawHexagonView}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{drawHexagonView()}{drawHexagonView()}}
+{\footnotesize\ttfamily void Hexagon\+::draw\+Hexagon\+View (\begin{DoxyParamCaption}\item[{int}]{col,  }\item[{QGraphics\+Scene \texorpdfstring{$\ast$}{*}}]{scene }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00067}{67}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_aa1ef817018a105d10d6747b24e37d184}\label{classHexagon_aa1ef817018a105d10d6747b24e37d184} 
+\index{Hexagon@{Hexagon}!generateImage@{generateImage}}
+\index{generateImage@{generateImage}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{generateImage()}{generateImage()}}
+{\footnotesize\ttfamily QPixmap Hexagon\+::generate\+Image (\begin{DoxyParamCaption}\item[{QVector$<$ QString $>$}]{animals,  }\item[{QVector$<$ QString $>$}]{habitats,  }\item[{int}]{rotation,  }\item[{QString}]{placed\+Token }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00119}{119}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_ab25e91b43bfa0ad33ade66fcd3afcc3b}\label{classHexagon_ab25e91b43bfa0ad33ade66fcd3afcc3b} 
+\index{Hexagon@{Hexagon}!getPolygonCenter@{getPolygonCenter}}
+\index{getPolygonCenter@{getPolygonCenter}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{getPolygonCenter()}{getPolygonCenter()}}
+{\footnotesize\ttfamily QPointF Hexagon\+::get\+Polygon\+Center (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00242}{242}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_ab342e9f61b869b21230e68d49e6ba65a}\label{classHexagon_ab342e9f61b869b21230e68d49e6ba65a} 
+\index{Hexagon@{Hexagon}!getTileData@{getTileData}}
+\index{getTileData@{getTileData}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{getTileData()}{getTileData()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classTileData}{Tile\+Data}} \texorpdfstring{$\ast$}{*} Hexagon\+::get\+Tile\+Data (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00304}{304}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_a5d630800bc9e0662cbbe39af1c5f84e6}\label{classHexagon_a5d630800bc9e0662cbbe39af1c5f84e6} 
+\index{Hexagon@{Hexagon}!hexagonClicked@{hexagonClicked}}
+\index{hexagonClicked@{hexagonClicked}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{hexagonClicked}{hexagonClicked}}
+{\footnotesize\ttfamily void Hexagon\+::hexagon\+Clicked (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*}}]{hexagon }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+\Hypertarget{classHexagon_a1a5d688752b91c2d813990afeaa06c00}\label{classHexagon_a1a5d688752b91c2d813990afeaa06c00} 
+\index{Hexagon@{Hexagon}!mousePressEvent@{mousePressEvent}}
+\index{mousePressEvent@{mousePressEvent}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{mousePressEvent()}{mousePressEvent()}}
+{\footnotesize\ttfamily void Hexagon\+::mouse\+Press\+Event (\begin{DoxyParamCaption}\item[{QGraphics\+Scene\+Mouse\+Event \texorpdfstring{$\ast$}{*}}]{event }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00263}{263}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_a777ee65c6cc4326edd32cc158c57709d}\label{classHexagon_a777ee65c6cc4326edd32cc158c57709d} 
+\index{Hexagon@{Hexagon}!paint@{paint}}
+\index{paint@{paint}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{paint()}{paint()}}
+{\footnotesize\ttfamily void Hexagon\+::paint (\begin{DoxyParamCaption}\item[{QPainter \texorpdfstring{$\ast$}{*}}]{painter,  }\item[{const QStyle\+Option\+Graphics\+Item \texorpdfstring{$\ast$}{*}}]{option,  }\item[{QWidget \texorpdfstring{$\ast$}{*}}]{widget }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00277}{277}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_aafe55e1b5ff10a96caa981aa897f9645}\label{classHexagon_aafe55e1b5ff10a96caa981aa897f9645} 
+\index{Hexagon@{Hexagon}!setCurrentPixmap@{setCurrentPixmap}}
+\index{setCurrentPixmap@{setCurrentPixmap}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{setCurrentPixmap()}{setCurrentPixmap()}}
+{\footnotesize\ttfamily void Hexagon\+::set\+Current\+Pixmap (\begin{DoxyParamCaption}\item[{const QPixmap \&}]{new\+Current\+Pixmap }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00298}{298}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_a288ca03488df80347e7a7efe735d629f}\label{classHexagon_a288ca03488df80347e7a7efe735d629f} 
+\index{Hexagon@{Hexagon}!setTileData@{setTileData}}
+\index{setTileData@{setTileData}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{setTileData()}{setTileData()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Hexagon\+::set\+Tile\+Data (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classTileData}{Tile\+Data}} \&}]{tile\+Data }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00113}{113}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_af17b1c222b4a9b2cd06475aebd01910f}\label{classHexagon_af17b1c222b4a9b2cd06475aebd01910f} 
+\index{Hexagon@{Hexagon}!setTileData@{setTileData}}
+\index{setTileData@{setTileData}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{setTileData()}{setTileData()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Hexagon\+::set\+Tile\+Data (\begin{DoxyParamCaption}\item[{int}]{id,  }\item[{bool}]{placed\+Tile,  }\item[{bool}]{is\+Valid,  }\item[{QString}]{placed\+Token,  }\item[{QVector$<$ QString $>$}]{animals,  }\item[{QVector$<$ QString $>$}]{habitats,  }\item[{int}]{rotation }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{hexagon_8cpp_source_l00085}{85}} of file \mbox{\hyperlink{hexagon_8cpp_source}{hexagon.\+cpp}}.
+
+\Hypertarget{classHexagon_a1c778546033be1d4c4f1a39f3d8753e9}\label{classHexagon_a1c778546033be1d4c4f1a39f3d8753e9} 
+\index{Hexagon@{Hexagon}!tileDataSet@{tileDataSet}}
+\index{tileDataSet@{tileDataSet}!Hexagon@{Hexagon}}
+\doxysubsubsection{\texorpdfstring{tileDataSet}{tileDataSet}}
+{\footnotesize\ttfamily void Hexagon\+::tile\+Data\+Set (\begin{DoxyParamCaption}\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [signal]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{hexagon_8h}{hexagon.\+h}}\item 
+source/\mbox{\hyperlink{hexagon_8cpp}{hexagon.\+cpp}}\end{DoxyCompactItemize}

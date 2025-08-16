@@ -1,0 +1,32 @@
+\doxysection{setup\+Players.\+h}
+\hypertarget{setupPlayers_8h_source}{}\label{setupPlayers_8h_source}\index{source/setupPlayers.h@{source/setupPlayers.h}}
+\mbox{\hyperlink{setupPlayers_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ SETUPPLAYERS\_H}}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ SETUPPLAYERS\_H}}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{player_8h}{player.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile_8h}{tile.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00007}00007\ \textcolor{preprocessor}{\#include\ <QVector>}}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00008}00008\ \textcolor{preprocessor}{\#include\ <map>}}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00009}00009\ }
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00010}\mbox{\hyperlink{classSetupPlayers}{00010}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSetupPlayers}{SetupPlayers}}\ \{}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00011}00011\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00012}00012\ \ \ \mbox{\hyperlink{classSetupPlayers}{SetupPlayers}}(QVector<Player\ *>\ \&players);}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00014}00014\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSetupPlayers_ad91e7f5b53ec44bb812b3cd77f01013d}{setupPlayerOrder}}();}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00016}00016\ \ \ std::map<int,\ QVector<Tile>>\ \mbox{\hyperlink{classSetupPlayers_af32de2f5ab93bc8b8b1f63d9768c085e}{setupStartingTiles}}();}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00017}00017\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSetupPlayers_a403ff442321ed3404dd91cf3c384be61}{generateTileData}}(\mbox{\hyperlink{classPlayer}{Player}}\ *player,\ QVector<Tile>\ \&startingTiles);}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00019}00019\ \ \ QVector<Player\ *>\ \mbox{\hyperlink{classSetupPlayers_a4f3519efb45c5b03d565f27841a3c870}{playerOrder}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00020}00020\ }
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00021}00021\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00022}00022\ \ \ \textcolor{keywordtype}{int}\ m\_numOfPlayers;}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00023}00023\ \ \ QVector<Player\ *>\ m\_playerOrder;}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00024}00024\ \};}
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00025}00025\ }
+\DoxyCodeLine{\Hypertarget{setupPlayers_8h_source_l00026}00026\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ SETUPPLAYERS\_H}}
+
+\end{DoxyCode}

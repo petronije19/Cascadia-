@@ -1,0 +1,261 @@
+\doxysection{Scoring Class Reference}
+\hypertarget{classScoring}{}\label{classScoring}\index{Scoring@{Scoring}}
+
+
+{\ttfamily \#include $<$scoring.\+h$>$}
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structScoring_1_1PairHash}{Pair\+Hash}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classScoring_a13350916380b4cdd4e6f5b82ec4e113d}{Scoring}} (\mbox{\hyperlink{classPlayer}{Player}} player)
+\item 
+std\+::map$<$ QString, int $>$ \mbox{\hyperlink{classScoring_a46d80433917d1f25199054bd0f5e1309}{calculate\+Player\+Animal\+Score}} (\mbox{\hyperlink{classPlayer}{Player}} player)
+\item 
+std\+::map$<$ QString, int $>$ \mbox{\hyperlink{classScoring_af42f1751ced72d24a244294569ee7150}{calculate\+Player\+Habitats\+Score}} (\mbox{\hyperlink{classPlayer}{Player}} player)
+\item 
+int \mbox{\hyperlink{classScoring_a4390900bf4484118323dd24699bf64fe}{calculate\+Habitat}} (QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \&tiles, int row, int col, QString habitat, int score, QVector$<$ QVector$<$ bool $>$ $>$ \&visited)
+\item 
+QVector$<$ std\+::tuple$<$ int, int, QString $>$ $>$ \mbox{\hyperlink{classScoring_a2a32c7b825a2bae24625206c7868f16c}{get\+Neighbours}} (QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \&tiles, int row, int col)
+\item 
+QString \mbox{\hyperlink{classScoring_a4a7047ed2368044847af571acd81131f}{get\+Adjacent\+Side}} (QString side)
+\item 
+std\+::map$<$ QString, QString $>$ \mbox{\hyperlink{classScoring_aca57542f7322f8ccb7a83ecf4ff602c6}{habitat\+Sides}} (QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \&tiles, int row, int col)
+\item 
+QVector$<$ std\+::pair$<$ int, int $>$ $>$ \mbox{\hyperlink{classScoring_aa4d225722070d95e7e83c578f3068f12}{find\+Neighbors\+With\+Token}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid, const std\+::pair$<$ int, int $>$ \&start\+Tile, const QString \&token)
+\item 
+int \mbox{\hyperlink{classScoring_a7c0847feeb23c5b23116ba33686404f8}{calculate\+Elk\+Score}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid)
+\item 
+int \mbox{\hyperlink{classScoring_a4e144968bf23288e6b78d06daed9f62b}{calculate\+Bear\+Score}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid)
+\item 
+int \mbox{\hyperlink{classScoring_a36f62d4e0015e87c5e2a1c671afe4450}{calculate\+Hawk\+Score}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid)
+\item 
+int \mbox{\hyperlink{classScoring_ad6a5bece60f929998344f104d36e8764}{calculate\+Fox\+Score}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid)
+\item 
+int \mbox{\hyperlink{classScoring_a6081f85c7e5bde17cc9a7abedafbb5c0}{calculate\+Salmon\+Score}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid)
+\item 
+std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ \mbox{\hyperlink{classScoring_a0b22469a53cf7682ec56791ff98f20cd}{find\+Salmon\+Run}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid, const std\+::pair$<$ int, int $>$ \&start\+Tile)
+\item 
+void \mbox{\hyperlink{classScoring_af72279c46187c00044c84b92d0d837d6}{generate\+All\+Elk\+Lines}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid, std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ \&all\+Elk\+Tokens, std\+::vector$<$ std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ $>$ \&confirmed\+Elk\+Lines, std\+::unordered\+\_\+set$<$ std\+::pair$<$ int, int $>$, \mbox{\hyperlink{structScoring_1_1PairHash}{Pair\+Hash}} $>$ \&used\+Elk\+Token\+IDs)
+\item 
+void \mbox{\hyperlink{classScoring_aa77702872fab76837fad225479ef6304}{process\+Standalone\+Elk\+Line}} (std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ \&elk\+Line, std\+::vector$<$ std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ $>$ \&confirmed\+Elk\+Lines, std\+::unordered\+\_\+set$<$ std\+::pair$<$ int, int $>$, \mbox{\hyperlink{structScoring_1_1PairHash}{Pair\+Hash}} $>$ \&used\+Elk\+Token\+IDs)
+\item 
+void \mbox{\hyperlink{classScoring_a2ecb09d688442f7a2fc15f8f64712810}{find\+Elk\+Line}} (\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}grid, const std\+::pair$<$ int, int $>$ \&start\+Token, std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ \&elk\+Line, std\+::unordered\+\_\+set$<$ std\+::pair$<$ int, int $>$, \mbox{\hyperlink{structScoring_1_1PairHash}{Pair\+Hash}} $>$ \&used\+Elk\+Token\+IDs)
+\item 
+std\+::map$<$ QString, int $>$ \mbox{\hyperlink{classScoring_a2df34e005acdfc883887c8b26e6cc76a}{player\+Animal\+Score}} () const
+\item 
+std\+::map$<$ QString, int $>$ \mbox{\hyperlink{classScoring_a3148247170af80021c6d9d3e2adcb380}{player\+Habitat\+Scores}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+
+
+Definition at line \mbox{\hyperlink{scoring_8h_source_l00008}{8}} of file \mbox{\hyperlink{scoring_8h_source}{scoring.\+h}}.
+
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classScoring_a13350916380b4cdd4e6f5b82ec4e113d}\label{classScoring_a13350916380b4cdd4e6f5b82ec4e113d} 
+\index{Scoring@{Scoring}!Scoring@{Scoring}}
+\index{Scoring@{Scoring}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{Scoring()}{Scoring()}}
+{\footnotesize\ttfamily Scoring\+::\+Scoring (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPlayer}{Player}}}]{player }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00007}{7}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classScoring_a4e144968bf23288e6b78d06daed9f62b}\label{classScoring_a4e144968bf23288e6b78d06daed9f62b} 
+\index{Scoring@{Scoring}!calculateBearScore@{calculateBearScore}}
+\index{calculateBearScore@{calculateBearScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculateBearScore()}{calculateBearScore()}}
+{\footnotesize\ttfamily int Scoring\+::calculate\+Bear\+Score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00161}{161}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a7c0847feeb23c5b23116ba33686404f8}\label{classScoring_a7c0847feeb23c5b23116ba33686404f8} 
+\index{Scoring@{Scoring}!calculateElkScore@{calculateElkScore}}
+\index{calculateElkScore@{calculateElkScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculateElkScore()}{calculateElkScore()}}
+{\footnotesize\ttfamily int Scoring\+::calculate\+Elk\+Score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00053}{53}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_ad6a5bece60f929998344f104d36e8764}\label{classScoring_ad6a5bece60f929998344f104d36e8764} 
+\index{Scoring@{Scoring}!calculateFoxScore@{calculateFoxScore}}
+\index{calculateFoxScore@{calculateFoxScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculateFoxScore()}{calculateFoxScore()}}
+{\footnotesize\ttfamily int Scoring\+::calculate\+Fox\+Score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00270}{270}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a4390900bf4484118323dd24699bf64fe}\label{classScoring_a4390900bf4484118323dd24699bf64fe} 
+\index{Scoring@{Scoring}!calculateHabitat@{calculateHabitat}}
+\index{calculateHabitat@{calculateHabitat}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculateHabitat()}{calculateHabitat()}}
+{\footnotesize\ttfamily int Scoring\+::calculate\+Habitat (\begin{DoxyParamCaption}\item[{QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \&}]{tiles,  }\item[{int}]{row,  }\item[{int}]{col,  }\item[{QString}]{habitat,  }\item[{int}]{score,  }\item[{QVector$<$ QVector$<$ bool $>$ $>$ \&}]{visited }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00420}{420}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a36f62d4e0015e87c5e2a1c671afe4450}\label{classScoring_a36f62d4e0015e87c5e2a1c671afe4450} 
+\index{Scoring@{Scoring}!calculateHawkScore@{calculateHawkScore}}
+\index{calculateHawkScore@{calculateHawkScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculateHawkScore()}{calculateHawkScore()}}
+{\footnotesize\ttfamily int Scoring\+::calculate\+Hawk\+Score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00230}{230}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a46d80433917d1f25199054bd0f5e1309}\label{classScoring_a46d80433917d1f25199054bd0f5e1309} 
+\index{Scoring@{Scoring}!calculatePlayerAnimalScore@{calculatePlayerAnimalScore}}
+\index{calculatePlayerAnimalScore@{calculatePlayerAnimalScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculatePlayerAnimalScore()}{calculatePlayerAnimalScore()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, int $>$ Scoring\+::calculate\+Player\+Animal\+Score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPlayer}{Player}}}]{player }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00012}{12}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_af42f1751ced72d24a244294569ee7150}\label{classScoring_af42f1751ced72d24a244294569ee7150} 
+\index{Scoring@{Scoring}!calculatePlayerHabitatsScore@{calculatePlayerHabitatsScore}}
+\index{calculatePlayerHabitatsScore@{calculatePlayerHabitatsScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculatePlayerHabitatsScore()}{calculatePlayerHabitatsScore()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, int $>$ Scoring\+::calculate\+Player\+Habitats\+Score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classPlayer}{Player}}}]{player }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00383}{383}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a6081f85c7e5bde17cc9a7abedafbb5c0}\label{classScoring_a6081f85c7e5bde17cc9a7abedafbb5c0} 
+\index{Scoring@{Scoring}!calculateSalmonScore@{calculateSalmonScore}}
+\index{calculateSalmonScore@{calculateSalmonScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{calculateSalmonScore()}{calculateSalmonScore()}}
+{\footnotesize\ttfamily int Scoring\+::calculate\+Salmon\+Score (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00309}{309}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a2ecb09d688442f7a2fc15f8f64712810}\label{classScoring_a2ecb09d688442f7a2fc15f8f64712810} 
+\index{Scoring@{Scoring}!findElkLine@{findElkLine}}
+\index{findElkLine@{findElkLine}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{findElkLine()}{findElkLine()}}
+{\footnotesize\ttfamily void Scoring\+::find\+Elk\+Line (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid,  }\item[{const std\+::pair$<$ int, int $>$ \&}]{start\+Token,  }\item[{std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ \&}]{elk\+Line,  }\item[{std\+::unordered\+\_\+set$<$ std\+::pair$<$ int, int $>$, \mbox{\hyperlink{structScoring_1_1PairHash}{Pair\+Hash}} $>$ \&}]{used\+Elk\+Token\+IDs }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00131}{131}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_aa4d225722070d95e7e83c578f3068f12}\label{classScoring_aa4d225722070d95e7e83c578f3068f12} 
+\index{Scoring@{Scoring}!findNeighborsWithToken@{findNeighborsWithToken}}
+\index{findNeighborsWithToken@{findNeighborsWithToken}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{findNeighborsWithToken()}{findNeighborsWithToken()}}
+{\footnotesize\ttfamily QVector$<$ std\+::pair$<$ int, int $>$ $>$ Scoring\+::find\+Neighbors\+With\+Token (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid,  }\item[{const std\+::pair$<$ int, int $>$ \&}]{start\+Tile,  }\item[{const QString \&}]{token }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00034}{34}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a0b22469a53cf7682ec56791ff98f20cd}\label{classScoring_a0b22469a53cf7682ec56791ff98f20cd} 
+\index{Scoring@{Scoring}!findSalmonRun@{findSalmonRun}}
+\index{findSalmonRun@{findSalmonRun}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{findSalmonRun()}{findSalmonRun()}}
+{\footnotesize\ttfamily std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ Scoring\+::find\+Salmon\+Run (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid,  }\item[{const std\+::pair$<$ int, int $>$ \&}]{start\+Tile }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00343}{343}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_af72279c46187c00044c84b92d0d837d6}\label{classScoring_af72279c46187c00044c84b92d0d837d6} 
+\index{Scoring@{Scoring}!generateAllElkLines@{generateAllElkLines}}
+\index{generateAllElkLines@{generateAllElkLines}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{generateAllElkLines()}{generateAllElkLines()}}
+{\footnotesize\ttfamily void Scoring\+::generate\+All\+Elk\+Lines (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classHexagonGrid}{Hexagon\+Grid}} \texorpdfstring{$\ast$}{*}}]{grid,  }\item[{std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ \&}]{all\+Elk\+Tokens,  }\item[{std\+::vector$<$ std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ $>$ \&}]{confirmed\+Elk\+Lines,  }\item[{std\+::unordered\+\_\+set$<$ std\+::pair$<$ int, int $>$, \mbox{\hyperlink{structScoring_1_1PairHash}{Pair\+Hash}} $>$ \&}]{used\+Elk\+Token\+IDs }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00096}{96}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a4a7047ed2368044847af571acd81131f}\label{classScoring_a4a7047ed2368044847af571acd81131f} 
+\index{Scoring@{Scoring}!getAdjacentSide@{getAdjacentSide}}
+\index{getAdjacentSide@{getAdjacentSide}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{getAdjacentSide()}{getAdjacentSide()}}
+{\footnotesize\ttfamily QString Scoring\+::get\+Adjacent\+Side (\begin{DoxyParamCaption}\item[{QString}]{side }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00495}{495}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a2a32c7b825a2bae24625206c7868f16c}\label{classScoring_a2a32c7b825a2bae24625206c7868f16c} 
+\index{Scoring@{Scoring}!getNeighbours@{getNeighbours}}
+\index{getNeighbours@{getNeighbours}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{getNeighbours()}{getNeighbours()}}
+{\footnotesize\ttfamily QVector$<$ std\+::tuple$<$ int, int, QString $>$ $>$ Scoring\+::get\+Neighbours (\begin{DoxyParamCaption}\item[{QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \&}]{tiles,  }\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00445}{445}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_aca57542f7322f8ccb7a83ecf4ff602c6}\label{classScoring_aca57542f7322f8ccb7a83ecf4ff602c6} 
+\index{Scoring@{Scoring}!habitatSides@{habitatSides}}
+\index{habitatSides@{habitatSides}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{habitatSides()}{habitatSides()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, QString $>$ Scoring\+::habitat\+Sides (\begin{DoxyParamCaption}\item[{QVector$<$ QVector$<$ \mbox{\hyperlink{classHexagon}{Hexagon}} \texorpdfstring{$\ast$}{*} $>$ $>$ \&}]{tiles,  }\item[{int}]{row,  }\item[{int}]{col }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00473}{473}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a2df34e005acdfc883887c8b26e6cc76a}\label{classScoring_a2df34e005acdfc883887c8b26e6cc76a} 
+\index{Scoring@{Scoring}!playerAnimalScore@{playerAnimalScore}}
+\index{playerAnimalScore@{playerAnimalScore}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{playerAnimalScore()}{playerAnimalScore()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, int $>$ Scoring\+::player\+Animal\+Score (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00375}{375}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_a3148247170af80021c6d9d3e2adcb380}\label{classScoring_a3148247170af80021c6d9d3e2adcb380} 
+\index{Scoring@{Scoring}!playerHabitatScores@{playerHabitatScores}}
+\index{playerHabitatScores@{playerHabitatScores}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{playerHabitatScores()}{playerHabitatScores()}}
+{\footnotesize\ttfamily std\+::map$<$ QString, int $>$ Scoring\+::player\+Habitat\+Scores (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00379}{379}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+\Hypertarget{classScoring_aa77702872fab76837fad225479ef6304}\label{classScoring_aa77702872fab76837fad225479ef6304} 
+\index{Scoring@{Scoring}!processStandaloneElkLine@{processStandaloneElkLine}}
+\index{processStandaloneElkLine@{processStandaloneElkLine}!Scoring@{Scoring}}
+\doxysubsubsection{\texorpdfstring{processStandaloneElkLine()}{processStandaloneElkLine()}}
+{\footnotesize\ttfamily void Scoring\+::process\+Standalone\+Elk\+Line (\begin{DoxyParamCaption}\item[{std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ \&}]{elk\+Line,  }\item[{std\+::vector$<$ std\+::vector$<$ std\+::pair$<$ int, int $>$ $>$ $>$ \&}]{confirmed\+Elk\+Lines,  }\item[{std\+::unordered\+\_\+set$<$ std\+::pair$<$ int, int $>$, \mbox{\hyperlink{structScoring_1_1PairHash}{Pair\+Hash}} $>$ \&}]{used\+Elk\+Token\+IDs }\end{DoxyParamCaption})}
+
+
+
+Definition at line \mbox{\hyperlink{scoring_8cpp_source_l00112}{112}} of file \mbox{\hyperlink{scoring_8cpp_source}{scoring.\+cpp}}.
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+source/\mbox{\hyperlink{scoring_8h}{scoring.\+h}}\item 
+source/\mbox{\hyperlink{scoring_8cpp}{scoring.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,30 @@
+\doxysection{tile\+Storage.\+h}
+\hypertarget{tileStorage_8h_source}{}\label{tileStorage_8h_source}\index{source/tileStorage.h@{source/tileStorage.h}}
+\mbox{\hyperlink{tileStorage_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00001}00001\ \textcolor{preprocessor}{\#ifndef\ TILESTORAGE\_H}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00002}00002\ \textcolor{preprocessor}{\#define\ TILESTORAGE\_H}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00003}00003\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00004}00004\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{tile_8h}{tile.h}}"{}}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00005}00005\ \textcolor{preprocessor}{\#include\ <QString>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00006}00006\ \textcolor{preprocessor}{\#include\ <QVector>}}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00007}00007\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00008}\mbox{\hyperlink{classTileStorage}{00008}}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classTileStorage}{TileStorage}}\ \{}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00009}00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00010}00010\ \ \ \mbox{\hyperlink{classTileStorage}{TileStorage}}(\textcolor{keyword}{const}\ QString\ \&jsonFilePath,\ \textcolor{keyword}{const}\ QString\ \&parseType);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00011}00011\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00012}00012\ \ \ \textcolor{keyword}{const}\ QVector<Tile>\ \&\mbox{\hyperlink{classTileStorage_ad3363ddd04bf7a85eb56d34d73a17697}{allTiles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00013}00013\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00014}00014\ \ \ \textcolor{keyword}{const}\ QVector<QVector<Tile>>\ \&\mbox{\hyperlink{classTileStorage_a78c52e76a219c4a95b15aeb7cb943a89}{startingTiles}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00015}00015\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00016}00016\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileStorage_a17af0ae1b399290b8c41db0ed80f92a4}{parseAllTilesFromJson}}(\textcolor{keyword}{const}\ QString\ \&jsonFilePath);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00017}00017\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classTileStorage_ac0e1bf3ffd3639bdcae1760d078151d3}{parseStartingTilesFromJson}}(\textcolor{keyword}{const}\ QString\ \&jsonFilePath);}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00018}00018\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00019}00019\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00020}00020\ \ \ QVector<Tile>\ m\_allTiles;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00021}00021\ \ \ QVector<QVector<Tile>>\ m\_startingTiles;}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00022}00022\ \};}
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00023}00023\ }
+\DoxyCodeLine{\Hypertarget{tileStorage_8h_source_l00024}00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ TILESTORAGE\_H}}
+
+\end{DoxyCode}

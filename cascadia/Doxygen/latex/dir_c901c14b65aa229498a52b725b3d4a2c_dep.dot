@@ -1,0 +1,11 @@
+digraph "network"
+{
+ // LATEX_PDF_SIZE
+  bgcolor="transparent";
+  edge [fontname=Helvetica,fontsize=10,labelfontname=Helvetica,labelfontsize=10];
+  node [fontname=Helvetica,fontsize=10,shape=box,height=0.2,width=0.4];
+  compound=true
+  dir_c901c14b65aa229498a52b725b3d4a2c [label="network", fillcolor="#edf0f7", color="grey25", style="filled,bold", URL="dir_c901c14b65aa229498a52b725b3d4a2c.html",tooltip=""];
+  dir_b2f33c71d4aa5e7af42a1ca61ff5af1b [label="source", fillcolor="#edf0f7", color="grey25", style="filled", URL="dir_b2f33c71d4aa5e7af42a1ca61ff5af1b.html",tooltip=""];
+  dir_c901c14b65aa229498a52b725b3d4a2c->dir_b2f33c71d4aa5e7af42a1ca61ff5af1b [headlabel="1", labeldistance=1.5 headhref="dir_000001_000002.html" href="dir_000001_000002.html" color="steelblue1" fontcolor="steelblue1"];
+}
