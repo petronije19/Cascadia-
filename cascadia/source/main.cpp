@@ -1,10 +1,8 @@
 #include "controller.h"
 #include "mainwindow.h"
-#include <QApplication>
-#include <QString>
-#include <QVector>
+#include <qapplication.h>
 
-int main(int argc, char *argv[]) {
+auto main(int argc, char *argv[]) -> int {
 
   QApplication a(argc, argv);
   Controller controller;
