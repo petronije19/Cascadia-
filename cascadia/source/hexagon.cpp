@@ -124,7 +124,6 @@ QPixmap Hexagon::generateImage(QVector<QString> animals,
   int width = 88;   // BITNO
   int height = 100; // BITNO
   int xCoord = 6;   // JOS BITNIJE
-  int yCoord = 0;   // JOS BITNIJE
 
   bool placed = false;
 
@@ -144,11 +143,11 @@ QPixmap Hexagon::generateImage(QVector<QString> animals,
   QPixmap habitatPixmap(habitatPath);
 
   if (!habitatPixmap.isNull()) {
-    painter.drawPixmap(xCoord, yCoord, width, height, habitatPixmap);
+      int yCoord = 0;  // scope smanjen
+      painter.drawPixmap(xCoord, yCoord, width, height, habitatPixmap);
   } else {
-    qDebug() << "Failed to load habitat image:" << habitatPath;
+      qDebug() << "Failed to load habitat image:" << habitatPath;
   }
-
   int animalSize = width / 3;
   QVector<QPointF> positions;
 
