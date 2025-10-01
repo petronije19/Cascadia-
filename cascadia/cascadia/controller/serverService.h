@@ -1,0 +1,67 @@
+#pragma once
+#ifndef SERVERSERVICE_H
+#define SERVERSERVICE_H
+
+#include <QObject>
+
+#include "playerData.h"
+#include "server.h"
+#include "hexagon.h"
+#include "lobbyView.h"
+#include "player.h"
+#include "tile.h"
+#include "token.h"
+#include "turn.h"
+
+class ServerService : public QObject
+{
+    Q_OBJECT
+
+  public:
+    ServerService(QObject *parent = nullptr);
+    ~ServerService();
+    quint16           startServer();
+    QVector<QString>  getUsernames();
+    QVector<Player *> getPlayers();
+    void              startMultiplayerGame();
+    void              broadcastPlayer(QVector<PlayerData> &playerDataList);
+    void              broadcastInitializedGame(QVector<Tile> &allTiles, QVector<QString> &allTokens,
+                                               QVector<Tile> &currentTiles, QVector<QString> &currentTokensNames,
+                                               QVector<Token *> &currentTokens);
+    void              addNewPlayer(Player *player);
+
+    void setHostSocket(QTcpSocket *newHostSocket);
+
+    QTcpSocket *getHostSocket() const;
+    void        checkNumOfReceived();
+
+    QString getIpAddress();
+
+  signals:
+    void clientConnected(const QString &username);
+    void clientDisconnected();
+    void serverStopped();
+    void allPlayersReceived();
+
+  public slots:
+    void onStopServerRequested();
+    void onStopServer();
+
+  private slots:
+    void onNewClientConnected(const QString &username);
+    void onClientDisconnected();
+    void onMessageReceived(const QString &type, const QString &content, const QString &username,
+                            QTcpSocket *sender);
+    void onMoveReceived(const QString &type, const QVariantMap &contentMap, QTcpSocket *sender);
+    void onTokensReceived(const QString &type, const QVariantList &contentList,
+                           QTcpSocket *sender);
+    void onTokenBagReceived(const QString &type, const QVariantList &contentList,
+                             QTcpSocket *sender);
+
+  private:
+    Server     *server;
+    QTcpSocket *hostSocket;
+    int         receivedPlayers = 0;
+};
+
+#endif // SERVERSERVICE_H
