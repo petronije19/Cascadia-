@@ -1,0 +1,46 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/storage.json</file>
+        <file>resources/images/Bear.jpg</file>
+        <file>resources/images/Elk.jpg</file>
+        <file>resources/images/Fox.jpg</file>
+        <file>resources/images/Hawk.jpg</file>
+        <file>resources/images/Salmon.jpg</file>
+        <file>resources/images/bear-mobile-end-scoring.jpg</file>
+        <file>resources/images/elk-mobile-end-scoring.jpg</file>
+        <file>resources/images/fox-mobile-end-scoring.jpg</file>
+        <file>resources/images/hawk-mobile-end-scoring.jpg</file>
+        <file>resources/images/salmon-mobile-end-scoring.jpg</file>
+        <file>resources/tiles/swamp+lake.png</file>
+        <file>resources/tiles/swamp.png</file>
+        <file>resources/tiles/mountain+swamp.png</file>
+        <file>resources/tiles/mountain+forest.png</file>
+        <file>resources/tiles/mountain+desert.png</file>
+        <file>resources/tiles/mountain.png</file>
+        <file>resources/tiles/lake+mountain.png</file>
+        <file>resources/tiles/lake.png</file>
+        <file>resources/tiles/forest+swamp.png</file>
+        <file>resources/tiles/forest+lake.png</file>
+        <file>resources/tiles/forest+desert.png</file>
+        <file>resources/tiles/forest.png</file>
+        <file>resources/tiles/desert+swamp.png</file>
+        <file>resources/tiles/desert+lake.png</file>
+        <file>resources/tiles/desert.png</file>
+        <file>resources/icons and sound/turn_on.png</file>
+        <file>resources/icons and sound/turn_off.png</file>
+        <file>resources/icons and sound/sound.mp3</file>
+        <file>resources/tokens/bear.png</file>
+        <file>resources/tokens/elk.png</file>
+        <file>resources/tokens/fox.png</file>
+        <file>resources/tokens/hawk.png</file>
+        <file>resources/tokens/salmon.png</file>
+        <file>resources/images/pinecone.png</file>
+        <file>resources/placedTokens/salmon.png</file>
+        <file>resources/placedTokens/hawk.png</file>
+        <file>resources/placedTokens/fox.png</file>
+        <file>resources/placedTokens/elk.png</file>
+        <file>resources/placedTokens/bear.png</file>
+        <file>resources/icons and sound/loading.gif</file>
+        <file>resources/icons and sound/timer.gif</file>
+    </qresource>
+</RCC>
