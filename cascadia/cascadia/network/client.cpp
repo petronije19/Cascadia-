@@ -1,0 +1,123 @@
+#include "client.h"
+
+#include <QDebug>
+#include <QHostAddress>
+#include <QJsonDocument>
+#include <QVariantMap>
+#include <utility>
+
+Client::Client(QString ipAddress, quint16 port, QString username, QObject *parent)
+    : QObject(parent), m_socket(new QTcpSocket(this)), m_username(std::move(username))
+{
+    connect(m_socket, &QTcpSocket::connected, this, &Client::onConnectClient);
+    connect(m_socket, &QTcpSocket::disconnected, this, &Client::onDisconnectedFromServer);
+    connect(m_socket, &QTcpSocket::readyRead, this, &Client::onReadyRead);
+
+    m_socket->connectToHost(QHostAddress(ipAddress), port);
+}
+
+Client::~Client()
+{
+    if (m_socket->isOpen())
+    {
+        m_socket->close();
+    }
+    delete m_socket;
+}
+
+void Client::sendMessage(const QString &jsonString)
+{
+    if (!m_socket || !m_socket->isOpen())
+    {
+        qDebug() << "Client: Socket is not open. Cannot send message.";
+        return;
+    }
+
+    QByteArray messageData = jsonString.toUtf8();
+
+    m_socket->write(messageData + "\n");
+    m_socket->flush();
+}
+
+void Client::setUsername(const QString &username)
+{
+    m_username = username;
+}
+
+void Client::onConnectClient()
+{
+    if (m_socket->waitForConnected(5000))
+    {
+        QVariantMap map;
+        map.insert("type", "newClient");
+        map.insert("content", m_username);
+        QJsonDocument jsonDoc    = QJsonDocument::fromVariant(map);
+        QString       jsonString = QString::fromUtf8(jsonDoc.toJson(QJsonDocument::Compact));
+
+        sendMessage(jsonString);
+        emit clientConnected();
+    }
+    else
+    {
+        qDebug() << "Client: Connection failed: " << m_socket->errorString();
+    }
+}
+void Client::onReadyRead()
+{
+    if (!m_socket)
+        return;
+
+    m_buffer.append(m_socket->readAll());
+
+    while (true)
+    {
+        int index = m_buffer.indexOf("\n");
+        if (index == -1)
+            break;
+
+        QByteArray messageData = m_buffer.left(index);
+        m_buffer.remove(0, index + 1);
+        emit messageReceived(messageData);
+    }
+}
+
+void Client::onDisconnectClient()
+{
+    if (m_socket)
+    {
+        disconnect(m_socket, nullptr, this, nullptr);
+
+        if (m_socket->isOpen())
+        {
+            m_socket->disconnectFromHost();
+
+            if (m_socket->state() != QAbstractSocket::UnconnectedState)
+            {
+                m_socket->waitForDisconnected();
+            }
+        }
+        m_socket->deleteLater();
+        m_socket = nullptr;
+    }
+}
+
+void Client::onDisconnectedFromServer()
+{
+    emit clientDisconnected();
+    onDisconnectClient();
+}
+
+auto Client::getSocket() -> QTcpSocket *
+{
+    return m_socket;
+}
+
+auto Client::getUsername() const -> QString
+{
+    return m_username;
+}
+
+auto Client::isConnected() const -> bool
+{
+    return m_connected;
+}

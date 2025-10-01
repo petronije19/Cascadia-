@@ -1,0 +1,30 @@
+#ifndef PLAYERDATA_H
+#define PLAYERDATA_H
+
+#include <QString>
+#include <QVariant>
+#include <QVector>
+
+#include "serializable.h"
+#include "tileData.h"
+
+class PlayerData : public Serializable
+{
+  public:
+    PlayerData();
+    PlayerData(int id, QString name, const QVector<TileData> &tiles);
+
+    int                      getPlayerId() const;
+    const QString           &getPlayerName() const;
+    const QVector<TileData> &getCentralTiles() const;
+
+    QVariant toVariant() const override;
+    void     fromVariant(const QVariant &variant) override;
+
+  private:
+    int               playerId;
+    QString           playerName;
+    QVector<TileData> centralTiles;
+};
+
+#endif // PLAYERDATA_H
