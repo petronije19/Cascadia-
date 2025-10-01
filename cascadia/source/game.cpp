@@ -229,9 +229,6 @@ void Game::processTurnEnd() {
     m_board->enableFreeChoiceButton();
     m_board->enableReplaceTokensButton();
     m_board->disableForceEndTurn();
-    //m_board->getGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
-    //naredne 2 linije uzrokuju nameran bag
-    m_lastPlacedHexagon = nullptr;
     m_board->getGrid()->setValidNeighbours(m_lastPlacedHexagon->getTileData()->getRow(), m_lastPlacedHexagon->getTileData()->getCol());
     Hexagon* lastPlacedHexagon = m_lastPlacedHexagon;
     m_lastPlacedHexagon = nullptr;
