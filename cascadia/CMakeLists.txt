@@ -9,38 +9,34 @@ set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTORCC ON)
 
+if(NOT CMAKE_BUILD_TYPE)
+    set(CMAKE_BUILD_TYPE Debug)
+endif()
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+option(SANITIZE "Enable sanitizer (Address, Undefined, Thread...)" OFF)
+
+if(SANITIZE)
+    message(STATUS "Sanitizers enabled: ${SANITIZE}")
+
+    if(CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        target_compile_options(cascadia PRIVATE -fsanitize=${SANITIZE} -fno-omit-frame-pointer -g)
+        target_link_options(cascadia PRIVATE -fsanitize=${SANITIZE} -fno-omit-frame-pointer -g)
+    endif()
+endif()
+
+
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Widgets Network Multimedia)
 
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS source/*.cpp source/*.h network/*.cpp network/*.h common/*.cpp common/*.h)
+
 add_executable(cascadia
+    ${SOURCES}
     source/mainwindow.ui
     source/resource.qrc
-    source/main.cpp
-    source/mainwindow.h source/mainwindow.cpp
-    source/hexagongrid.h source/hexagongrid.cpp
-    source/customgraphicsview.h source/customgraphicsview.cpp
-    source/hexagon.h source/hexagon.cpp
-    source/setupPlayers.h source/setupPlayers.cpp
-    source/setupGame.cpp source/setupGame.h
-    source/tile.cpp source/tile.h
-    source/tileStorage.cpp source/tileStorage.h
-    source/board.h source/board.cpp
-    source/tiledata.h source/tiledata.cpp
-    source/token.h source/token.cpp
-    source/game.h source/game.cpp
-    source/player.h source/player.cpp
-    source/scoring.h source/scoring.cpp
-    source/gameGui.h source/gameGui.cpp
-    source/settings.cpp source/settings.h
-    source/lobbyView.h source/lobbyView.cpp
-    source/serverservice.h source/serverservice.cpp
-    source/clientservice.h source/clientservice.cpp
-    source/resultsWindow.h source/resultsWindow.cpp
-    source/controller.h source/controller.cpp
-    network/server.h network/server.cpp
-    network/client.h network/client.cpp
-    source/serializable.h
-    source/turn.h source/turn.cpp
-    common/playerData.h common/playerData.cpp
 )
+
 
 target_link_libraries(cascadia Qt6::Core Qt6::Gui Qt6::Widgets Qt6::Network Qt6::Multimedia)
