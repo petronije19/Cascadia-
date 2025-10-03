@@ -1,85 +1,53 @@
 #include "tiledata.h"
 
-TileData::TileData(){}
+TileData::TileData() {}
 
-TileData::TileData(int row, int col)
-    : row(row), col(col) {
+TileData::TileData(int row, int col) : row(row), col(col) {
     placedTile = false;
     placedToken = "";
     rotation = 0;
 }
 
-int TileData::getRow() const {
-    return row;
-}
+int TileData::getRow() const { return row; }
 
-int TileData::getCol() const {
-    return col;
-}
+int TileData::getCol() const { return col; }
 
-bool TileData::getPlacedTile() const {
-    return placedTile;
-}
+bool TileData::getPlacedTile() const { return placedTile; }
 
-void TileData::setPlacedTile(bool newPlacedTile) {
-    placedTile = newPlacedTile;
-}
+void TileData::setPlacedTile(bool newPlacedTile) { placedTile = newPlacedTile; }
 
-bool TileData::getIsValid() const {
-    return isValid;
-}
+bool TileData::getIsValid() const { return isValid; }
 
 void TileData::setIsValid(bool newIsValid) {
     isValid = newIsValid;
     // if(newIsValid)
-        // qDebug() << "(" << row << ", " << col << ")";
+    // qDebug() << "(" << row << ", " << col << ")";
 }
 
-QString TileData::getPlacedToken() const {
-    return placedToken;
-}
+QString TileData::getPlacedToken() const { return placedToken; }
 
-void TileData::setPlacedToken(const QString &newPlacedToken) {
-    placedToken = newPlacedToken;
-}
+void TileData::setPlacedToken(const QString& newPlacedToken) { placedToken = newPlacedToken; }
 
-QVector<QString> TileData::getAnimals() const {
-    return animals;
-}
+QVector<QString> TileData::getAnimals() const { return animals; }
 
-void TileData::setAnimals(const QVector<QString> &newAnimals) {
-    animals = newAnimals;
-}
+void TileData::setAnimals(const QVector<QString>& newAnimals) { animals = newAnimals; }
 
-QVector<QString> TileData::getHabitats() const {
-    return habitats;
-}
+QVector<QString> TileData::getHabitats() const { return habitats; }
 
-void TileData::setHabitats(const QVector<QString> &newHabitats) {
-    habitats = newHabitats;
-}
+void TileData::setHabitats(const QVector<QString>& newHabitats) { habitats = newHabitats; }
 
-int TileData::getRotation() const {
-    return rotation;
-}
+int TileData::getRotation() const { return rotation; }
 
-void TileData::setRotation(int newRotation) {
-    rotation = newRotation;
-}
+void TileData::setRotation(int newRotation) { rotation = newRotation; }
 
-int TileData::getId() const {
-    return id;
-}
+int TileData::getId() const { return id; }
 
-void TileData::setId(int newId) {
-    id = newId;
-}
+void TileData::setId(int newId) { id = newId; }
 
 QVariant TileData::toVariant() const {
+    QVariantMap map;  // za prosta polja
 
-    QVariantMap map; //za prosta polja
-
-    map.insert("id", id); //id se pretvori u QVariant koji cuva int
+    map.insert("id", id);  // id se pretvori u QVariant koji cuva int
     map.insert("row", row);
     map.insert("col", col);
     map.insert("placedTile", placedTile);
@@ -87,9 +55,8 @@ QVariant TileData::toVariant() const {
     map.insert("placedToken", placedToken);
     map.insert("rotation", rotation);
 
-    QVariantList listAnimals; //za slozene podatke
-    for (const auto &animal : animals) {
-
+    QVariantList listAnimals;  // za slozene podatke
+    for (const auto& animal : animals) {
         // za obican string:
         listAnimals.append(animal);
 
@@ -99,7 +66,7 @@ QVariant TileData::toVariant() const {
     map.insert("animals", listAnimals);
 
     QVariantList listHabitats;
-    for (const auto &habitat : habitats) {
+    for (const auto& habitat : habitats) {
         listHabitats.append(habitat);
     }
     map.insert("habitats", listHabitats);
@@ -108,8 +75,7 @@ QVariant TileData::toVariant() const {
     return map;
 }
 
-void TileData::fromVariant(const QVariant &variant) {
-
+void TileData::fromVariant(const QVariant& variant) {
     QVariantMap map = variant.toMap();
     // qDebug() << "DESER: TileData QVariantMap content: " << map;
 
@@ -131,8 +97,7 @@ void TileData::fromVariant(const QVariant &variant) {
     // qDebug() << "Total animals loaded:" << listAnimals.size();
     animals.reserve(listAnimals.size());
 
-    for(const QVariant& animal : listAnimals) {
-
+    for (const QVariant& animal : listAnimals) {
         // da je korisnicki definisan:
         // auto animalString = new QString();
         // animalString->fromVariant(animal);
@@ -149,7 +114,7 @@ void TileData::fromVariant(const QVariant &variant) {
     // qDebug() << "Total habitats loaded:" << listHabitats.size();
     habitats.reserve(listHabitats.size());
 
-    for(const QVariant& habitat : listHabitats) {
+    for (const QVariant& habitat : listHabitats) {
         // qDebug() << "habitats :" << habitat;
         habitats.push_back(habitat.toString());
     }

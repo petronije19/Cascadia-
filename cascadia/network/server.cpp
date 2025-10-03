@@ -1,10 +1,9 @@
 #include "server.h"
+
 #include <QDebug>
 #include <QJsonDocument>
 
-Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
-    : QObject{parent}
-{
+Server::Server(quint16 startPort, quint16 endPort, QObject* parent) : QObject{parent} {
     if (startPort <= 0) {
         qDebug() << "Server: Invalid start port value:" << startPort;
         return;
@@ -20,14 +19,13 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
         QTcpSocket* clientSocket = server->nextPendingConnection();
 
         connect(clientSocket, &QTcpSocket::readyRead, this, [this, clientSocket]() {
-
             QByteArray rawData = clientSocket->readAll();
 
-            QList<QByteArray> jsonMessages = rawData.split('\n'); // Razdvaja JSON poruke
-            for (const QByteArray &message : jsonMessages) {
-              if (message.trimmed().isEmpty()) {
-                continue;
-              }
+            QList<QByteArray> jsonMessages = rawData.split('\n');  // Razdvaja JSON poruke
+            for (const QByteArray& message : jsonMessages) {
+                if (message.trimmed().isEmpty()) {
+                    continue;
+                }
 
                 QJsonDocument doc = QJsonDocument::fromJson(message);
 
@@ -39,7 +37,6 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
                 QVariantMap json = doc.toVariant().toMap();
 
                 if (json.contains("type") && json["type"].toString() == "newClient") {
-
                     if (!json.contains("content") || json["content"].type() != QVariant::String) {
                         qWarning() << "Server: Invalid username format in message:" << rawData;
                         return;
@@ -48,9 +45,7 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
                     QString username = json["content"].toString();
                     qDebug() << "Server: New client connected with username:" << username;
                     on_clientConnecting(username, clientSocket);
-                }
-                else if (json.contains("type") && json["type"].toString() == "move") {
-
+                } else if (json.contains("type") && json["type"].toString() == "move") {
                     QString type = json["type"].toString();
                     qDebug() << "Server: Received message of type:" << type;
 
@@ -59,29 +54,25 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
 
                     // prosledi ServerService-u za dalju obradu
                     emit moveReceived(type, contentMap, clientSocket);
-                }
-                else if (json.contains("type") && json["type"].toString() == "tokens")
-                {
+                } else if (json.contains("type") && json["type"].toString() == "tokens") {
                     QString type = json["type"].toString();
 
                     QVariantList contentList = json["content"].toList();
                     // qDebug() << "Server:content: " << contentList;
 
                     emit tokensReceived(type, contentList, clientSocket);
-                }
-                else if (json.contains("type") && json["type"].toString() == "bag")
-                {
+                } else if (json.contains("type") && json["type"].toString() == "bag") {
                     QString type = json["type"].toString();
 
                     QVariantList contentList = json["content"].toList();
                     // qDebug() << "Server:content: " << contentList;
 
                     emit tokenBagReceived(type, contentList, clientSocket);
-                }
-                else {
+                } else {
                     // TODO: content i username proveriti
                     QString type = json["type"].toString();
-                    QString content = json["content"].toString(); //vratice prazan string ako nema content
+                    QString content =
+                        json["content"].toString();  // vratice prazan string ako nema content
                     qDebug() << "Server: content: " + content;
                     QString username = json["username"].toString();
 
@@ -102,13 +93,13 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
             printServerAddress();
             break;
         } else {
-            qDebug() << "Server: Failed to start server on port:" << port << "-" << server->errorString();
+            qDebug() << "Server: Failed to start server on port:" << port << "-"
+                     << server->errorString();
         }
     }
 }
 
-Server::~Server()
-{
+Server::~Server() {
     if (_isStarted) {
         stopServer();
     }
@@ -117,7 +108,7 @@ Server::~Server()
 
 void Server::printServerAddress() {
     const auto addresses = QNetworkInterface::allAddresses();
-    for (const QHostAddress &address : addresses) {
+    for (const QHostAddress& address : addresses) {
         if (address.protocol() == QAbstractSocket::IPv4Protocol && !address.isLoopback()) {
             hostAddress = address.toString();
             qDebug() << "Server: Server is running on IP:" << hostAddress;
@@ -126,34 +117,30 @@ void Server::printServerAddress() {
     }
 }
 
-void Server::sendMessageToAllClients(const QString &message) {
-    for (QTcpSocket *client : clients) {
+void Server::sendMessageToAllClients(const QString& message) {
+    for (QTcpSocket* client : clients) {
         client->write(message.toUtf8() + "\n");
         client->flush();
     }
 }
 
-void Server::sendMessageToAllClientsExcept(const QString &message, QTcpSocket *senderSocket) {
-    for(QTcpSocket *client : clients) {
-        if(client != senderSocket) {
+void Server::sendMessageToAllClientsExcept(const QString& message, QTcpSocket* senderSocket) {
+    for (QTcpSocket* client : clients) {
+        if (client != senderSocket) {
             client->write(message.toUtf8() + "\n");
             client->flush();
         }
     }
 }
 
-void Server::addNewPlayer(Player *player) {
+void Server::addNewPlayer(Player* player) {
     players.append(player);
     qDebug() << "Server: A player added to server: " << players.back()->getPlayerId();
 }
 
-bool Server::isStarted() const
-{
-    return this->_isStarted;
-}
+bool Server::isStarted() const { return this->_isStarted; }
 
-void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSocket)
-{
+void Server::on_clientConnecting(const QString& username, QTcpSocket* clientSocket) {
     numClients++;
 
     qDebug() << "Server: A client connected to server: " << username;
@@ -166,45 +153,31 @@ void Server::on_clientConnecting(const QString& username, QTcpSocket *clientSock
     emit newClientConnected(username);
 }
 
-void Server::on_clientDisconnected()
-{
+void Server::on_clientDisconnected() {
     numClients--;
     qDebug() << "Server: Client diconnected from this server.";
     emit clientDisconnect();
 }
 
-QString Server::getHostAddress() const {
-    return hostAddress;
-}
+QString Server::getHostAddress() const { return hostAddress; }
 
-int Server::getNumClients() const {
-    return numClients;
-}
+int Server::getNumClients() const { return numClients; }
 
-QVector<Player*> Server::getPlayers() const {
-    return players;
-}
+QVector<Player*> Server::getPlayers() const { return players; }
 
-QVector<QString> Server::getUsernames() const {
-    return usernames;
-}
+QVector<QString> Server::getUsernames() const { return usernames; }
 
-quint16 Server::getCurrentPort() const
-{
-    return currentPort;
-}
+quint16 Server::getCurrentPort() const { return currentPort; }
 
 void Server::on_stopServer() {
-
-    for (QTcpSocket *client : clients) {
-
+    for (QTcpSocket* client : clients) {
         // TODO: popraviti ovo
         client->write("disconnect");
         client->flush();
     }
     emit stopServer();
 
-    if(!numClients) {
+    if (!numClients) {
         clients.clear();
         if (server->isListening()) {
             server->close();

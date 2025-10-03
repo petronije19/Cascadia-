@@ -3,10 +3,11 @@
 
 #include <QString>
 #include <QVector>
+
 #include "serializable.h"
 
 class TileData : public Serializable {
-public:
+   public:
     TileData();
     TileData(int row, int col);
 
@@ -21,12 +22,12 @@ public:
     void setIsValid(bool newIsValid);
 
     QString getPlacedToken() const;
-    void setPlacedToken(const QString &newPlacedToken);
+    void setPlacedToken(const QString& newPlacedToken);
 
     QVector<QString> getAnimals() const;
-    void setAnimals(const QVector<QString> &newAnimals);
+    void setAnimals(const QVector<QString>& newAnimals);
     QVector<QString> getHabitats() const;
-    void setHabitats(const QVector<QString> &newHabitats);
+    void setHabitats(const QVector<QString>& newHabitats);
     int getRotation() const;
     void setRotation(int newRotation);
 
@@ -34,9 +35,9 @@ public:
     void setId(int newId);
 
     QVariant toVariant() const override;
-    void fromVariant(const QVariant &variant) override;
+    void fromVariant(const QVariant& variant) override;
 
-private:
+   private:
     int id;
     int row;
     int col;
@@ -48,4 +49,4 @@ private:
     int rotation;
 };
 
-#endif // TILEDATA_H
+#endif  // TILEDATA_H

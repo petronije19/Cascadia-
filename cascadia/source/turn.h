@@ -5,18 +5,17 @@
 #include "tiledata.h"
 
 class Turn : public Serializable {
-
-public:
+   public:
     Turn();
-    Turn(TileData *tileData, TileData *placedTokenTileData,
-        const QString &placedToken, int playerId, TileData *newTile,
-        const QString &newToken, int selectedTileIndex, int selectedTokenIndex);
+    Turn(TileData* tileData, TileData* placedTokenTileData, const QString& placedToken,
+         int playerId, TileData* newTile, const QString& newToken, int selectedTileIndex,
+         int selectedTokenIndex);
     Turn(const Turn& other);
 
     QVariant toVariant() const override;
-    void fromVariant(const QVariant &variant) override;
+    void fromVariant(const QVariant& variant) override;
 
-    //testiranje
+    // testiranje
     void print();
 
     void setPlacedTileData(TileData* newPlacedTileData);
@@ -28,24 +27,24 @@ public:
     void setNewToken(QString newNewToken);
     void setSelectedTokenIndex(int newSelectedTokenIndex);
 
-    TileData *getPlacedTileData() const;
-    TileData *getPlacedTokenTileData() const;
+    TileData* getPlacedTileData() const;
+    TileData* getPlacedTokenTileData() const;
     int getSelectedTileIndex() const;
-    TileData *getNewTile() const;
+    TileData* getNewTile() const;
     int getPlayerId() const;
     QString getPlacedToken() const;
     QString getNewToken() const;
     int getSelectedTokenIndex() const;
 
-private:
-    TileData *placedTileData;
-    TileData *placedTokenTileData;
+   private:
+    TileData* placedTileData;
+    TileData* placedTokenTileData;
     int selectedTileIndex;
-    TileData *newTile;
+    TileData* newTile;
     int playerId;
     QString placedToken;
     QString newToken;
     int selectedTokenIndex;
 };
 
-#endif // TURN_H
+#endif  // TURN_H

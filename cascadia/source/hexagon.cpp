@@ -1,15 +1,15 @@
 #include "hexagon.h"
-#include <cmath>
-#include <QPen>
+
 #include <QBrush>
-#include <QDebug>
-#include <QPainter>
-#include <QGraphicsSceneMouseEvent>
-#include <QRandomGenerator>
-#include <QPainter>
-#include <QPolygonF>
-#include <QTransform>
 #include <QBuffer>
+#include <QDebug>
+#include <QGraphicsSceneMouseEvent>
+#include <QPainter>
+#include <QPen>
+#include <QPolygonF>
+#include <QRandomGenerator>
+#include <QTransform>
+#include <cmath>
 
 Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     : QGraphicsPolygonItem(), hexagonSize(hexagonSize) {
@@ -28,16 +28,16 @@ Hexagon::Hexagon(bool isOnLeft, float hexagonSize, int row, int col)
     setPolygon(QPolygonF(hexagonVertices));
 }
 
-Hexagon::Hexagon(){}
+Hexagon::Hexagon() {}
 
-Hexagon::Hexagon(const Hexagon &other)
+Hexagon::Hexagon(const Hexagon& other)
     : QGraphicsPolygonItem(),
-    hexagonSize(other.hexagonSize),
-    hexagonVertices(other.hexagonVertices),
-    currentPixmap(other.currentPixmap) {
-
+      hexagonSize(other.hexagonSize),
+      hexagonVertices(other.hexagonVertices),
+      currentPixmap(other.currentPixmap) {
     if (other.tileData) {
-        tileData = new TileData(*other.tileData); // Pretpostavljamo da TileData ima copy constructor
+        tileData =
+            new TileData(*other.tileData);  // Pretpostavljamo da TileData ima copy constructor
     } else {
         tileData = nullptr;
     }
@@ -45,17 +45,14 @@ Hexagon::Hexagon(const Hexagon &other)
     setPolygon(QPolygonF(hexagonVertices));
 }
 
-Hexagon::~Hexagon() {
-    delete tileData;
-}
+Hexagon::~Hexagon() { delete tileData; }
 
-void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
-
+void Hexagon::drawHexagon(int row, int col, QGraphicsScene* scene) {
     float yOffset = row * 1.5 * hexagonSize;
     float xOffset = col * sqrt(3) * hexagonSize;
 
     if (row % 2 == 1) {
-      xOffset += sqrt(3) / 2 * hexagonSize;
+        xOffset += sqrt(3) / 2 * hexagonSize;
     }
 
     QPolygonF polygon(hexagonVertices);
@@ -68,8 +65,7 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     scene->addItem(this);
 }
 
-void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
-
+void Hexagon::drawHexagonView(int col, QGraphicsScene* scene) {
     getTileData()->setId(col);
 
     float xOffset = scene->width() / 2;
@@ -85,8 +81,8 @@ void Hexagon::drawHexagonView(int col, QGraphicsScene *scene) {
     scene->addItem(this);
 }
 
-void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedToken, QVector<QString> animals, QVector<QString> habitats, int rotation) {
-
+void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedToken,
+                          QVector<QString> animals, QVector<QString> habitats, int rotation) {
     tileData->setId(id);
     tileData->setPlacedTile(placedTile);
     tileData->setIsValid(isValid);
@@ -95,41 +91,39 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
     tileData->setHabitats(habitats);
     tileData->setRotation(rotation);
 
-    if(habitats.size() != 0) {
+    if (habitats.size() != 0) {
         QString fileName = habitats[0];
         if (habitats.size() == 2) {
-          fileName += "+" + habitats[1];
+            fileName += "+" + habitats[1];
         }
-        currentPixmap=generateImage(animals, habitats, rotation, placedToken);
-    }
-    else {
+        currentPixmap = generateImage(animals, habitats, rotation, placedToken);
+    } else {
         currentPixmap = QPixmap();
         if (isValid) {
-          setBrush(QBrush(QColor(219, 224, 157)));
+            setBrush(QBrush(QColor(219, 224, 157)));
         } else {
-          setBrush(QBrush(Qt::cyan));
+            setBrush(QBrush(Qt::cyan));
         }
     }
 
     update();
 }
 
-void Hexagon::setTileData(const TileData &tileData) {
-    setTileData(tileData.getId(), tileData.getPlacedTile(),
-                tileData.getIsValid(),tileData.getPlacedToken(),
-                tileData.getAnimals(), tileData.getHabitats(),
+void Hexagon::setTileData(const TileData& tileData) {
+    setTileData(tileData.getId(), tileData.getPlacedTile(), tileData.getIsValid(),
+                tileData.getPlacedToken(), tileData.getAnimals(), tileData.getHabitats(),
                 tileData.getRotation());
 }
 
-QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation, QString placedToken) {
-
+QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habitats, int rotation,
+                               QString placedToken) {
     int tileSize = 100;
-    int width=88; //BITNO
-    int height=100; //BITNO
-    int xCoord=6; //JOS BITNIJE
-    int yCoord=0; //JOS BITNIJE
+    int width = 88;    // BITNO
+    int height = 100;  // BITNO
+    int xCoord = 6;    // JOS BITNIJE
+    int yCoord = 0;    // JOS BITNIJE
 
-    bool placed=false;
+    bool placed = false;
 
     QPixmap finalImage(tileSize, tileSize);
     finalImage.fill(Qt::transparent);
@@ -149,45 +143,43 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     if (!habitatPixmap.isNull()) {
         painter.drawPixmap(xCoord, yCoord, width, height, habitatPixmap);
     } else {
-         qDebug() << "Failed to load habitat image:" << habitatPath;
+        qDebug() << "Failed to load habitat image:" << habitatPath;
     }
 
     int animalSize = width / 3;
     QVector<QPointF> positions;
 
-    if(placedToken==""){
-
-        if (animals.size()==3) {
+    if (placedToken == "") {
+        if (animals.size() == 3) {
             positions = {
-                QPointF(width / 2 - animalSize / 2 + xCoord, height / 4.8),  // Gornja pozicija
-                QPointF(width / 3 - animalSize / 2 + xCoord, height / 2.2),  // Leva pozicija
+                QPointF(width / 2 - animalSize / 2 + xCoord, height / 4.8),     // Gornja pozicija
+                QPointF(width / 3 - animalSize / 2 + xCoord, height / 2.2),     // Leva pozicija
                 QPointF(2 * width / 3 - animalSize / 2 + xCoord, height / 2.2)  // Desna pozicija
             };
         }
 
-        else if (animals.size()==2) {
+        else if (animals.size() == 2) {
             positions = {
-                QPointF(width /3  - animalSize / 3 , height/ 2 -animalSize/2),  // Leva pozicija
-                QPointF(2 * width / 3 - animalSize / 3 , height / 2 -animalSize/2)  // Desna pozicija
+                QPointF(width / 3 - animalSize / 3, height / 2 - animalSize / 2),  // Leva pozicija
+                QPointF(2 * width / 3 - animalSize / 3,
+                        height / 2 - animalSize / 2)  // Desna pozicija
             };
         }
 
-        if (animals.size()==1) {
+        if (animals.size() == 1) {
             positions = {
-                QPointF(width / 2 - animalSize / 3 , height / 2 - animalSize/2)  //  pozicija
+                QPointF(width / 2 - animalSize / 3, height / 2 - animalSize / 2)  //  pozicija
             };
         }
-        drawAnimalImages(painter,positions,animals,animalSize, placed);
+        drawAnimalImages(painter, positions, animals, animalSize, placed);
     }
 
-    else{
-        placed=true;
-        positions = {
-            QPointF(width / 2.5 - animalSize / 3 , height / 2.5 - animalSize/2)
-        };
-        animalSize=width/2;
-        QVector<QString> token={placedToken};
-        drawAnimalImages(painter,positions,token,animalSize, placed);
+    else {
+        placed = true;
+        positions = {QPointF(width / 2.5 - animalSize / 3, height / 2.5 - animalSize / 2)};
+        animalSize = width / 2;
+        QVector<QString> token = {placedToken};
+        drawAnimalImages(painter, positions, token, animalSize, placed);
     }
 
     painter.end();
@@ -197,29 +189,25 @@ QPixmap Hexagon::generateImage(QVector<QString> animals, QVector<QString> habita
     // qDebug() << rotationPoint;
 
     QTransform transform;
-    transform.translate(rotationPoint.x(), rotationPoint.y()); // Premeštanje tačke u (0,0)
-    transform.rotate(rotation);                                // Rotacija za zadati ugao
-    transform.translate(-rotationPoint.x(), -rotationPoint.y()); // Vraćanje nazad
+    transform.translate(rotationPoint.x(), rotationPoint.y());    // Premeštanje tačke u (0,0)
+    transform.rotate(rotation);                                   // Rotacija za zadati ugao
+    transform.translate(-rotationPoint.x(), -rotationPoint.y());  // Vraćanje nazad
 
     QPixmap rotatedImage = finalImage.transformed(transform, Qt::SmoothTransformation);
-    QPixmap croppedImage = rotatedImage.copy(
-        (rotatedImage.width() - width) / 2,
-        (rotatedImage.height() - height) / 2,
-        width,
-        height
-        );
+    QPixmap croppedImage = rotatedImage.copy((rotatedImage.width() - width) / 2,
+                                             (rotatedImage.height() - height) / 2, width, height);
 
-    return croppedImage;;
+    return croppedImage;
+    ;
 }
 
-void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positions, const QVector<QString> &animals, int animalSize, bool placed) {
-
+void Hexagon::drawAnimalImages(QPainter& painter, const QVector<QPointF>& positions,
+                               const QVector<QString>& animals, int animalSize, bool placed) {
     for (int i = 0; i < animals.size() && i < positions.size(); ++i) {
         QString animalPath;
-        if(placed){
+        if (placed) {
             animalPath = ":/resources/placedTokens/" + animals[i] + ".png";
-        }
-        else{
+        } else {
             animalPath = ":/resources/tokens/" + animals[i] + ".png";
         }
         QPixmap animalPixmap(animalPath);
@@ -235,7 +223,6 @@ void Hexagon::drawAnimalImages(QPainter &painter, const QVector<QPointF> &positi
 }
 
 QPointF Hexagon::getPolygonCenter() const {
-
     QPolygonF poly = polygon();
     // TODO: proveriti zasto
     if (poly.isEmpty()) {
@@ -244,7 +231,7 @@ QPointF Hexagon::getPolygonCenter() const {
     }
     qreal centerX = 0, centerY = 0;
 
-    for (const QPointF &point : poly) {
+    for (const QPointF& point : poly) {
         centerX += point.x();
         centerY += point.y();
     }
@@ -255,13 +242,11 @@ QPointF Hexagon::getPolygonCenter() const {
     return QPointF(centerX, centerY);
 }
 
-void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
-
+void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent* event) {
     QGraphicsPolygonItem::mousePressEvent(event);
     emit hexagonClicked(this);
 
-    if(getTileData()->getIsValid()) {
-
+    if (getTileData()->getIsValid()) {
         if (currentPixmap.isNull()) {
             return;
         }
@@ -269,8 +254,7 @@ void Hexagon::mousePressEvent(QGraphicsSceneMouseEvent *event) {
     }
 }
 
-void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) {
-
+void Hexagon::paint(QPainter* painter, const QStyleOptionGraphicsItem* option, QWidget* widget) {
     painter->setPen(pen());
     painter->setBrush(brush());
     painter->drawPolygon(polygon());
@@ -282,21 +266,15 @@ void Hexagon::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, Q
         painter->setClipPath(hexagonPath);
 
         QPixmap scaledPixmap = currentPixmap.scaled(
-            boundingBox.size().toSize(),
-            Qt::KeepAspectRatioByExpanding,
-            Qt::SmoothTransformation
-            );
+            boundingBox.size().toSize(), Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
 
         painter->drawPixmap(boundingBox.topLeft(), scaledPixmap);
     }
 }
 
-void Hexagon::setCurrentPixmap(const QPixmap &newCurrentPixmap) {
-
+void Hexagon::setCurrentPixmap(const QPixmap& newCurrentPixmap) {
     currentPixmap = newCurrentPixmap;
     update();
 }
 
-TileData* Hexagon::getTileData() const {
-    return tileData;
-}
+TileData* Hexagon::getTileData() const { return tileData; }

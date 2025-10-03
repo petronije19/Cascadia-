@@ -1,32 +1,32 @@
 #ifndef BOARD_H
 #define BOARD_H
 
+#include <QDialog>
+#include <QFileInfo>
+#include <QGraphicsPixmapItem>
+#include <QGraphicsProxyWidget>
+#include <QGraphicsScene>
+#include <QGraphicsView>
+#include <QHBoxLayout>
+#include <QLabel>
+#include <QLineEdit>
+#include <QListWidget>
+#include <QMainWindow>
+#include <QMessageBox>
+#include <QObject>
+#include <QPropertyAnimation>
+#include <QPushButton>
+#include <QStackedWidget>
+#include <QVBoxLayout>
+
 #include "gameGui.h"
 #include "player.h"
 #include "token.h"
 
-#include <QObject>
-#include <QGraphicsView>
-#include <QGraphicsScene>
-#include <QPushButton>
-#include <QLabel>
-#include <QListWidget>
-#include <QLineEdit>
-#include <QDialog>
-#include <QVBoxLayout>
-#include <QHBoxLayout>
-#include <QFileInfo>
-#include <QMainWindow>
-#include <QStackedWidget>
-#include <QMessageBox>
-#include <QGraphicsPixmapItem>
-#include <QGraphicsProxyWidget>
-#include <QPropertyAnimation>
-
 class Board : public QObject {
     Q_OBJECT
-public:
-    Board(QWidget *parent, const QString &backgroundColor, Player *player);
+   public:
+    Board(QWidget* parent, const QString& backgroundColor, Player* player);
     ~Board();
 
     void createBoard(int i);
@@ -46,24 +46,24 @@ public:
     QPushButton* getConfirmButton() const;
     QPushButton* getRotateCounterClockwiseButton() const;
     QPushButton* getRotateClockwiseButton() const;
-    QPushButton *getScoreButton() const;
+    QPushButton* getScoreButton() const;
     QPushButton* getLeftArrowButton() const;
     QPushButton* getUndoButton() const;
     QPushButton* getRulesButton() const;
     QPushButton* getRightArrowButton() const;
-    QPushButton *getForceEndTurn() const;
+    QPushButton* getForceEndTurn() const;
     QLabel* getCurrentPlayerLabel() const;
     QVector<Token*> getCurrentTokens() const;
-    QLabel *getTurnsLeftLabel() const;
-    QLabel *getPineconeText() const;
+    QLabel* getTurnsLeftLabel() const;
+    QLabel* getPineconeText() const;
     bool getIsMultiplayer() const;
     QPushButton* getFreeChoiceButton() const;
     QPushButton* getReplaceTokensButton() const;
-    QDialog *getPineconeDialog() const;
+    QDialog* getPineconeDialog() const;
 
     void setIsMultiplayer(bool newIsMultiplayer);
-    void setCurrentPlayer(Player *newCurrentPlayer);
-    void setPineconeText(QLabel *newPineconeText);
+    void setCurrentPlayer(Player* newCurrentPlayer);
+    void setPineconeText(QLabel* newPineconeText);
 
     void enableCancelButton() const;
     void enableConfirmButton() const;
@@ -90,23 +90,23 @@ public:
     void disableReplaceTokensButton() const;
     void disableForceEndTurn() const;
 
-    void setCurrentTokens(const QVector<Token *> &newCurrentTokens);
-    void setCurrentHexagons(const QVector<Hexagon *> &newCurrentHexagons);
+    void setCurrentTokens(const QVector<Token*>& newCurrentTokens);
+    void setCurrentHexagons(const QVector<Hexagon*>& newCurrentHexagons);
 
-    QWidget *getParentWidget() const;
+    QWidget* getParentWidget() const;
 
     void showGrid(HexagonGrid* newGrid);
 
-    HexagonGrid *getGrid() const;
+    HexagonGrid* getGrid() const;
 
-public slots:
+   public slots:
     void on_messageReceived(const QString& username, const QString& message);
     void on_turnStart();
 
-signals:
-    void messageEntered(const QString &message);
+   signals:
+    void messageEntered(const QString& message);
 
-private:
+   private:
     QWidget* parentWidget;
     HexagonGrid* grid;
     QString backgroundColor;
@@ -139,10 +139,10 @@ private:
     bool isMultiplayer;
     bool m_locked;
 
-    QWidget *container = nullptr;
-    QLabel *turnLabel = nullptr;
-    QLabel *gifLabel = nullptr;
-    QPropertyAnimation *flashAnimation = nullptr;
+    QWidget* container = nullptr;
+    QLabel* turnLabel = nullptr;
+    QLabel* gifLabel = nullptr;
+    QPropertyAnimation* flashAnimation = nullptr;
 
     QGraphicsView* createTopView();
     QGraphicsView* createCentralView();
@@ -151,7 +151,6 @@ private:
     QGraphicsView* createLeftSideView();
     void showEnlargedImage(const QString& imagePath);
     void showSettingsWindow();
-
 };
 
-#endif // BOARD_H
+#endif  // BOARD_H

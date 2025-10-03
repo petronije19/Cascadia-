@@ -1,24 +1,22 @@
 #include "tileStorage.h"
+
+#include <QDebug>
 #include <QFile>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <stdexcept>
-#include <QDebug>
 #include <QStringList>
+#include <stdexcept>
 
 TileStorage::TileStorage(const QString& jsonFilePath, const QString& parseType) {
-
-    if(parseType == "allTiles"){
+    if (parseType == "allTiles") {
         parseAllTilesFromJson(jsonFilePath);
-    }
-    else{
+    } else {
         parseStartingTilesFromJson(jsonFilePath);
     }
 }
 
 void TileStorage::parseAllTilesFromJson(const QString& jsonFilePath) {
-
     QFile file(jsonFilePath);
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -58,8 +56,7 @@ void TileStorage::parseAllTilesFromJson(const QString& jsonFilePath) {
     }
 }
 
-void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath) {
-
+void TileStorage::parseStartingTilesFromJson(const QString& jsonFilePath) {
     QFile file(jsonFilePath);
 
     if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
@@ -104,10 +101,6 @@ void TileStorage::parseStartingTilesFromJson(const QString &jsonFilePath) {
     }
 }
 
-const QVector<Tile>& TileStorage::allTiles() const {
-    return m_allTiles;
-}
+const QVector<Tile>& TileStorage::allTiles() const { return m_allTiles; }
 
-const QVector<QVector<Tile>>& TileStorage::startingTiles() const {
-    return m_startingTiles;
-}
+const QVector<QVector<Tile>>& TileStorage::startingTiles() const { return m_startingTiles; }

@@ -1,70 +1,66 @@
 #ifndef CONTROLLER_H
 #define CONTROLLER_H
 
-#include "mainwindow.h"
 #include "./ui_mainwindow.h"
-#include "setupGame.h"
-#include "game.h"
-#include "lobbyView.h"
-#include "gameGui.h"
-#include "setupPlayers.h"
 #include "board.h"
-#include "serverservice.h"
 #include "clientservice.h"
+#include "game.h"
+#include "gameGui.h"
+#include "lobbyView.h"
+#include "mainwindow.h"
+#include "serverservice.h"
+#include "setupGame.h"
+#include "setupPlayers.h"
 
 class MainWindow;
 
-class Controller : public QObject
-{
+class Controller : public QObject {
     Q_OBJECT
 
-public:
-    Controller(QObject *parent = nullptr);
+   public:
+    Controller(QObject* parent = nullptr);
     ~Controller();
 
     void startSinglePlayerGame();
     void startHostGame();
     void startClientGame();
 
-    void setCurrentTiles(const QVector<Tile> &newCurrentTiles);
-    void setCurrentTokens(const QVector<QString> &newCurrentTokens);
+    void setCurrentTiles(const QVector<Tile>& newCurrentTiles);
+    void setCurrentTokens(const QVector<QString>& newCurrentTokens);
 
-signals:
+   signals:
     void playersReceived();
 
-public slots:
-    void createLobby(const QString &username);
+   public slots:
+    void createLobby(const QString& username);
     void joinLobby();
-    void on_usernameChanged(const QString &username);
+    void on_usernameChanged(const QString& username);
     void on_startMultiplayerGame();
 
     void on_playersReceived(QVector<PlayerData>& playerDataList);
-    void on_gameInitialized(QVector<Tile>& allTiles,
-                            QVector<QString>& allTokens,
-                            QVector<Tile>& currentTiles,
-                            QVector<QString>& currentTokensNames,
-                            QVector<Token*> &currentTokens);
+    void on_gameInitialized(QVector<Tile>& allTiles, QVector<QString>& allTokens,
+                            QVector<Tile>& currentTiles, QVector<QString>& currentTokensNames,
+                            QVector<Token*>& currentTokens);
     void on_moveReceived(const Turn& turn);
     void on_tokensChanged(const QVector<QString>& newTokens);
     void on_tokenBagReceived(const QVector<QString>& newTokens);
     void initialize();
 
-private:
-    MainWindow *mainWindow = nullptr;
-    LobbyView *lobbyView = nullptr;
-    ServerService *serverService = nullptr;
-    ClientService *clientService = nullptr;
+   private:
+    MainWindow* mainWindow = nullptr;
+    LobbyView* lobbyView = nullptr;
+    ServerService* serverService = nullptr;
+    ClientService* clientService = nullptr;
     quint16 currentPort = 12345;
     QString m_username;
     Player* m_player;
     Game* game;
     Board* board;
-    SetupGame *sg;
+    SetupGame* sg;
 
     QVector<Tile> m_currentTiles;
     QVector<QString> m_currentTokens;
     QVector<Player*> m_playerOrder;
-
 };
 
-#endif // CONTROLLER_H
+#endif  // CONTROLLER_H

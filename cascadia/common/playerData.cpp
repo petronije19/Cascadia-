@@ -2,23 +2,16 @@
 
 PlayerData::PlayerData() {}
 
-PlayerData::PlayerData(int id, const QString &name, const QVector<TileData> &tiles)
+PlayerData::PlayerData(int id, const QString& name, const QVector<TileData>& tiles)
     : playerId(id), playerName(name), centralTiles(tiles) {}
 
-int PlayerData::getPlayerId() const {
-    return playerId;
-}
+int PlayerData::getPlayerId() const { return playerId; }
 
-const QString &PlayerData::getPlayerName() const {
-    return playerName;
-}
+const QString& PlayerData::getPlayerName() const { return playerName; }
 
-const QVector<TileData> &PlayerData::getCentralTiles() const {
-    return centralTiles;
-}
+const QVector<TileData>& PlayerData::getCentralTiles() const { return centralTiles; }
 
 QVariant PlayerData::toVariant() const {
-
     QVariantMap map;
     map["playerId"] = playerId;
     map["playerName"] = playerName;
@@ -32,8 +25,7 @@ QVariant PlayerData::toVariant() const {
     return map;
 }
 
-void PlayerData::fromVariant(const QVariant &variant) {
-
+void PlayerData::fromVariant(const QVariant& variant) {
     QVariantMap map = variant.toMap();
     playerId = map["playerId"].toInt();
     playerName = map["playerName"].toString();
