@@ -25,8 +25,9 @@ Server::Server(quint16 startPort, quint16 endPort, QObject *parent)
 
             QList<QByteArray> jsonMessages = rawData.split('\n'); // Razdvaja JSON poruke
             for (const QByteArray &message : jsonMessages) {
-                if (message.trimmed().isEmpty()) continue;
-
+              if (message.trimmed().isEmpty()) {
+                continue;
+              }
 
                 QJsonDocument doc = QJsonDocument::fromJson(message);
 

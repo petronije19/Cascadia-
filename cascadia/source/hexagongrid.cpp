@@ -32,16 +32,21 @@ void HexagonGrid::initializeHexagons() {
 }
 
 void HexagonGrid::drawSelectableTiles() {
-    for(int row = 0; row < rows; ++row)
-        for(int col = 0; col < cols; ++col)
-            if(boardTiles[row][col]->getTileData()->getPlacedTile())
-                setValidNeighbours(row,col);
+  for (int row = 0; row < rows; ++row) {
+    for (int col = 0; col < cols; ++col) {
+      if (boardTiles[row][col]->getTileData()->getPlacedTile()) {
+        setValidNeighbours(row, col);
+      }
+    }
+  }
 }
 
 void HexagonGrid::drawGrid(QGraphicsScene *scene) {
-    for (int row = 0; row < rows; ++row)
-        for (int col = 0; col < cols; ++col)
-            boardTiles[row][col]->drawHexagon(row, col, scene);
+  for (int row = 0; row < rows; ++row) {
+    for (int col = 0; col < cols; ++col) {
+      boardTiles[row][col]->drawHexagon(row, col, scene);
+    }
+  }
     drawSelectableTiles();
 }
 

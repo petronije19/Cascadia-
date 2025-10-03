@@ -8,7 +8,7 @@ resultsWindow::resultsWindow(QWidget *parent)
     this->setStyleSheet("QWidget { background-color: #b05e27; }");
     this->setWindowTitle("Game Results");
 
-    QVBoxLayout *layout = new QVBoxLayout(this);
+    auto *layout = new QVBoxLayout(this);
     m_table->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     layout->addWidget(m_table);
     layout->addWidget(m_winnerLabel, 0, Qt::AlignCenter);
@@ -90,30 +90,31 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
     int maxPoints=0;
 
     for (int i = 0; i < results.size(); ++i) {
-        QTableWidgetItem *nameItem = new QTableWidgetItem(results[i].first->playerName());
-        m_table->setItem(i, 0, nameItem);
+      auto *nameItem = new QTableWidgetItem(results[i].first->playerName());
+      m_table->setItem(i, 0, nameItem);
 
-        int totalScore=0;
-        int maxHabitatScore=0;
-        QString strongestHabitat;
-        QString strongestHabitatWithScore;
+      int totalScore = 0;
+      int maxHabitatScore = 0;
+      QString strongestHabitat;
+      QString strongestHabitatWithScore;
 
-        int pinecones=results[i].first->pineconeNumber();
+      int pinecones = results[i].first->pineconeNumber();
 
-        for (int j = 0; j < results[i].second.size(); ++j) {
-            int animalScore = results[i].second[j];
-                totalScore+=animalScore;
+      for (int j = 0; j < results[i].second.size(); ++j) {
+        int animalScore = results[i].second[j];
+        totalScore += animalScore;
 
-            QTableWidgetItem *scoreItem = new QTableWidgetItem(QString::number(results[i].second[j]));
-            m_table->setItem(i, j + 1, scoreItem);
+        auto *scoreItem =
+            new QTableWidgetItem(QString::number(results[i].second[j]));
+        m_table->setItem(i, j + 1, scoreItem);
 
-            if (j >= 5) { // 5. do 9. indeks su okruženja
-                if (animalScore > maxHabitatScore) {
-                    maxHabitatScore = animalScore;
+        if (j >= 5) { // 5. do 9. indeks su okruženja
+          if (animalScore > maxHabitatScore) {
+            maxHabitatScore = animalScore;
 
-                    strongestHabitat = headers[j + 1];
-                }
-            }
+            strongestHabitat = headers[j + 1];
+          }
+        }
         }
         totalScore+=pinecones;
 
@@ -124,13 +125,15 @@ void resultsWindow::populateResults(const QVector<QPair<Player*, QVector<int>>> 
 
         strongestHabitatWithScore = strongestHabitat + " - " + QString::number(maxHabitatScore);
 
-        QTableWidgetItem *strongestEnvItem = new QTableWidgetItem(strongestHabitatWithScore);
+        auto *strongestEnvItem =
+            new QTableWidgetItem(strongestHabitatWithScore);
         m_table->setItem(i, results[i].second.size() + 1, strongestEnvItem);
 
-        QTableWidgetItem *pineconeItem = new QTableWidgetItem(QString::number(pinecones));
+        auto *pineconeItem = new QTableWidgetItem(QString::number(pinecones));
         m_table->setItem(i, results[i].second.size() + 2, pineconeItem);
 
-        QTableWidgetItem *totalScoreItem = new QTableWidgetItem(QString::number(totalScore));
+        auto *totalScoreItem =
+            new QTableWidgetItem(QString::number(totalScore));
         m_table->setItem(i, results[i].second.size() + 3, totalScoreItem);
     }
 

@@ -245,7 +245,7 @@ void ClientService::on_messageReceived(const QByteArray &data) {
             }
             //currentTokensList nestaje kad izadjemo iz bloka
             //ali se pokazivaci kopiraju i nastavljaju da zive u drugoj funkciji
-            Token* token = new Token();
+            auto *token = new Token();
             token->fromVariant(var);
             currentTokensList.append(token);
         }

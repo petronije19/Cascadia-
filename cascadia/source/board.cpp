@@ -13,23 +13,28 @@ Board::Board(QWidget *parent, const QString &col, Player *player)
 
 Board::~Board() {
 
-    for(auto v : views)
-        delete v;
+  for (auto v : views) {
+    delete v;
+  }
 }
 
 void Board::createBoard(int i) {
 
-    if (!parentWidget) return;
+  if (!parentWidget) {
+    return;
+  }
 
     QWidget *currentWidget = dynamic_cast<QMainWindow *>(parentWidget)
                                  ->findChild<QStackedWidget *>("stackedWidget")
                                  ->widget(i);
 
-    if (!currentWidget) return;
+    if (!currentWidget) {
+      return;
+    }
 
     dynamic_cast<MainWindow *>(parentWidget)->setFixedSize(1600, 800);
 
-    QHBoxLayout *gameLayout = new QHBoxLayout(currentWidget);
+    auto *gameLayout = new QHBoxLayout(currentWidget);
     gameLayout->setSpacing(2);
     gameLayout->setContentsMargins(0, 0, 0, 0);
 
@@ -47,14 +52,14 @@ void Board::createBoard(int i) {
     views.append(bottomView);
     views.append(chatView);
 
-    QVBoxLayout *verticalBoxLayout = new QVBoxLayout();
+    auto *verticalBoxLayout = new QVBoxLayout();
     verticalBoxLayout->setSpacing(2);
     verticalBoxLayout->setContentsMargins(0, 0, 0, 0);
     verticalBoxLayout->addWidget(topView);
     verticalBoxLayout->addWidget(centralView);
     verticalBoxLayout->addWidget(bottomView);
 
-    QVBoxLayout *verticalBoxLayoutRight = new QVBoxLayout();
+    auto *verticalBoxLayoutRight = new QVBoxLayout();
     verticalBoxLayoutRight->setSpacing(2);
     verticalBoxLayoutRight->setContentsMargins(0, 0, 0, 0);
     verticalBoxLayoutRight->addWidget(rightSideView);
@@ -241,8 +246,9 @@ QGraphicsScene *Board::getCentralScene() const {
 }
 
 void Board::updateCurrentPlayerLabel() {
-    if (currentPlayerLabel)
-        currentPlayerLabel->setText(currentPlayer->playerName());
+  if (currentPlayerLabel) {
+    currentPlayerLabel->setText(currentPlayer->playerName());
+  }
 }
 
 QLabel *Board::getTurnsLeftLabel() const {
@@ -258,10 +264,10 @@ QGraphicsView* Board::createTopView() {
     const int viewWidth = 1150;
     const int viewHeight = 60;
 
-    QGraphicsScene *scene = new QGraphicsScene();
+    auto *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
-    QGraphicsView *view = new QGraphicsView(parentWidget);
+    auto *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
     view->setFixedSize(viewWidth, viewHeight);
 
@@ -269,8 +275,8 @@ QGraphicsView* Board::createTopView() {
     view->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     view->setStyleSheet("QGraphicsView {background-color: " + backgroundColor + "; border: none;}");
 
-    QWidget *container = new QWidget(view);
-    QHBoxLayout *layout = new QHBoxLayout(container);
+    auto *container = new QWidget(view);
+    auto *layout = new QHBoxLayout(container);
 
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(15);
@@ -313,7 +319,8 @@ QGraphicsView* Board::createTopView() {
     undoButton->setEnabled(false);
     forceEndTurn->setEnabled(false);
 
-    QSpacerItem *smallSpacer = new QSpacerItem(78, 50, QSizePolicy::Fixed, QSizePolicy::Minimum);
+    auto *smallSpacer =
+        new QSpacerItem(78, 50, QSizePolicy::Fixed, QSizePolicy::Minimum);
 
     layout->addWidget(scoreButton);
     layout->addItem(smallSpacer);
@@ -335,7 +342,7 @@ QGraphicsView* Board::createCentralView() {
     centralScene = new QGraphicsScene();
     centralScene->setSceneRect(0, 0, 2000, 2000);
 
-    CustomGraphicsView *view = new CustomGraphicsView(parentWidget);
+    auto *view = new CustomGraphicsView(parentWidget);
     view->setScene(centralScene);
     view->setStyleSheet(QString("CustomGraphicsView {border: 4px solid #333333;}"));
     view->setFixedSize(1129, 600);
@@ -344,7 +351,7 @@ QGraphicsView* Board::createCentralView() {
 
 
     container = new QWidget(view);
-    QVBoxLayout *layout = new QVBoxLayout(container);
+    auto *layout = new QVBoxLayout(container);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
 
@@ -357,7 +364,7 @@ QGraphicsView* Board::createCentralView() {
     turnLabel->setStyleSheet("background-color: rgba(0, 0, 0, 150); color: white; font-size: 18px; border-radius: 0px;");
     turnLabel->show();
 
-    QGraphicsOpacityEffect *opacityEffect = new QGraphicsOpacityEffect();
+    auto *opacityEffect = new QGraphicsOpacityEffect();
     opacityEffect->setOpacity(0.8);
     layout->addWidget(turnLabel);
     container->setLayout(layout);
@@ -378,7 +385,7 @@ QGraphicsView* Board::createCentralView() {
     });
 
     gifLabel = new QLabel();
-    QMovie *movie = new QMovie("://resources/icons and sound/timer.gif");
+    auto *movie = new QMovie("://resources/icons and sound/timer.gif");
     movie->setScaledSize(QSize(40, 40));
     gifLabel->setMovie(movie);
     gifLabel->setFixedSize(40, 40);
@@ -398,10 +405,10 @@ QGraphicsView* Board::createBottomView() {
     const int viewWidth = 1150;
     const int viewHeight = 60;
 
-    QGraphicsScene *scene = new QGraphicsScene();
+    auto *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
-    QGraphicsView *view = new QGraphicsView(parentWidget);
+    auto *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
     view->setFixedSize(viewWidth, viewHeight);
 
@@ -454,14 +461,14 @@ QGraphicsView* Board::createLeftSideView() {
     const int viewWidth = 150;
     const int viewHeight = 750;
 
-    QGraphicsScene *leftSideScene = new QGraphicsScene();
+    auto *leftSideScene = new QGraphicsScene();
     leftSideScene->setSceneRect(0, 0, viewWidth, viewHeight);
 
-    QWidget *pineconeWidget = new QWidget();
+    auto *pineconeWidget = new QWidget();
     pineconeWidget->setFixedSize(viewWidth, 80);
     pineconeWidget->setStyleSheet("QWidget { background-color: " + backgroundColor + "; }");
 
-    QHBoxLayout *hLayout = new QHBoxLayout(pineconeWidget);
+    auto *hLayout = new QHBoxLayout(pineconeWidget);
     hLayout->setSpacing(10);
 
     usePineconeButton = new QPushButton(pineconeWidget);
@@ -519,8 +526,8 @@ QGraphicsView* Board::createLeftSideView() {
                             "}"
                             );
 
-        QVBoxLayout* layout = new QVBoxLayout(pineconeDialog);
-        QLabel* label = new QLabel("Choose one option:");
+        auto *layout = new QVBoxLayout(pineconeDialog);
+        auto *label = new QLabel("Choose one option:");
         label->setStyleSheet(
             "QLabel {"
             "   font-weight: bold;"
@@ -559,20 +566,22 @@ QGraphicsView* Board::createLeftSideView() {
     };
 
     for (int i = 0; i < numButtons; ++i) {
-        QPushButton *button = new QPushButton();
-        button->setFixedSize(buttonWidth, buttonHeight);
-        button->setIcon(QIcon(animalIcons1[i]));
-        button->setIconSize(QSize(buttonWidth, buttonHeight));
+      auto *button = new QPushButton();
+      button->setFixedSize(buttonWidth, buttonHeight);
+      button->setIcon(QIcon(animalIcons1[i]));
+      button->setIconSize(QSize(buttonWidth, buttonHeight));
 
-        QGraphicsWidget *buttonGraphicsWidget = leftSideScene->addWidget(button);
-        buttonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2, startY + (i + 1) * (buttonHeight / 2 + 70) - 50);
+      QGraphicsWidget *buttonGraphicsWidget = leftSideScene->addWidget(button);
+      buttonGraphicsWidget->setPos((viewWidth - buttonWidth) / 2,
+                                   startY + (i + 1) * (buttonHeight / 2 + 70) -
+                                       50);
 
-        QObject::connect(button, &QPushButton::clicked, parentWidget, [this, i, animalIcons2]() {
-            showEnlargedImage(animalIcons2[i]);
-        });
+      QObject::connect(
+          button, &QPushButton::clicked, parentWidget,
+          [this, i, animalIcons2]() { showEnlargedImage(animalIcons2[i]); });
     }
 
-    QPushButton *backButton = new QPushButton();
+    auto *backButton = new QPushButton();
     backButton->setFixedSize(101, 40);
     backButton->setText("Back");
     backButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
@@ -609,20 +618,20 @@ QGraphicsView* Board::createLeftSideView() {
             );
 
         if (msgBox.exec() == QMessageBox::Yes) {
-            QStackedWidget* stackedWidget = parentWidget->findChild<QStackedWidget*>();
-            if (stackedWidget) {
-                stackedWidget->setCurrentIndex(0);
-                QMainWindow *mainWindow = dynamic_cast<QMainWindow*>(parentWidget);
-                if (mainWindow) {
-                    mainWindow->setFixedSize(800, 600);
-                }
+          auto *stackedWidget = parentWidget->findChild<QStackedWidget *>();
+          if (stackedWidget) {
+            stackedWidget->setCurrentIndex(0);
+            auto *mainWindow = dynamic_cast<QMainWindow *>(parentWidget);
+            if (mainWindow) {
+              mainWindow->setFixedSize(800, 600);
+            }
             } else {
                 qDebug() << "QStackedWidget not found!";
             }
         }
     });
 
-    QGraphicsView *leftSideView = new QGraphicsView(parentWidget);
+    auto *leftSideView = new QGraphicsView(parentWidget);
     leftSideView->setScene(leftSideScene);
     leftSideView->setFixedSize(viewWidth, viewHeight);
     leftSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -635,35 +644,38 @@ QGraphicsView* Board::createLeftSideView() {
 
 QGraphicsView* Board::createRightSideView() {
 
-    QGraphicsScene *rightSideScene = new QGraphicsScene();
-    rightSideScene->setSceneRect(0, 0, 230, 560);
+  auto *rightSideScene = new QGraphicsScene();
+  rightSideScene->setSceneRect(0, 0, 230, 560);
 
-    QGraphicsView *rightSideView = new QGraphicsView(parentWidget);
-    rightSideView->setScene(rightSideScene);
-    rightSideView->setFixedSize(230, 560);
-    rightSideView->setObjectName("rightSideView");
+  auto *rightSideView = new QGraphicsView(parentWidget);
+  rightSideView->setScene(rightSideScene);
+  rightSideView->setFixedSize(230, 560);
+  rightSideView->setObjectName("rightSideView");
 
-    replaceDuplicateButton = new QPushButton("Replace Duplicate");
-    replaceDuplicateButton->setFixedSize(170, 50);
-    replaceDuplicateButton->move((rightSideView->width() - replaceDuplicateButton->width()) / 2, 15);
-    replaceDuplicateButton->setStyleSheet(dynamic_cast<MainWindow*>(parentWidget)->getButtonStyle());
-    replaceDuplicateButton->setEnabled(false);
-    rightSideScene->addWidget(replaceDuplicateButton);
+  replaceDuplicateButton = new QPushButton("Replace Duplicate");
+  replaceDuplicateButton->setFixedSize(170, 50);
+  replaceDuplicateButton->move(
+      (rightSideView->width() - replaceDuplicateButton->width()) / 2, 15);
+  replaceDuplicateButton->setStyleSheet(
+      dynamic_cast<MainWindow *>(parentWidget)->getButtonStyle());
+  replaceDuplicateButton->setEnabled(false);
+  rightSideScene->addWidget(replaceDuplicateButton);
 
-    for (int i = 0; i < 4; ++i) {
-        Hexagon *hexagon = new Hexagon(false, 50, 0, 0);
-        hexagon->drawHexagonView(i, rightSideScene);
-        currentHexagons.append(hexagon);
+  for (int i = 0; i < 4; ++i) {
+    auto *hexagon = new Hexagon(false, 50, 0, 0);
+    hexagon->drawHexagonView(i, rightSideScene);
+    currentHexagons.append(hexagon);
 
-        Token *token = new Token(i);
+    auto *token = new Token(i);
 
-        float xOffset = rightSideScene->width() / 2 - 70;
-        float yOffset = rightSideScene->height() / 5.2 * i + rightSideScene->height() / 4;
+    float xOffset = rightSideScene->width() / 2 - 70;
+    float yOffset =
+        rightSideScene->height() / 5.2 * i + rightSideScene->height() / 4;
 
-        token->setPos(xOffset, yOffset);
-        token->setEnabled(false);
-        rightSideScene->addItem(token);
-        currentTokens.append(token);
+    token->setPos(xOffset, yOffset);
+    token->setEnabled(false);
+    rightSideScene->addItem(token);
+    currentTokens.append(token);
     }
 
     rightSideView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -678,10 +690,10 @@ QGraphicsView* Board::createChatBox() {
     const int viewWidth = 230;
     const int viewHeight = 180;
 
-    QGraphicsScene *scene = new QGraphicsScene();
+    auto *scene = new QGraphicsScene();
     scene->setSceneRect(0, 0, viewWidth, viewHeight);
 
-    QGraphicsView *view = new QGraphicsView(parentWidget);
+    auto *view = new QGraphicsView(parentWidget);
     view->setScene(scene);
     view->setFixedSize(viewWidth, viewHeight);
 
@@ -737,8 +749,9 @@ void Board::on_messageReceived(const QString &username, const QString &message) 
 
 void Board::on_turnStart() {
 
-    if (!container || !turnLabel || !flashAnimation)
-        return;
+  if (!container || !turnLabel || !flashAnimation) {
+    return;
+  }
 
     turnLabel->show();
     container->show();
@@ -755,9 +768,12 @@ QWidget *Board::getParentWidget() const {
 }
 
 void Board::showGrid(HexagonGrid *newGrid) {
-    for(int i = 0; i < grid->getRows(); i++)
-        for(int j = 0; j < grid->getCols(); j++)
-            grid->getTiles()[i][j]->setTileData(*newGrid->getTiles()[i][j]->getTileData());
+  for (int i = 0; i < grid->getRows(); i++) {
+    for (int j = 0; j < grid->getCols(); j++) {
+      grid->getTiles()[i][j]->setTileData(
+          *newGrid->getTiles()[i][j]->getTileData());
+    }
+  }
     grid->drawSelectableTiles();
 }
 
@@ -770,18 +786,21 @@ void Board::setCurrentTokens(const QVector<Token *> &newCurrentTokens) {
 }
 
 void Board::lock() {
-    for(auto& h : currentHexagons)
-        h->setEnabled(false);
-    for(auto& t : currentTokens)
-        t->setEnabled(false);
+  for (auto &h : currentHexagons) {
+    h->setEnabled(false);
+  }
+  for (auto &t : currentTokens) {
+    t->setEnabled(false);
+  }
     usePineconeButton->setEnabled(false);
     undoButton->setEnabled(false);
     replaceDuplicateButton->setEnabled(false);
 }
 
 void Board::unlock() {
-    for(auto& h : currentHexagons)
-        h->setEnabled(true);
+  for (auto &h : currentHexagons) {
+    h->setEnabled(true);
+  }
     // for(auto& t : currentTokens)
     //     t->setEnabled(true);
     usePineconeButton->setEnabled(true);
@@ -809,18 +828,18 @@ void Board::showEnlargedImage(const QString &imagePath) {
         return;
     }
 
-    QLabel *imageLabel = new QLabel(parentWidget);
+    auto *imageLabel = new QLabel(parentWidget);
     imageLabel->setPixmap(pixmap.scaled(440, 436, Qt::KeepAspectRatio));
     imageLabel->setAlignment(Qt::AlignCenter);
 
-    QDialog *imageDialog = new QDialog(parentWidget);
+    auto *imageDialog = new QDialog(parentWidget);
     imageDialog->setModal(true);
 
     QFileInfo fileInfo(imagePath);
     QString imageName = fileInfo.baseName();
 
     imageDialog->setWindowTitle(imageName);
-    QVBoxLayout *layout = new QVBoxLayout();
+    auto *layout = new QVBoxLayout();
     layout->addWidget(imageLabel);
     imageDialog->setLayout(layout);
 

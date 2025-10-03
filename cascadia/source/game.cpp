@@ -31,10 +31,11 @@ Game::Game(QVector<Tile> currentTiles,
     m_currentPlayer = m_playerOrder[0];  //azurira se odmah po pravljenju svakog igraca
     m_turn = new Turn();
 
-    if(m_playerOrder.size() == 1)
-        m_singleplayer = true;
-    else
-        m_singleplayer = false;
+    if (m_playerOrder.size() == 1) {
+      m_singleplayer = true;
+    } else {
+      m_singleplayer = false;
+    }
 
     processTurnStart();
 }
@@ -332,7 +333,7 @@ void Game::showResults() {
         }
         results.append(qMakePair(player, playerScores));
     }
-    resultsWindow *window = new resultsWindow();
+    auto *window = new resultsWindow();
     window->populateResults(results);
     window->show();
 }
@@ -567,9 +568,9 @@ void Game::processArrowClick() {
         removeSelectedBorders();
         m_currentSelectedTile = nullptr;
         m_currentSelectedToken = nullptr;
+    } else if (m_currentPlayer->myTurn()) {
+      m_board->unlock();
     }
-    else if(m_currentPlayer->myTurn())
-        m_board->unlock();
 }
 
 void Game::onForceEndTurnButtonClicked() {
@@ -717,8 +718,10 @@ QVector<Tile> Game::currentTiles() const {
 }
 
 void Game::removeSelectedBorders() {
-    for(auto& h : m_currentHexagons)
-        h->setPen(QPen(Qt::black));
-    for(auto& t : m_currentBoardTokens)
-        t->setPen(QPen(Qt::black));
+  for (auto &h : m_currentHexagons) {
+    h->setPen(QPen(Qt::black));
+  }
+  for (auto &t : m_currentBoardTokens) {
+    t->setPen(QPen(Qt::black));
+  }
 }

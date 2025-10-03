@@ -54,8 +54,9 @@ void Hexagon::drawHexagon(int row, int col, QGraphicsScene *scene) {
     float yOffset = row * 1.5 * hexagonSize;
     float xOffset = col * sqrt(3) * hexagonSize;
 
-    if (row % 2 == 1)
-        xOffset += sqrt(3) / 2 * hexagonSize;
+    if (row % 2 == 1) {
+      xOffset += sqrt(3) / 2 * hexagonSize;
+    }
 
     QPolygonF polygon(hexagonVertices);
     polygon.translate(xOffset, yOffset);
@@ -96,16 +97,18 @@ void Hexagon::setTileData(int id, bool placedTile, bool isValid, QString placedT
 
     if(habitats.size() != 0) {
         QString fileName = habitats[0];
-        if(habitats.size() == 2)
-            fileName += "+" + habitats[1];
+        if (habitats.size() == 2) {
+          fileName += "+" + habitats[1];
+        }
         currentPixmap=generateImage(animals, habitats, rotation, placedToken);
     }
     else {
         currentPixmap = QPixmap();
-        if(isValid)
-            setBrush(QBrush(QColor(219, 224, 157)));
-        else
-            setBrush(QBrush(Qt::cyan));
+        if (isValid) {
+          setBrush(QBrush(QColor(219, 224, 157)));
+        } else {
+          setBrush(QBrush(Qt::cyan));
+        }
     }
 
     update();

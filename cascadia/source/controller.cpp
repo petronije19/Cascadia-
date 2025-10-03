@@ -90,10 +90,11 @@ void Controller::startSinglePlayerGame() {
     }
 
     QVector<Player*> players;
-    Player *player = new Player(m_username);
+    auto *player = new Player(m_username);
     players.push_back(player);
 
-    Board* board = new Board(mainWindow, mainWindow->getBackgroundColor(), player);
+    auto *board =
+        new Board(mainWindow, mainWindow->getBackgroundColor(), player);
     board->createBoard(1);
     mainWindow->setBoard(board);
 
@@ -105,7 +106,7 @@ void Controller::startSinglePlayerGame() {
 
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
 
-    GameGui *gameGui = new GameGui(game, this);
+    auto *gameGui = new GameGui(game, this);
     gameGui->setupUi();
     board->showGrid(player->hexagonGrid());
 }
@@ -136,15 +137,15 @@ void Controller::startHostGame() {
 
     QVector<Player*> players;
     for (auto &playerName : playerNames) {
-        Player* player = new Player(playerName);
-        players.append(player);
+      auto *player = new Player(playerName);
+      players.append(player);
     }
     qDebug() << "First player ID: ";
     qDebug() <<  players.first()->playerName();
     qDebug() << "Last player ID: ";
     qDebug() << players.last()->playerName();
 
-    SetupPlayers *sp = new SetupPlayers(players);
+    auto *sp = new SetupPlayers(players);
 
     for (auto player : players) {
         if(player->playerName() == m_username) {
@@ -164,7 +165,7 @@ void Controller::startHostGame() {
     game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
     game->setCurrentPlayer(m_player);
 
-    GameGui *gameGui = new GameGui(game);
+    auto *gameGui = new GameGui(game);
     gameGui->setupUi();
 
     connect(game, &Game::turnStart, board, &Board::on_turnStart);
@@ -174,8 +175,9 @@ void Controller::startHostGame() {
     connect(game, &Game::tokensShuffled, clientService, &ClientService::sendAllTokens);
 
     m_playerOrder = sp->playerOrder();
-    if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
-        board->lock();
+    if (m_playerOrder[0]->getPlayerId() != m_player->getPlayerId()) {
+      board->lock();
+    }
     board->showGrid(m_player->hexagonGrid());
 
     QVector<PlayerData> playerDataList;
@@ -218,9 +220,7 @@ void Controller::on_playersReceived(QVector<PlayerData>& playerDataList) {
         QString playerName = playerData.getPlayerName();
         QVector<TileData> tiles = playerData.getCentralTiles();
 
-        Player* player = new Player(playerData.getPlayerId(),
-                                    playerName,
-                                    tiles);
+        auto *player = new Player(playerData.getPlayerId(), playerName, tiles);
         m_playerOrder.append(player);
 
         if(m_username == playerName) {
@@ -249,10 +249,11 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
     board->createBoard(6);
     board->setCurrentPlayer(m_player);
     mainWindow->setBoard(board);
-    if(m_playerOrder[0]->getPlayerId() != m_player->getPlayerId())
-        board->lock();
-    else
-        m_player->setMyTurn(true);
+    if (m_playerOrder[0]->getPlayerId() != m_player->getPlayerId()) {
+      board->lock();
+    } else {
+      m_player->setMyTurn(true);
+    }
     board->showGrid(m_player->hexagonGrid());
 
     setCurrentTiles(currentTiles);
@@ -272,7 +273,7 @@ void Controller::on_gameInitialized(QVector<Tile>& allTiles,
 
     game->setCurrentPlayer(m_player);
 
-    GameGui *gameGui = new GameGui(game);
+    auto *gameGui = new GameGui(game);
     gameGui->setupUi();
 
     connect(game, &Game::turnStart, board, &Board::on_turnStart);

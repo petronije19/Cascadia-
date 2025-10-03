@@ -90,8 +90,9 @@ QPushButton *Settings::getBackButton() const {
 
 void Settings::updateToggleIcon() {
 
-    if (isMusicPlaying)
-        toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
-    else
-        toggleButton->setIcon(QIcon("://resources/icons and sound/turn_off.png"));
+  if (isMusicPlaying) {
+    toggleButton->setIcon(QIcon("://resources/icons and sound/turn_on.png"));
+  } else {
+    toggleButton->setIcon(QIcon("://resources/icons and sound/turn_off.png"));
+  }
 }

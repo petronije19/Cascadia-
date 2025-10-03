@@ -12,19 +12,24 @@ LobbyView::~LobbyView() {
 
 void LobbyView::renderHostView() {
 
-    if (!parentWidget) return;
+  if (!parentWidget) {
+    return;
+  }
 
-    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
-        dynamic_cast<QMainWindow *>(parentWidget)
-            ->findChild<QStackedWidget *>("stackedWidget")
-        );
+  auto *currentWidget = dynamic_cast<QStackedWidget *>(
+      dynamic_cast<QMainWindow *>(parentWidget)
+          ->findChild<QStackedWidget *>("stackedWidget"));
 
-    if (!currentWidget) return;
+  if (!currentWidget) {
+    return;
+  }
 
     currentWidget->setCurrentIndex(3);
 
     QWidget *page = currentWidget->widget(3);
-    if (!page) return;
+    if (!page) {
+      return;
+    }
 
     if (page->layout()) {
         QLayout *oldLayout = page->layout();
@@ -40,7 +45,7 @@ void LobbyView::renderHostView() {
         delete oldLayout;
     }
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
+    auto *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(7);
     VBLayout->setContentsMargins(10, 10, 10, 10);
 
@@ -60,12 +65,12 @@ void LobbyView::renderHostView() {
                           ).arg(color.name());
     clientListWidget->setStyleSheet(style);
 
-    QHBoxLayout *HBLayout = new QHBoxLayout();
+    auto *HBLayout = new QHBoxLayout();
     HBLayout->addSpacerItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
     HBLayout->addWidget(clientListWidget);
     HBLayout->addSpacerItem(new QSpacerItem(0, 0, QSizePolicy::Expanding, QSizePolicy::Minimum));
 
-    QLineEdit *ipField = new QLineEdit(QString("IP Address: %1").arg(m_ipAddress));
+    auto *ipField = new QLineEdit(QString("IP Address: %1").arg(m_ipAddress));
     ipField->setReadOnly(true);
     ipField->setAlignment(Qt::AlignCenter);
     ipField->setStyleSheet("color: white; font-size: 14px; font-weight: bold; background: transparent; border: none;");
@@ -77,17 +82,17 @@ void LobbyView::renderHostView() {
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Start Game", "Back"};
 
-    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    auto *mainWindow = dynamic_cast<MainWindow *>(parentWidget);
 
     for (const QString &label : buttonLabels) {
-        QPushButton *button = new QPushButton(label);
-        button->setFixedSize(200, 50);
+      auto *button = new QPushButton(label);
+      button->setFixedSize(200, 50);
 
-        QString buttonStyle = mainWindow->getButtonStyle();
-        button->setStyleSheet(buttonStyle);
+      QString buttonStyle = mainWindow->getButtonStyle();
+      button->setStyleSheet(buttonStyle);
 
-        btns.append(button);
-        VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+      btns.append(button);
+      VBLayout->addWidget(button, 0, Qt::AlignHCenter);
     }
     page->setLayout(VBLayout);
 
@@ -106,7 +111,7 @@ void LobbyView::stopServerRequested() {
 
     emit stopServer();
 
-    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    auto *mainWindow = dynamic_cast<MainWindow *>(parentWidget);
     mainWindow->backToMainMenu();
 }
 
@@ -116,16 +121,19 @@ void LobbyView::setIpAddress(const QString &newIpAddress) {
 
 void LobbyView::renderStartGameView() {
 
-    if (!parentWidget) return;
+  if (!parentWidget) {
+    return;
+  }
 
-    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
-        dynamic_cast<QMainWindow *>(parentWidget)
-            ->findChild<QStackedWidget *>("stackedWidget")
-        );
+  auto *currentWidget = dynamic_cast<QStackedWidget *>(
+      dynamic_cast<QMainWindow *>(parentWidget)
+          ->findChild<QStackedWidget *>("stackedWidget"));
 
-    currentWidget->setCurrentIndex(6);
-    QWidget *page = currentWidget->widget(6);
-    if (!page) return;
+  currentWidget->setCurrentIndex(6);
+  QWidget *page = currentWidget->widget(6);
+  if (!page) {
+    return;
+  }
 
     if (page->layout()) {
         QLayout *oldLayout = page->layout();
@@ -142,7 +150,7 @@ void LobbyView::renderStartGameView() {
         // oldLayout->deleteLater();
     }
 
-    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    auto *mainWindow = dynamic_cast<MainWindow *>(parentWidget);
     if (mainWindow) {
         if (mainWindow->board) {
             mainWindow->board = nullptr;
@@ -158,17 +166,20 @@ void LobbyView::setPort(quint16 port)
 
 void LobbyView::renderConnectToHostView() {
 
-    if (!parentWidget) return;
+  if (!parentWidget) {
+    return;
+  }
 
-    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
-        dynamic_cast<QMainWindow *>(parentWidget)
-            ->findChild<QStackedWidget *>("stackedWidget")
-        );
+  auto *currentWidget = dynamic_cast<QStackedWidget *>(
+      dynamic_cast<QMainWindow *>(parentWidget)
+          ->findChild<QStackedWidget *>("stackedWidget"));
 
-    currentWidget->setCurrentIndex(4);
+  currentWidget->setCurrentIndex(4);
 
-    QWidget *page = currentWidget->widget(4);
-    if (!page) return;
+  QWidget *page = currentWidget->widget(4);
+  if (!page) {
+    return;
+  }
 
     if (page->layout()) {
         QLayout *oldLayout = page->layout();
@@ -184,48 +195,49 @@ void LobbyView::renderConnectToHostView() {
         delete oldLayout;
     }
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
+    auto *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(7);
     VBLayout->setContentsMargins(0, 0, 0, 0);
     VBLayout->setAlignment(Qt::AlignCenter);
 
-    QLabel *usernameLabel = new QLabel("Enter Username:");
+    auto *usernameLabel = new QLabel("Enter Username:");
     usernameLabel->setAlignment(Qt::AlignHCenter);
     usernameLabel->setStyleSheet("font-size: 16px; color: white;");
     VBLayout->addWidget(usernameLabel, 0, Qt::AlignHCenter);
 
-    QLineEdit *usernameInput = new QLineEdit();
+    auto *usernameInput = new QLineEdit();
     usernameInput->setFixedSize(200, 30);
     usernameInput->setStyleSheet("font-size: 16px;");
     VBLayout->addWidget(usernameInput, 0, Qt::AlignHCenter);
 
-    QLabel *ipLabel = new QLabel("Enter Server IP Address:");
+    auto *ipLabel = new QLabel("Enter Server IP Address:");
     ipLabel->setAlignment(Qt::AlignHCenter);
     ipLabel->setStyleSheet("font-size: 16px; color: white;");
     VBLayout->addWidget(ipLabel, 0, Qt::AlignHCenter);
 
-    QLineEdit *ipInput = new QLineEdit();
+    auto *ipInput = new QLineEdit();
     ipInput->setFixedSize(200, 30);
     ipInput->setText("192.168.185.1");
     // ipInput->setPlaceholderText("e.g. 192.168.185.1");
     ipInput->setStyleSheet("font-size: 16px;");
     VBLayout->addWidget(ipInput, 0, Qt::AlignHCenter);
 
-    QSpacerItem *spacer = new QSpacerItem(0, 20, QSizePolicy::Minimum, QSizePolicy::Fixed);
+    auto *spacer =
+        new QSpacerItem(0, 20, QSizePolicy::Minimum, QSizePolicy::Fixed);
     VBLayout->addSpacerItem(spacer);
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Join Game", "Back"};
 
-    MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+    auto *mainWindow = dynamic_cast<MainWindow *>(parentWidget);
     QString buttonStyle = mainWindow->getButtonStyle();
 
     for (const QString &label : buttonLabels) {
-        QPushButton *button = new QPushButton(label);
-        button->setFixedSize(200, 50);
-        button->setStyleSheet(buttonStyle);
-        btns.append(button);
-        VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+      auto *button = new QPushButton(label);
+      button->setFixedSize(200, 50);
+      button->setStyleSheet(buttonStyle);
+      btns.append(button);
+      VBLayout->addWidget(button, 0, Qt::AlignHCenter);
     }
     page->setLayout(VBLayout);
 
@@ -256,34 +268,38 @@ void LobbyView::addClientToList(const QString &username) {
 
 void LobbyView::renderClientWaitingView() {
 
-    if (!parentWidget) return;
+  if (!parentWidget) {
+    return;
+  }
 
-    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
-        dynamic_cast<QMainWindow *>(parentWidget)
-            ->findChild<QStackedWidget *>("stackedWidget")
-        );
+  auto *currentWidget = dynamic_cast<QStackedWidget *>(
+      dynamic_cast<QMainWindow *>(parentWidget)
+          ->findChild<QStackedWidget *>("stackedWidget"));
 
-    currentWidget->setCurrentIndex(7);
+  currentWidget->setCurrentIndex(7);
 
-    QWidget *page = currentWidget->widget(7);
-    if (!page) return;
+  QWidget *page = currentWidget->widget(7);
+  if (!page) {
+    return;
+  }
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
-    VBLayout->setSpacing(10);
-    VBLayout->setContentsMargins(20, 20, 20, 20);
-    VBLayout->setAlignment(Qt::AlignCenter);
+  auto *VBLayout = new QVBoxLayout();
+  VBLayout->setSpacing(10);
+  VBLayout->setContentsMargins(20, 20, 20, 20);
+  VBLayout->setAlignment(Qt::AlignCenter);
 
-    QLabel *waitingLabel = new QLabel("Waiting for other players...");
-    waitingLabel->setAlignment(Qt::AlignCenter);
-    waitingLabel->setStyleSheet("font-size: 18px; color: white;");
-    VBLayout->addWidget(waitingLabel, 0, Qt::AlignCenter);
+  auto *waitingLabel = new QLabel("Waiting for other players...");
+  waitingLabel->setAlignment(Qt::AlignCenter);
+  waitingLabel->setStyleSheet("font-size: 18px; color: white;");
+  VBLayout->addWidget(waitingLabel, 0, Qt::AlignCenter);
 
-    QSpacerItem *spacer = new QSpacerItem(0, 10, QSizePolicy::Minimum, QSizePolicy::Fixed);
-    VBLayout->addItem(spacer);
+  auto *spacer =
+      new QSpacerItem(0, 10, QSizePolicy::Minimum, QSizePolicy::Fixed);
+  VBLayout->addItem(spacer);
 
-    QMovie *loadingGif = new QMovie("://resources/icons and sound/loading.gif");
-    if (!loadingGif->isValid()) {
-        qDebug() << "GIF could not be loaded!";
+  auto *loadingGif = new QMovie("://resources/icons and sound/loading.gif");
+  if (!loadingGif->isValid()) {
+    qDebug() << "GIF could not be loaded!";
     } else {
         loadingGif->start();
     }
@@ -292,7 +308,7 @@ void LobbyView::renderClientWaitingView() {
         qDebug() << "GIF finished!";
     });
 
-    QLabel *loadingLabel = new QLabel();
+    auto *loadingLabel = new QLabel();
     loadingLabel->resize(40, 40);
     loadingLabel->setAlignment(Qt::AlignCenter);
     loadingLabel->setMovie(loadingGif);
@@ -301,7 +317,7 @@ void LobbyView::renderClientWaitingView() {
 
     VBLayout->addItem(spacer);
 
-    QPushButton *cancelButton = new QPushButton("Cancel");
+    auto *cancelButton = new QPushButton("Cancel");
     cancelButton->setFixedSize(150, 40);
     cancelButton->setStyleSheet("font-size: 16px; background-color: #d71b1b; color: white;");
     VBLayout->addWidget(cancelButton, 0, Qt::AlignCenter);
@@ -310,7 +326,7 @@ void LobbyView::renderClientWaitingView() {
 
     QObject::connect(cancelButton, &QPushButton::clicked, this, [this]() {
         emit cancelWaiting();
-        MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
+        auto *mainWindow = dynamic_cast<MainWindow *>(parentWidget);
         mainWindow->backToMainMenu();
     });
 }
@@ -325,17 +341,20 @@ void LobbyView::notifyHost() {
 
 void LobbyView::returnToMainMenu() {
 
-    if (!parentWidget) return;
+  if (!parentWidget) {
+    return;
+  }
 
-    QStackedWidget *currentWidget = dynamic_cast<QStackedWidget *>(
-        dynamic_cast<QMainWindow *>(parentWidget)
-            ->findChild<QStackedWidget *>("stackedWidget")
-        );
+  auto *currentWidget = dynamic_cast<QStackedWidget *>(
+      dynamic_cast<QMainWindow *>(parentWidget)
+          ->findChild<QStackedWidget *>("stackedWidget"));
 
-    currentWidget->setCurrentIndex(4);
+  currentWidget->setCurrentIndex(4);
 
-    QWidget *page = currentWidget->widget(4);
-    if (!page) return;
+  QWidget *page = currentWidget->widget(4);
+  if (!page) {
+    return;
+  }
 
     if (page->layout()) {
         QLayout *oldLayout = page->layout();
@@ -349,20 +368,22 @@ void LobbyView::returnToMainMenu() {
         delete oldLayout;
     }
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
+    auto *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(10);
     VBLayout->setContentsMargins(20, 20, 20, 20);
     VBLayout->setAlignment(Qt::AlignCenter);
 
-    QLabel *label = new QLabel("The server has been shut down by the host. You have been disconnected.");
+    auto *label = new QLabel("The server has been shut down by the host. You "
+                             "have been disconnected.");
     label->setAlignment(Qt::AlignCenter);
     label->setStyleSheet("font-size: 18px; color: white;");
     VBLayout->addWidget(label, 0, Qt::AlignCenter);
 
-    QSpacerItem *spacer = new QSpacerItem(0, 10, QSizePolicy::Minimum, QSizePolicy::Fixed);
+    auto *spacer =
+        new QSpacerItem(0, 10, QSizePolicy::Minimum, QSizePolicy::Fixed);
     VBLayout->addItem(spacer);
 
-    QPushButton *backButton = new QPushButton("Back");
+    auto *backButton = new QPushButton("Back");
     backButton->setFixedSize(150, 40);
     backButton->setStyleSheet("font-size: 16px; background-color: #d71b1b; color: white;");
     VBLayout->addWidget(backButton, 0, Qt::AlignCenter);
@@ -370,7 +391,7 @@ void LobbyView::returnToMainMenu() {
     page->setLayout(VBLayout);
 
     QObject::connect(backButton, &QPushButton::clicked, this, [this]() {
-        MainWindow* mainWindow = dynamic_cast<MainWindow *> (parentWidget);
-        mainWindow->backToMainMenu();
+      auto *mainWindow = dynamic_cast<MainWindow *>(parentWidget);
+      mainWindow->backToMainMenu();
     });
 }

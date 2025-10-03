@@ -94,14 +94,14 @@ void Tile::fromVariant(const QVariant &variant) {
     m_habitats.clear();
     const auto listHabitats = map.value("m_habitats").toList();
     for(const QVariant& variant : listHabitats) {
-        QString* newHabitat = new QString(variant.toString());
-        m_habitats.push_back(*newHabitat);
+      auto *newHabitat = new QString(variant.toString());
+      m_habitats.push_back(*newHabitat);
     }
 
     m_animals.clear();
     const auto listAnimals = map.value("m_animals").toList();
     for(const QVariant& variant : listAnimals) {
-        QString* newAnimal = new QString(variant.toString());
-        m_animals.push_back(*newAnimal);
+      auto *newAnimal = new QString(variant.toString());
+      m_animals.push_back(*newAnimal);
     }
 }

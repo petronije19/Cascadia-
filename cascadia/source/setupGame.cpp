@@ -90,7 +90,7 @@ QVector<QString> SetupGame::setupTokens() {
 
     QVector<QString> allTokens;
     std::map<QString, int> tokens = tokenNumbers();
-    std::map<QString, int>::iterator it = tokens.begin();
+    auto it = tokens.begin();
     while (it != tokens.end()){
         while (it->second != 0){
             allTokens.push_back(it->first);
@@ -107,7 +107,7 @@ QVector<QString> SetupGame::setupTokens() {
 void SetupGame::shuffleTiles(QVector<Tile>& data) {
 
     int n = data.size();
-    std::srand(std::time(0));
+    std::srand(std::time(nullptr));
     while (n > 1) {
         int randomIndex = std::rand() % n;
         --n;
@@ -118,7 +118,7 @@ void SetupGame::shuffleTiles(QVector<Tile>& data) {
 void SetupGame::shuffleTokens(QVector<QString>& allTokens) {
 
     int n=allTokens.size();
-    std::srand(std::time(0));
+    std::srand(std::time(nullptr));
 
     while(n > 1){
         int randomIndex=std::rand() % n;
@@ -153,7 +153,9 @@ QVector<QString> SetupGame::setupCurrentTokens(QVector<QString>& allTokens) {
     // Remove these tokens from allTokens to avoid duplicates
     for (const QString& t : tmpTokens) {
         auto it = std::find(allTokens.begin(), allTokens.end(), t);
-        if (it != allTokens.end()) allTokens.erase(it);
+        if (it != allTokens.end()) {
+          allTokens.erase(it);
+        }
     }
     return tmpTokens;
 }

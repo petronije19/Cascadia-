@@ -63,13 +63,17 @@ void Client::on_connectClient() {
 }
 void Client::on_readyRead() {
 
-    if (!m_socket) return;
+  if (!m_socket) {
+    return;
+  }
 
     m_buffer.append(m_socket->readAll());
 
     while (true) {
         int index = m_buffer.indexOf("\n");
-        if (index == -1) break;
+        if (index == -1) {
+          break;
+        }
 
         QByteArray messageData = m_buffer.left(index);
         m_buffer.remove(0, index + 1);

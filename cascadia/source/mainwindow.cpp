@@ -66,17 +66,17 @@ void MainWindow::setupMainMenu(QWidget *currentWidget, QVector<QPushButton*>& bu
             board = nullptr;
         }
 
-        QVBoxLayout *VBLayout = new QVBoxLayout();
+        auto *VBLayout = new QVBoxLayout();
         VBLayout->setSpacing(7);
         VBLayout->setContentsMargins(0, 0, 0, 0);
 
         QStringList buttonLabels = {"Start Game", "Multiplayer", "Rules", "Settings", "Exit"};
         for (const QString &label : buttonLabels) {
-            QPushButton *button = new QPushButton(label);
-            button->setFixedSize(200, 50);
-            button->setStyleSheet(buttonStyle);
-            VBLayout->addWidget(button, 0, Qt::AlignHCenter);
-            buttons.append(button);
+          auto *button = new QPushButton(label);
+          button->setFixedSize(200, 50);
+          button->setStyleSheet(buttonStyle);
+          VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+          buttons.append(button);
         }
         currentWidget->setLayout(VBLayout);
     } else {
@@ -125,21 +125,22 @@ void MainWindow::multiPlayer() {
         board = nullptr;
     }
 
-    if (ui->stackedWidget->widget(2)->layout())
-        delete ui->stackedWidget->widget(2)->layout();
+    if (ui->stackedWidget->widget(2)->layout()) {
+      delete ui->stackedWidget->widget(2)->layout();
+    }
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
+    auto *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(7);
     VBLayout->setContentsMargins(0, 0, 0, 0);
 
     QVector<QPushButton*> btns;
     QStringList buttonLabels = {"Create Lobby", "Join Lobby", "Back"};
     for (const QString &label : buttonLabels) {
-        QPushButton *button = new QPushButton(label);
-        button->setFixedSize(200, 50);
-        button->setStyleSheet(buttonStyle);
-        btns.append(button);
-        VBLayout->addWidget(button, 0, Qt::AlignHCenter);
+      auto *button = new QPushButton(label);
+      button->setFixedSize(200, 50);
+      button->setStyleSheet(buttonStyle);
+      btns.append(button);
+      VBLayout->addWidget(button, 0, Qt::AlignHCenter);
     }
     ui->stackedWidget->widget(2)->setLayout(VBLayout);
 
@@ -169,17 +170,18 @@ QString MainWindow::getButtonStyle() const {
 void MainWindow::settingsWindow() {
 
     ui->stackedWidget->setCurrentIndex(5);
-    if (ui->stackedWidget->widget(5)->layout())
-        delete ui->stackedWidget->widget(5)->layout();
+    if (ui->stackedWidget->widget(5)->layout()) {
+      delete ui->stackedWidget->widget(5)->layout();
+    }
 
-    QVBoxLayout *VBLayout = new QVBoxLayout();
+    auto *VBLayout = new QVBoxLayout();
     VBLayout->setSpacing(30);
     VBLayout->setContentsMargins(0, 0, 0, 0);
     VBLayout->setAlignment(Qt::AlignCenter);
     settings->getToggleButton()->setStyleSheet(buttonStyle);
     VBLayout->addWidget(settings->getToggleButton(), 0, Qt::AlignHCenter);
 
-    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    auto *buttonLayout = new QHBoxLayout();
     buttonLayout->setSpacing(20);
     settings->getDecreaseButton()->setStyleSheet(buttonStyle);
     buttonLayout->addWidget(settings->getDecreaseButton(), 0, Qt::AlignHCenter);
@@ -188,7 +190,7 @@ void MainWindow::settingsWindow() {
     buttonLayout->addWidget(settings->getIncreaseButton(), 0, Qt::AlignHCenter);
     VBLayout->addLayout(buttonLayout);
 
-    QHBoxLayout *bottomLayout = new QHBoxLayout();
+    auto *bottomLayout = new QHBoxLayout();
     bottomLayout->setContentsMargins(0, 70, 0, 0);
     settings->getBackButton()->setStyleSheet(buttonStyle);
     bottomLayout->addWidget(settings->getBackButton(), 0, Qt::AlignLeft);
@@ -273,18 +275,19 @@ QString MainWindow::showDialogForUsername() {
     QDialog dialog(this);
     dialog.setWindowTitle("Dobrodošli");
 
-    QVBoxLayout *layout = new QVBoxLayout(&dialog);
-    QLabel *label = new QLabel("Dobrodošli u igru! Unesite korisničko ime:", &dialog);
+    auto *layout = new QVBoxLayout(&dialog);
+    auto *label =
+        new QLabel("Dobrodošli u igru! Unesite korisničko ime:", &dialog);
     layout->addWidget(label);
 
-    QLineEdit *lineEdit = new QLineEdit(&dialog);
+    auto *lineEdit = new QLineEdit(&dialog);
     lineEdit->setPlaceholderText("Unesite ime...");
     layout->addWidget(lineEdit);
 
-    QPushButton *okButton = new QPushButton("OK", &dialog);
-    QPushButton *cancelButton = new QPushButton("Cancel", &dialog);
+    auto *okButton = new QPushButton("OK", &dialog);
+    auto *cancelButton = new QPushButton("Cancel", &dialog);
 
-    QHBoxLayout *buttonLayout = new QHBoxLayout();
+    auto *buttonLayout = new QHBoxLayout();
     buttonLayout->addWidget(okButton);
     buttonLayout->addWidget(cancelButton);
     layout->addLayout(buttonLayout);
