@@ -57,7 +57,7 @@ private:
     quint16 currentPort = 12345;
     QString m_username;
     Player* m_player;
-    Game *game;
+    Game* game;
     Board* board;
     SetupGame *sg;
 

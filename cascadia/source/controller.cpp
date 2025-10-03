@@ -99,11 +99,13 @@ void Controller::startSinglePlayerGame() {
 
     QVector<QString> playerNames;
     playerNames.push_back(m_username);
-    SetupGame *sg = new SetupGame(1, playerNames);
-    SetupPlayers *sp = new SetupPlayers(players);
+
+    auto sg = std::make_unique<SetupGame>(1, playerNames);
+    auto sp = std::make_unique<SetupPlayers>(players);
 
     Game *game = new Game(sg->currentTiles(), sg->allTiles(), sg->currentTokens(), sg->allTokens(), board, sp->playerOrder());
-    GameGui *gameGui = new GameGui(game);
+
+    GameGui *gameGui = new GameGui(game, this);
     gameGui->setupUi();
     board->showGrid(player->hexagonGrid());
 }

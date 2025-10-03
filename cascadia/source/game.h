@@ -18,6 +18,7 @@ public:
          Board* board,
          QVector<Player*> allPlayers
         );
+    ~Game();
 
     void processTurnStart();
 
