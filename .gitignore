@@ -60,3 +60,11 @@ Thumbs.db          # Windows
 
 # Ignore all except code and essential resources
 /client/assets/*.tmp
+
+# Coverage files
+*.gcda
+*.gcno
+*.gcov
+coverage.info
+coverage_html/
+

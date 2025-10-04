@@ -25,7 +25,7 @@ Game::Game(QVector<Tile> currentTiles, QVector<Tile> allTiles, QVector<QString> 
     m_lastPlacedHexagon = nullptr;
     m_currentSelectedToken = "";
     m_placedTokenTile = nullptr;
-    m_turnsLeft = 19;
+    m_turnsLeft = 4;
     m_currentPlayer = m_playerOrder[0];  // azurira se odmah po pravljenju svakog igraca
     m_turn = new Turn();
 
