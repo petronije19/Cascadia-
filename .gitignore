@@ -68,3 +68,7 @@ Thumbs.db          # Windows
 coverage.info
 coverage_html/
 
+# Doxygen
+documentation/html/
+documentation/latex/
+
