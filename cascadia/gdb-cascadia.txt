@@ -1,0 +1,4 @@
+set pagination off
+set print pretty on
+set breakpoint pending on
+handle SIGPIPE nostop noprint pass
