@@ -92,7 +92,10 @@ void Client::on_disconnectClient() {
                 m_socket->waitForDisconnected();
             }
         }
-        m_socket->deleteLater();
+
+        delete m_socket;
+        qDebug() << "state after delete:" << m_socket->state();
+
         m_socket = nullptr;
     }
 }
