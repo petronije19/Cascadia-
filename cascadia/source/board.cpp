@@ -373,7 +373,7 @@ QGraphicsView* Board::createCentralView() {
     flashAnimation->setEndValue(0.3);
     flashAnimation->setEasingCurve(QEasingCurve::InOutQuad);
     flashAnimation->setLoopCount(4);
-    QObject::connect(flashAnimation, &QPropertyAnimation::finished, [this]() {
+    QObject::connect(flashAnimation, &QPropertyAnimation::finished, this, [this]() {
         container->hide();
     });
 
